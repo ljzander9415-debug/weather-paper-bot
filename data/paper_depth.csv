@@ -222,3 +222,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-21T22:55:00Z,Polymarket.com,L2,lowest-temperature-in-sao-paulo-on-december-21-2026|21°C,Sao Paulo,2026-12-21,yes,0.93,,0,0,0,0,0.74,
 2026-12-21T23:00:00Z,Polymarket.com,L2,lowest-temperature-in-sao-paulo-on-december-21-2026|21°C,Sao Paulo,2026-12-21,yes,0.93,,0,0,0,0,0.74,
 2026-12-21T23:00:00Z,Polymarket.com,H1,highest-temperature-in-wellington-on-december-22-2026|16°C,Wellington,2026-12-22,yes,0.82,0.83,8.28,0,0,0,0.7,
+2026-12-21T23:05:00Z,Polymarket.com,L2,lowest-temperature-in-sao-paulo-on-december-21-2026|21°C,Sao Paulo,2026-12-21,yes,0.93,,0,0,0,0,0.74,
