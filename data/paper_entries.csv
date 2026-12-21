@@ -71,3 +71,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-21T10:10:00Z,H1,high,highest-temperature-in-istanbul-on-december-21-2026,Istanbul,LTFM,2026-12-21,C,2026-12-21 13:10,17°C,0.78,0.69,0.87,14.97,0.79,0.999,,,1000
 2026-12-21T10:30:00Z,H1,high,highest-temperature-in-tel-aviv-on-december-21-2026,Tel Aviv,LLBG,2026-12-21,C,2026-12-21 12:30,22°C,0.66,0.61,0.71,33.0,0.71,0.977,,,1000
 2026-12-21T10:35:00Z,L2,low,lowest-temperature-in-paris-on-december-21-2026,Paris,LFPB,2026-12-21,C,2026-12-21 11:35,7°C,0.725,0.63,0.82,5.0,0.64,1.0,7,9,1000
+2026-12-21T11:00:00Z,H1,high,highest-temperature-in-amsterdam-on-december-21-2026,Amsterdam,EHAM,2026-12-21,C,2026-12-21 12:00,9°C,0.735,0.72,0.75,7.68,0.74,1.022,,,1000
