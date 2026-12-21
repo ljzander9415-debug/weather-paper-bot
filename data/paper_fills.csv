@@ -120,3 +120,5 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-21T08:40:00Z,L1,lowest-temperature-in-miami-on-december-21-2026,64°F to 65°F,2026-12-21,0.62,9.97,6.18,0
 2026-12-21T08:40:00Z,L1,lowest-temperature-in-miami-on-december-21-2026,64°F to 65°F,2026-12-21,0.69,9.97,6.88,0
 2026-12-21T08:40:00Z,L1,lowest-temperature-in-miami-on-december-21-2026,64°F to 65°F,2026-12-21,0.7,16.03,11.22,0
+2026-12-21T08:45:00Z,L1,lowest-temperature-in-miami-on-december-21-2026,64°F to 65°F,2026-12-21,0.52,20.0,10.4,0
+2026-12-21T08:45:00Z,L1,lowest-temperature-in-miami-on-december-21-2026,64°F to 65°F,2026-12-21,0.53,10.85,5.75,0
