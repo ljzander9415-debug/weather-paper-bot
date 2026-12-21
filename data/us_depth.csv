@@ -1,0 +1,2 @@
+logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,ask_to_cap_usd,ask_to_cap_shares,levels_to_cap,best_bid,bid_at_best_usd
+2026-12-21T17:30:14Z,Kalshi,KM,KXHIGHTDC-26DEC21-B58.5,KDCA,2026-12-21,yes,0.97,0.83,8.13,539.81,579.32,15,0.66,6.6
