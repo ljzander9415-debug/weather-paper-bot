@@ -750,36 +750,38 @@ function renderLive() {
 
 
 const EXCH = {
-  kalshi: { name: 'Kalshi', rules: ['KC', 'KM', 'KH'], bt: ['KM', 'KH'],
+  kalshi: { name: 'Kalshi', rules: ['KM', 'KC'], bt: ['KM', 'KC'],
     intro: 'Kalshi daily high-temperature markets in about 24 US cities. Settles on the National Weather Service daily climate report, so the bot reads the airports\u2019 6-hourly max/min reports as well as the hourly ones (97% agreement with Kalshi\u2019s settlement) and checks the free HRRR short-range forecast so the day\u2019s high isn\u2019t still to come. Paper only, at the real asking price plus Kalshi\u2019s fee.',
-    note: 'KC comes from the separate cbbot build: 155 trades over 120 days in 15 cities, 9 losses, +4.3% on its unseen half and +1.8% on its tuning half (307 of 378 nearby settings were profitable); it has no daily line because only its totals were available. KM and KH are small samples (42 trades each). Kalshi lows were tested in both builds and lose money (\u221213 to \u221220%), so no Kalshi lows rule is traded.' },
-  pmus: { name: 'Polymarket US', rules: ['PH', 'PL'], bt: ['PH', 'PL'],
+    note: 'Settings re-picked on both months together (Oct 23 – Dec 19), using the same weather and price logic as the live bot, so no month is left unseen: the live paper results are the real test. KM: 10 of 12 neighbouring settings also profitable in both months; KC: 12 of 12. KH (1–5 PM) was dropped: on this recheck it lost 3.5% over 45 trades, mostly when the official high crept up 1°F in a later report. Kalshi lows were tested in two separate builds and lose money (−13 to −20%), so no Kalshi lows rule is traded. Profits assume every trade fills in full at the asking price.' },
+  pmus: { name: 'Polymarket US', rules: ['PL', 'PH'], bt: ['PL', 'PH'],
     intro: 'Polymarket US (the CFTC-regulated US exchange, separate from Polymarket.com) daily high and low markets in about 10 cities. Settles on the National Weather Service daily climate report, read the same way as for Kalshi. Paper only, at the real asking price plus fees.',
-    note: 'Small samples (39 and 63 trades). Polymarket US\u2019s price history records trade samples rather than real asking prices, so these backtests may be optimistic; the live test here records the real asking price and is the real check.' }
+    note: 'Settings re-picked on both months together (Oct 23 – Dec 19), so no month is left unseen. PL: 74 trades, none lost; PH: 67 trades, 3 lost. Polymarket US\u2019s price history records trade samples rather than real asking prices, so these backtests may be optimistic; the live test here records the real asking price and is the real check.' }
 };
 const US_DESC = {
-  KC: ['Highs, all day', 'From 10 AM local: the range holding the high so far once it is 2°F cooler, with the forecast keeping the rest of the day 4°F+ below it, priced 70–97¢.'],
-  KM: ['Highs, morning', '10 AM–2 PM local: the range holding the high so far when it is 1°F cooler now and the HRRR forecast keeps the rest of the day 2°F+ below it, priced 80–95¢.'],
-  KH: ['Highs, afternoon', '1–5 PM local: same range, 2°F cooler now, forecast keeps the rest of the day 2°F+ below the high, priced 70–90¢.'],
-  PH: ['Highs, high already set', 'From 11 AM local: the range holding the high so far once it is 3°F cooler, priced 50–90¢.'],
-  PL: ['Lows, ranges that can no longer win', 'From 6 AM local, buy NO on any range sitting entirely above the low so far, NO priced 30–97¢.']
+  KM: ['Highs, morning', '9 AM–2 PM local: the range holding the high so far once it is 2°F cooler, with the HRRR forecast keeping the rest of the day 1°F+ below it, priced 70–97¢.'],
+  KC: ['Highs, near-certain', '9 AM–5 PM local: the range holding the high so far once it is 1°F cooler, with the HRRR forecast keeping the rest of the day 3°F+ below it, priced 85–97¢.'],
+  PH: ['Highs, high already set', 'From 10 AM local: the range holding the high so far once it is 3°F cooler, middle price 30–95¢, asking price at most 97¢.'],
+  PL: ['Lows, ranges that can no longer win', 'From 4 AM local, buy NO on any range sitting entirely above the low so far, NO priced 30–97¢.']
 };
 const USBT = {
   start: '2026-10-23',
-  daily: { KM: [0,0,0,0.05,0.1,0,0,0,0.07,0.04,0,0.09,0,0.16,0.14,0,0.22,0.1,0,0,0,0.29,0,0.04,0,0,0.06,0.17,0,0,0,0.12,0.15,0.17,0,0.14,0,0.24,0.3,0,0,0.2,0,0,0.32,0,0,0,0,0,0.05,0.4,0.11,0.32,0.12,0,0.09,0.14], KH: [0,0,0.12,0,0,0,0.29,0,0.23,0.08,0.2,0.15,0,0.33,0.25,0,0,0,0.23,0,0.22,0.23,0.2,0,0,0,0,0.27,0,0,0,0.37,0.4,0,0,0.2,0,0.53,0.23,0.1,0,0.29,-2,0.15,0,0,0,0,0,0,0,0.56,0,0.12,0.14,0,0,0.15], PH: [0,0,0.11,0,0,0,0,0,0.2,0,0,0,0,-0.69,0.28,0.17,0.53,0,0,0,0,1.77,0.15,0,0,0.16,0.36,0,0,0.62,0,0,1.29,0,0,0,0.24,0.9,0,0,0,-1,0,0,0.05,0,0,0,0.38,0.05,0,0.45,0.05,1.13,0.19,0.97,0.68,0.6], PL: [0,0,0,0.05,0,0.21,0.2,0,0,0.03,0,0.04,0.9,0.41,0,0.06,0,1.24,0.06,0,0.13,0.38,0.74,0.76,0,0,0,0,0.21,0,0.04,0,0.31,0,0.81,0,0,0.04,0,0,0,0,0.35,0,0.05,0,0,0.18,0.55,0.2,3.35,0,0.07,2.71,3.17,0.07,2.28,0.05] },
+  daily: {
+    KM: [0,0,0.05,0.08,0.25,0.12,0.06,0.41,0,0.18,0,0,0.06,-0.58,0.34,0.12,0.49,0.1,0.12,0,0.31,0.64,0.16,0.12,0,0,0.1,0.44,0.06,0,0,0.36,0.52,0.17,0.23,-0.71,0,0.16,0.46,0.06,0,0.61,0,0.34,0.32,0.05,0,0.13,0,-1,0,0.48,0.08,0.35,0.16,0.03,0.1,0.33],
+    KC: [0.15,0.17,0.19,0.14,0.13,0.21,0.24,0.24,0.08,0.07,0.06,0.07,0.14,-0.84,0.31,0.07,0.08,0.18,0.07,0.1,0,0.27,0.07,0.06,0,0,0.1,0.27,0.03,0.16,0,0.29,0.2,0.2,0,0.2,0.09,0.11,0.23,0.2,0.06,0,0.15,0.07,0.1,0.05,0.03,0.07,0.03,0.22,0.03,0.09,0.08,0.25,0.12,0.08,0.07,0.25],
+    PH: [0,0.05,0.11,0,0.09,0,0,0.03,0.2,0,0.93,0,0,-0.76,1.05,0.18,-0.91,0,0.11,0,0.03,1.81,0.15,0,0,0.16,0.41,0.07,0.18,0.62,0.27,0,1.34,0,0.03,0,0.24,0.97,0.18,0.27,0,-0.73,0.05,0,0.07,1.29,0.05,0,0.38,1.35,0,0.88,0.05,1,0.21,1.57,0.77,1.01],
+    PL: [0.22,0.09,0.07,0.05,0,0.21,0.2,0.9,0,0.03,0,0.07,1.15,0.41,0.15,0.06,0,1.24,0.06,0,0.13,0.38,0.74,0.76,0,0,0,0,0.21,0,0.11,0,0.31,0,0.81,1.24,0,0.04,0,0,0,0,0.35,0,0.05,0,0,0.18,1.25,0.2,3.35,0,0.07,2.71,3.27,0.2,2.28,0.05] },
   rules: {
-    KC: { trades: ['155 in all', 'same run'], roi: [0.043, 0.018] },
-    KM: { trades: [18, 24], roi: [0.085, 0.119] },
-    KH: { trades: [18, 24], roi: [0.156, 0.052] },
-    PH: { trades: [17, 22], roi: [0.178, 0.300] },
-    PL: { trades: [22, 41], roi: [0.237, 0.352] }
+    KM: { trades: [46, 40], roi: [0.077, 0.082], all: [86, 0.080, 3] },
+    KC: { trades: [69, 61], roi: [0.038, 0.057], all: [130, 0.047, 1] },
+    PH: { trades: [26, 41], roi: [0.142, 0.293], all: [67, 0.235, 3] },
+    PL: { trades: [28, 46], roi: [0.247, 0.363], all: [74, 0.319, 0] }
   }
 };
 const US_COLOR = () => ({ KC: css('--us-kc'), KM: css('--series-wethr'), KH: css('--us-kh'), PH: css('--us-ph'), PL: css('--us-pl') });
 const US_STAKE = 100;
 const HOURS_TXT = {
-  kalshi: 'Hours are each city\u2019s local standard time: KM 10 AM\u20132 PM, KC 10 AM to midnight, KH 1\u20135 PM.',
-  pmus: 'Hours are each city\u2019s local standard time: PL from 6 AM, PH from 11 AM, both until midnight.'
+  kalshi: 'Hours are each city\u2019s local standard time: KM 9 AM\u20132 PM, KC 9 AM\u20135 PM.',
+  pmus: 'Hours are each city\u2019s local standard time: PL from 4 AM, PH from 10 AM, both until midnight.'
 };
 function exOverview(k) {
   return `<div class="exname">${esc(EXCH[k].name)}</div><div class="kpis" id="${k}-kpis"></div>
@@ -842,7 +844,7 @@ function exBacktest(k) {
   return `<div class="exname">${esc(EXCH[k].name)}</div><div class="card section">
     <div class="forecast-head">
       <div><h2>Backtest: what the current rules would have made</h2>
-        <div class="hint" style="margin:0">Real ${k === 'kalshi' ? 'hourly bid/ask' : 'price samples'} plus fees. Oct 23 – Nov 19 was never used for tuning (untouched); Nov 20 – Dec 19 was.</div></div>
+        <div class="hint" style="margin:0">Current settings, re-picked Dec 20 on both months together. Real ${k === 'kalshi' ? 'hourly bid/ask' : 'price samples'} plus fees, each trade bought at the asking price. Shown for each month and for the two together.</div></div>
       <div class="controls"><span class="sub">Per trade:</span><div class="seg" role="group" aria-label="Trade size" id="${k}-stake"></div></div>
     </div>
     <div class="tablewrap" style="margin-top:12px"><table id="${k}-bt"></table></div>
@@ -871,13 +873,13 @@ function renderUS() {
     const rs = E.rules.map(r => live[r] || { rule: r, signals: 0, settled: 0, wins: 0, losses: 0, pending: 0, pnl: 0, invested: 0, roi: null });
     const sum = f => rs.reduce((a, r) => a + (r[f] || 0), 0);
     const settled = sum('settled'), pnl = sum('pnl'), wins = sum('wins');
-    const bts = E.rules.map(r => USBT.rules[r].roi[0]);
+    const bts = E.rules.map(r => USBT.rules[r].all[1]);
     // ---------- Overview
     document.getElementById(k + '-kpis').innerHTML =
       kpi('Live paper profit', settled ? `<span class="${col(pnl)}">${fmt$(pnl)}</span>` : '—', settled ? `${settled} settled positions, at the real asking price` : 'waiting for the first markets to settle') +
       kpi('Live positions bought', sum('signals'), `$${Math.round(sum('invested'))} invested · ${sum('pending')} still open`) +
       kpi('Live win rate', settled ? pct(wins / settled) : '—', settled ? `${wins} won, ${settled - wins} lost` : 'no results yet') +
-      kpi('Backtest return', pctS(Math.min(...bts)) + ' to ' + pctS(Math.max(...bts)), 'untouched month, by rule (Backtest tab)');
+      kpi('Backtest return', pctS(Math.min(...bts)) + ' to ' + pctS(Math.max(...bts)), 'both backtest months, by rule (Backtest tab)');
     document.getElementById(k + '-rules').innerHTML = E.rules.map(r =>
       `<div class="rule"><div class="rname"><span class="dot" style="background:${C[r]}"></span>${r} · ${esc(US_DESC[r][0])}</div><div>${esc(US_DESC[r][1])}</div></div>`).join('');
     table(k + '-table', ['Rule', 'Signals', 'Invested', 'Open', 'Settled', 'Won', 'Lost', 'Win rate', 'Profit', 'Return'],
@@ -895,7 +897,7 @@ function renderUS() {
     table(k + '-recent', ['Time (Central)', 'Rule', 'City', 'Market', 'Range', 'Price', 'Position size', 'Result'],
       sig.map(x => [x.t, pill(x.rule), x.city, x.market, x.bucket, { n: x.price ?? 0, t: cents(x.price) }, { n: x.dollars ?? 0, t: money(x.dollars) },
         x.won == null ? 'pending' : x.won ? 'won' : 'lost']),
-      k === 'kalshi' ? 'No Kalshi signals yet: KC and KM fire from 10 AM local, KH from 1 PM.' : 'No Polymarket US signals yet: PL fires from 6 AM local, PH from 11 AM.');
+      k === 'kalshi' ? 'No Kalshi signals yet: KM and KC fire from 9 AM local.' : 'No Polymarket US signals yet: PL fires from 4 AM local, PH from 10 AM.');
     // ---------- Live
     if (L) {
       const ageMin = DATA.paper.updated ? Math.round((Date.now() - Date.parse(DATA.paper.updated.replace(' UTC', 'Z').replace(' ', 'T'))) / 60000) : null;
@@ -943,15 +945,15 @@ function renderUS() {
     }
     // ---------- Backtest
     stakeButtons(k + '-stake', () => btStake, v => btStake = v);
-    table(k + '-bt', ['Rule', 'Untouched: trades', 'Return', `Profit at $${btStake}`, 'Tuning: trades', 'Return', `Profit at $${btStake}`],
-      E.rules.map(r => { const b = USBT.rules[r]; const n = i => typeof b.trades[i] === 'number' ? b.trades[i] : null;
-        const prof = i => n(i) == null ? { n: 0, t: '—' } : { n: b.roi[i] * n(i), t: usd(b.roi[i] * n(i) * btStake) };
-        return [pill(r), { n: n(0) ?? 155, t: b.trades[0] }, { n: b.roi[0], t: pctS(b.roi[0]) }, prof(0), { n: n(1) ?? 155, t: b.trades[1] }, { n: b.roi[1], t: pctS(b.roi[1]) }, prof(1)]; }), 'No data.');
+    table(k + '-bt', ['Rule', 'Oct 23 – Nov 19: trades', 'Return', 'Nov 20 – Dec 19: trades', 'Return', 'Both: trades', 'Lost', 'Return', `Profit at $${btStake}`, 'Per month'],
+      E.rules.map(r => { const b = USBT.rules[r], A = b.all, prof = A[0] * A[1] * btStake;
+        return [pill(r), { n: b.trades[0], t: b.trades[0] }, { n: b.roi[0], t: pctS(b.roi[0]) }, { n: b.trades[1], t: b.trades[1] }, { n: b.roi[1], t: pctS(b.roi[1]) },
+          { n: A[0], t: A[0] }, { n: A[2], t: A[2] }, { n: A[1], t: pctS(A[1]) }, { n: prof, t: usd(prof) }, { n: prof * 30 / 58, t: usd(prof * 30 / 58) }]; }), 'No data.');
     const n = USBT.daily[E.bt[0]].length, labels = [];
     for (let i = 0; i < n; i++) labels.push(new Date(Date.parse(USBT.start + 'T00:00:00Z') + i * 86400000).toISOString().slice(0, 10));
     const cum = a => { let s = 0; return a.map(v => Math.round((s += v * btStake) * 100) / 100); };
     drawChart(k + '-btchart', { type: 'line', data: { labels, datasets: E.bt.map(r => ({ label: r, data: cum(USBT.daily[r]), borderColor: C[r], backgroundColor: C[r], borderWidth: 2, pointRadius: 0, pointHoverRadius: 5, tension: 0 })) },
-      options: baseOpts({ y: { title: `Running backtest profit ($${btStake} per trade)`, money: true }, x: {} }, true), plugins: [tuneLine] }, '');
+      options: baseOpts({ y: { title: `Running backtest profit ($${btStake} per trade)`, money: true }, x: {} }, true) }, '');
   }
 }
 

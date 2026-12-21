@@ -8,28 +8,24 @@ the time; adding the 6-hourly max/min groups that airports put in their reports 
 match to about 92% (lows) and 96% (highs) during the day. These rules use that.
 
 Rules (tuned Nov 20 - Dec 19, 2026, checked on Oct 23 - Nov 19; real bid/ask + fees):
-  KM  Kalshi highs, morning "high already set": 10 AM - 2 PM local standard time, buy YES on
-      the range holding the high so far when it is 1F+ cooler now AND the HRRR short-range
-      forecast (corrected to the current reading) keeps the rest of the day 2F+ below that high,
-      priced 80-95c. Backtest +8.5% / +11.9% (42 trades, all won).
-  KC  Kalshi highs, all day (from the separate cbbot build, 120 days, 15 cities): from 10 AM
-      local standard time, the range holding the high so far once it is 2F cooler and the
-      forecast keeps the rest of the day 4F+ below it, priced 70-97c. 155 trades, 9 losses,
-      +4.3% on unseen days, +1.8% on the tuning days (the earlier 13-city run: 141 trades,
-      +6.8% / +2.7%). 307 of 378 nearby settings were profitable on the unseen half.
-      (cbbot used day-before forecasts; this paper version uses the same-day HRRR.)
-  Kalshi LOWS: tested in both builds and rejected. "Low already set" lost 13-20% at 50-95c
-      even with climate-report-accurate readings (88% settlement match); 85-97c from 6 AM was
-      about +2% on 45 trades, not significant. No Kalshi lows rule is paper-traded.
-  KH  Kalshi highs, afternoon: 1 PM - 5 PM local standard time, same range, 2F+ cooler now,
-      HRRR rest of day 2F+ below the high, priced 70-90c. Untouched month +15.6% (18 trades,
-      all won); with the looser 1F forecast margin it was +16.5% / +5.2% (41 trades).
-  PH  Polymarket US highs: from 11 AM, range holding the high so far once 3F cooler, 50-90c.
-      Backtest +17.8% / +30.0% (39 trades).
-  PL  Polymarket US lows, "range can't win": from 6 AM local standard time, buy NO on any
-      range sitting entirely above the low so far, NO priced 30-97c. Won 63 of 63 in the
-      backtest (+23.7% / +35.2%), but Polymarket US price history is trade samples, not real
-      asking prices, so treat it as unproven until the live test shows real prices.
+Rules re-picked Dec 20 on both backtest months together (Oct 23 - Dec 19, 58 days), with the
+same weather and price logic as this bot. Hours are each city's local standard time.
+  KM  Kalshi highs, morning: 9 AM - 2 PM, buy YES on the range holding the high so far when it
+      is 2F+ cooler now and the HRRR forecast (corrected to the current reading) keeps the rest
+      of the day 1F+ below that high, priced 70-97c. 86 trades, 3 losses, +8.0%
+      (+7.7% Oct 23-Nov 19, +8.2% Nov 20-Dec 19). 10 of 12 neighbouring settings also positive.
+  KC  Kalshi highs, near-certain: 9 AM - 5 PM, same range, 1F+ cooler now, HRRR keeps the rest
+      of the day 3F+ below, priced 85-97c. 130 trades, 1 loss, +4.7% (+3.8% / +5.7%).
+      12 of 12 neighbouring settings also positive.
+  KH  dropped: on the recheck the 1-5 PM rule lost 3.5% over 45 trades (the official high often
+      crept up 1F in a later report); afternoon settings that worked mostly duplicated KC.
+  Kalshi LOWS: tested in both builds and rejected (lost 13-20%).
+  PH  Polymarket US highs: from 10 AM, range holding the high so far once 3F cooler, middle
+      price 30-95c, ask at most 97c. 67 trades, 3 losses, +23.5% (+14.2% / +29.3%).
+  PL  Polymarket US lows, "range can't win": from 4 AM, buy NO on any range sitting entirely
+      above the low so far, NO priced 30-97c. 74 trades, 0 losses, +31.9% (+24.7% / +36.3%).
+      Polymarket US price history is trade samples, not real asking prices: unproven until
+      the live test shows real prices.
 
 Run every 5 minutes (run_paper.bat runs it after paper.py). Stdlib only.
 """
@@ -83,20 +79,21 @@ CITY = {"KDCA": "Washington", "KTTN": "Trenton", "KMIA": "Miami", "KNYC": "New Y
         "KSAT": "San Antonio", "KAUS": "Austin", "KDSM": "Des Moines", "KDEN": "Denver", "KPHX": "Phoenix",
         "KLAS": "Las Vegas", "KLAX": "Los Angeles", "KSFO": "San Francisco", "KSAN": "San Diego", "KSEA": "Seattle"}
 
+# Re-picked Dec 20 on both backtest months together (Oct 23 - Dec 19), using the same weather and
+# price logic as this live bot. KH was dropped: on that recheck it lost money (-3.5%, 45 trades).
 RULES = {
-    "KM": {"exchange": "Kalshi", "desc": "Kalshi highs, morning: high set + HRRR agrees (10 AM-2 PM), 80-95c",
-           "kind": "H", "side": "yes", "hour": 10, "hour_to": 13, "margin": 1, "fc_margin": 2, "band": (0.80, 0.95), "max_price": 0.96},
-    "KH": {"exchange": "Kalshi", "desc": "Kalshi highs, afternoon: high set + HRRR 2F below (1-5 PM, 2F cooler), 70-90c",
-           "kind": "H", "side": "yes", "hour": 13, "hour_to": 16, "margin": 2, "fc_margin": 2, "band": (0.70, 0.90), "max_price": 0.92},
-    "KC": {"exchange": "Kalshi", "desc": "Kalshi highs, all day (cbbot rule): 10 AM+, 2F below the high, forecast 4F+ cooler, 70-97c",
-           "kind": "H", "side": "yes", "hour": 10, "hour_to": 23, "margin": 2, "fc_margin": 4, "band": (0.70, 0.97), "max_price": 0.97},
-    "PH": {"exchange": "Polymarket US", "desc": "Polymarket US highs: high already set (11 AM+, 3F below), 50-90c",
-           "kind": "H", "side": "yes", "hour": 11, "margin": 3, "band": (0.50, 0.90), "max_price": 0.95},
-    "PL": {"exchange": "Polymarket US", "desc": "Polymarket US lows: NO on ranges above the low so far (6 AM+), 30-97c",
-           "kind": "L", "side": "no", "hour": 6, "band": (0.30, 0.97), "max_price": 0.97},
+    "KM": {"exchange": "Kalshi", "desc": "Kalshi highs, morning: 9 AM-2 PM, 2F below the high, HRRR 1F+ below, 70-97c",
+           "kind": "H", "side": "yes", "hour": 9, "hour_to": 13, "margin": 2, "fc_margin": 1, "band": (0.70, 0.97), "max_price": 0.97},
+    "KC": {"exchange": "Kalshi", "desc": "Kalshi highs, near-certain: 9 AM-5 PM, 1F below the high, HRRR 3F+ below, 85-97c",
+           "kind": "H", "side": "yes", "hour": 9, "hour_to": 16, "margin": 1, "fc_margin": 3, "band": (0.85, 0.97), "max_price": 0.97},
+    "PH": {"exchange": "Polymarket US", "desc": "Polymarket US highs: high already set (10 AM+, 3F below), 30-95c, cap 97c",
+           "kind": "H", "side": "yes", "hour": 10, "margin": 3, "band": (0.30, 0.95), "max_price": 0.97},
+    "PL": {"exchange": "Polymarket US", "desc": "Polymarket US lows: NO on ranges above the low so far (4 AM+), 30-97c",
+           "kind": "L", "side": "no", "hour": 4, "band": (0.30, 0.97), "max_price": 0.97},
 }
-BACKTEST = {"KC": {"U": [155, 0.043], "T": [155, 0.018]}, "KM": {"U": [18, 0.085], "T": [24, 0.119]}, "KH": {"U": [18, 0.156], "T": [24, 0.052]}, "PH": {"U": [17, 0.178], "T": [22, 0.300]},
-            "PL": {"U": [22, 0.237], "T": [41, 0.352]}}
+# Backtest on Oct 23 - Nov 19 ("U") and Nov 20 - Dec 19 ("T"): [trades, return per $1]
+BACKTEST = {"KM": {"U": [46, 0.077], "T": [40, 0.082]}, "KC": {"U": [69, 0.038], "T": [61, 0.057]},
+            "PH": {"U": [26, 0.142], "T": [41, 0.293]}, "PL": {"U": [28, 0.247], "T": [46, 0.363]}}
 COORDS = {"KNYC": (40.7789, -73.9692), "KLAX": (33.9425, -118.409), "KMSY": (29.9872, -90.2565),
           "KDCA": (38.8523, -77.0372), "KMSP": (44.8822, -93.2083), "KOKC": (35.3931, -97.6009),
           "KAUS": (30.1945, -97.6699), "KMDW": (41.7868, -87.7455), "KSEA": (47.449, -122.3093),
@@ -344,7 +341,7 @@ def cmd_marks():
     marks, state = _load_json(MARKS_JSON), _load_json(STATE_JSON)
     adds = []
     for r in entries:
-        if r["market"] in done:
+        if r["market"] in done or r["rule"] not in RULES:
             continue
         if lst_now(r["station"], now).date() > dt.date.fromisoformat(r["date"]) + dt.timedelta(days=1):
             continue  # long past its day: waiting for settlement only
@@ -706,7 +703,7 @@ def us_stats():
                                         if RULES[r]["hour"] <= lst_now(s, now).hour <= RULES[r].get("hour_to", 23))
         L["by_hour"] = {r: [0] * 24 for r in rules}
         for r in entries:
-            if r["exchange"] == ex:
+            if r["exchange"] == ex and r["rule"] in L["by_hour"]:
                 t = dt.datetime.strptime(r["logged_utc"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc).astimezone(home)
                 L["by_hour"][r["rule"]][t.hour] += 1
         # P&L line over time (realized + unrealized per rule, and the exchange total)
