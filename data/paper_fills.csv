@@ -153,3 +153,11 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-21T11:40:00Z,H1,highest-temperature-in-madrid-on-december-21-2026,9°C,2026-12-21,0.76,10.0,7.6,1
 2026-12-21T11:40:00Z,H1,highest-temperature-in-madrid-on-december-21-2026,9°C,2026-12-21,0.77,24.0,18.48,1
 2026-12-21T11:40:00Z,H1,highest-temperature-in-madrid-on-december-21-2026,9°C,2026-12-21,0.82,18.43,15.11,1
+2026-12-21T12:00:00Z,H1,highest-temperature-in-london-on-december-21-2026,9°C,2026-12-21,0.75,5.0,3.75,1
+2026-12-21T12:00:00Z,H1,highest-temperature-in-london-on-december-21-2026,9°C,2026-12-21,0.76,5.0,3.8,1
+2026-12-21T12:00:00Z,H1,highest-temperature-in-london-on-december-21-2026,9°C,2026-12-21,0.77,11.29,8.69,1
+2026-12-21T12:00:00Z,H1,highest-temperature-in-london-on-december-21-2026,9°C,2026-12-21,0.78,25.0,19.5,1
+2026-12-21T12:00:00Z,H1,highest-temperature-in-london-on-december-21-2026,9°C,2026-12-21,0.79,7.03,5.55,1
+2026-12-21T12:00:00Z,H1,highest-temperature-in-london-on-december-21-2026,9°C,2026-12-21,0.8,15.0,12.0,1
+2026-12-21T12:00:00Z,H1,highest-temperature-in-london-on-december-21-2026,9°C,2026-12-21,0.81,10.0,8.1,1
+2026-12-21T12:00:00Z,H1,highest-temperature-in-london-on-december-21-2026,9°C,2026-12-21,0.82,47.09,38.61,1
