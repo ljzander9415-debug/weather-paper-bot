@@ -9,3 +9,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-21T07:45:00Z,Polymarket.com,H1,highest-temperature-in-lucknow-on-december-21-2026|22°C,Lucknow,2026-12-21,yes,0.82,0.7,7.0,34.45,45.0,4,0.61,
 2026-12-21T08:00:00Z,Polymarket.com,L2,lowest-temperature-in-munich-on-december-21-2026|-2°C,Munich,2026-12-21,yes,0.93,0.99,4.95,0,0,0,0.6,
 2026-12-21T08:00:00Z,Polymarket.com,H1,highest-temperature-in-karachi-on-december-21-2026|27°C,Karachi,2026-12-21,yes,0.82,0.89,8.87,0,0,0,0.54,
+2026-12-21T08:10:00Z,Polymarket.com,L1,lowest-temperature-in-miami-on-december-21-2026|66°F to 67°F,Miami,2026-12-21,yes,0.85,0.69,1.33,65.03,83.89,4,0.46,

@@ -102,3 +102,11 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-21T07:45:00Z,H1,highest-temperature-in-lucknow-on-december-21-2026,22°C,2026-12-21,0.78,25.0,19.5,1
 2026-12-21T07:45:00Z,H1,highest-temperature-in-lucknow-on-december-21-2026,22°C,2026-12-21,0.79,5.0,3.95,1
 2026-12-21T07:45:00Z,H1,highest-temperature-in-lucknow-on-december-21-2026,22°C,2026-12-21,0.8,5.0,4.0,1
+2026-12-21T08:10:00Z,H1,highest-temperature-in-karachi-on-december-21-2026,27°C,2026-12-21,0.72,5.0,3.6,0
+2026-12-21T08:10:00Z,H1,highest-temperature-in-karachi-on-december-21-2026,27°C,2026-12-21,0.73,23.34,17.04,0
+2026-12-21T08:10:00Z,H1,highest-temperature-in-karachi-on-december-21-2026,27°C,2026-12-21,0.74,5.0,3.7,0
+2026-12-21T08:10:00Z,H1,highest-temperature-in-karachi-on-december-21-2026,27°C,2026-12-21,0.75,14.97,11.23,0
+2026-12-21T08:10:00Z,H1,highest-temperature-in-karachi-on-december-21-2026,27°C,2026-12-21,0.76,12.03,9.14,0
+2026-12-21T08:10:00Z,L1,lowest-temperature-in-miami-on-december-21-2026,66°F to 67°F,2026-12-21,0.7,5.0,3.5,1
+2026-12-21T08:10:00Z,L1,lowest-temperature-in-miami-on-december-21-2026,66°F to 67°F,2026-12-21,0.76,20.0,15.2,1
+2026-12-21T08:10:00Z,L1,lowest-temperature-in-miami-on-december-21-2026,66°F to 67°F,2026-12-21,0.79,56.96,45.0,1
