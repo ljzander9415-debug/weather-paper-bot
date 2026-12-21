@@ -1,50 +1,29 @@
 name: paper-bot
 
 on:
+  workflow_dispatch: {}      # "Run workflow" button; loop.py also uses it to start the next run
   schedule:
-    # every 5 minutes, offset from :00 because GitHub drops scheduled runs at busy times
-    - cron: "2-59/5 * * * *"
-  workflow_dispatch: {}      # "Run workflow" button for a manual run
+    # backup only: restarts the loop if the chain of runs ever breaks (GitHub can run this late)
+    - cron: "7 * * * *"
 
 permissions:
   contents: write
+  actions: write             # lets loop.py start its successor
 
 concurrency:
   group: paper-bot
-  cancel-in-progress: false
+  cancel-in-progress: false  # never two at once; extra starts wait their turn
 
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 350     # GitHub's limit is 6 hours; loop.py hands over at about 5.5
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      # Each exchange is its own step: if one fails (site down, bad data), the others
-      # still run and save. Paper only, never trades.
-      - name: Polymarket.com (H1, L1, L2)
-        continue-on-error: true
-        run: python paper.py
-      - name: Kalshi (KC, KM, KH)
-        continue-on-error: true
-        run: python us_paper.py kalshi
-      - name: Polymarket US (PH, PL)
-        continue-on-error: true
-        run: python us_paper.py pmus
-      - name: Rebuild dashboard
-        run: |
-          python tracker.py report
-          cp dashboard.html docs/index.html
-      - name: Save results
-        run: |
-          if [ -f data/paper_log.txt ]; then tail -n 3000 data/paper_log.txt > data/log.tmp && mv data/log.tmp data/paper_log.txt; fi
-          git config user.name "paper-bot"
-          git config user.email "paper-bot@users.noreply.github.com"
-          git add data docs
-          git rm --cached -q --ignore-unmatch data/paper_trades.csv data/report.txt
-          git diff --cached --quiet && exit 0
-          git commit -q -m "paper check $(date -u +%Y-%m-%dT%H:%MZ)"
-          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 5; done
-          exit 1
+      - name: Paper checks every 5 minutes, then start the next run (never trades)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python loop.py
