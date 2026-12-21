@@ -442,6 +442,19 @@ def live_stats(entries, res):
         g["shares"] += sh
         g["price"] = round(g["dollars"] / g["shares"], 3)
     city_by_slug = {r["event_slug"]: r["city"] for r in entries}
+    station_by_slug = {r["event_slug"]: r["station"] for r in entries}
+
+    def decides(slug, day):
+        """When the market's day ends in the city (local midnight): after that the weather can't change it."""
+        z = zones.get(station_by_slug.get(slug, ""))
+        if not z:
+            return None, None
+        try:
+            d = dt.date.fromisoformat(day) + dt.timedelta(days=1)
+            end = dt.datetime(d.year, d.month, d.day, tzinfo=z).astimezone(dt.timezone.utc)
+            return end.strftime("%Y-%m-%dT%H:%M:%SZ"), now.astimezone(z).strftime("%H:%M")
+        except Exception:  # noqa: BLE001
+            return None, None
     for x in feed:
         if x["city"] is None:
             x["city"] = city_by_slug.get(x.pop("slug", ""), "")
@@ -462,7 +475,8 @@ def live_stats(entries, res):
             mid = (bid + ask) / 2
         sell_value = q["shares"] * bid if bid is not None else None
         mt = home_time(mk["t"]) if mk.get("t") else None
-        positions.append({"value_now": round(q["shares"] * mid, 2) if (won is None and mid is not None) else None, "bid": bid, "mid": round(mid, 4) if mid is not None else None, "shares": round(q["shares"], 2),
+        dec, local_now = decides(slug, q["date"])
+        positions.append({"decides": dec, "local_now": local_now,"value_now": round(q["shares"] * mid, 2) if (won is None and mid is not None) else None, "bid": bid, "mid": round(mid, 4) if mid is not None else None, "shares": round(q["shares"], 2),
                           "open_pnl": round(sell_value - q["dollars"], 2) if (won is None and sell_value is not None) else None,
                           "open_pnl_mid": round(q["shares"] * mid - q["dollars"], 2) if (won is None and mid is not None) else None,
                           "marked": ampm(mt.strftime("%Y-%m-%d %H:%M"), False) if mt else None,"rule": rule, "city": city_by_slug.get(slug, ""), "bucket": bucket, "date": q["date"],

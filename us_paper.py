@@ -741,7 +741,11 @@ def us_stats():
                            "avg_price": p["avg_price"], "mid": p.get("fair"), "bid": p.get("bid"),
                            "marked": utc_to_home(p["marked"]).split(", ")[-1] if p.get("marked") else "",
                            "value_now": p.get("value_now"), "open_pnl_mid": p.get("open_pnl_mid"), "open_pnl": p.get("open_pnl"),
-                           "fills": p["fills"], "last": utc_to_home(p["last"]), "status": p["status"], "pnl": p.get("pnl")} for p in ordered]
+                           "fills": p["fills"], "last": utc_to_home(p["last"]), "status": p["status"], "pnl": p.get("pnl"),
+                           # the climate day ends at local-standard-time midnight: after that the weather can't change it
+                           "decides": (dt.datetime.combine(dt.date.fromisoformat(p["date"]) + dt.timedelta(days=1), dt.time())
+                                       - dt.timedelta(hours=STD_OFFSET[p["station"]])).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                           "local_now": lst_now(p["station"], now).strftime("%H:%M")} for p in ordered]
         feed = []
         res = {p["market"]: p["won"] for p in ps}
         for r in entries:
