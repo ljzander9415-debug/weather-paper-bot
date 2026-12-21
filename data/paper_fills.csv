@@ -125,3 +125,8 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-21T09:00:00Z,H1,highest-temperature-in-istanbul-on-december-21-2026,17°C,2026-12-21,0.81,11.0,8.91,1
 2026-12-21T09:00:00Z,H1,highest-temperature-in-istanbul-on-december-21-2026,17°C,2026-12-21,0.82,18.18,14.91,1
 2026-12-21T09:15:00Z,H1,highest-temperature-in-karachi-on-december-21-2026,27°C,2026-12-21,0.82,5.0,4.1,0
+2026-12-21T10:30:00Z,H1,highest-temperature-in-tel-aviv-on-december-21-2026,22°C,2026-12-21,0.67,21.86,14.65,1
+2026-12-21T10:30:00Z,H1,highest-temperature-in-tel-aviv-on-december-21-2026,22°C,2026-12-21,0.68,20.0,13.6,1
+2026-12-21T10:30:00Z,H1,highest-temperature-in-tel-aviv-on-december-21-2026,22°C,2026-12-21,0.72,25.0,18.0,1
+2026-12-21T10:30:00Z,H1,highest-temperature-in-tel-aviv-on-december-21-2026,22°C,2026-12-21,0.74,11.97,8.86,1
+2026-12-21T10:30:00Z,H1,highest-temperature-in-tel-aviv-on-december-21-2026,22°C,2026-12-21,0.77,20.0,15.4,1
