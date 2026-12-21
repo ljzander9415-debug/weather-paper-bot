@@ -112,3 +112,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-21T17:00:00Z,Polymarket.com,H1,highest-temperature-in-sao-paulo-on-december-21-2026|33°C,Sao Paulo,2026-12-21,yes,0.82,0.76,71.0,71.0,93.42,1,0.55,
 2026-12-21T17:00:00Z,Polymarket.com,H1,highest-temperature-in-toronto-on-december-21-2026|5°C,Toronto,2026-12-21,yes,0.82,0.64,12.8,12.8,20.0,1,0.64,
 2026-12-21T17:05:00Z,Polymarket.com,L2,lowest-temperature-in-sao-paulo-on-december-21-2026|21°C,Sao Paulo,2026-12-21,yes,0.93,,0,0,0,0,0.71,
+2026-12-21T17:10:00Z,Polymarket.com,L2,lowest-temperature-in-sao-paulo-on-december-21-2026|21°C,Sao Paulo,2026-12-21,yes,0.93,,0,0,0,0,0.71,
