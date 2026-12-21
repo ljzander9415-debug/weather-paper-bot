@@ -52,24 +52,27 @@ def closed_events():
 
 
 def history(token, t0, t1):
-    """[(unix t, price)] from Polymarket's price history, 10-minute points."""
-    for params in ({"market": token, "startTs": t0, "endTs": t1, "fidelity": 10},
-                   {"market": token, "interval": "max", "fidelity": 10}):
+    """[(unix t, price)] from Polymarket's price history (Data API v2), 30-minute buckets
+    (5-minute data only goes back about 60 days; 30-minute about 90)."""
+    for bucket in (1800, 10800):
         t_req = time.time()
         try:
-            j = T.get_json(f"{P.CLOB}/prices-history", params, retries=2, timeout=20)
+            j = T.get_json(f"{T.DATA_API}/v2/prices-history",
+                           {"token_id": token, "interval": "max", "bucket_seconds": bucket}, retries=3, timeout=30)
         except Exception as ex:  # noqa: BLE001
             STATS["fail"] += 1
             if STATS["fail"] <= 10:
-                print(f"  history failed ({time.time() - t_req:.1f}s) {list(params)}: {ex}", flush=True)
+                print(f"  history failed ({time.time() - t_req:.1f}s) {bucket}s: {ex}", flush=True)
             continue
+        # a bucket's price is only known once the bucket has ended: use it from then on (no look-ahead)
+        pts = [(int(h["timestamp"]) + int(h.get("resolution_seconds") or 0), float(h["price"]))
+               for h in j.get("data") or []]
         STATS["ok"] += 1
         if STATS["ok"] <= 5:
-            print(f"  history ok ({time.time() - t_req:.1f}s) {list(params)}: {len(j.get('history') or [])} points", flush=True)
-        pts = [(int(h["t"]), float(h["p"])) for h in j.get("history") or []]
-        pts = [x for x in pts if t0 - 6 * 3600 <= x[0] <= t1]
-        if pts:
-            return sorted(pts)
+            print(f"  history ok ({time.time() - t_req:.1f}s) {bucket}s: {len(pts)} points", flush=True)
+        pts = sorted(x for x in pts if x[0] < t1)
+        if any(x[0] >= t0 - 6 * 3600 for x in pts):
+            return pts
     return []
 
 
