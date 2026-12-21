@@ -28,3 +28,6 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-21T05:02:01Z,H1,high,highest-temperature-in-singapore-on-december-21-2026,Singapore,WSSS,2026-12-21,C,2026-12-21 13:02,31°C,0.67,0.6,0.74,6.29,0.73,0.986,,,1000
 2026-12-21T05:02:01Z,H1,high,highest-temperature-in-busan-on-december-21-2026,Busan,RKPK,2026-12-21,C,2026-12-21 14:02,8°C,0.775,0.59,0.96,294.84,0.96,0.906,,,1000
 2026-12-21T05:02:01Z,H1,high,highest-temperature-in-qingdao-on-december-21-2026,Qingdao,ZSQD,2026-12-21,C,2026-12-21 13:02,6°C,0.785,0.73,0.84,10.0,0.84,1.224,,,1000
+2026-12-21T05:09:51Z,H1,high,highest-temperature-in-seoul-on-december-21-2026,Seoul (Incheon),RKSI,2026-12-21,C,2026-12-21 14:09,3°C,0.675,0.66,0.69,5.11,0.58,0.991,,,1000
+2026-12-21T05:09:51Z,H1,high,highest-temperature-in-tokyo-on-december-21-2026,Tokyo,RJTT,2026-12-21,C,2026-12-21 14:09,5°C,0.655,0.6,0.71,20.03,0.7,1.0,,,1000
+2026-12-21T05:09:51Z,H1,high,highest-temperature-in-wuhan-on-december-21-2026,Wuhan,ZHHH,2026-12-21,C,2026-12-21 13:09,7°C,0.72,0.67,0.77,5.0,0.7,1.038,,,1000
