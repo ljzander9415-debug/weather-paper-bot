@@ -133,3 +133,5 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-21T21:00:00Z,H1,high,highest-temperature-in-mexico-city-on-december-21-2026,Mexico City,MMMX,2026-12-21,C,2026-12-21 15:00,22°C,0.675,0.56,0.79,35.38,0.73,1.013,,,1000
 2026-12-21T21:05:00Z,H1,high,highest-temperature-in-panama-city-on-december-21-2026,Panama City,MPMG,2026-12-21,C,2026-12-21 16:05,31°C,0.6725,0.346,0.999,296.72,0.94,0.672,,,1000
 2026-12-21T21:05:00Z,L1,low,lowest-temperature-in-beijing-on-december-22-2026,Beijing,ZBAA,2026-12-22,C,2026-12-22 05:05,-10°C,0.51,0.48,0.54,20.0,0.14,1.08,,,1000
+2026-12-21T21:15:00Z,L1L,low,lowest-temperature-in-wellington-on-december-22-2026,Wellington,NZWN,2026-12-22,C,2026-12-22 10:15,13°C,0.555,0.17,0.94,5.0,0.68,0.917,,,1000
+2026-12-21T21:15:00Z,L1,low,lowest-temperature-in-moscow-on-december-22-2026,Moscow,UUWW,2026-12-22,C,2026-12-22 00:15,1°C,0.7,0.68,0.72,20.0,0.7,1.071,,,1000
