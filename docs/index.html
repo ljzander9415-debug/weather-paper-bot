@@ -1,1 +1,866 @@
-<!DOCTYPE html><meta http-equiv="refresh" content="0"><p>The dashboard appears after the first run.</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weather Market Paper Tracker</title>
+<meta name="claude:search" content="A dashboard scoring free weather forecasts against Polymarket daily high-temperature market prices. Switch between live paper trading and a backtest, and between edge thresholds, to see accuracy, calibration, cumulative paper profit and loss, results by city and coverage. Charts and sortable tables in a clean light or dark layout.">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+.viz-root {
+  color-scheme: light;
+  --bg: #f6f6f4; --surface-1: #ffffff; --border: #e4e4e0;
+  --text-primary: #191919; --text-secondary: #666666; --grid: #ececec;
+  --series-free: #257de0; --series-free_bc: #f47230; --series-market: #00b894; --series-wethr: #f2a600; --us-kh: #7c4dff; --us-kc: #0e9aa7; --us-ph: #d6338a; --us-pl: #6b7a8f;
+  --ref: #9c9c9c; --chip: #efefef;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --bg: #111111; --surface-1: #191919; --border: #2c2c2c;
+    --text-primary: #efefef; --text-secondary: #9c9c9c; --grid: #2a2a2a;
+    --series-free: #338ced; --series-free_bc: #e76624; --series-market: #00a888; --series-wethr: #d28e05; --us-kh: #9d7bff; --us-kc: #2bbcc8; --us-ph: #ec5fa6; --us-pl: #93a1b5;
+    --ref: #6b6b6b; --chip: #262626;
+  }
+}
+:root[data-theme="dark"] .viz-root {
+    color-scheme: dark;
+    --bg: #111111; --surface-1: #191919; --border: #2c2c2c;
+    --text-primary: #efefef; --text-secondary: #9c9c9c; --grid: #2a2a2a;
+    --series-free: #338ced; --series-free_bc: #e76624; --series-market: #00a888; --series-wethr: #d28e05; --us-kh: #9d7bff; --us-kc: #2bbcc8; --us-ph: #ec5fa6; --us-pl: #93a1b5;
+    --ref: #6b6b6b; --chip: #262626;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.viz-root { background: var(--bg); color: var(--text-primary); min-height: 100vh;
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding: 24px; }
+.wrap { max-width: 1180px; margin: 0 auto; }
+header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+h1 { font-size: 22px; margin: 0; font-weight: 650; letter-spacing: -0.01em; }
+.sub { color: var(--text-secondary); font-size: 13px; }
+.controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.seg { display: inline-flex; background: var(--chip); border-radius: 8px; padding: 3px; }
+.seg button { border: 0; background: transparent; color: var(--text-secondary); padding: 6px 12px;
+  border-radius: 6px; font: inherit; cursor: pointer; }
+.seg button.on { background: var(--surface-1); color: var(--text-primary); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+.seg button:disabled { opacity: .45; cursor: not-allowed; }
+.note { color: var(--text-secondary); font-size: 13px; margin: 4px 0 18px; }
+.tabs { margin-left: auto; }
+.tabs button { padding: 8px 14px; }
+section[data-tab] { display: none; }
+section[data-tab].on { display: block; }
+.forecast-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.finding { font-size: 20px; font-weight: 600; line-height: 1.3; margin: 0 0 16px; max-width: 900px; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.kpi .label { color: var(--text-secondary); font-size: 12px; display: flex; align-items: center; gap: 6px; }
+.kpi .value { font-size: 26px; font-weight: 650; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.kpi .detail { color: var(--text-secondary); font-size: 12px; margin-top: 2px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex: none; }
+.grid2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; margin-bottom: 16px; }
+@media (max-width: 860px) { .grid2 { grid-template-columns: 1fr; } }
+.card h2 { font-size: 15px; margin: 0 0 2px; font-weight: 600; }
+.card .hint { color: var(--text-secondary); font-size: 12px; margin-bottom: 10px; }
+.chartbox { position: relative; height: 280px; }
+.empty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  color: var(--text-secondary); text-align: center; padding: 20px; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th { text-align: left; color: var(--text-secondary); font-weight: 500; font-size: 12px;
+  border-bottom: 1px solid var(--border); padding: 6px 8px; cursor: pointer; white-space: nowrap; }
+td { border-bottom: 1px solid var(--border); padding: 6px 8px; }
+td.num, th.num { text-align: right; }
+.tablewrap { max-height: 360px; overflow: auto; }
+.empty[hidden] { display: none; }
+.grid2 > .card { min-width: 0; }
+.section { margin-bottom: 16px; }
+.pill { display: inline-flex; align-items: center; gap: 6px; }
+.best { font-size: 11px; color: var(--text-secondary); border: 1px solid var(--border); border-radius: 10px; padding: 0 6px; margin-left: 4px; }
+.rulebox { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-top: 8px; }
+@media (max-width: 760px) { .rulebox { grid-template-columns: 1fr; } }
+.rule { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+.rname { font-weight: 600; display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+td.ok { font-weight: 600; }
+td.no { color: var(--text-secondary); }
+details > summary { cursor: pointer; }
+.inner { border: 0; padding: 4px 0 12px; border-bottom: 1px solid var(--border); border-radius: 0; }
+.openchips { display: flex; gap: 14px; flex-wrap: wrap; }
+.openchips .c { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-secondary); }
+.openchips .c b { color: var(--text-primary); font-size: 18px; font-variant-numeric: tabular-nums; }
+.up, .openchips .c b.up { color: #1a8f5a; font-weight: 600; }
+.down, .openchips .c b.down { color: #d8452e; font-weight: 600; }
+.livebadge { font-size: 12px; color: var(--text-secondary); display: flex; align-items: center; gap: 6px; }
+.livebadge .dot { animation: pulse 2s infinite; }
+@keyframes pulse { 50% { opacity: .35; } }
+.activenow { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+@media (max-width: 760px) { .activenow { grid-template-columns: 1fr; } }
+.activenow .rule div:last-child { color: var(--text-secondary); font-size: 13px; }
+footer { color: var(--text-secondary); font-size: 12px; margin-top: 20px; }
+footer li { margin: 3px 0; }
+</style>
+</head>
+<body>
+<div class="viz-root">
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Weather Market Paper Tracker</h1>
+      <div class="sub" id="generated"></div>
+    </div>
+    <nav class="seg tabs" role="tablist" aria-label="Sections">
+      <button role="tab" data-go="paper">Overview</button>
+      <button role="tab" data-go="live">Live</button>
+      <button role="tab" data-go="research">Backtest</button>
+      <button role="tab" data-go="forecast">Archive</button>
+    </nav>
+  </header>
+
+  <section data-tab="paper">
+  <div class="card section" id="plan">
+    <h2>What the bot paper-trades</h2>
+    <div class="hint">Polymarket.com daily highest- and lowest-temperature markets in about 45 cities. It checks every 5 minutes and only records what it would buy; it never places a real trade.</div>
+    <div class="rulebox">
+      <div class="rule"><div class="rname"><span class="dot" style="background:var(--series-free)"></span>H1 · Highs favourite</div>
+        <div>In "highest temperature" markets, buy any range priced <b>65–80¢</b>, every hour from noon to 5 PM local. The weakest rule: about break-even in backtests.</div></div>
+      <div class="rule"><div class="rname"><span class="dot" style="background:var(--series-free_bc)"></span>L1 · Cheap favourite</div>
+        <div>Buy the range priced <b>50–80¢</b>, once per range per day, when the market's prices look real (all ranges add up to 90–115¢). Skips London, Paris and New York.</div></div>
+      <div class="rule"><div class="rname"><span class="dot" style="background:var(--series-market)"></span>L2 · Low already set</div>
+        <div>After 9 AM local, buy the range holding the day's low so far once the temperature is 2°C / 3°F above it, priced <b>50–90¢</b>. <b>$2</b> instead of $1 when under 70¢.</div></div>
+    </div>
+  </div>
+  <div class="kpis" id="paperkpis"></div>
+  <div class="card section" id="paper-empty" hidden>
+    <h2>No paper entries yet</h2>
+    <div class="hint" style="margin:0">Entries appear when a rule triggers, mostly in each city's morning. If nothing shows after a few hours, double-click <b>check</b> in the WeatherTracker folder and look at data\paper_log.txt.</div>
+  </div>
+  <div class="card section" id="paper-card">
+    <h2>Live paper results</h2>
+    <div class="hint" id="paperhint"></div>
+    <div class="tablewrap"><table id="paperrules"></table></div>
+    <div class="chartbox" style="height:220px;margin-top:12px"><canvas id="paperchart"></canvas><div class="empty" id="paperchart-empty" hidden></div></div>
+    <h2 style="margin-top:14px">Bigger trades: adding as more becomes available</h2>
+    <div class="hint" id="scalehint"></div>
+    <div class="tablewrap"><table id="scaletable"></table></div>
+    <h2 style="margin-top:14px">Latest signals</h2>
+    <div class="tablewrap" style="max-height:260px"><table id="paperrecent"></table></div>
+  </div>
+  <div class="card section" id="uscard">
+    <h2>US-legal exchanges: Kalshi and Polymarket US</h2>
+    <div class="hint">These settle on the National Weather Service daily climate report. The rules use the airports' 6-hourly max/min reports as well as the hourly ones, which brought our readings from about 50% to about 92–96% agreement with that report. The Kalshi rules also check the free HRRR short-range forecast to make sure the day's high isn't still to come. Paper only, $1 per signal, at the real asking price plus each exchange's fee.</div>
+    <div class="rulebox" id="usrules" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr))"></div>
+    <div class="tablewrap" style="margin-top:12px"><table id="ustable"></table></div>
+    <h2 style="margin-top:14px">Latest US signals</h2>
+    <div class="tablewrap" style="max-height:240px"><table id="usrecent"></table></div>
+  </div>
+  </section>
+
+  <section data-tab="live">
+  <div class="kpis" id="livekpis"></div>
+  <div class="card section" id="livestatus">
+    <div class="forecast-head">
+      <div>
+        <h2>Live paper trading</h2>
+        <div class="hint" style="margin:0" id="livehint"></div>
+      </div>
+      <div class="livebadge" id="livebadge"></div>
+    </div>
+    <div class="activenow" id="activenow"></div>
+  </div>
+  <div class="card section">
+    <div class="forecast-head">
+      <div>
+        <h2>Live paper P&amp;L</h2>
+        <div class="hint" style="margin:0">Running profit or loss per rule, updated every 5 minutes: settled results plus open positions at a fair price (the middle price when the market is tight; thin, wide quotes are ignored). It grows into a line like the backtest chart as days pass.</div>
+      </div>
+      <div class="openchips" id="openchips"></div>
+    </div>
+    <div class="chartbox" style="height:240px;margin-top:10px"><canvas id="openchart"></canvas><div class="empty" id="openchart-empty" hidden></div></div>
+  </div>
+  <div class="card section">
+    <h2>Positions</h2>
+    <div class="hint">Every trade aims for $100 (the maximum per position) and adds as sellers offer more, at or below the rule's price cap. Prices refresh every 5 minutes. Open P&amp;L values the shares at a fair price: the middle of bid and ask when they are within 10¢, otherwise the last fair value (so one order on a thin book can't swing it). "If sold at bid" is what selling right now would give back. Open positions first, then the latest finished ones.</div>
+    <div class="openchips" id="pnlchips" style="margin-bottom:8px"></div>
+    <div class="tablewrap"><table id="livepos"></table></div>
+  </div>
+  <div class="card section">
+    <h2>Activity</h2>
+    <div class="hint">Newest first. Signal = a rule triggered and the asking price was acceptable; Added = more shares bought on paper; Skipped = the asking price was too high.</div>
+    <div class="tablewrap"><table id="livefeed"></table></div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h2>Cities inside each rule's window (not trades)</h2>
+      <div class="hint" id="winhint"></div>
+      <div class="chartbox"><canvas id="winchart"></canvas><div class="empty" id="winchart-empty" hidden></div></div>
+    </div>
+    <div class="card">
+      <h2>When signals actually came (your time)</h2>
+      <div class="hint">Live paper signals so far, counted by the hour they were logged.</div>
+      <div class="chartbox"><canvas id="hourchart"></canvas><div class="empty" id="hourchart-empty" hidden></div></div>
+    </div>
+  </div>
+  </section>
+
+  <section data-tab="research">
+  <div class="card section" id="btprofits">
+    <div class="forecast-head">
+      <div>
+        <h2>Backtest: what the current rules would have made</h2>
+        <div class="hint" style="margin:0">Every signal bought with the same dollar amount ($2× for L2 under 70¢), at the price 5 minutes after the decision plus the gap to the asking price (2¢ highs, 6¢ lows). Oct 23 – Nov 19 was never used for tuning; Nov 20 – Dec 19 was.</div>
+      </div>
+      <div class="controls"><span class="sub">Per trade:</span><div class="seg" role="group" aria-label="Trade size" id="bt-stake"></div></div>
+    </div>
+    <div class="tablewrap" style="margin-top:12px"><table id="btprofit-table"></table></div>
+    <div class="chartbox" style="height:300px;margin-top:12px"><canvas id="btprofitchart"></canvas><div class="empty" id="btprofitchart-empty" hidden></div></div>
+    <div class="hint" style="margin-top:10px"><b>Read with care:</b> lows markets are thin (about $57 offered per range), so at $50–$200 per trade most orders would only partly fill, or push the price up; the profits at those sizes assume every trade fills in full, which it won't. The real asking price is also often further from the middle than 6¢. The live paper test on the Overview tab records the real asking price and is the real check. Backtest only, not advice.</div>
+  </div>
+
+  <div class="card section" id="usbt">
+    <h2>Backtest: Kalshi and Polymarket US rules</h2>
+    <div class="hint">Same months, real hourly bid/ask (Kalshi) or price samples (Polymarket US), plus fees. Far fewer trades than on Polymarket.com: these markets are priced more tightly, so only the clearest moments qualify.</div>
+    <div class="tablewrap"><table id="usbttable"></table></div>
+    <div class="chartbox" style="height:240px;margin-top:12px"><canvas id="usbtchart"></canvas><div class="empty" id="usbtchart-empty" hidden></div></div>
+    <div class="hint" style="margin-top:8px">Small samples (34–42 trades per rule) except KC, which comes from the separate cbbot build: 141 trades over 120 days in 13 cities, 6 losses, with a strong statistical result on its unseen half. KC has no daily line in the chart because only its totals were available. Polymarket US's price history records trade samples rather than real asking prices, so the PL result in particular needs the live test.</div>
+  </div>
+
+  <div class="card section" id="tried">
+    <h2>Everything we tried to improve the numbers</h2>
+    <div class="hint">Each idea was tested on its own. Return = profit per dollar spent, untouched month / tuning month. Kept only if it helped in <i>both</i> months.</div>
+    <div class="tablewrap" style="max-height:none"><table>
+      <thead><tr><th>Idea</th><th>Before</th><th>After</th><th>Verdict</th></tr></thead>
+      <tbody>
+        <tr><td><b>Check every 5 minutes</b> so L2 buys within 5 min of a new weather report instead of about 15</td><td>+28.6% / +25.9%</td><td>+32.7% / +32.7%</td><td class="ok">Added</td></tr>
+        <tr><td><b>Narrower price range</b>: L1 50–80¢ (was 50–90¢)</td><td>+11.2% / +17.9%</td><td>+15.5% / +21.1%</td><td class="ok">Added</td></tr>
+        <tr><td><b>Narrower price range</b>: L2 50–90¢ (was 40–95¢)</td><td>+17.9% / +20.6%</td><td>+30.3% / +36.9%</td><td class="ok">Added</td></tr>
+        <tr><td><b>Skip weak cities</b> in L1: London, Paris, New York</td><td>+15.5% / +21.1%</td><td>+22.6% / +30.9%</td><td class="ok">Added</td></tr>
+        <tr><td><b>Bigger bets where the edge is biggest</b>: L2 $2 under 70¢ (won 98% of 168)</td><td>+32.7% / +32.7%</td><td>+40.8% / +40.1%, about 2× the profit</td><td class="ok">Added</td></tr>
+        <tr><td>Limit orders (wait at the bid instead of paying the ask)</td><td>L1 +13.8% / +20.4%</td><td>L1 −5.9% / +17.6%; L2 fewer trades, less profit</td><td class="no">Dropped: bids mostly fill when the price is falling, i.e. on losers</td></tr>
+        <tr><td>Take profit early at 90 / 95 / 97¢</td><td>L1 +13.8% / +20.4%</td><td>+6% to +10% / +10% to +13%</td><td class="no">Dropped</td></tr>
+        <tr><td>Stop loss at 30¢ / 20¢</td><td>L1 +13.8% / +20.4%</td><td>+13% / +20–21%</td><td class="no">Dropped: no change</td></tr>
+        <tr><td>Highs rule H1, any price window, at exact prices</td><td>65–97¢: −3.4% / +1.5%</td><td>65–80¢: −1.1% / +3.2%</td><td>Kept at 65–80¢, but weak</td></tr>
+        <tr><td>Same rules on Kalshi and Polymarket US</td><td>—</td><td>−3% to −17% in both months</td><td class="no">Dropped (details in Archive)</td></tr>
+      </tbody></table></div>
+  </div>
+  </section>
+
+  <section data-tab="forecast">
+  <details class="card section" id="oldresearch">
+    <summary><b>Older research</b> <span class="sub">— other exchanges, highs studies, the first lows study</span></summary>
+    <div style="margin-top:12px">
+  <div class="card section inner" id="exchanges">
+    <div class="forecast-head">
+      <div>
+        <h2>Same rules on Kalshi and Polymarket US: they lose money there</h2>
+        <div class="hint" style="margin:0">H1, L1 and L2 run unchanged on every settled daily high/low market Oct 23 – Dec 19: Kalshi (2,668 markets-days, 23 US cities, real hourly bid/ask) and Polymarket US (532, 10 cities). Each trade buys at the real asking price plus that exchange's taker fee. Profit per $1 spent.</div>
+      </div>
+      <div class="controls"><span class="sub">Per trade:</span><div class="seg" role="group" aria-label="Trade size" id="ex-stake"></div></div>
+    </div>
+    <div class="tablewrap" style="margin-top:12px"><table>
+      <thead><tr><th>Rule</th><th class="num">Polymarket.com untouched / tuning</th><th class="num">Kalshi trades</th><th class="num">Kalshi untouched / tuning</th><th class="num">Polymarket US trades</th><th class="num">Polymarket US untouched / tuning</th></tr></thead>
+      <tbody>
+        <tr><td><b>H1</b> Highs 65–97¢, hourly midday</td><td class="num">+0.1% / +3.9%</td><td class="num">1,509 / 1,506</td><td class="num"><b>−4.3% / −2.8%</b></td><td class="num">252 / 317</td><td class="num"><b>−5.7% / −5.5%</b></td></tr>
+        <tr><td><b>L1</b> Lows 50–90¢, first entry</td><td class="num">+12.5% / +20.3%</td><td class="num">565 / 615</td><td class="num"><b>−17.3% / −10.2%</b></td><td class="num">19 / 19</td><td class="num"><b>−15.5% / −7.6%</b></td></tr>
+        <tr><td><b>L2</b> Lows, low looks set</td><td class="num">+12.8% / +14.3%</td><td class="num">223 / 172</td><td class="num"><b>−6.9% / −9.4%</b></td><td class="num">4 / 9</td><td class="num">−2.2% / +0.4%</td></tr>
+        <tr><td>Kalshi: lows 85–95¢ before 9 AM, spread ≤3¢ (best new setting)</td><td class="num">—</td><td class="num">90 / 47</td><td class="num">+5.0% / +4.3%</td><td class="num">—</td><td class="num">—</td></tr>
+      </tbody></table></div>
+    <div class="chartbox" style="height:300px;margin-top:12px"><canvas id="exchart"></canvas><div class="empty" id="exchart-empty" hidden></div></div>
+    <div class="hint" style="margin-top:10px"><b>Why the edge disappears:</b> Polymarket.com settles on the routine hourly airport reports, which we can read (rebuilt lows matched its settlement 93% of the time). Kalshi and Polymarket US settle on the National Weather Service daily climate report, which also counts readings between the hourly reports: the hourly reports matched it only 74% (Kalshi) and 71% (Polymarket US) of the time, so “the low looks set” is often wrong there. Their prices are also tighter: even buying at the mid price with no fee, Kalshi H1 made only +0.7% / +2.5% and L1 −4.5% / +4.7%.</div>
+    <div class="hint" style="margin-top:6px"><b>Looking for something better:</b> 232 settings per exchange (time of day, price band, YES or NO side, spread limit, high/low-so-far rules) were tuned on Nov 20 – Dec 19 and checked on Oct 23 – Nov 19. On Kalshi only 15 of 164 with enough trades made money in both months, almost all by under 1.5% on 95–99¢ near-certainties. The best, early-morning lows at 85–95¢, won 97% of 137 trades for about +5%, but four losses take away most of the profit, so it is a watch-only idea. Polymarket US's best settings failed when run on Kalshi's matching cities and days, so they look like luck. Backtest only, not advice.</div>
+  </div>
+
+  <div class="card section inner" id="lows">
+    <h2>Lowest-temperature markets: a stronger favourite bias that held on the untouched month, in very thin markets</h2>
+    <div class="hint">2,048 resolved “Lowest temperature” markets in 45 cities (tuned on Nov 20–Dec 19, checked on Oct 23–Nov 19), using Polymarket's 3-hour price history. Most low-temperature ranges barely trade: at a typical moment a market's ranges summed to 181¢, not 100¢, so only snapshots summing to 90–115¢ (18%) were kept as real prices. Rebuilt daily lows matched the official settlement for 93% of markets. First entry per range, market day only.</div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Rule</th><th class="num">Trades tune / untouched</th><th class="num">Tune @6¢</th><th class="num">Untouched @6¢</th><th class="num">Tune @10¢</th><th class="num">Untouched @10¢</th></tr></thead>
+      <tbody>
+        <tr><td><b>Buy YES on ranges at 50–90¢</b></td><td class="num">222 / 375</td><td class="num">+20.3%</td><td class="num"><b>+12.5%</b></td><td class="num">+13.7%</td><td class="num"><b>+6.4%</b></td></tr>
+        <tr><td><b>Low looks set: range holding the low so far, after 9 AM, temperature 2–3° above it, 40–95¢</b></td><td class="num">154 / 255</td><td class="num">+14.2%</td><td class="num"><b>+12.8%</b></td><td class="num">+9.0%</td><td class="num"><b>+7.7%</b></td></tr>
+        <tr><td>Buy YES on ranges at 50–97¢</td><td class="num">356 / 501</td><td class="num">+9.3%</td><td class="num">+7.4%</td><td class="num">+4.2%</td><td class="num">+2.2%</td></tr>
+        <tr><td>Buy YES at 90–97¢</td><td class="num">220 / 262</td><td class="num">−1.0%</td><td class="num">−1.8%</td><td class="num">−4.8%</td><td class="num">−5.6%</td></tr>
+        <tr><td>Buy NO on long shots at 5–35¢</td><td class="num">885 / 1,055</td><td class="num">0.0%</td><td class="num">−1.1%</td><td class="num">−4.1%</td><td class="num">−5.2%</td></tr>
+      </tbody></table></div>
+    <div class="hint" style="margin-top:10px">Real prices only: 50–65¢ ranges won 79–82% and 5–10¢ ranges won 1–2%, in both months. Today's open low-temperature markets in the 50–97¢ zone have a median bid/ask spread of 12¢ (a quarter are 22¢+) and about $57 of liquidity per range, versus 4¢ and $750 for highs.</div>
+  </div>
+
+  <div class="card section inner" id="validation">
+    <h2>Highs on the untouched month: the edges did not survive Oct 23–Nov 19</h2>
+    <div class="hint">About 6,500 rule settings were tuned on Nov 20–Dec 19, using only readings taken <i>before</i> each price. Four finalists were then run unchanged on 1,372 earlier markets, buying at the exact price 5 minutes after each decision.</div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Rule</th><th class="num">Tuning period @2¢</th><th class="num">Untouched trades</th><th class="num">Untouched @2¢</th><th class="num">Untouched @3¢</th></tr></thead>
+      <tbody>
+        <tr><td>Any range 65–97¢, every hour noon–4 PM, all cities</td><td class="num">+3.5% to +4.8%</td><td class="num">2,408</td><td class="num"><b>+0.1%</b></td><td class="num">−1.0%</td></tr>
+        <tr><td>Range holding the high so far, temperature falling, 55–90¢, 11 AM–3 PM</td><td class="num">+15.0% / +16.3%</td><td class="num">158</td><td class="num"><b>+0.8%</b></td><td class="num">−0.4%</td></tr>
+        <tr><td>Range holding the high so far, US cities, 55–90¢, 11 AM–3 PM</td><td class="num">+13.8% / +16.4%</td><td class="num">263</td><td class="num"><b>−0.7%</b></td><td class="num">−2.0%</td></tr>
+        <tr><td>Range holding the high so far, all cities, 55–90¢, 11 AM–3 PM</td><td class="num">—</td><td class="num">1,028</td><td class="num"><b>+0.5%</b></td><td class="num">−0.8%</td></tr>
+      </tbody></table></div>
+    <div class="hint" style="margin-top:10px">Favourites were still a little underpriced (about 1–3¢) but roughly half as much as in Nov 20–Dec 19, and the 2¢ cost of crossing the spread uses it up.</div>
+  </div>
+
+  <div class="card section inner" id="allday">
+    <h2>Highs by time of day (tuning month): the favourites edge lives between noon and 5 PM local</h2>
+    <div class="hint">Buy YES on every range priced 65–97¢, entered at each hour (Nov 20–Dec 19). A = Nov 20–Dec 5, B = Dec 6–19.</div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Entry time (local)</th><th class="num">A @1¢</th><th class="num">B @1¢</th><th class="num">A @2¢</th><th class="num">B @2¢</th><th>Verdict</th></tr></thead>
+      <tbody>
+        <tr><td>Evening before</td><td class="num">+1.6%</td><td class="num">+11.0%</td><td class="num">+0.2%</td><td class="num">+9.5%</td><td>halves disagree</td></tr>
+        <tr><td>Midnight–9 AM</td><td class="num">−1.2%</td><td class="num">+2.9%</td><td class="num">−2.5%</td><td class="num">+1.6%</td><td>no edge</td></tr>
+        <tr><td><b>10 AM–2 PM</b></td><td class="num">+4.9%</td><td class="num">+5.0%</td><td class="num">+3.5%</td><td class="num">+3.7%</td><td>consistent</td></tr>
+        <tr><td><b>3–6 PM</b></td><td class="num">+3.7%</td><td class="num">+4.7%</td><td class="num">+2.5%</td><td class="num">+3.5%</td><td>consistent</td></tr>
+        <tr><td>7–11 PM</td><td class="num">−0.5%</td><td class="num">+8.1%</td><td class="num">−1.6%</td><td class="num">+6.9%</td><td>halves disagree</td></tr>
+        <tr><td><b>Every hour noon–5 PM</b></td><td class="num">+4.9%</td><td class="num">+5.3%</td><td class="num">+3.7%</td><td class="num">+4.1%</td><td>best window</td></tr>
+      </tbody></table></div>
+  </div>
+
+  <div class="card section inner" id="pricelevels">
+    <h2>Highs, every range at every price (tuning month): long shots overpriced, favourites underpriced</h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Market price</th><th class="num">Prices</th><th class="num">Avg price</th><th class="num">Actually won</th><th>Reading</th></tr></thead>
+      <tbody>
+        <tr><td>2–5¢</td><td class="num">1,344</td><td class="num">3.2¢</td><td class="num">1.9%</td><td>overpriced</td></tr>
+        <tr><td>5–10¢</td><td class="num">914</td><td class="num">7.0¢</td><td class="num">5.6%</td><td>overpriced</td></tr>
+        <tr><td>10–20¢</td><td class="num">929</td><td class="num">14.4¢</td><td class="num">12.1%</td><td>overpriced</td></tr>
+        <tr><td>20–50¢</td><td class="num">1,996</td><td class="num">34¢</td><td class="num">about the same</td><td>fair</td></tr>
+        <tr><td>50–65¢</td><td class="num">746</td><td class="num">56.7¢</td><td class="num">58.8%</td><td>slightly cheap</td></tr>
+        <tr><td><b>65–80¢</b></td><td class="num">454</td><td class="num">72.0¢</td><td class="num"><b>79.7%</b></td><td><b>underpriced</b></td></tr>
+        <tr><td><b>80–90¢</b></td><td class="num">271</td><td class="num">85.2¢</td><td class="num"><b>87.8%</b></td><td><b>underpriced</b></td></tr>
+        <tr><td><b>90–97¢</b></td><td class="num">517</td><td class="num">94.3¢</td><td class="num"><b>98.1%</b></td><td><b>underpriced</b></td></tr>
+      </tbody></table></div>
+  </div>
+
+    </div>
+  </details>
+  <div class="forecast-head">
+    <div>
+      <h2 style="font-size:17px;margin:4px 0 4px">Forecast tracker: trading the evening before on weather forecasts</h2>
+      <div class="note" style="margin:0 0 12px">This first strategy lost money in the backtest and keeps running only as a record.</div>
+    </div>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Data set">
+        <button id="m-live" class="on">Live</button>
+        <button id="m-backtest">Backtest</button>
+      </div>
+      <div class="seg" role="group" aria-label="Edge threshold" id="thr"></div>
+    </div>
+  </div>
+
+  <div class="note" id="modenote"></div>
+  <div class="finding" id="finding"></div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>Cumulative paper P&amp;L</h2>
+      <div class="hint" id="pnlhint"></div>
+      <div class="chartbox"><canvas id="pnl"></canvas><div class="empty" id="pnl-empty" hidden></div></div>
+    </div>
+    <div class="card">
+      <h2>Calibration</h2>
+      <div class="hint">When a source says X%, how often did it happen? Closer to the dashed line is better. Groups with fewer than 20 cases are hidden.</div>
+      <div class="chartbox"><canvas id="cal"></canvas><div class="empty" id="cal-empty" hidden></div></div>
+    </div>
+  </div>
+
+  <div class="card section" id="signals-card">
+    <h2>Paper signals from the latest snapshot</h2>
+    <div class="hint" id="sighint"></div>
+    <div class="tablewrap"><table id="signals"></table></div>
+  </div>
+
+  <div class="card section">
+    <h2>Where the paper P&amp;L comes from</h2>
+    <div class="hint">Paper trades split by side and entry price, at the selected edge threshold. Cheap long shots and expensive favourites often behave very differently.</div>
+    <div class="tablewrap"><table id="bands"></table></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>Paper P&amp;L by city</h2>
+      <div class="hint">At the selected edge threshold. Click a column to sort.</div>
+      <div class="tablewrap"><table id="cities"></table></div>
+    </div>
+    <div class="card">
+      <h2>Coverage</h2>
+      <div class="hint" id="covhint"></div>
+      <div class="tablewrap"><table id="coverage"></table></div>
+    </div>
+  </div>
+
+  <footer>
+    <ul>
+      <li>Paper trades: 1 contract per signal, first signal per bucket and side, minus the configured cost per contract for fees and slippage. Same-day markets are never traded.</li>
+      <li>Brier score: average squared error of the probabilities (0 = perfect). A source only has an edge if it beats the <b>market's own prices</b>.</li>
+      <li><b>Free models</b>: 10 free weather models (ECMWF, ECMWF AI, GFS, ICON, GEM, JMA, Météo-France, UKMO, CMA, NBM where available) treated as equal votes, each widened by a fixed spread. <b>Free + bias fix</b>: the same models' average, shifted by each station's typical past error and using its past error spread, learned only from days <i>before</i> the day being predicted.</li>
+      <li>Backtest caveats: prices are Polymarket's recorded price at the decision time (8 PM local the evening before) with an assumed ±1¢ spread, not the real order book, so fills are optimistic. Settled-bucket midpoints stand in for the exact observed high when learning the bias. Treat it as a first filter, not proof.</li>
+    </ul>
+  </footer>
+  </section>
+</div>
+</div>
+
+<script>
+const DATA = {"generated": "2026-12-21 04:44", "live": {"snapshot_rows": 1441, "settled_rows": 0, "settled_events": 0, "events_tracked": 66, "cities": ["Amsterdam", "Ankara", "Atlanta", "Austin", "Beijing", "Buenos Aires", "Busan", "Cape Town", "Chengdu", "Chicago", "Chongqing", "Dallas", "Denver", "Guangzhou", "Helsinki", "Hong Kong", "Houston", "Istanbul", "Jeddah", "Karachi", "Kuala Lumpur", "London", "Los Angeles", "Lucknow", "Madrid", "Manila", "Mexico City", "Miami", "Milan", "Moscow", "Munich", "NYC", "Panama City", "Paris", "Qingdao", "San Francisco", "Sao Paulo", "Seattle", "Seoul (Incheon)", "Shanghai", "Shenzhen", "Singapore", "Taipei", "Tel Aviv", "Tokyo", "Toronto", "Warsaw", "Wellington", "Wuhan"], "first_date": "2026-12-21", "last_date": "2026-12-22", "thresholds": [0.03, 0.05, 0.1], "cost": 0.01, "sources": ["free"], "brier_all": {"market": [null, 0], "free": [null, 0]}, "brier_common": {"market": [null, 0], "free": [null, 0]}, "summary": [{"source": "free", "threshold": 0.03, "trades": 0, "win_rate": null, "cost": 0, "pnl": 0, "roi": null}, {"source": "free", "threshold": 0.05, "trades": 0, "win_rate": null, "cost": 0, "pnl": 0, "roi": null}, {"source": "free", "threshold": 0.1, "trades": 0, "win_rate": null, "cost": 0, "pnl": 0, "roi": null}], "cumulative": {"free|0.03": [], "free|0.05": [], "free|0.1": []}, "by_city": {}, "calibration": {"market": [], "free": []}, "coverage": [{"city": "Amsterdam", "station": "EHAM", "unit": "C", "events": 1, "last_date": "2026-12-22", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Ankara", "station": "LTAC", "unit": "C", "events": 1, "last_date": "2026-12-22", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Atlanta", "station": "KATL", "unit": "F", "events": 2, "last_date": "2026-12-22", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Austin", "station": "KAUS", "unit": "F", "events": 2, "last_date": "2026-12-22", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Beijing", "station": "ZBAA", "unit": "C", "events": 1, "last_date": "2026-12-22", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Buenos Aires", "station": "SAEZ", "unit": "C", "events": 2, "last_date": "2026-12-22", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Busan", "station": "RKPK", "unit": "C", "events": 1, "last_date": "2026-12-22", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Cape Town", "station": "FACT", "unit": "C", "events": 1, "last_date": "2026-12-22", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Chengdu", "station": "ZUUU", "unit": "C", "events": 1, "last_date": "2026-12-22", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Chicago", "station": "KORD", "unit": "F", "events": 2, "last_date": "2026-12-22", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Chongqing", "station": "ZUCK", "unit": "C", "events": 1, "last_date": "2026-12-22", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Dallas", "station": "KDAL", "unit": "F", "events": 2, "last_date": "2026-12-22", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Denver", "station": "KDEN", "unit": "F", "events": 2, "last_date": "2026-12-22", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Guangzhou", "station": "ZGGG", "unit": "C", "events": 1, "last_date": "2026-12-22", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Helsinki", "station": "EFHK", "unit": "C", "events": 1, "last_date": "2026-12-22", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Hong Kong", "station": "VHKO", "unit": "C", "events": 1, "last_date": "2026-12-22", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Houston", "station": "KHOU", "unit": "F", "events": 2, "last_date": "2026-12-22", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Istanbul", "station": "LTFM", "unit": "C", "events": 1, "last_date": "2026-12-22", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Jeddah", "station": "OEJN", "unit": "C", "events": 1, "last_date": "2026-12-22", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Karachi", "station": "OPKC", "unit": "C", "events": 1, "last_date": "2026-12-22", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Kuala Lumpur", "station": "WMKK", "unit": "C", "events": 1, "last_date": "2026-12-22", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "London", "station": "EGLC", "unit": "C", "events": 2, "last_date": "2026-12-22", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Los Angeles", "station": "KLAX", "unit": "F", "events": 2, "last_date": "2026-12-22", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Lucknow", "station": "VILK", "unit": "C", "events": 1, "last_date": "2026-12-22", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Madrid", "station": "LEMD", "unit": "C", "events": 1, "last_date": "2026-12-22", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Manila", "station": "RPLL", "unit": "C", "events": 1, "last_date": "2026-12-22", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Mexico City", "station": "MMMX", "unit": "C", "events": 2, "last_date": "2026-12-22", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Miami", "station": "KMIA", "unit": "F", "events": 2, "last_date": "2026-12-22", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Milan", "station": "LIMC", "unit": "C", "events": 1, "last_date": "2026-12-22", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Moscow", "station": "UUWW", "unit": "C", "events": 1, "last_date": "2026-12-22", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Munich", "station": "EDDM", "unit": "C", "events": 1, "last_date": "2026-12-22", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "NYC", "station": "KLGA", "unit": "F", "events": 2, "last_date": "2026-12-22", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Panama City", "station": "MPMG", "unit": "C", "events": 2, "last_date": "2026-12-22", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Paris", "station": "LFPB", "unit": "C", "events": 1, "last_date": "2026-12-22", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Qingdao", "station": "ZSQD", "unit": "C", "events": 1, "last_date": "2026-12-22", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "San Francisco", "station": "KSFO", "unit": "F", "events": 2, "last_date": "2026-12-22", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Sao Paulo", "station": "SBGR", "unit": "C", "events": 2, "last_date": "2026-12-22", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Seattle", "station": "KSEA", "unit": "F", "events": 2, "last_date": "2026-12-22", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Seoul (Incheon)", "station": "RKSI", "unit": "C", "events": 1, "last_date": "2026-12-22", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Shanghai", "station": "ZSPD", "unit": "C", "events": 1, "last_date": "2026-12-22", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Shenzhen", "station": "ZGSZ", "unit": "C", "events": 1, "last_date": "2026-12-22", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Singapore", "station": "WSSS", "unit": "C", "events": 1, "last_date": "2026-12-22", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Taipei", "station": "RCSS", "unit": "C", "events": 1, "last_date": "2026-12-22", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Tel Aviv", "station": "LLBG", "unit": "C", "events": 1, "last_date": "2026-12-22", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Tokyo", "station": "RJTT", "unit": "C", "events": 1, "last_date": "2026-12-22", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Toronto", "station": "CYYZ", "unit": "C", "events": 2, "last_date": "2026-12-22", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Warsaw", "station": "EPWA", "unit": "C", "events": 1, "last_date": "2026-12-22", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Wellington", "station": "NZWN", "unit": "C", "events": 1, "last_date": "2026-12-22", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Wuhan", "station": "ZHHH", "unit": "C", "events": 1, "last_date": "2026-12-22", "free_pct": 1.0, "wethr_pct": 0.0}], "coverage_run": {"snapshot_utc": "2026-12-21T02:07:01Z", "wethr_key": false, "events": [{"city": "Toronto", "station": "CYYZ", "date": "2026-12-20", "unit": "C", "status": "skipped: same day or past (by design)"}, {"city": "Toronto", "station": "CYYZ", "date": "2026-12-21", "unit": "C", "status": "recorded: free"}, {"city": "Toronto", "station": "CYYZ", "date": "2026-12-22", "unit": "C", "status": "recorded: free"}, {"city": "Munich", "station": "EDDM", "date": "2026-12-21", "unit": "C", "status": "skipped: same day or past (by design)"}, {"city": "Munich", "station": "EDDM", "date": "2026-12-22", "unit": "C", "status": "recorded: free"}, {"city": "Helsinki", "station": "EFHK", "date": "2026-12-21", "unit": "C", "status": "skipped: same day or past (by design)"}, {"city": "Helsinki", "station": "EFHK", "date": "2026-12-22", "unit": "C", "status": "recorded: free"}, {"city": "London", "station": "EGLC", "date": "2026-12-21", "unit": "C", "status": "skipped: same day or past (by design)"}, {"city": "London", "station": "EGLC", "date": "2026-12-22", "unit": "C", "status": "recorded: free"}, {"city": "Amsterdam", "station": "EHAM", "date": "2026-12-21", "unit": "C", "status": "skipped: same day or past (by design)"}, {"city": "Amsterdam", "station": "EHAM", "date": "2026-12-22", "unit": "C", "status": "recorded: free"}, {"city": "Warsaw", "station": "EPWA", "date": "2026-12-21", "unit": "C", "status": "skipped: same day or past (by design)"}, {"city": "Warsaw", "station": "EPWA", "date": "2026-12-22", "unit": "C", "status": "recorded: free"}, {"city": "Cape Town", "station": "FACT", "date": "2026-12-21", "unit": "C", "status": "skipped: same day or past (by design)"}, {"city": "Cape Town", "station": "FACT", "date": "2026-12-22", "unit": "C", "status": "recorded: free"}, {"city": "Atlanta", "station": "KATL", "date": "2026-12-20", "unit": "F", "status": "skipped: same day or past (by design)"}, {"city": "Atlanta", "station": "KATL", "date": "2026-12-21", "unit": "F", "status": "recorded: free"}, {"city": "Atlanta", "station": "KATL", "date": "2026-12-22", "unit": "F", "status": "recorded: free"}, {"city": "Austin", "station": "KAUS", "date": "2026-12-20", "unit": "F", "status": "skipped: same day or past (by design)"}, {"city": "Austin", "station": "KAUS", "date": "2026-12-21", "unit": "F", "status": "recorded: free"}, {"city": "Austin", "station": "KAUS", "date": "2026-12-22", "unit": "F", "status": "recorded: free"}, {"city": "Dallas", "station": "KDAL", "date": "2026-12-20", "unit": "F", "status": "skipped: same day or past (by design)"}, {"city": "Dallas", "station": "KDAL", "date": "2026-12-21", "unit": "F", "status": "recorded: free"}, {"city": "Dallas", "station": "KDAL", "date": "2026-12-22", "unit": "F", "status": "recorded: free"}, {"city": "Denver", "station": "KDEN", "date": "2026-12-20", "unit": "F", "status": "skipped: same day or past (by design)"}, {"city": "Denver", "station": "KDEN", "date": "2026-12-21", "unit": "F", "status": "recorded: free"}, {"city": "Denver", "station": "KDEN", "date": "2026-12-22", "unit": "F", "status": "recorded: free"}, {"city": "Houston", "station": "KHOU", "date": "2026-12-20", "unit": "F", "status": "skipped: same day or past (by design)"}, {"city": "Houston", "station": "KHOU", "date": "2026-12-21", "unit": "F", "status": "recorded: free"}, {"city": "Houston", "station": "KHOU", "date": "2026-12-22", "unit": "F", "status": "recorded: free"}, {"city": "Los Angeles", "station": "KLAX", "date": "2026-12-20", "unit": "F", "status": "skipped: same day or past (by design)"}, {"city": "Los Angeles", "station": "KLAX", "date": "2026-12-21", "unit": "F", "status": "recorded: free"}, {"city": "Los Angeles", "station": "KLAX", "date": "2026-12-22", "unit": "F", "status": "recorded: free"}, {"city": "NYC", "station": "KLGA", "date": "2026-12-20", "unit": "F", "status": "skipped: same day or past (by design)"}, {"city": "NYC", "station": "KLGA", "date": "2026-12-21", "unit": "F", "status": "recorded: free"}, {"city": "NYC", "station": "KLGA", "date": "2026-12-22", "unit": "F", "status": "recorded: free"}, {"city": "Miami", "station": "KMIA", "date": "2026-12-20", "unit": "F", "status": "skipped: same day or past (by design)"}, {"city": "Miami", "station": "KMIA", "date": "2026-12-21", "unit": "F", "status": "recorded: free"}, {"city": "Miami", "station": "KMIA", "date": "2026-12-22", "unit": "F", "status": "recorded: free"}, {"city": "Chicago", "station": "KORD", "date": "2026-12-20", "unit": "F", "status": "skipped: same day or past (by design)"}, {"city": "Chicago", "station": "KORD", "date": "2026-12-21", "unit": "F", "status": "recorded: free"}, {"city": "Chicago", "station": "KORD", "date": "2026-12-22", "unit": "F", "status": "recorded: free"}, {"city": "Seattle", "station": "KSEA", "date": "2026-12-20", "unit": "F", "status": "skipped: same day or past (by design)"}, {"city": "Seattle", "station": "KSEA", "date": "2026-12-21", "unit": "F", "status": "recorded: free"}, {"city": "Seattle", "station": "KSEA", "date": "2026-12-22", "unit": "F", "status": "recorded: free"}, {"city": "San Francisco", "station": "KSFO", "date": "2026-12-20", "unit": "F", "status": "skipped: same day or past (by design)"}, {"city": "San Francisco", "station": "KSFO", "date": "2026-12-21", "unit": "F", "status": "recorded: free"}, {"city": "San Francisco", "station": "KSFO", "date": "2026-12-22", "unit": "F", "status": "recorded: free"}, {"city": "Madrid", "station": "LEMD", "date": "2026-12-21", "unit": "C", "status": "skipped: same day or past (by design)"}, {"city": "Madrid", "station": "LEMD", "date": "2026-12-22", "unit": "C", "status": "recorded: free"}, {"city": "Paris", "station": "LFPB", "date": "2026-12-21", "unit": "C", "status": "skipped: same day or past (by design)"}, {"city": "Paris", "station": "LFPB", "date": "2026-12-22", "unit": "C", "status": "recorded: free"}, {"city": "Milan", "station": "LIMC", "date": "2026-12-21", "unit": "C", "status": "skipped: same day or past (by design)"}, {"city": "Milan", "station": "LIMC", "date": "2026-12-22", "unit": "C", "status": "recorded: free"}, {"city": "Tel Aviv", "station": "LLBG", "date": "2026-12-21", "unit": "C", "status": "skipped: same day or past (by design)"}, {"city": "Tel Aviv", "station": "LLBG", "date": "2026-12-22", "unit": "C", "status": "recorded: free"}, {"city": "Ankara", "station": "LTAC", "date": "2026-12-21", "unit": "C", "status": "skipped: same day or past (by design)"}, {"city": "Ankara", "station": "LTAC", "date": "2026-12-22", "unit": "C", "status": "recorded: free"}, {"city": "Istanbul", "station": "LTFM", "date": "2026-12-21", "unit": "C", "status": "skipped: same day or past (by design)"}, {"city": "Istanbul", "station": "LTFM", "date": "2026-12-22", "unit": "C", "status": "recorded: free"}, {"city": "Mexico City", "station": "MMMX", "date": "2026-12-20", "unit": "C", "status": "skipped: same day or past (by design)"}, {"city": "Mexico City", "station": "MMMX", "date": "2026-12-21", "unit": "C", "status": "recorded: free"}, {"city": "Mexico City", "station": "MMMX", "date": "2026-12-22", "unit": "C", "status": "recorded: free"}, {"city": "Panama City", "station": "MPMG", "date": "2026-12-20", "unit": "C", "status": "skipped: same day or past (by design)"}, {"city": "Panama City", "station": "MPMG", "date": "2026-12-21", "unit": "C", "status": "recorded: free"}, {"city": "Panama City", "station": "MPMG", "date": "2026-12-22", "unit": "C", "status": "recorded: free"}, {"city": "Wellington", "station": "NZWN", "date": "2026-12-21", "unit": "C", "status": "skipped: same day or past (by design)"}, {"city": "Wellington", "station": "NZWN", "date": "2026-12-22", "unit": "C", "status": "recorded: free"}, {"city": "Jeddah", "station": "OEJN", "date": "2026-12-21", "unit": "C", "status": "skipped: same day or past (by design)"}, {"city": "Jeddah", "station": "OEJN", "date": "2026-12-22", "unit": "C", "status": "recorded: free"}, {"city": "Karachi", "station": "OPKC", "date": "2026-12-21", "unit": "C", "status": "skipped: same day or past (by design)"}, {"city": "Karachi", "station": "OPKC", "date": "2026-12-22", "unit": "C", "status": "recorded: free"}, {"city": "Taipei", "station": "RCSS", "date": "2026-12-21", "unit": "C", "status": "skipped: same day or past (by design)"}, {"city": "Taipei", "station": "RCSS", "date": "2026-12-22", "unit": "C", "status": "recorded: free"}, {"city": "Tokyo", "station": "RJTT", "date": "2026-12-21", "unit": "C", "status": "skipped: same day or past (by design)"}, {"city": "Tokyo", "station": "RJTT", "date": "2026-12-22", "unit": "C", "status": "recorded: free"}, {"city": "Busan", "station": "RKPK", "date": "2026-12-21", "unit": "C", "status": "skipped: same day or past (by design)"}, {"city": "Busan", "station": "RKPK", "date": "2026-12-22", "unit": "C", "status": "recorded: free"}, {"city": "Seoul (Incheon)", "station": "RKSI", "date": "2026-12-21", "unit": "C", "status": "skipped: same day or past (by design)"}, {"city": "Seoul (Incheon)", "station": "RKSI", "date": "2026-12-22", "unit": "C", "status": "recorded: free"}, {"city": "Manila", "station": "RPLL", "date": "2026-12-21", "unit": "C", "status": "skipped: same day or past (by design)"}, {"city": "Manila", "station": "RPLL", "date": "2026-12-22", "unit": "C", "status": "recorded: free"}, {"city": "Buenos Aires", "station": "SAEZ", "date": "2026-12-20", "unit": "C", "status": "skipped: same day or past (by design)"}, {"city": "Buenos Aires", "station": "SAEZ", "date": "2026-12-21", "unit": "C", "status": "recorded: free"}, {"city": "Buenos Aires", "station": "SAEZ", "date": "2026-12-22", "unit": "C", "status": "recorded: free"}, {"city": "Sao Paulo", "station": "SBGR", "date": "2026-12-20", "unit": "C", "status": "skipped: same day or past (by design)"}, {"city": "Sao Paulo", "station": "SBGR", "date": "2026-12-21", "unit": "C", "status": "recorded: free"}, {"city": "Sao Paulo", "station": "SBGR", "date": "2026-12-22", "unit": "C", "status": "recorded: free"}, {"city": "Moscow", "station": "UUWW", "date": "2026-12-21", "unit": "C", "status": "skipped: same day or past (by design)"}, {"city": "Moscow", "station": "UUWW", "date": "2026-12-22", "unit": "C", "status": "recorded: free"}, {"city": "Hong Kong", "station": "VHKO", "date": "2026-12-20", "unit": "C", "status": "skipped: same day or past (by design)"}, {"city": "Hong Kong", "station": "VHKO", "date": "2026-12-21", "unit": "C", "status": "skipped: same day or past (by design)"}, {"city": "Hong Kong", "station": "VHKO", "date": "2026-12-22", "unit": "C", "status": "recorded: free"}, {"city": "Lucknow", "station": "VILK", "date": "2026-12-21", "unit": "C", "status": "skipped: same day or past (by design)"}, {"city": "Lucknow", "station": "VILK", "date": "2026-12-22", "unit": "C", "status": "recorded: free"}, {"city": "Kuala Lumpur", "station": "WMKK", "date": "2026-12-21", "unit": "C", "status": "skipped: same day or past (by design)"}, {"city": "Kuala Lumpur", "station": "WMKK", "date": "2026-12-22", "unit": "C", "status": "recorded: free"}, {"city": "Singapore", "station": "WSSS", "date": "2026-12-21", "unit": "C", "status": "skipped: same day or past (by design)"}, {"city": "Singapore", "station": "WSSS", "date": "2026-12-22", "unit": "C", "status": "recorded: free"}, {"city": "Beijing", "station": "ZBAA", "date": "2026-12-21", "unit": "C", "status": "skipped: same day or past (by design)"}, {"city": "Beijing", "station": "ZBAA", "date": "2026-12-22", "unit": "C", "status": "recorded: free"}, {"city": "Guangzhou", "station": "ZGGG", "date": "2026-12-21", "unit": "C", "status": "skipped: same day or past (by design)"}, {"city": "Guangzhou", "station": "ZGGG", "date": "2026-12-22", "unit": "C", "status": "recorded: free"}, {"city": "Shenzhen", "station": "ZGSZ", "date": "2026-12-21", "unit": "C", "status": "skipped: same day or past (by design)"}, {"city": "Shenzhen", "station": "ZGSZ", "date": "2026-12-22", "unit": "C", "status": "recorded: free"}, {"city": "Wuhan", "station": "ZHHH", "date": "2026-12-21", "unit": "C", "status": "skipped: same day or past (by design)"}, {"city": "Wuhan", "station": "ZHHH", "date": "2026-12-22", "unit": "C", "status": "recorded: free"}, {"city": "Shanghai", "station": "ZSPD", "date": "2026-12-21", "unit": "C", "status": "skipped: same day or past (by design)"}, {"city": "Shanghai", "station": "ZSPD", "date": "2026-12-22", "unit": "C", "status": "recorded: free"}, {"city": "Qingdao", "station": "ZSQD", "date": "2026-12-21", "unit": "C", "status": "skipped: same day or past (by design)"}, {"city": "Qingdao", "station": "ZSQD", "date": "2026-12-22", "unit": "C", "status": "recorded: free"}, {"city": "Chongqing", "station": "ZUCK", "date": "2026-12-21", "unit": "C", "status": "skipped: same day or past (by design)"}, {"city": "Chongqing", "station": "ZUCK", "date": "2026-12-22", "unit": "C", "status": "recorded: free"}, {"city": "Chengdu", "station": "ZUUU", "date": "2026-12-21", "unit": "C", "status": "skipped: same day or past (by design)"}, {"city": "Chengdu", "station": "ZUUU", "date": "2026-12-22", "unit": "C", "status": "recorded: free"}]}, "signals": [{"city": "Atlanta", "date": "2026-12-21", "bucket": "62\u00b0F to 63\u00b0F", "source": "free", "side": "NO", "price": 0.36, "model_p": 0.943, "edge": 0.583}, {"city": "Toronto", "date": "2026-12-21", "bucket": "5\u00b0C", "source": "free", "side": "NO", "price": 0.32, "model_p": 0.874, "edge": 0.554}, {"city": "NYC", "date": "2026-12-21", "bucket": "52\u00b0F to 53\u00b0F", "source": "free", "side": "NO", "price": 0.43, "model_p": 0.911, "edge": 0.481}, {"city": "Chicago", "date": "2026-12-22", "bucket": "58\u00b0F to 59\u00b0F", "source": "free", "side": "NO", "price": 0.46, "model_p": 0.929, "edge": 0.47}, {"city": "NYC", "date": "2026-12-22", "bucket": "46\u00b0F to 47\u00b0F", "source": "free", "side": "NO", "price": 0.37, "model_p": 0.807, "edge": 0.437}, {"city": "Chicago", "date": "2026-12-21", "bucket": "44\u00b0F to 45\u00b0F", "source": "free", "side": "NO", "price": 0.43, "model_p": 0.863, "edge": 0.433}, {"city": "Manila", "date": "2026-12-22", "bucket": "32\u00b0C", "source": "free", "side": "NO", "price": 0.44, "model_p": 0.855, "edge": 0.415}, {"city": "Beijing", "date": "2026-12-22", "bucket": "4\u00b0C", "source": "free", "side": "NO", "price": 0.57, "model_p": 0.985, "edge": 0.414}, {"city": "Denver", "date": "2026-12-21", "bucket": "64\u00b0F to 65\u00b0F", "source": "free", "side": "NO", "price": 0.48, "model_p": 0.892, "edge": 0.412}, {"city": "Paris", "date": "2026-12-22", "bucket": "9\u00b0C", "source": "free", "side": "NO", "price": 0.29, "model_p": 0.695, "edge": 0.405}, {"city": "Warsaw", "date": "2026-12-22", "bucket": "7\u00b0C", "source": "free", "side": "NO", "price": 0.33, "model_p": 0.712, "edge": 0.382}, {"city": "London", "date": "2026-12-22", "bucket": "9\u00b0C", "source": "free", "side": "NO", "price": 0.43, "model_p": 0.807, "edge": 0.377}, {"city": "Seattle", "date": "2026-12-21", "bucket": "40\u00b0F to 41\u00b0F", "source": "free", "side": "NO", "price": 0.45, "model_p": 0.825, "edge": 0.375}, {"city": "Karachi", "date": "2026-12-22", "bucket": "26\u00b0C", "source": "free", "side": "NO", "price": 0.41, "model_p": 0.781, "edge": 0.371}, {"city": "Miami", "date": "2026-12-21", "bucket": "76\u00b0F to 77\u00b0F", "source": "free", "side": "NO", "price": 0.35, "model_p": 0.714, "edge": 0.364}, {"city": "Toronto", "date": "2026-12-22", "bucket": "6\u00b0C", "source": "free", "side": "NO", "price": 0.52, "model_p": 0.882, "edge": 0.362}, {"city": "Singapore", "date": "2026-12-22", "bucket": "32\u00b0C", "source": "free", "side": "NO", "price": 0.56, "model_p": 0.913, "edge": 0.353}, {"city": "Taipei", "date": "2026-12-22", "bucket": "24\u00b0C", "source": "free", "side": "NO", "price": 0.6, "model_p": 0.947, "edge": 0.347}, {"city": "Wellington", "date": "2026-12-22", "bucket": "17\u00b0C", "source": "free", "side": "NO", "price": 0.5, "model_p": 0.844, "edge": 0.344}, {"city": "Atlanta", "date": "2026-12-21", "bucket": "58\u00b0F to 59\u00b0F", "source": "free", "side": "YES", "price": 0.034, "model_p": 0.377, "edge": 0.343}, {"city": "Moscow", "date": "2026-12-22", "bucket": "4\u00b0C", "source": "free", "side": "NO", "price": 0.51, "model_p": 0.841, "edge": 0.331}, {"city": "Madrid", "date": "2026-12-22", "bucket": "12\u00b0C", "source": "free", "side": "NO", "price": 0.49, "model_p": 0.817, "edge": 0.327}, {"city": "NYC", "date": "2026-12-21", "bucket": "54\u00b0F to 55\u00b0F", "source": "free", "side": "NO", "price": 0.67, "model_p": 0.989, "edge": 0.319}, {"city": "Kuala Lumpur", "date": "2026-12-22", "bucket": "33\u00b0C", "source": "free", "side": "NO", "price": 0.6, "model_p": 0.919, "edge": 0.319}, {"city": "Toronto", "date": "2026-12-21", "bucket": "3\u00b0C", "source": "free", "side": "YES", "price": 0.02, "model_p": 0.333, "edge": 0.313}, {"city": "Helsinki", "date": "2026-12-22", "bucket": "6\u00b0C", "source": "free", "side": "NO", "price": 0.44, "model_p": 0.751, "edge": 0.311}, {"city": "Atlanta", "date": "2026-12-22", "bucket": "64\u00b0F to 65\u00b0F", "source": "free", "side": "NO", "price": 0.64, "model_p": 0.951, "edge": 0.311}, {"city": "Qingdao", "date": "2026-12-22", "bucket": "8\u00b0C", "source": "free", "side": "NO", "price": 0.43, "model_p": 0.741, "edge": 0.311}, {"city": "Amsterdam", "date": "2026-12-22", "bucket": "8\u00b0C", "source": "free", "side": "NO", "price": 0.39, "model_p": 0.689, "edge": 0.299}, {"city": "Chicago", "date": "2026-12-22", "bucket": "54\u00b0F to 55\u00b0F", "source": "free", "side": "YES", "price": 0.027, "model_p": 0.326, "edge": 0.299}, {"city": "Chongqing", "date": "2026-12-22", "bucket": "8\u00b0C", "source": "free", "side": "NO", "price": 0.47, "model_p": 0.762, "edge": 0.292}, {"city": "Miami", "date": "2026-12-22", "bucket": "76\u00b0F to 77\u00b0F", "source": "free", "side": "YES", "price": 0.07, "model_p": 0.358, "edge": 0.288}, {"city": "Miami", "date": "2026-12-22", "bucket": "80\u00b0F to 81\u00b0F", "source": "free", "side": "NO", "price": 0.63, "model_p": 0.915, "edge": 0.285}, {"city": "Chicago", "date": "2026-12-21", "bucket": "46\u00b0F to 47\u00b0F", "source": "free", "side": "NO", "price": 0.67, "model_p": 0.948, "edge": 0.278}, {"city": "San Francisco", "date": "2026-12-22", "bucket": "54\u00b0F to 55\u00b0F", "source": "free", "side": "NO", "price": 0.45, "model_p": 0.722, "edge": 0.272}, {"city": "Wellington", "date": "2026-12-22", "bucket": "15\u00b0C", "source": "free", "side": "YES", "price": 0.033, "model_p": 0.296, "edge": 0.263}, {"city": "London", "date": "2026-12-22", "bucket": "7\u00b0C", "source": "free", "side": "YES", "price": 0.02, "model_p": 0.281, "edge": 0.261}, {"city": "Miami", "date": "2026-12-22", "bucket": "78\u00b0F to 79\u00b0F", "source": "free", "side": "NO", "price": 0.47, "model_p": 0.73, "edge": 0.26}, {"city": "Kuala Lumpur", "date": "2026-12-22", "bucket": "34\u00b0C", "source": "free", "side": "NO", "price": 0.73, "model_p": 0.983, "edge": 0.253}, {"city": "Busan", "date": "2026-12-22", "bucket": "9\u00b0C", "source": "free", "side": "NO", "price": 0.56, "model_p": 0.811, "edge": 0.251}, {"city": "Denver", "date": "2026-12-21", "bucket": "60\u00b0F to 61\u00b0F", "source": "free", "side": "YES", "price": 0.025, "model_p": 0.274, "edge": 0.249}, {"city": "Moscow", "date": "2026-12-22", "bucket": "2\u00b0C", "source": "free", "side": "YES", "price": 0.056, "model_p": 0.305, "edge": 0.249}, {"city": "Beijing", "date": "2026-12-22", "bucket": "1\u00b0C", "source": "free", "side": "YES", "price": 0.027, "model_p": 0.275, "edge": 0.248}, {"city": "Tel Aviv", "date": "2026-12-22", "bucket": "23\u00b0C", "source": "free", "side": "NO", "price": 0.52, "model_p": 0.767, "edge": 0.247}, {"city": "Atlanta", "date": "2026-12-22", "bucket": "62\u00b0F to 63\u00b0F", "source": "free", "side": "NO", "price": 0.57, "model_p": 0.815, "edge": 0.245}, {"city": "Buenos Aires", "date": "2026-12-21", "bucket": "28\u00b0C or below", "source": "free", "side": "NO", "price": 0.675, "model_p": 0.913, "edge": 0.238}, {"city": "Chicago", "date": "2026-12-22", "bucket": "60\u00b0F to 61\u00b0F", "source": "free", "side": "NO", "price": 0.75, "model_p": 0.987, "edge": 0.237}, {"city": "Mexico City", "date": "2026-12-21", "bucket": "22\u00b0C", "source": "free", "side": "NO", "price": 0.56, "model_p": 0.797, "edge": 0.237}, {"city": "Toronto", "date": "2026-12-22", "bucket": "4\u00b0C", "source": "free", "side": "YES", "price": 0.08, "model_p": 0.316, "edge": 0.236}, {"city": "Seattle", "date": "2026-12-22", "bucket": "38\u00b0F to 39\u00b0F", "source": "free", "side": "NO", "price": 0.58, "model_p": 0.816, "edge": 0.236}, {"city": "Seattle", "date": "2026-12-21", "bucket": "36\u00b0F to 37\u00b0F", "source": "free", "side": "YES", "price": 0.034, "model_p": 0.269, "edge": 0.235}, {"city": "Beijing", "date": "2026-12-22", "bucket": "3\u00b0C", "source": "free", "side": "NO", "price": 0.68, "model_p": 0.914, "edge": 0.234}, {"city": "Los Angeles", "date": "2026-12-22", "bucket": "58\u00b0F to 59\u00b0F", "source": "free", "side": "NO", "price": 0.5, "model_p": 0.716, "edge": 0.216}, {"city": "Panama City", "date": "2026-12-21", "bucket": "32\u00b0C", "source": "free", "side": "NO", "price": 0.56, "model_p": 0.774, "edge": 0.214}, {"city": "Busan", "date": "2026-12-22", "bucket": "7\u00b0C", "source": "free", "side": "YES", "price": 0.068, "model_p": 0.28, "edge": 0.212}, {"city": "Sao Paulo", "date": "2026-12-21", "bucket": "34\u00b0C", "source": "free", "side": "NO", "price": 0.68, "model_p": 0.892, "edge": 0.212}, {"city": "Seoul (Incheon)", "date": "2026-12-22", "bucket": "8\u00b0C", "source": "free", "side": "NO", "price": 0.64, "model_p": 0.852, "edge": 0.211}, {"city": "Panama City", "date": "2026-12-22", "bucket": "33\u00b0C", "source": "free", "side": "NO", "price": 0.61, "model_p": 0.82, "edge": 0.21}, {"city": "Singapore", "date": "2026-12-22", "bucket": "29\u00b0C", "source": "free", "side": "YES", "price": 0.026, "model_p": 0.236, "edge": 0.21}, {"city": "NYC", "date": "2026-12-22", "bucket": "44\u00b0F to 45\u00b0F", "source": "free", "side": "YES", "price": 0.076, "model_p": 0.283, "edge": 0.207}, {"city": "Hong Kong", "date": "2026-12-22", "bucket": "19\u00b0C", "source": "free", "side": "NO", "price": 0.52, "model_p": 0.726, "edge": 0.206}, {"city": "Atlanta", "date": "2026-12-22", "bucket": "60\u00b0F to 61\u00b0F", "source": "free", "side": "YES", "price": 0.11, "model_p": 0.315, "edge": 0.205}, {"city": "Tokyo", "date": "2026-12-22", "bucket": "10\u00b0C", "source": "free", "side": "NO", "price": 0.55, "model_p": 0.754, "edge": 0.204}, {"city": "Amsterdam", "date": "2026-12-22", "bucket": "7\u00b0C", "source": "free", "side": "YES", "price": 0.08, "model_p": 0.281, "edge": 0.201}, {"city": "NYC", "date": "2026-12-21", "bucket": "50\u00b0F to 51\u00b0F", "source": "free", "side": "YES", "price": 0.08, "model_p": 0.281, "edge": 0.201}, {"city": "NYC", "date": "2026-12-22", "bucket": "48\u00b0F to 49\u00b0F", "source": "free", "side": "NO", "price": 0.72, "model_p": 0.921, "edge": 0.201}, {"city": "Kuala Lumpur", "date": "2026-12-22", "bucket": "31\u00b0C", "source": "free", "side": "YES", "price": 0.067, "model_p": 0.268, "edge": 0.201}, {"city": "Shanghai", "date": "2026-12-22", "bucket": "12\u00b0C", "source": "free", "side": "NO", "price": 0.55, "model_p": 0.75, "edge": 0.2}, {"city": "Helsinki", "date": "2026-12-22", "bucket": "4\u00b0C", "source": "free", "side": "YES", "price": 0.023, "model_p": 0.222, "edge": 0.199}, {"city": "Istanbul", "date": "2026-12-22", "bucket": "15\u00b0C", "source": "free", "side": "NO", "price": 0.65, "model_p": 0.849, "edge": 0.199}, {"city": "Denver", "date": "2026-12-21", "bucket": "66\u00b0F to 67\u00b0F", "source": "free", "side": "NO", "price": 0.78, "model_p": 0.978, "edge": 0.198}, {"city": "Wuhan", "date": "2026-12-22", "bucket": "8\u00b0C", "source": "free", "side": "NO", "price": 0.63, "model_p": 0.827, "edge": 0.197}, {"city": "Madrid", "date": "2026-12-22", "bucket": "10\u00b0C", "source": "free", "side": "YES", "price": 0.03, "model_p": 0.226, "edge": 0.196}, {"city": "Los Angeles", "date": "2026-12-21", "bucket": "62\u00b0F to 63\u00b0F", "source": "free", "side": "NO", "price": 0.43, "model_p": 0.625, "edge": 0.195}, {"city": "Kuala Lumpur", "date": "2026-12-22", "bucket": "30\u00b0C", "source": "free", "side": "YES", "price": 0.035, "model_p": 0.23, "edge": 0.195}, {"city": "Dallas", "date": "2026-12-21", "bucket": "66\u00b0F to 67\u00b0F", "source": "free", "side": "NO", "price": 0.61, "model_p": 0.803, "edge": 0.193}, {"city": "Taipei", "date": "2026-12-22", "bucket": "21\u00b0C", "source": "free", "side": "YES", "price": 0.031, "model_p": 0.224, "edge": 0.193}, {"city": "Los Angeles", "date": "2026-12-22", "bucket": "56\u00b0F to 57\u00b0F", "source": "free", "side": "YES", "price": 0.028, "model_p": 0.218, "edge": 0.19}, {"city": "Los Angeles", "date": "2026-12-22", "bucket": "60\u00b0F to 61\u00b0F", "source": "free", "side": "NO", "price": 0.58, "model_p": 0.764, "edge": 0.184}, {"city": "San Francisco", "date": "2026-12-21", "bucket": "52\u00b0F to 53\u00b0F", "source": "free", "side": "NO", "price": 0.48, "model_p": 0.662, "edge": 0.182}, {"city": "Singapore", "date": "2026-12-22", "bucket": "30\u00b0C", "source": "free", "side": "YES", "price": 0.07, "model_p": 0.251, "edge": 0.181}, {"city": "Qingdao", "date": "2026-12-22", "bucket": "6\u00b0C", "source": "free", "side": "YES", "price": 0.025, "model_p": 0.206, "edge": 0.181}, {"city": "Dallas", "date": "2026-12-22", "bucket": "72\u00b0F to 73\u00b0F", "source": "free", "side": "NO", "price": 0.66, "model_p": 0.838, "edge": 0.178}, {"city": "Chicago", "date": "2026-12-21", "bucket": "42\u00b0F to 43\u00b0F", "source": "free", "side": "YES", "price": 0.078, "model_p": 0.253, "edge": 0.174}, {"city": "Seattle", "date": "2026-12-22", "bucket": "34\u00b0F to 35\u00b0F", "source": "free", "side": "YES", "price": 0.087, "model_p": 0.261, "edge": 0.174}, {"city": "Paris", "date": "2026-12-22", "bucket": "8\u00b0C", "source": "free", "side": "YES", "price": 0.16, "model_p": 0.331, "edge": 0.171}, {"city": "Seoul (Incheon)", "date": "2026-12-22", "bucket": "6\u00b0C", "source": "free", "side": "YES", "price": 0.13, "model_p": 0.301, "edge": 0.171}, {"city": "Denver", "date": "2026-12-21", "bucket": "58\u00b0F to 59\u00b0F", "source": "free", "side": "YES", "price": 0.034, "model_p": 0.204, "edge": 0.17}, {"city": "Miami", "date": "2026-12-21", "bucket": "72\u00b0F to 73\u00b0F", "source": "free", "side": "YES", "price": 0.021, "model_p": 0.19, "edge": 0.169}, {"city": "Jeddah", "date": "2026-12-22", "bucket": "34\u00b0C", "source": "free", "side": "NO", "price": 0.57, "model_p": 0.738, "edge": 0.168}, {"city": "Taipei", "date": "2026-12-22", "bucket": "23\u00b0C", "source": "free", "side": "NO", "price": 0.69, "model_p": 0.858, "edge": 0.168}, {"city": "Chicago", "date": "2026-12-21", "bucket": "38\u00b0F to 39\u00b0F", "source": "free", "side": "YES", "price": 0.022, "model_p": 0.189, "edge": 0.167}, {"city": "Tel Aviv", "date": "2026-12-22", "bucket": "24\u00b0C", "source": "free", "side": "NO", "price": 0.71, "model_p": 0.877, "edge": 0.167}, {"city": "Sao Paulo", "date": "2026-12-21", "bucket": "31\u00b0C", "source": "free", "side": "YES", "price": 0.032, "model_p": 0.199, "edge": 0.167}, {"city": "Mexico City", "date": "2026-12-22", "bucket": "24\u00b0C", "source": "free", "side": "NO", "price": 0.62, "model_p": 0.786, "edge": 0.166}, {"city": "Toronto", "date": "2026-12-21", "bucket": "4\u00b0C", "source": "free", "side": "YES", "price": 0.14, "model_p": 0.3, "edge": 0.16}, {"city": "Warsaw", "date": "2026-12-22", "bucket": "6\u00b0C", "source": "free", "side": "YES", "price": 0.15, "model_p": 0.307, "edge": 0.157}, {"city": "Manila", "date": "2026-12-22", "bucket": "33\u00b0C", "source": "free", "side": "NO", "price": 0.81, "model_p": 0.965, "edge": 0.155}, {"city": "Sao Paulo", "date": "2026-12-21", "bucket": "33\u00b0C", "source": "free", "side": "NO", "price": 0.62, "model_p": 0.772, "edge": 0.152}, {"city": "Chengdu", "date": "2026-12-22", "bucket": "7\u00b0C", "source": "free", "side": "NO", "price": 0.71, "model_p": 0.862, "edge": 0.152}, {"city": "Austin", "date": "2026-12-22", "bucket": "72\u00b0F to 73\u00b0F", "source": "free", "side": "NO", "price": 0.65, "model_p": 0.799, "edge": 0.149}, {"city": "Sao Paulo", "date": "2026-12-22", "bucket": "34\u00b0C", "source": "free", "side": "NO", "price": 0.62, "model_p": 0.769, "edge": 0.149}, {"city": "Shanghai", "date": "2026-12-22", "bucket": "10\u00b0C", "source": "free", "side": "YES", "price": 0.035, "model_p": 0.181, "edge": 0.146}, {"city": "Houston", "date": "2026-12-22", "bucket": "72\u00b0F to 73\u00b0F", "source": "free", "side": "YES", "price": 0.11, "model_p": 0.253, "edge": 0.143}, {"city": "Panama City", "date": "2026-12-21", "bucket": "30\u00b0C", "source": "free", "side": "YES", "price": 0.069, "model_p": 0.212, "edge": 0.143}, {"city": "Austin", "date": "2026-12-21", "bucket": "68\u00b0F to 69\u00b0F", "source": "free", "side": "NO", "price": 0.72, "model_p": 0.862, "edge": 0.142}, {"city": "Houston", "date": "2026-12-22", "bucket": "76\u00b0F to 77\u00b0F", "source": "free", "side": "NO", "price": 0.66, "model_p": 0.801, "edge": 0.141}, {"city": "Mexico City", "date": "2026-12-22", "bucket": "25\u00b0C", "source": "free", "side": "NO", "price": 0.66, "model_p": 0.801, "edge": 0.141}, {"city": "Taipei", "date": "2026-12-22", "bucket": "20\u00b0C", "source": "free", "side": "YES", "price": 0.025, "model_p": 0.165, "edge": 0.14}, {"city": "Qingdao", "date": "2026-12-22", "bucket": "7\u00b0C", "source": "free", "side": "YES", "price": 0.17, "model_p": 0.31, "edge": 0.14}, {"city": "Houston", "date": "2026-12-21", "bucket": "66\u00b0F to 67\u00b0F", "source": "free", "side": "NO", "price": 0.7, "model_p": 0.838, "edge": 0.138}, {"city": "Guangzhou", "date": "2026-12-22", "bucket": "17\u00b0C", "source": "free", "side": "NO", "price": 0.75, "model_p": 0.888, "edge": 0.138}, {"city": "Chongqing", "date": "2026-12-22", "bucket": "10\u00b0C", "source": "free", "side": "YES", "price": 0.048, "model_p": 0.186, "edge": 0.138}, {"city": "Austin", "date": "2026-12-21", "bucket": "74\u00b0F to 75\u00b0F", "source": "free", "side": "YES", "price": 0.031, "model_p": 0.168, "edge": 0.137}, {"city": "Beijing", "date": "2026-12-22", "bucket": "2\u00b0C", "source": "free", "side": "YES", "price": 0.08, "model_p": 0.217, "edge": 0.137}, {"city": "Milan", "date": "2026-12-22", "bucket": "7\u00b0C", "source": "free", "side": "YES", "price": 0.097, "model_p": 0.232, "edge": 0.135}, {"city": "Buenos Aires", "date": "2026-12-22", "bucket": "33\u00b0C", "source": "free", "side": "NO", "price": 0.73, "model_p": 0.865, "edge": 0.135}, {"city": "Seoul (Incheon)", "date": "2026-12-22", "bucket": "7\u00b0C", "source": "free", "side": "NO", "price": 0.57, "model_p": 0.704, "edge": 0.134}, {"city": "Shanghai", "date": "2026-12-22", "bucket": "13\u00b0C", "source": "free", "side": "NO", "price": 0.72, "model_p": 0.85, "edge": 0.13}, {"city": "Istanbul", "date": "2026-12-22", "bucket": "12\u00b0C", "source": "free", "side": "YES", "price": 0.067, "model_p": 0.196, "edge": 0.129}, {"city": "Beijing", "date": "2026-12-22", "bucket": "5\u00b0C", "source": "free", "side": "NO", "price": 0.87, "model_p": 0.999, "edge": 0.129}, {"city": "Chengdu", "date": "2026-12-22", "bucket": "10\u00b0C", "source": "free", "side": "YES", "price": 0.06, "model_p": 0.189, "edge": 0.129}, {"city": "Dallas", "date": "2026-12-22", "bucket": "66\u00b0F to 67\u00b0F", "source": "free", "side": "YES", "price": 0.03, "model_p": 0.156, "edge": 0.126}, {"city": "Singapore", "date": "2026-12-22", "bucket": "33\u00b0C", "source": "free", "side": "NO", "price": 0.83, "model_p": 0.956, "edge": 0.126}, {"city": "Sao Paulo", "date": "2026-12-21", "bucket": "32\u00b0C", "source": "free", "side": "YES", "price": 0.15, "model_p": 0.275, "edge": 0.125}, {"city": "San Francisco", "date": "2026-12-21", "bucket": "54\u00b0F to 55\u00b0F", "source": "free", "side": "NO", "price": 0.58, "model_p": 0.703, "edge": 0.123}, {"city": "Houston", "date": "2026-12-21", "bucket": "72\u00b0F to 73\u00b0F", "source": "free", "side": "YES", "price": 0.021, "model_p": 0.143, "edge": 0.122}, {"city": "Houston", "date": "2026-12-21", "bucket": "70\u00b0F to 71\u00b0F", "source": "free", "side": "YES", "price": 0.15, "model_p": 0.271, "edge": 0.121}, {"city": "Cape Town", "date": "2026-12-22", "bucket": "22\u00b0C", "source": "free", "side": "NO", "price": 0.68, "model_p": 0.8, "edge": 0.12}, {"city": "Munich", "date": "2026-12-22", "bucket": "4\u00b0C", "source": "free", "side": "NO", "price": 0.73, "model_p": 0.849, "edge": 0.119}, {"city": "Tokyo", "date": "2026-12-22", "bucket": "8\u00b0C", "source": "free", "side": "YES", "price": 0.066, "model_p": 0.183, "edge": 0.117}, {"city": "Hong Kong", "date": "2026-12-22", "bucket": "17\u00b0C", "source": "free", "side": "YES", "price": 0.023, "model_p": 0.139, "edge": 0.116}, {"city": "Los Angeles", "date": "2026-12-21", "bucket": "64\u00b0F to 65\u00b0F", "source": "free", "side": "NO", "price": 0.62, "model_p": 0.735, "edge": 0.115}, {"city": "Tel Aviv", "date": "2026-12-22", "bucket": "21\u00b0C", "source": "free", "side": "YES", "price": 0.031, "model_p": 0.145, "edge": 0.114}, {"city": "Istanbul", "date": "2026-12-22", "bucket": "13\u00b0C", "source": "free", "side": "YES", "price": 0.12, "model_p": 0.232, "edge": 0.112}, {"city": "Madrid", "date": "2026-12-22", "bucket": "13\u00b0C", "source": "free", "side": "NO", "price": 0.79, "model_p": 0.9, "edge": 0.11}, {"city": "Amsterdam", "date": "2026-12-22", "bucket": "9\u00b0C", "source": "free", "side": "NO", "price": 0.71, "model_p": 0.819, "edge": 0.109}, {"city": "Cape Town", "date": "2026-12-22", "bucket": "21\u00b0C", "source": "free", "side": "NO", "price": 0.63, "model_p": 0.739, "edge": 0.109}, {"city": "Kuala Lumpur", "date": "2026-12-22", "bucket": "29\u00b0C", "source": "free", "side": "YES", "price": 0.026, "model_p": 0.134, "edge": 0.108}, {"city": "Chengdu", "date": "2026-12-22", "bucket": "9\u00b0C", "source": "free", "side": "YES", "price": 0.18, "model_p": 0.287, "edge": 0.107}, {"city": "Toronto", "date": "2026-12-21", "bucket": "6\u00b0C", "source": "free", "side": "NO", "price": 0.87, "model_p": 0.976, "edge": 0.106}, {"city": "Houston", "date": "2026-12-22", "bucket": "74\u00b0F to 75\u00b0F", "source": "free", "side": "NO", "price": 0.59, "model_p": 0.696, "edge": 0.106}, {"city": "Sao Paulo", "date": "2026-12-22", "bucket": "32\u00b0C", "source": "free", "side": "YES", "price": 0.09, "model_p": 0.196, "edge": 0.106}, {"city": "Singapore", "date": "2026-12-22", "bucket": "28\u00b0C", "source": "free", "side": "YES", "price": 0.025, "model_p": 0.131, "edge": 0.106}, {"city": "Houston", "date": "2026-12-22", "bucket": "70\u00b0F to 71\u00b0F", "source": "free", "side": "YES", "price": 0.02, "model_p": 0.123, "edge": 0.103}, {"city": "Dallas", "date": "2026-12-22", "bucket": "68\u00b0F to 69\u00b0F", "source": "free", "side": "YES", "price": 0.1, "model_p": 0.202, "edge": 0.102}, {"city": "Milan", "date": "2026-12-22", "bucket": "9\u00b0C", "source": "free", "side": "NO", "price": 0.7, "model_p": 0.802, "edge": 0.102}, {"city": "Istanbul", "date": "2026-12-22", "bucket": "14\u00b0C", "source": "free", "side": "NO", "price": 0.69, "model_p": 0.792, "edge": 0.102}, {"city": "Taipei", "date": "2026-12-22", "bucket": "22\u00b0C", "source": "free", "side": "YES", "price": 0.12, "model_p": 0.221, "edge": 0.101}, {"city": "Shenzhen", "date": "2026-12-22", "bucket": "19\u00b0C", "source": "free", "side": "NO", "price": 0.66, "model_p": 0.761, "edge": 0.101}, {"city": "Qingdao", "date": "2026-12-22", "bucket": "9\u00b0C", "source": "free", "side": "NO", "price": 0.79, "model_p": 0.891, "edge": 0.101}, {"city": "Dallas", "date": "2026-12-21", "bucket": "68\u00b0F to 69\u00b0F", "source": "free", "side": "NO", "price": 0.72, "model_p": 0.819, "edge": 0.099}, {"city": "Buenos Aires", "date": "2026-12-22", "bucket": "32\u00b0C", "source": "free", "side": "NO", "price": 0.72, "model_p": 0.819, "edge": 0.099}, {"city": "Chengdu", "date": "2026-12-22", "bucket": "8\u00b0C", "source": "free", "side": "NO", "price": 0.65, "model_p": 0.748, "edge": 0.098}, {"city": "Manila", "date": "2026-12-22", "bucket": "31\u00b0C", "source": "free", "side": "YES", "price": 0.2, "model_p": 0.297, "edge": 0.097}, {"city": "Shanghai", "date": "2026-12-22", "bucket": "11\u00b0C", "source": "free", "side": "YES", "price": 0.17, "model_p": 0.265, "edge": 0.095}, {"city": "Houston", "date": "2026-12-21", "bucket": "68\u00b0F to 69\u00b0F", "source": "free", "side": "NO", "price": 0.65, "model_p": 0.744, "edge": 0.093}, {"city": "Seattle", "date": "2026-12-22", "bucket": "40\u00b0F to 41\u00b0F", "source": "free", "side": "NO", "price": 0.85, "model_p": 0.943, "edge": 0.093}, {"city": "Munich", "date": "2026-12-22", "bucket": "1\u00b0C", "source": "free", "side": "YES", "price": 0.057, "model_p": 0.148, "edge": 0.091}, {"city": "Los Angeles", "date": "2026-12-22", "bucket": "62\u00b0F to 63\u00b0F", "source": "free", "side": "YES", "price": 0.026, "model_p": 0.117, "edge": 0.091}, {"city": "Milan", "date": "2026-12-22", "bucket": "6\u00b0C", "source": "free", "side": "YES", "price": 0.034, "model_p": 0.124, "edge": 0.09}, {"city": "Taipei", "date": "2026-12-22", "bucket": "25\u00b0C", "source": "free", "side": "NO", "price": 0.9, "model_p": 0.99, "edge": 0.09}, {"city": "Tel Aviv", "date": "2026-12-22", "bucket": "22\u00b0C", "source": "free", "side": "YES", "price": 0.14, "model_p": 0.229, "edge": 0.089}, {"city": "Singapore", "date": "2026-12-22", "bucket": "31\u00b0C", "source": "free", "side": "NO", "price": 0.74, "model_p": 0.829, "edge": 0.089}, {"city": "Milan", "date": "2026-12-22", "bucket": "10\u00b0C", "source": "free", "side": "NO", "price": 0.83, "model_p": 0.918, "edge": 0.088}, {"city": "Busan", "date": "2026-12-22", "bucket": "8\u00b0C", "source": "free", "side": "NO", "price": 0.59, "model_p": 0.676, "edge": 0.086}, {"city": "Buenos Aires", "date": "2026-12-22", "bucket": "30\u00b0C", "source": "free", "side": "YES", "price": 0.07, "model_p": 0.156, "edge": 0.086}, {"city": "Guangzhou", "date": "2026-12-22", "bucket": "14\u00b0C", "source": "free", "side": "YES", "price": 0.029, "model_p": 0.114, "edge": 0.085}, {"city": "Cape Town", "date": "2026-12-22", "bucket": "20\u00b0C", "source": "free", "side": "YES", "price": 0.14, "model_p": 0.225, "edge": 0.084}, {"city": "Austin", "date": "2026-12-21", "bucket": "72\u00b0F to 73\u00b0F", "source": "free", "side": "YES", "price": 0.14, "model_p": 0.224, "edge": 0.083}, {"city": "Miami", "date": "2026-12-21", "bucket": "74\u00b0F to 75\u00b0F", "source": "free", "side": "YES", "price": 0.26, "model_p": 0.343, "edge": 0.083}, {"city": "Panama City", "date": "2026-12-21", "bucket": "31\u00b0C", "source": "free", "side": "NO", "price": 0.64, "model_p": 0.722, "edge": 0.082}, {"city": "Buenos Aires", "date": "2026-12-21", "bucket": "33\u00b0C", "source": "free", "side": "YES", "price": 0.057, "model_p": 0.139, "edge": 0.082}, {"city": "Buenos Aires", "date": "2026-12-22", "bucket": "29\u00b0C", "source": "free", "side": "YES", "price": 0.039, "model_p": 0.121, "edge": 0.082}, {"city": "Jeddah", "date": "2026-12-22", "bucket": "35\u00b0C", "source": "free", "side": "YES", "price": 0.12, "model_p": 0.201, "edge": 0.081}, {"city": "Cape Town", "date": "2026-12-22", "bucket": "19\u00b0C", "source": "free", "side": "YES", "price": 0.044, "model_p": 0.124, "edge": 0.08}, {"city": "Buenos Aires", "date": "2026-12-21", "bucket": "32\u00b0C", "source": "free", "side": "YES", "price": 0.077, "model_p": 0.157, "edge": 0.08}, {"city": "Guangzhou", "date": "2026-12-22", "bucket": "18\u00b0C", "source": "free", "side": "NO", "price": 0.78, "model_p": 0.859, "edge": 0.079}, {"city": "Atlanta", "date": "2026-12-22", "bucket": "56\u00b0F to 57\u00b0F", "source": "free", "side": "YES", "price": 0.036, "model_p": 0.113, "edge": 0.077}, {"city": "Austin", "date": "2026-12-21", "bucket": "66\u00b0F to 67\u00b0F", "source": "free", "side": "NO", "price": 0.86, "model_p": 0.937, "edge": 0.077}, {"city": "Jeddah", "date": "2026-12-22", "bucket": "33\u00b0C", "source": "free", "side": "NO", "price": 0.71, "model_p": 0.787, "edge": 0.077}, {"city": "Taipei", "date": "2026-12-22", "bucket": "19\u00b0C", "source": "free", "side": "YES", "price": 0.026, "model_p": 0.102, "edge": 0.076}, {"city": "Mexico City", "date": "2026-12-21", "bucket": "24\u00b0C", "source": "free", "side": "YES", "price": 0.07, "model_p": 0.145, "edge": 0.075}, {"city": "Austin", "date": "2026-12-21", "bucket": "70\u00b0F to 71\u00b0F", "source": "free", "side": "NO", "price": 0.71, "model_p": 0.784, "edge": 0.074}, {"city": "Denver", "date": "2026-12-21", "bucket": "62\u00b0F to 63\u00b0F", "source": "free", "side": "YES", "price": 0.17, "model_p": 0.242, "edge": 0.072}, {"city": "Tokyo", "date": "2026-12-22", "bucket": "9\u00b0C", "source": "free", "side": "NO", "price": 0.66, "model_p": 0.732, "edge": 0.072}, {"city": "Buenos Aires", "date": "2026-12-21", "bucket": "34\u00b0C", "source": "free", "side": "YES", "price": 0.044, "model_p": 0.116, "edge": 0.072}, {"city": "Mexico City", "date": "2026-12-21", "bucket": "23\u00b0C", "source": "free", "side": "NO", "price": 0.7, "model_p": 0.771, "edge": 0.071}, {"city": "Buenos Aires", "date": "2026-12-21", "bucket": "29\u00b0C", "source": "free", "side": "NO", "price": 0.848, "model_p": 0.917, "edge": 0.069}, {"city": "Dallas", "date": "2026-12-21", "bucket": "70\u00b0F to 71\u00b0F", "source": "free", "side": "YES", "price": 0.1, "model_p": 0.167, "edge": 0.067}, {"city": "Dallas", "date": "2026-12-22", "bucket": "74\u00b0F to 75\u00b0F", "source": "free", "side": "NO", "price": 0.83, "model_p": 0.897, "edge": 0.067}, {"city": "Toronto", "date": "2026-12-22", "bucket": "5\u00b0C", "source": "free", "side": "NO", "price": 0.67, "model_p": 0.734, "edge": 0.064}, {"city": "Mexico City", "date": "2026-12-21", "bucket": "19\u00b0C", "source": "free", "side": "YES", "price": 0.021, "model_p": 0.085, "edge": 0.064}, {"city": "Wuhan", "date": "2026-12-22", "bucket": "6\u00b0C", "source": "free", "side": "YES", "price": 0.056, "model_p": 0.12, "edge": 0.064}, {"city": "Wuhan", "date": "2026-12-22", "bucket": "9\u00b0C", "source": "free", "side": "NO", "price": 0.75, "model_p": 0.813, "edge": 0.063}, {"city": "Dallas", "date": "2026-12-22", "bucket": "64\u00b0F to 65\u00b0F", "source": "free", "side": "YES", "price": 0.02, "model_p": 0.082, "edge": 0.062}, {"city": "Munich", "date": "2026-12-22", "bucket": "2\u00b0C", "source": "free", "side": "YES", "price": 0.13, "model_p": 0.192, "edge": 0.061}, {"city": "Munich", "date": "2026-12-22", "bucket": "3\u00b0C", "source": "free", "side": "NO", "price": 0.77, "model_p": 0.831, "edge": 0.061}, {"city": "Buenos Aires", "date": "2026-12-21", "bucket": "35\u00b0C", "source": "free", "side": "YES", "price": 0.021, "model_p": 0.081, "edge": 0.06}, {"city": "Wuhan", "date": "2026-12-22", "bucket": "5\u00b0C", "source": "free", "side": "YES", "price": 0.026, "model_p": 0.086, "edge": 0.06}, {"city": "Helsinki", "date": "2026-12-22", "bucket": "7\u00b0C", "source": "free", "side": "YES", "price": 0.031, "model_p": 0.09, "edge": 0.059}, {"city": "Istanbul", "date": "2026-12-22", "bucket": "16\u00b0C", "source": "free", "side": "NO", "price": 0.87, "model_p": 0.928, "edge": 0.059}, {"city": "Jeddah", "date": "2026-12-22", "bucket": "32\u00b0C", "source": "free", "side": "YES", "price": 0.08, "model_p": 0.139, "edge": 0.059}, {"city": "Dallas", "date": "2026-12-22", "bucket": "70\u00b0F to 71\u00b0F", "source": "free", "side": "NO", "price": 0.74, "model_p": 0.796, "edge": 0.056}, {"city": "Moscow", "date": "2026-12-22", "bucket": "3\u00b0C", "source": "free", "side": "NO", "price": 0.63, "model_p": 0.685, "edge": 0.055}, {"city": "Shenzhen", "date": "2026-12-22", "bucket": "17\u00b0C", "source": "free", "side": "YES", "price": 0.11, "model_p": 0.165, "edge": 0.055}, {"city": "Mexico City", "date": "2026-12-22", "bucket": "20\u00b0C", "source": "free", "side": "YES", "price": 0.035, "model_p": 0.089, "edge": 0.054}, {"city": "Kuala Lumpur", "date": "2026-12-22", "bucket": "35\u00b0C or higher", "source": "free", "side": "NO", "price": 0.944, "model_p": 0.998, "edge": 0.054}, {"city": "Qingdao", "date": "2026-12-22", "bucket": "5\u00b0C", "source": "free", "side": "YES", "price": 0.023, "model_p": 0.076, "edge": 0.053}, {"city": "Austin", "date": "2026-12-22", "bucket": "74\u00b0F to 75\u00b0F", "source": "free", "side": "NO", "price": 0.76, "model_p": 0.812, "edge": 0.052}, {"city": "San Francisco", "date": "2026-12-22", "bucket": "56\u00b0F to 57\u00b0F", "source": "free", "side": "YES", "price": 0.08, "model_p": 0.131, "edge": 0.051}, {"city": "Atlanta", "date": "2026-12-21", "bucket": "60\u00b0F to 61\u00b0F", "source": "free", "side": "NO", "price": 0.72, "model_p": 0.77, "edge": 0.05}, {"city": "Istanbul", "date": "2026-12-22", "bucket": "11\u00b0C", "source": "free", "side": "YES", "price": 0.045, "model_p": 0.095, "edge": 0.05}, {"city": "Wuhan", "date": "2026-12-22", "bucket": "10\u00b0C", "source": "free", "side": "YES", "price": 0.1, "model_p": 0.15, "edge": 0.05}, {"city": "Austin", "date": "2026-12-22", "bucket": "68\u00b0F to 69\u00b0F", "source": "free", "side": "YES", "price": 0.08, "model_p": 0.127, "edge": 0.047}, {"city": "Shenzhen", "date": "2026-12-22", "bucket": "18\u00b0C", "source": "free", "side": "NO", "price": 0.71, "model_p": 0.757, "edge": 0.047}, {"city": "Wellington", "date": "2026-12-22", "bucket": "18\u00b0C", "source": "free", "side": "NO", "price": 0.91, "model_p": 0.956, "edge": 0.046}, {"city": "Seattle", "date": "2026-12-21", "bucket": "42\u00b0F to 43\u00b0F", "source": "free", "side": "NO", "price": 0.87, "model_p": 0.915, "edge": 0.045}, {"city": "Guangzhou", "date": "2026-12-22", "bucket": "15\u00b0C", "source": "free", "side": "YES", "price": 0.08, "model_p": 0.125, "edge": 0.045}, {"city": "Shenzhen", "date": "2026-12-22", "bucket": "16\u00b0C", "source": "free", "side": "YES", "price": 0.03, "model_p": 0.075, "edge": 0.045}, {"city": "Atlanta", "date": "2026-12-22", "bucket": "66\u00b0F to 67\u00b0F", "source": "free", "side": "NO", "price": 0.95, "model_p": 0.994, "edge": 0.044}, {"city": "Hong Kong", "date": "2026-12-22", "bucket": "20\u00b0C", "source": "free", "side": "NO", "price": 0.76, "model_p": 0.804, "edge": 0.044}, {"city": "Mexico City", "date": "2026-12-22", "bucket": "23\u00b0C", "source": "free", "side": "YES", "price": 0.09, "model_p": 0.133, "edge": 0.043}, {"city": "London", "date": "2026-12-22", "bucket": "8\u00b0C", "source": "free", "side": "NO", "price": 0.61, "model_p": 0.652, "edge": 0.042}, {"city": "Sao Paulo", "date": "2026-12-21", "bucket": "35\u00b0C", "source": "free", "side": "NO", "price": 0.93, "model_p": 0.971, "edge": 0.041}, {"city": "Chengdu", "date": "2026-12-22", "bucket": "11\u00b0C", "source": "free", "side": "YES", "price": 0.025, "model_p": 0.066, "edge": 0.041}, {"city": "Milan", "date": "2026-12-22", "bucket": "8\u00b0C", "source": "free", "side": "YES", "price": 0.24, "model_p": 0.28, "edge": 0.04}, {"city": "Jeddah", "date": "2026-12-22", "bucket": "31\u00b0C", "source": "free", "side": "YES", "price": 0.027, "model_p": 0.067, "edge": 0.04}, {"city": "Toronto", "date": "2026-12-22", "bucket": "2\u00b0C", "source": "free", "side": "YES", "price": 0.022, "model_p": 0.061, "edge": 0.039}, {"city": "Helsinki", "date": "2026-12-22", "bucket": "5\u00b0C", "source": "free", "side": "NO", "price": 0.63, "model_p": 0.668, "edge": 0.038}, {"city": "Chicago", "date": "2026-12-22", "bucket": "56\u00b0F to 57\u00b0F", "source": "free", "side": "YES", "price": 0.17, "model_p": 0.208, "edge": 0.038}, {"city": "Buenos Aires", "date": "2026-12-22", "bucket": "34\u00b0C", "source": "free", "side": "NO", "price": 0.9, "model_p": 0.938, "edge": 0.038}, {"city": "Austin", "date": "2026-12-22", "bucket": "66\u00b0F to 67\u00b0F", "source": "free", "side": "YES", "price": 0.043, "model_p": 0.078, "edge": 0.035}, {"city": "Buenos Aires", "date": "2026-12-21", "bucket": "30\u00b0C", "source": "free", "side": "NO", "price": 0.84, "model_p": 0.873, "edge": 0.033}, {"city": "Hong Kong", "date": "2026-12-22", "bucket": "21\u00b0C", "source": "free", "side": "YES", "price": 0.044, "model_p": 0.077, "edge": 0.033}, {"city": "Wuhan", "date": "2026-12-22", "bucket": "11\u00b0C", "source": "free", "side": "YES", "price": 0.031, "model_p": 0.064, "edge": 0.033}, {"city": "Buenos Aires", "date": "2026-12-22", "bucket": "28\u00b0C", "source": "free", "side": "YES", "price": 0.043, "model_p": 0.075, "edge": 0.032}, {"city": "Hong Kong", "date": "2026-12-22", "bucket": "18\u00b0C", "source": "free", "side": "YES", "price": 0.21, "model_p": 0.241, "edge": 0.031}, {"city": "Lucknow", "date": "2026-12-22", "bucket": "25\u00b0C", "source": "free", "side": "YES", "price": 0.031, "model_p": 0.062, "edge": 0.031}, {"city": "Kuala Lumpur", "date": "2026-12-22", "bucket": "28\u00b0C", "source": "free", "side": "YES", "price": 0.022, "model_p": 0.053, "edge": 0.031}], "latest_snapshot": "2026-12-21T02:07:01Z"}, "backtest": {"snapshot_rows": 16148, "settled_rows": 16148, "settled_events": 1468, "events_tracked": 1468, "cities": ["Amsterdam", "Ankara", "Atlanta", "Austin", "Beijing", "Buenos Aires", "Busan", "Cape Town", "Chengdu", "Chicago", "Chongqing", "Dallas", "Denver", "Guangzhou", "Helsinki", "Hong Kong", "Houston", "Istanbul", "Jeddah", "Karachi", "Kuala Lumpur", "London", "Los Angeles", "Lucknow", "Madrid", "Manila", "Mexico City", "Miami", "Milan", "Moscow", "Munich", "NYC", "Panama City", "Paris", "Qingdao", "San Francisco", "Sao Paulo", "Seattle", "Seoul (Incheon)", "Shanghai", "Shenzhen", "Singapore", "Taipei", "Tel Aviv", "Tokyo", "Toronto", "Warsaw", "Wellington", "Wuhan"], "first_date": "2026-11-20", "last_date": "2026-12-19", "thresholds": [0.03, 0.05, 0.1], "cost": 0.01, "sources": ["free", "free_bc"], "brier_all": {"market": [0.0548, 16148], "free": [0.073, 16148], "free_bc": [0.0672, 16148]}, "brier_common": {"market": [0.0548, 16148], "free": [0.073, 16148], "free_bc": [0.0672, 16148]}, "summary": [{"source": "free", "threshold": 0.03, "trades": 5991, "win_rate": 0.3227, "cost": 2099.05, "pnl": -166.05, "roi": -0.0791}, {"source": "free", "threshold": 0.05, "trades": 5301, "win_rate": 0.3305, "cost": 1898.55, "pnl": -146.55, "roi": -0.0772}, {"source": "free", "threshold": 0.1, "trades": 3714, "win_rate": 0.3586, "cost": 1433.82, "pnl": -101.82, "roi": -0.071}, {"source": "free_bc", "threshold": 0.03, "trades": 5166, "win_rate": 0.3217, "cost": 1848.5, "pnl": -186.5, "roi": -0.1009}, {"source": "free_bc", "threshold": 0.05, "trades": 4443, "win_rate": 0.3176, "cost": 1575.05, "pnl": -164.05, "roi": -0.1042}, {"source": "free_bc", "threshold": 0.1, "trades": 3013, "win_rate": 0.3153, "cost": 1063.42, "pnl": -113.42, "roi": -0.1067}], "cumulative": {"free|0.03": [["2026-11-20", -1.62], ["2026-11-21", -8.94], ["2026-11-22", -18.42], ["2026-11-23", -18.3], ["2026-11-24", -25.57], ["2026-11-25", -31.05], ["2026-11-26", -40.25], ["2026-11-27", -46.83], ["2026-11-28", -51.92], ["2026-11-29", -61.29], ["2026-11-30", -62.06], ["2026-12-01", -67.97], ["2026-12-02", -77.24], ["2026-12-03", -82.45], ["2026-12-04", -94.92], ["2026-12-05", -99.28], ["2026-12-06", -100.41], ["2026-12-07", -109.22], ["2026-12-08", -113.2], ["2026-12-09", -118.57], ["2026-12-10", -116.69], ["2026-12-11", -121.23], ["2026-12-12", -122.3], ["2026-12-13", -133.63], ["2026-12-14", -136.83], ["2026-12-15", -141.53], ["2026-12-16", -149.38], ["2026-12-17", -153.17], ["2026-12-18", -158.98], ["2026-12-19", -166.05]], "free|0.05": [["2026-11-20", 0.7], ["2026-11-21", -5.85], ["2026-11-22", -12.59], ["2026-11-23", -13.1], ["2026-11-24", -19.13], ["2026-11-25", -26.28], ["2026-11-26", -34.79], ["2026-11-27", -38.95], ["2026-11-28", -43.86], ["2026-11-29", -51.55], ["2026-11-30", -52.29], ["2026-12-01", -58.78], ["2026-12-02", -66.83], ["2026-12-03", -69.77], ["2026-12-04", -80.3], ["2026-12-05", -83.62], ["2026-12-06", -83.07], ["2026-12-07", -90.5], ["2026-12-08", -95.38], ["2026-12-09", -99.68], ["2026-12-10", -98.1], ["2026-12-11", -101.08], ["2026-12-12", -102.95], ["2026-12-13", -112.96], ["2026-12-14", -117.37], ["2026-12-15", -119.88], ["2026-12-16", -129.3], ["2026-12-17", -132.72], ["2026-12-18", -138.76], ["2026-12-19", -146.55]], "free|0.1": [["2026-11-20", 0.58], ["2026-11-21", -4.06], ["2026-11-22", -7.42], ["2026-11-23", -8.11], ["2026-11-24", -10.75], ["2026-11-25", -17.64], ["2026-11-26", -23.47], ["2026-11-27", -30.19], ["2026-11-28", -35.66], ["2026-11-29", -42.72], ["2026-11-30", -41.86], ["2026-12-01", -47.87], ["2026-12-02", -52.84], ["2026-12-03", -54.54], ["2026-12-04", -60.67], ["2026-12-05", -62.72], ["2026-12-06", -60.36], ["2026-12-07", -64.02], ["2026-12-08", -66.66], ["2026-12-09", -69.23], ["2026-12-10", -68.72], ["2026-12-11", -69.57], ["2026-12-12", -71.41], ["2026-12-13", -71.23], ["2026-12-14", -72.83], ["2026-12-15", -78.75], ["2026-12-16", -88.27], ["2026-12-17", -91.41], ["2026-12-18", -96.07], ["2026-12-19", -101.82]], "free_bc|0.03": [["2026-11-20", 0.05], ["2026-11-21", -7.28], ["2026-11-22", -15.05], ["2026-11-23", -13.72], ["2026-11-24", -24.51], ["2026-11-25", -36.1], ["2026-11-26", -38.17], ["2026-11-27", -45.22], ["2026-11-28", -57.37], ["2026-11-29", -65.81], ["2026-11-30", -65.92], ["2026-12-01", -77.7], ["2026-12-02", -87.88], ["2026-12-03", -93.22], ["2026-12-04", -103.68], ["2026-12-05", -114.03], ["2026-12-06", -110.77], ["2026-12-07", -119.1], ["2026-12-08", -122.72], ["2026-12-09", -132.73], ["2026-12-10", -134.99], ["2026-12-11", -137.15], ["2026-12-12", -139.62], ["2026-12-13", -143.21], ["2026-12-14", -146.77], ["2026-12-15", -156.22], ["2026-12-16", -163.83], ["2026-12-17", -172.23], ["2026-12-18", -181.65], ["2026-12-19", -186.5]], "free_bc|0.05": [["2026-11-20", 0.01], ["2026-11-21", -6.31], ["2026-11-22", -11.97], ["2026-11-23", -9.62], ["2026-11-24", -18.43], ["2026-11-25", -29.89], ["2026-11-26", -31.43], ["2026-11-27", -38.27], ["2026-11-28", -47.74], ["2026-11-29", -55.66], ["2026-11-30", -56.73], ["2026-12-01", -67.24], ["2026-12-02", -75.0], ["2026-12-03", -82.47], ["2026-12-04", -92.02], ["2026-12-05", -101.3], ["2026-12-06", -98.25], ["2026-12-07", -102.77], ["2026-12-08", -103.56], ["2026-12-09", -113.54], ["2026-12-10", -116.15], ["2026-12-11", -119.34], ["2026-12-12", -123.95], ["2026-12-13", -129.88], ["2026-12-14", -132.92], ["2026-12-15", -142.05], ["2026-12-16", -145.98], ["2026-12-17", -154.39], ["2026-12-18", -160.87], ["2026-12-19", -164.05]], "free_bc|0.1": [["2026-11-20", -0.27], ["2026-11-21", -3.03], ["2026-11-22", -6.2], ["2026-11-23", -2.24], ["2026-11-24", -5.69], ["2026-11-25", -10.32], ["2026-11-26", -14.05], ["2026-11-27", -22.06], ["2026-11-28", -26.89], ["2026-11-29", -32.06], ["2026-11-30", -31.05], ["2026-12-01", -36.59], ["2026-12-02", -40.32], ["2026-12-03", -43.16], ["2026-12-04", -49.77], ["2026-12-05", -57.17], ["2026-12-06", -55.23], ["2026-12-07", -59.32], ["2026-12-08", -60.08], ["2026-12-09", -69.06], ["2026-12-10", -69.95], ["2026-12-11", -75.75], ["2026-12-12", -80.44], ["2026-12-13", -87.11], ["2026-12-14", -90.76], ["2026-12-15", -95.47], ["2026-12-16", -98.41], ["2026-12-17", -105.19], ["2026-12-18", -110.04], ["2026-12-19", -113.42]]}, "by_city": {"Wellington": {"free|0.03": [107, -4.3325], "free|0.05": [101, -2.8295], "free|0.1": [79, 0.6315], "free_bc|0.03": [107, 2.9345], "free_bc|0.05": [96, 0.0215], "free_bc|0.1": [67, 2.5385]}, "Tokyo": {"free|0.03": [116, -6.133], "free|0.05": [103, -3.864], "free|0.1": [77, -2.0975], "free_bc|0.03": [100, -5.0525], "free_bc|0.05": [82, -2.9445], "free_bc|0.1": [48, 0.135]}, "Busan": {"free|0.03": [124, -1.4245], "free|0.05": [112, -1.555], "free|0.1": [67, -2.356], "free_bc|0.03": [121, -4.7875], "free_bc|0.05": [109, -2.5185], "free_bc|0.1": [74, -1.1235]}, "Seoul (Incheon)": {"free|0.03": [122, 2.26], "free|0.05": [109, 2.5775], "free|0.1": [75, 0.197], "free_bc|0.03": [108, 1.9475], "free_bc|0.05": [97, 1.4815], "free_bc|0.1": [67, 2.6835]}, "Taipei": {"free|0.03": [133, -6.438], "free|0.05": [122, -5.3465], "free|0.1": [98, -4.2025], "free_bc|0.03": [101, -5.5945], "free_bc|0.05": [85, -3.482], "free_bc|0.1": [63, -1.2425]}, "Manila": {"free|0.03": [120, -2.4545], "free|0.05": [107, -2.289], "free|0.1": [84, -1.416], "free_bc|0.03": [109, -1.085], "free_bc|0.05": [95, -0.754], "free_bc|0.1": [67, -1.843]}, "Hong Kong": {"free|0.03": [116, -4.82], "free|0.05": [96, -4.5725], "free|0.1": [57, -2.3895], "free_bc|0.03": [84, -3.3565], "free_bc|0.05": [71, -1.906], "free_bc|0.1": [39, -2.21]}, "Kuala Lumpur": {"free|0.03": [155, -7.036], "free|0.05": [144, -7.423], "free|0.1": [111, -6.204], "free_bc|0.03": [101, -6.5865], "free_bc|0.05": [83, -5.337], "free_bc|0.1": [48, -5.155]}, "Singapore": {"free|0.03": [124, -1.3505], "free|0.05": [115, -1.5575], "free|0.1": [94, -1.4315], "free_bc|0.03": [114, -3.9585], "free_bc|0.05": [103, -4.99], "free_bc|0.1": [76, -3.24]}, "Beijing": {"free|0.03": [127, 0.0195], "free|0.05": [116, -1.0915], "free|0.1": [86, -2.34], "free_bc|0.03": [108, 1.5795], "free_bc|0.05": [89, 0.3085], "free_bc|0.1": [63, 0.3955]}, "Guangzhou": {"free|0.03": [137, -0.442], "free|0.05": [128, -0.9515], "free|0.1": [77, -4.607], "free_bc|0.03": [113, -7.758], "free_bc|0.05": [93, -8.585], "free_bc|0.1": [64, -5.6955]}, "Shenzhen": {"free|0.03": [142, -5.3815], "free|0.05": [108, -6.842], "free|0.1": [62, -3.689], "free_bc|0.03": [106, -4.909], "free_bc|0.05": [80, -5.0635], "free_bc|0.1": [47, -3.188]}, "Wuhan": {"free|0.03": [126, -2.0035], "free|0.05": [104, 0.4115], "free|0.1": [70, 1.5145], "free_bc|0.03": [121, 0.472], "free_bc|0.05": [106, 1.6275], "free_bc|0.1": [76, 0.0115]}, "Shanghai": {"free|0.03": [120, -3.003], "free|0.05": [113, -3.0775], "free|0.1": [82, -3.0505], "free_bc|0.03": [111, -5.006], "free_bc|0.05": [108, -3.902], "free_bc|0.1": [91, -4.317]}, "Qingdao": {"free|0.03": [140, -5.855], "free|0.05": [117, -4.691], "free|0.1": [77, -5.2195], "free_bc|0.03": [123, -7.963], "free_bc|0.05": [114, -7.192], "free_bc|0.1": [89, -7.2795]}, "Chongqing": {"free|0.03": [131, -8.465], "free|0.05": [113, -7.8165], "free|0.1": [68, -6.1095], "free_bc|0.03": [103, -6.334], "free_bc|0.05": [93, -5.9525], "free_bc|0.1": [61, -5.4815]}, "Chengdu": {"free|0.03": [136, -6.1445], "free|0.05": [116, -4.8895], "free|0.1": [58, -1.0045], "free_bc|0.03": [120, -7.3285], "free_bc|0.05": [97, -5.6885], "free_bc|0.1": [58, -4.5575]}, "Lucknow": {"free|0.03": [121, -3.472], "free|0.05": [105, -2.0655], "free|0.1": [71, -2.3515], "free_bc|0.03": [98, -5.9095], "free_bc|0.05": [84, -6.8145], "free_bc|0.1": [53, -5.666]}, "Karachi": {"free|0.03": [128, 2.8025], "free|0.05": [113, 2.572], "free|0.1": [80, 1.591], "free_bc|0.03": [92, 2.408], "free_bc|0.05": [77, 1.583], "free_bc|0.1": [51, -1.236]}, "Ankara": {"free|0.03": [130, -2.8305], "free|0.05": [113, -3.613], "free|0.1": [72, -2.3955], "free_bc|0.03": [107, 1.5405], "free_bc|0.05": [93, 2.858], "free_bc|0.1": [59, 1.4695]}, "Istanbul": {"free|0.03": [131, -7.028], "free|0.05": [114, -5.125], "free|0.1": [86, -2.78], "free_bc|0.03": [108, -7.172], "free_bc|0.05": [100, -6.206], "free_bc|0.1": [77, -5.4815]}, "Jeddah": {"free|0.03": [128, -4.921], "free|0.05": [122, -4.88], "free|0.1": [97, -3.24], "free_bc|0.03": [114, -7.019], "free_bc|0.05": [96, -5.068], "free_bc|0.1": [59, -4.825]}, "Moscow": {"free|0.03": [122, -6.4935], "free|0.05": [102, -7.0875], "free|0.1": [78, -6.7765], "free_bc|0.03": [93, -9.563], "free_bc|0.05": [84, -10.23], "free_bc|0.1": [59, -9.9415]}, "Helsinki": {"free|0.03": [102, -1.246], "free|0.05": [92, -2.389], "free|0.1": [58, -1.727], "free_bc|0.03": [89, -1.3245], "free_bc|0.05": [78, 0.3165], "free_bc|0.1": [54, 2.812]}, "Cape Town": {"free|0.03": [149, -2.3065], "free|0.05": [125, -2.2935], "free|0.1": [62, 2.82], "free_bc|0.03": [99, -2.001], "free_bc|0.05": [77, -2.9415], "free_bc|0.1": [36, 0.3635]}, "Tel Aviv": {"free|0.03": [110, 0.9615], "free|0.05": [100, 0.8515], "free|0.1": [74, 0.0605], "free_bc|0.03": [85, -0.052], "free_bc|0.05": [72, 0.814], "free_bc|0.1": [48, -0.8895]}, "Munich": {"free|0.03": [103, -6.1685], "free|0.05": [91, -7.4495], "free|0.1": [63, -5.747], "free_bc|0.03": [91, -8.2995], "free_bc|0.05": [80, -7.4795], "free_bc|0.1": [66, -6.46]}, "Amsterdam": {"free|0.03": [99, -7.373], "free|0.05": [93, -5.8445], "free|0.1": [68, -6.4825], "free_bc|0.03": [87, -8.3775], "free_bc|0.05": [78, -8.6255], "free_bc|0.1": [54, -6.719]}, "Warsaw": {"free|0.03": [111, -4.1055], "free|0.05": [100, -1.9245], "free|0.1": [69, -2.5235], "free_bc|0.03": [96, -7.4565], "free_bc|0.05": [77, -6.033], "free_bc|0.1": [51, -4.6045]}, "Madrid": {"free|0.03": [125, -1.457], "free|0.05": [110, 0.1555], "free|0.1": [78, 1.0665], "free_bc|0.03": [118, -1.703], "free_bc|0.05": [106, -2.4855], "free_bc|0.1": [66, -0.2915]}, "Paris": {"free|0.03": [116, -7.63], "free|0.05": [101, -7.879], "free|0.1": [66, -3.8165], "free_bc|0.03": [99, -7.091], "free_bc|0.05": [83, -6.532], "free_bc|0.1": [56, -4.8405]}, "Milan": {"free|0.03": [123, -5.918], "free|0.05": [109, -5.9645], "free|0.1": [77, -2.6475], "free_bc|0.03": [113, -6.1995], "free_bc|0.05": [99, -3.704], "free_bc|0.1": [66, -1.362]}, "London": {"free|0.03": [100, -1.373], "free|0.05": [95, -0.989], "free|0.1": [67, -3.115], "free_bc|0.03": [94, -5.9575], "free_bc|0.05": [83, -5.3315], "free_bc|0.1": [59, -2.611]}, "Buenos Aires": {"free|0.03": [140, -4.0425], "free|0.05": [119, -2.2515], "free|0.1": [73, -1.084], "free_bc|0.03": [120, -1.664], "free_bc|0.05": [98, -1.4275], "free_bc|0.1": [46, -0.0085]}, "Sao Paulo": {"free|0.03": [146, -3.0875], "free|0.05": [124, -1.3635], "free|0.1": [73, -0.939], "free_bc|0.03": [143, -8.0335], "free_bc|0.05": [121, -9.9455], "free_bc|0.1": [73, -2.57]}, "Toronto": {"free|0.03": [128, -2.0475], "free|0.05": [115, -1.1715], "free|0.1": [87, 0.073], "free_bc|0.03": [115, 0.2415], "free_bc|0.05": [101, 1.9085], "free_bc|0.1": [62, 1.5455]}, "Atlanta": {"free|0.03": [122, -4.2085], "free|0.05": [105, -3.247], "free|0.1": [79, -1.504], "free_bc|0.03": [110, -3.0775], "free_bc|0.05": [96, -2.6875], "free_bc|0.1": [67, -5.6705]}, "NYC": {"free|0.03": [105, -4.542], "free|0.05": [92, -2.646], "free|0.1": [76, -2.2005], "free_bc|0.03": [100, -5.535], "free_bc|0.05": [90, -3.2835], "free_bc|0.1": [63, -3.3155]}, "Miami": {"free|0.03": [98, 1.2075], "free|0.05": [87, 1.386], "free|0.1": [62, -0.0335], "free_bc|0.03": [89, -1.3975], "free_bc|0.05": [79, -2.194], "free_bc|0.1": [61, -2.817]}, "Panama City": {"free|0.03": [145, -8.8905], "free|0.05": [125, -7.7285], "free|0.1": [85, -5.4715], "free_bc|0.03": [89, -9.683], "free_bc|0.05": [59, -8.5035], "free_bc|0.1": [28, -3.917]}, "Austin": {"free|0.03": [112, -2.3205], "free|0.05": [103, -1.203], "free|0.1": [79, 3.502], "free_bc|0.03": [100, -1.7425], "free_bc|0.05": [92, -1.6635], "free_bc|0.1": [74, -0.3605]}, "Dallas": {"free|0.03": [106, -6.213], "free|0.05": [95, -5.6995], "free|0.1": [80, -4.275], "free_bc|0.03": [112, -7.219], "free_bc|0.05": [102, -6.5735], "free_bc|0.1": [75, -4.8815]}, "Houston": {"free|0.03": [106, -2.8375], "free|0.05": [99, -3.2935], "free|0.1": [78, -2.113], "free_bc|0.03": [111, -0.179], "free_bc|0.05": [93, -1.697], "free_bc|0.1": [71, 0.3445]}, "Chicago": {"free|0.03": [111, -4.1535], "free|0.05": [107, -4.1135], "free|0.1": [85, -4.8705], "free_bc|0.03": [100, -3.911], "free_bc|0.05": [88, -3.655], "free_bc|0.1": [67, -5.385]}, "Mexico City": {"free|0.03": [125, -1.274], "free|0.05": [108, 0.0765], "free|0.1": [72, 1.407], "free_bc|0.03": [119, 2.819], "free_bc|0.05": [98, 1.1415], "free_bc|0.1": [66, 3.0665]}, "Denver": {"free|0.03": [144, -10.8455], "free|0.05": [125, -9.802], "free|0.1": [83, -6.874], "free_bc|0.03": [121, -10.364], "free_bc|0.05": [96, -8.8885], "free_bc|0.1": [67, -6.445]}, "Los Angeles": {"free|0.03": [101, 0.5175], "free|0.05": [90, 0.0405], "free|0.1": [77, -0.361], "free_bc|0.03": [96, -0.6275], "free_bc|0.05": [85, -0.0915], "free_bc|0.1": [67, 0.3465]}, "Seattle": {"free|0.03": [109, 5.6085], "free|0.05": [96, 4.507], "free|0.1": [76, 6.365], "free_bc|0.03": [112, 3.482], "free_bc|0.05": [99, 5.4575], "free_bc|0.1": [64, 6.784]}, "San Francisco": {"free|0.03": [119, 2.6395], "free|0.05": [102, -0.305], "free|0.1": [61, -1.6065], "free_bc|0.03": [96, -2.646], "free_bc|0.05": [78, -1.19], "free_bc|0.1": [50, -0.2825]}}, "by_band": {"free|0.03": {"YES under 10c": [2478, -64.7225, 128.7225], "YES 10-30c": [482, -26.0535, 69.0535], "NO 30-60c": [1211, -37.5575, 603.5575], "NO 60c+": [1757, -34.864, 1281.864], "NO under 10c": [2, -0.0995, 0.0995], "NO 10-30c": [60, -3.425, 15.425], "YES 30-60c": [1, 0.67, 0.33]}, "free|0.05": {"YES under 10c": [2104, -59.056, 110.056], "YES 10-30c": [363, -20.0385, 50.0385], "NO 30-60c": [1211, -37.5575, 603.5575], "NO 60c+": [1560, -27.041, 1119.041], "NO under 10c": [2, -0.0995, 0.0995], "NO 10-30c": [60, -3.425, 15.425], "YES 30-60c": [1, 0.67, 0.33]}, "free|0.1": {"YES under 10c": [1266, -36.1665, 66.1665], "NO 30-60c": [1209, -36.587, 602.587], "NO 60c+": [1068, -22.8785, 735.8785], "YES 10-30c": [109, -2.6675, 13.6675], "NO under 10c": [2, -0.0995, 0.0995], "NO 10-30c": [60, -3.425, 15.425]}, "free_bc|0.03": {"YES under 10c": [1690, -48.789, 94.789], "YES 10-30c": [877, -39.675, 157.675], "NO 30-60c": [1178, -38.1125, 584.1125], "NO 60c+": [1301, -46.2195, 976.2195], "NO under 10c": [2, -0.0995, 0.0995], "YES 30-60c": [58, -10.1795, 20.1795], "NO 10-30c": [60, -3.425, 15.425]}, "free_bc|0.05": {"YES under 10c": [1420, -40.735, 80.735], "YES 10-30c": [723, -28.3075, 126.3075], "NO 30-60c": [1162, -39.9075, 574.9075], "NO 60c+": [1044, -40.345, 766.345], "NO 10-30c": [60, -3.425, 15.425], "YES 30-60c": [33, -11.29, 11.29], "NO under 10c": [1, -0.039, 0.039]}, "free_bc|0.1": {"YES under 10c": [891, -27.6815, 52.6815], "YES 10-30c": [418, -17.67, 68.67], "NO 30-60c": [1059, -35.357, 517.357], "NO 60c+": [573, -25.6355, 405.6355], "NO 10-30c": [60, -3.425, 15.425], "YES 30-60c": [11, -3.61, 3.61], "NO under 10c": [1, -0.039, 0.039]}}, "calibration": {"market": [{"lo": 0, "hi": 0.05, "avg": 0.0103, "actual": 0.0054, "n": 11153}, {"lo": 0.05, "hi": 0.15, "avg": 0.0907, "actual": 0.078, "n": 1564}, {"lo": 0.15, "hi": 0.3, "avg": 0.2221, "actual": 0.2184, "n": 1250}, {"lo": 0.3, "hi": 0.5, "avg": 0.3915, "actual": 0.3847, "n": 1466}, {"lo": 0.5, "hi": 0.7, "avg": 0.5777, "actual": 0.6084, "n": 641}, {"lo": 0.7, "hi": 0.9, "avg": 0.7531, "actual": 0.7917, "n": 72}, {"lo": 0.9, "hi": 1, "avg": 0.9703, "actual": 1.0, "n": 2}], "free": [{"lo": 0, "hi": 0.05, "avg": 0.0155, "actual": 0.0055, "n": 6885}, {"lo": 0.05, "hi": 0.15, "avg": 0.0967, "actual": 0.0744, "n": 4730}, {"lo": 0.15, "hi": 0.3, "avg": 0.1984, "actual": 0.2365, "n": 4516}, {"lo": 0.3, "hi": 0.5, "avg": 0.3798, "actual": 0.5714, "n": 14}, {"lo": 0.5, "hi": 0.7, "avg": 0.5357, "actual": 1.0, "n": 1}, {"lo": 0.7, "hi": 0.9, "avg": 0.7707, "actual": 0.5, "n": 2}], "free_bc": [{"lo": 0, "hi": 0.05, "avg": 0.0076, "actual": 0.0076, "n": 9442}, {"lo": 0.05, "hi": 0.15, "avg": 0.0953, "actual": 0.0851, "n": 2363}, {"lo": 0.15, "hi": 0.3, "avg": 0.2268, "actual": 0.2293, "n": 2883}, {"lo": 0.3, "hi": 0.5, "avg": 0.3527, "actual": 0.3652, "n": 1454}, {"lo": 0.5, "hi": 0.7, "avg": 0.5641, "actual": 0.25, "n": 4}, {"lo": 0.7, "hi": 0.9, "avg": 0.8523, "actual": 1.0, "n": 1}, {"lo": 0.9, "hi": 1, "avg": 0.9063, "actual": 1.0, "n": 1}]}, "coverage": [{"city": "Amsterdam", "station": "EHAM", "unit": "C", "events": 30, "last_date": "2026-12-19", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Ankara", "station": "LTAC", "unit": "C", "events": 30, "last_date": "2026-12-19", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Atlanta", "station": "KATL", "unit": "F", "events": 30, "last_date": "2026-12-19", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Austin", "station": "KAUS", "unit": "F", "events": 30, "last_date": "2026-12-19", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Beijing", "station": "ZBAA", "unit": "C", "events": 30, "last_date": "2026-12-19", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Buenos Aires", "station": "SAEZ", "unit": "C", "events": 30, "last_date": "2026-12-19", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Busan", "station": "RKPK", "unit": "C", "events": 30, "last_date": "2026-12-19", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Cape Town", "station": "FACT", "unit": "C", "events": 30, "last_date": "2026-12-19", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Chengdu", "station": "ZUUU", "unit": "C", "events": 30, "last_date": "2026-12-19", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Chicago", "station": "KORD", "unit": "F", "events": 30, "last_date": "2026-12-19", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Chongqing", "station": "ZUCK", "unit": "C", "events": 30, "last_date": "2026-12-19", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Dallas", "station": "KDAL", "unit": "F", "events": 30, "last_date": "2026-12-19", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Denver", "station": "KDEN", "unit": "F", "events": 30, "last_date": "2026-12-19", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Guangzhou", "station": "ZGGG", "unit": "C", "events": 30, "last_date": "2026-12-19", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Helsinki", "station": "EFHK", "unit": "C", "events": 30, "last_date": "2026-12-19", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Hong Kong", "station": "VHKO", "unit": "C", "events": 28, "last_date": "2026-12-17", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Houston", "station": "KHOU", "unit": "F", "events": 30, "last_date": "2026-12-19", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Istanbul", "station": "LTFM", "unit": "C", "events": 30, "last_date": "2026-12-19", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Jeddah", "station": "OEJN", "unit": "C", "events": 30, "last_date": "2026-12-19", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Karachi", "station": "OPKC", "unit": "C", "events": 30, "last_date": "2026-12-19", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Kuala Lumpur", "station": "WMKK", "unit": "C", "events": 30, "last_date": "2026-12-19", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "London", "station": "EGLC", "unit": "C", "events": 30, "last_date": "2026-12-19", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Los Angeles", "station": "KLAX", "unit": "F", "events": 30, "last_date": "2026-12-19", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Lucknow", "station": "VILK", "unit": "C", "events": 30, "last_date": "2026-12-19", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Madrid", "station": "LEMD", "unit": "C", "events": 30, "last_date": "2026-12-19", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Manila", "station": "RPLL", "unit": "C", "events": 30, "last_date": "2026-12-19", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Mexico City", "station": "MMMX", "unit": "C", "events": 30, "last_date": "2026-12-19", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Miami", "station": "KMIA", "unit": "F", "events": 30, "last_date": "2026-12-19", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Milan", "station": "LIMC", "unit": "C", "events": 30, "last_date": "2026-12-19", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Moscow", "station": "UUWW", "unit": "C", "events": 30, "last_date": "2026-12-19", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Munich", "station": "EDDM", "unit": "C", "events": 30, "last_date": "2026-12-19", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "NYC", "station": "KLGA", "unit": "F", "events": 30, "last_date": "2026-12-19", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Panama City", "station": "MPMG", "unit": "C", "events": 30, "last_date": "2026-12-19", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Paris", "station": "LFPB", "unit": "C", "events": 30, "last_date": "2026-12-19", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Qingdao", "station": "ZSQD", "unit": "C", "events": 30, "last_date": "2026-12-19", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "San Francisco", "station": "KSFO", "unit": "F", "events": 30, "last_date": "2026-12-19", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Sao Paulo", "station": "SBGR", "unit": "C", "events": 30, "last_date": "2026-12-19", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Seattle", "station": "KSEA", "unit": "F", "events": 30, "last_date": "2026-12-19", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Seoul (Incheon)", "station": "RKSI", "unit": "C", "events": 30, "last_date": "2026-12-19", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Shanghai", "station": "ZSPD", "unit": "C", "events": 30, "last_date": "2026-12-19", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Shenzhen", "station": "ZGSZ", "unit": "C", "events": 30, "last_date": "2026-12-19", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Singapore", "station": "WSSS", "unit": "C", "events": 30, "last_date": "2026-12-19", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Taipei", "station": "RCSS", "unit": "C", "events": 30, "last_date": "2026-12-19", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Tel Aviv", "station": "LLBG", "unit": "C", "events": 30, "last_date": "2026-12-19", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Tokyo", "station": "RJTT", "unit": "C", "events": 30, "last_date": "2026-12-19", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Toronto", "station": "CYYZ", "unit": "C", "events": 30, "last_date": "2026-12-19", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Warsaw", "station": "EPWA", "unit": "C", "events": 30, "last_date": "2026-12-19", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Wellington", "station": "NZWN", "unit": "C", "events": 30, "last_date": "2026-12-19", "free_pct": 1.0, "wethr_pct": 0.0}, {"city": "Wuhan", "station": "ZHHH", "unit": "C", "events": 30, "last_date": "2026-12-19", "free_pct": 1.0, "wethr_pct": 0.0}], "signals": [], "latest_snapshot": "2026-12-19T04:00:00Z"}, "config": {"edge_thresholds": [0.03, 0.05, 0.1], "min_price": 0.02, "max_price": 0.97, "cost_per_contract": 0.01, "days_ahead": 2, "free_member_sigma_c": 1.0, "wethr_min_sigma_c": 0.8, "ensemble_models": "ecmwf_ifs025,gfs025,icon_seamless", "wethr_pause_s": 1.1, "backtest_days": 30, "backtest_local_hour": 20, "backtest_half_spread": 0.01, "backtest_models": "ecmwf_ifs025,ecmwf_aifs025_single,gfs_seamless,icon_seamless,gem_seamless,jma_seamless,meteofrance_seamless,ukmo_seamless,cma_grapes_global,ncep_nbm_conus", "backtest_free_sigma_c": 1.5}, "paper": {"rules": [{"rule": "H1", "desc": "Highs: any range 65-80c, hourly 12:00-16:59 local", "signals": 6, "skipped_ask_too_high": 2, "max_ask": 0.82, "entries": 4, "settled": 0, "win_rate": null, "pnl_at_ask": 0.0, "roi_at_ask": null, "pnl_backtest_way": 0.0, "roi_backtest_way": null, "avg_ask_above_mid": 0.0558, "median_dollars_at_best_ask": 9.37}, {"rule": "L1", "desc": "Lows: any range 50-80c, first entry per day (not London/Paris/NYC)", "signals": 7, "skipped_ask_too_high": 4, "max_ask": 0.85, "entries": 3, "settled": 0, "win_rate": null, "pnl_at_ask": 0.0, "roi_at_ask": null, "pnl_backtest_way": 0.0, "roi_backtest_way": null, "avg_ask_above_mid": 0.2186, "median_dollars_at_best_ask": 15.0}, {"rule": "L2", "desc": "Lows: low looks set (low-so-far range, 9 AM+, reading 2C/3F above), 50-90c", "signals": 3, "skipped_ask_too_high": 2, "max_ask": 0.93, "entries": 1, "settled": 0, "win_rate": null, "pnl_at_ask": 0.0, "roi_at_ask": null, "pnl_backtest_way": 0.0, "roi_backtest_way": null, "avg_ask_above_mid": 0.1, "median_dollars_at_best_ask": 15.0}], "daily": {"H1": [], "L1": [], "L2": []}, "recent": [{"local_time": "2026-12-21 13:28", "rule": "H1", "city": "Tokyo", "bucket": "5\u00b0C", "mid": "0.66", "ask": "0.7", "ask_size": "15.74", "ct": "Dec 20, 10:28 PM", "size": 100.0, "bought": true}, {"local_time": "2026-12-21 12:23", "rule": "H1", "city": "Manila", "bucket": "32\u00b0C", "mid": "0.78", "ask": "0.93", "ask_size": "5.0", "ct": "Dec 20, 10:23 PM", "size": 0.0, "bought": false}, {"local_time": "2026-12-21 05:18", "rule": "L1", "city": "Amsterdam", "bucket": "6\u00b0C", "mid": "0.505", "ask": "0.91", "ask_size": "5.0", "ct": "Dec 20, 10:18 PM", "size": 0.0, "bought": false}, {"local_time": "2026-12-21 12:08", "rule": "H1", "city": "Qingdao", "bucket": "6\u00b0C", "mid": "0.66", "ask": "0.7", "ask_size": "10.0", "ct": "Dec 20, 10:08 PM", "size": 100.0, "bought": true}, {"local_time": "2026-12-21 12:08", "rule": "H1", "city": "Shanghai", "bucket": "7\u00b0C", "mid": "0.78", "ask": "0.84", "ask_size": "66.9", "ct": "Dec 20, 10:08 PM", "size": 0.0, "bought": false}, {"local_time": "2026-12-21 13:03", "rule": "H1", "city": "Busan", "bucket": "8\u00b0C", "mid": "0.675", "ask": "0.7", "ask_size": "13.38", "ct": "Dec 20, 10:03 PM", "size": 100.0, "bought": true}, {"local_time": "2026-12-21 04:58", "rule": "L1", "city": "Munich", "bucket": "-2\u00b0C", "mid": "0.52", "ask": "0.92", "ask_size": "5.0", "ct": "Dec 20, 9:58 PM", "size": 0.0, "bought": false}, {"local_time": "2026-12-21 12:33", "rule": "H1", "city": "Busan", "bucket": "8\u00b0C", "mid": "0.66", "ask": "0.68", "ask_size": "11.7", "ct": "Dec 20, 9:33 PM", "size": 100.0, "bought": true}, {"local_time": "2026-12-21 06:28", "rule": "L1", "city": "Ankara", "bucket": "-4\u00b0C", "mid": "0.66", "ask": "0.94", "ask_size": "10.0", "ct": "Dec 20, 9:28 PM", "size": 21.2, "bought": false}, {"local_time": "2026-12-21 05:13", "rule": "L1", "city": "Jeddah", "bucket": "25\u00b0C", "mid": "0.615", "ask": "0.9", "ask_size": "10.0", "ct": "Dec 20, 8:13 PM", "size": 0.0, "bought": false}, {"local_time": "2026-12-21 09:43", "rule": "L2", "city": "Shenzhen", "bucket": "7\u00b0C", "mid": "0.87", "ask": "0.99", "ask_size": "18.18", "ct": "Dec 20, 7:43 PM", "size": 0.0, "bought": false}, {"local_time": "2026-12-21 02:43", "rule": "L1", "city": "Munich", "bucket": "-1\u00b0C", "mid": "0.62", "ask": "0.76", "ask_size": "20.0", "ct": "Dec 20, 7:43 PM", "size": 98.5, "bought": true}, {"local_time": "2026-12-21 14:07", "rule": "L2", "city": "Wellington", "bucket": "15\u00b0C", "mid": "0.735", "ask": "0.75", "ask_size": "20.0", "ct": "Dec 20, 7:07 PM", "size": 167.42, "bought": true}, {"local_time": "2026-12-21 14:07", "rule": "L1", "city": "Wellington", "bucket": "15\u00b0C", "mid": "0.735", "ask": "0.75", "ask_size": "20.0", "ct": "Dec 20, 7:07 PM", "size": 118.2, "bought": true}, {"local_time": "2026-12-20 16:07", "rule": "L2", "city": "Los Angeles", "bucket": "54\u00b0F to 55\u00b0F", "mid": "0.835", "ask": "1.0", "ask_size": "", "ct": "Dec 20, 6:07 PM", "size": 0.0, "bought": false}, {"local_time": "2026-12-21 01:00", "rule": "L1", "city": "Warsaw", "bucket": "6\u00b0C", "mid": "0.515", "ask": "0.52", "ask_size": "5.0", "ct": "Dec 20, 6:00 PM", "size": 100.0, "bought": true}], "first": "2026-12-20", "updated": "2026-12-21 04:44 UTC", "scaled": {"target": 100.0, "rules": [{"rule": "H1", "positions": 3, "avg_dollars": 100.0, "avg_first": 100.0, "avg_added": 0.0, "settled": 0, "pnl": 0, "roi": null}, {"rule": "L1", "positions": 4, "avg_dollars": 84.47, "avg_first": 30.8, "avg_added": 53.68, "settled": 0, "pnl": 0, "roi": null}, {"rule": "L2", "positions": 1, "avg_dollars": 167.42, "avg_first": 85.99, "avg_added": 81.43, "settled": 0, "pnl": 0, "roi": null}]}, "us": {"rules": [{"rule": "KM", "exchange": "Kalshi", "desc": "Kalshi highs, morning: high set + HRRR agrees (10 AM-2 PM), 80-95c", "signals": 0, "settled": 0, "win_rate": null, "pnl": 0.0, "roi": null}, {"rule": "KH", "exchange": "Kalshi", "desc": "Kalshi highs, afternoon: high set + HRRR 2F below (1-5 PM, 2F cooler), 70-90c", "signals": 0, "settled": 0, "win_rate": null, "pnl": 0.0, "roi": null}, {"rule": "KC", "exchange": "Kalshi", "desc": "Kalshi highs, all day (cbbot rule): 10 AM+, 2F below the high, forecast 4F+ cooler, 70-97c", "signals": 0, "settled": 0, "win_rate": null, "pnl": 0.0, "roi": null}, {"rule": "PH", "exchange": "Polymarket US", "desc": "Polymarket US highs: high already set (11 AM+, 3F below), 50-90c", "signals": 0, "settled": 0, "win_rate": null, "pnl": 0.0, "roi": null}, {"rule": "PL", "exchange": "Polymarket US", "desc": "Polymarket US lows: NO on ranges above the low so far (6 AM+), 30-97c", "signals": 0, "settled": 0, "win_rate": null, "pnl": 0.0, "roi": null}], "recent": [], "daily": {"KM": [], "KH": [], "KC": [], "PH": [], "PL": []}, "backtest": {"KC": {"U": [70, 0.068], "T": [71, 0.027]}, "KM": {"U": [18, 0.085], "T": [24, 0.119]}, "KH": {"U": [18, 0.156], "T": [24, 0.052]}, "PH": {"U": [17, 0.178], "T": [22, 0.3]}, "PL": {"U": [22, 0.237], "T": [41, 0.352]}}}, "pnl_history": {"t": ["Dec 20 8:18 PM", "Dec 20 8:23 PM", "Dec 20 8:28 PM", "Dec 20 8:33 PM", "Dec 20 8:38 PM", "Dec 20 8:43 PM", "Dec 20 8:48 PM", "Dec 20 8:53 PM", "Dec 20 8:58 PM", "Dec 20 9:03 PM", "Dec 20 9:08 PM", "Dec 20 9:13 PM", "Dec 20 9:18 PM", "Dec 20 9:23 PM", "Dec 20 9:28 PM", "Dec 20 9:33 PM", "Dec 20 9:38 PM", "Dec 20 9:43 PM", "Dec 20 9:48 PM", "Dec 20 9:53 PM", "Dec 20 9:58 PM", "Dec 20 10:03 PM", "Dec 20 10:08 PM", "Dec 20 10:13 PM", "Dec 20 10:18 PM", "Dec 20 10:23 PM", "Dec 20 10:28 PM", "Dec 20 10:33 PM", "Dec 20 10:38 PM", "Dec 20 10:44 PM"], "H1": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -11.8, -7.79, -8.46, -7.79, -7.79, -9.79, -9.79, -21.68, -16.33, -16.33, -16.34, -25.33, -21.32, -25.34, -20.66], "L1": [-35.99, -18.84, -35.72, -107.66, -30.13, -32.9, -32.9, -14.35, -26.63, -111.47, -35.16, -28.39, -20.29, -20.29, -18.69, -22.39, -18.39, -18.39, -18.39, -18.39, -16.79, -16.79, -19.99, -15.19, -15.19, -16.79, -16.79, -16.79, -14.39, -15.19], "L2": [-18.48, -12.0, -12.0, -60.57, -7.68, -14.16, -14.16, -5.52, -6.6, -58.41, -4.45, 7.43, 7.43, 7.43, 9.59, 9.59, 14.98, 14.98, 14.98, 14.98, 17.14, 17.14, 12.82, 19.3, 19.3, 17.14, 17.14, 17.14, 20.38, 19.3], "ALL": [-54.47, -30.84, -47.72, -168.23, -37.81, -47.06, -47.06, -19.87, -33.23, -169.88, -39.61, -20.96, -12.86, -12.86, -9.1, -24.6, -11.2, -11.87, -11.2, -11.2, -9.44, -9.44, -28.85, -12.22, -12.22, -15.99, -24.98, -20.97, -19.35, -16.55]}, "live": {"tz": "America/Chicago", "now": "Dec 20, 10:44 PM", "windows": [{"h": 0, "H1": 16, "L2": 6, "L1": 26}, {"h": 1, "H1": 18, "L2": 9, "L1": 23}, {"h": 2, "H1": 15, "L2": 15, "L1": 23}, {"h": 3, "H1": 6, "L2": 14, "L1": 17}, {"h": 4, "H1": 9, "L2": 14, "L1": 16}, {"h": 5, "H1": 15, "L2": 10, "L1": 17}, {"h": 6, "H1": 14, "L2": 9, "L1": 17}, {"h": 7, "H1": 14, "L2": 3, "L1": 15}, {"h": 8, "H1": 10, "L2": 7, "L1": 15}, {"h": 9, "H1": 9, "L2": 12, "L1": 13}, {"h": 10, "H1": 3, "L2": 13, "L1": 21}, {"h": 11, "H1": 7, "L2": 14, "L1": 20}, {"h": 12, "H1": 12, "L2": 14, "L1": 17}, {"h": 13, "H1": 13, "L2": 9, "L1": 19}, {"h": 14, "H1": 14, "L2": 5, "L1": 19}, {"h": 15, "H1": 14, "L2": 4, "L1": 22}, {"h": 16, "H1": 9, "L2": 1, "L1": 25}, {"h": 17, "H1": 5, "L2": 1, "L1": 31}, {"h": 18, "H1": 4, "L2": 4, "L1": 32}, {"h": 19, "H1": 1, "L2": 16, "L1": 29}, {"h": 20, "H1": 1, "L2": 16, "L1": 16}, {"h": 21, "H1": 4, "L2": 16, "L1": 18}, {"h": 22, "H1": 16, "L2": 18, "L1": 18}, {"h": 23, "H1": 16, "L2": 15, "L1": 21}], "open_series": {"t": ["Dec 20 6:00 PM", "Dec 20 6:15 PM", "Dec 20 6:30 PM", "Dec 20 6:45 PM", "Dec 20 7:00 PM", "Dec 20 7:15 PM", "Dec 20 7:30 PM", "Dec 20 7:45 PM", "Dec 20 8:00 PM", "Dec 20 8:15 PM", "Dec 20 8:30 PM", "Dec 20 8:45 PM", "Dec 20 9:00 PM", "Dec 20 9:15 PM", "Dec 20 9:30 PM", "Dec 20 9:45 PM", "Dec 20 10:00 PM", "Dec 20 10:15 PM", "Dec 20 10:30 PM", "Dec 20 10:44 PM"], "H1": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 3, 3], "L1": [0, 1, 1, 1, 1, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "L2": [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}, "open_now": {"H1": 3, "L1": 3, "L2": 1}, "open_pnl": {"bid": -20.81, "mid": -16.55, "cost": 805.32, "by_rule": {"H1": -20.66, "L1": -15.19, "L2": 19.3}, "settled": 0}, "record": {"H1": {"won": 0, "lost": 0, "realized": 0}, "L1": {"won": 0, "lost": 0, "realized": 0}, "L2": {"won": 0, "lost": 0, "realized": 0}}, "active_now": {"H1": ["Beijing", "Busan", "Chengdu", "Chongqing", "Guangzhou", "Hong Kong", "Kuala Lumpur", "Manila", "Qingdao", "Seoul", "Shanghai", "Shenzhen", "Singapore", "Taipei", "Tokyo", "Wuhan"], "L2": ["Atlanta", "Austin", "Beijing", "Busan", "Chengdu", "Chicago", "Chongqing", "Dallas", "Denver", "Guangzhou", "Hong Kong", "Houston", "Karachi", "Kuala Lumpur", "Los Angeles", "Lucknow", "Manila", "Mexico City", "Miami", "New York", "Panama City", "Qingdao", "San Francisco", "Seattle", "Seoul", "Shanghai", "Shenzhen", "Singapore", "Taipei", "Tokyo", "Toronto", "Wellington", "Wuhan"]}, "by_hour": {"H1": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 5, 0], "L1": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 1, 2, 1, 0], "L2": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 0, 0, 0, 0]}, "feed": [{"t": "Dec 20, 10:28 PM", "kind": "Signal", "rule": "H1", "city": "Tokyo", "bucket": "5\u00b0C", "price": 0.7, "dollars": 1.0, "date": "2026-12-21", "won": null}, {"t": "Dec 20, 10:28 PM", "kind": "Added", "rule": "H1", "city": "Tokyo", "bucket": "5\u00b0C", "price": 0.747, "dollars": 100.0, "date": "2026-12-21", "won": null}, {"t": "Dec 20, 10:23 PM", "kind": "Skipped", "rule": "H1", "city": "Manila", "bucket": "32\u00b0C", "price": 0.93, "dollars": null, "date": "2026-12-21", "won": null}, {"t": "Dec 20, 10:18 PM", "kind": "Skipped", "rule": "L1", "city": "Amsterdam", "bucket": "6\u00b0C", "price": 0.91, "dollars": null, "date": "2026-12-21", "won": null}, {"t": "Dec 20, 10:08 PM", "kind": "Skipped", "rule": "H1", "city": "Shanghai", "bucket": "7\u00b0C", "price": 0.84, "dollars": null, "date": "2026-12-21", "won": null}, {"t": "Dec 20, 10:08 PM", "kind": "Signal", "rule": "H1", "city": "Qingdao", "bucket": "6\u00b0C", "price": 0.7, "dollars": 1.0, "date": "2026-12-21", "won": null}, {"t": "Dec 20, 10:08 PM", "kind": "Added", "rule": "H1", "city": "Qingdao", "bucket": "6\u00b0C", "price": 0.743, "dollars": 100.0, "date": "2026-12-21", "won": null}, {"t": "Dec 20, 10:03 PM", "kind": "Signal", "rule": "H1", "city": "Busan", "bucket": "8\u00b0C", "price": 0.7, "dollars": 1.0, "date": "2026-12-21", "won": null}, {"t": "Dec 20, 9:58 PM", "kind": "Skipped", "rule": "L1", "city": "Munich", "bucket": "-2\u00b0C", "price": 0.92, "dollars": null, "date": "2026-12-21", "won": null}, {"t": "Dec 20, 9:33 PM", "kind": "Signal", "rule": "H1", "city": "Busan", "bucket": "8\u00b0C", "price": 0.68, "dollars": 1.0, "date": "2026-12-21", "won": null}, {"t": "Dec 20, 9:33 PM", "kind": "Added", "rule": "L1", "city": "Ankara", "bucket": "-4\u00b0C", "price": 0.848, "dollars": 21.2, "date": "2026-12-21", "won": null}, {"t": "Dec 20, 9:33 PM", "kind": "Added", "rule": "H1", "city": "Busan", "bucket": "8\u00b0C", "price": 0.748, "dollars": 100.0, "date": "2026-12-21", "won": null}, {"t": "Dec 20, 9:28 PM", "kind": "Skipped", "rule": "L1", "city": "Ankara", "bucket": "-4\u00b0C", "price": 0.94, "dollars": null, "date": "2026-12-21", "won": null}, {"t": "Dec 20, 8:33 PM", "kind": "Added", "rule": "L1", "city": "Warsaw", "bucket": "6\u00b0C", "price": 0.542, "dollars": 19.94, "date": "2026-12-21", "won": null}, {"t": "Dec 20, 8:23 PM", "kind": "Added", "rule": "L1", "city": "Warsaw", "bucket": "6\u00b0C", "price": 0.59, "dollars": 11.8, "date": "2026-12-21", "won": null}, {"t": "Dec 20, 8:23 PM", "kind": "Added", "rule": "L1", "city": "Munich", "bucket": "-1\u00b0C", "price": 0.65, "dollars": 13.0, "date": "2026-12-21", "won": null}, {"t": "Dec 20, 8:13 PM", "kind": "Skipped", "rule": "L1", "city": "Jeddah", "bucket": "25\u00b0C", "price": 0.9, "dollars": null, "date": "2026-12-21", "won": null}, {"t": "Dec 20, 8:08 PM", "kind": "Added", "rule": "L1", "city": "Warsaw", "bucket": "6\u00b0C", "price": 0.605, "dollars": 24.18, "date": "2026-12-21", "won": null}, {"t": "Dec 20, 8:08 PM", "kind": "Added", "rule": "L1", "city": "Wellington", "bucket": "15\u00b0C", "price": 0.715, "dollars": 46.45, "date": "2026-12-21", "won": null}, {"t": "Dec 20, 8:08 PM", "kind": "Added", "rule": "L2", "city": "Wellington", "bucket": "15\u00b0C", "price": 0.753, "dollars": 64.01, "date": "2026-12-21", "won": null}, {"t": "Dec 20, 8:08 PM", "kind": "Added", "rule": "L1", "city": "Munich", "bucket": "-1\u00b0C", "price": 0.68, "dollars": 13.6, "date": "2026-12-21", "won": null}, {"t": "Dec 20, 8:03 PM", "kind": "Added", "rule": "L2", "city": "Wellington", "bucket": "15\u00b0C", "price": 0.87, "dollars": 4.35, "date": "2026-12-21", "won": null}, {"t": "Dec 20, 8:03 PM", "kind": "Added", "rule": "L1", "city": "Munich", "bucket": "-1\u00b0C", "price": 0.7, "dollars": 14.0, "date": "2026-12-21", "won": null}, {"t": "Dec 20, 7:58 PM", "kind": "Added", "rule": "L2", "city": "Wellington", "bucket": "15\u00b0C", "price": 0.873, "dollars": 13.07, "date": "2026-12-21", "won": null}, {"t": "Dec 20, 7:58 PM", "kind": "Added", "rule": "L1", "city": "Munich", "bucket": "-1\u00b0C", "price": 0.775, "dollars": 38.75, "date": "2026-12-21", "won": null}, {"t": "Dec 20, 7:53 PM", "kind": "Added", "rule": "L1", "city": "Warsaw", "bucket": "6\u00b0C", "price": 0.59, "dollars": 11.8, "date": "2026-12-21", "won": null}, {"t": "Dec 20, 7:48 PM", "kind": "Added", "rule": "L1", "city": "Warsaw", "bucket": "6\u00b0C", "price": 0.646, "dollars": 32.28, "date": "2026-12-21", "won": null}, {"t": "Dec 20, 7:48 PM", "kind": "Added", "rule": "L1", "city": "Wellington", "bucket": "15\u00b0C", "price": 0.756, "dollars": 71.75, "date": "2026-12-21", "won": null}, {"t": "Dec 20, 7:48 PM", "kind": "Added", "rule": "L2", "city": "Wellington", "bucket": "15\u00b0C", "price": 0.775, "dollars": 85.99, "date": "2026-12-21", "won": null}, {"t": "Dec 20, 7:48 PM", "kind": "Added", "rule": "L1", "city": "Munich", "bucket": "-1\u00b0C", "price": 0.766, "dollars": 19.15, "date": "2026-12-21", "won": null}, {"t": "Dec 20, 7:43 PM", "kind": "Signal", "rule": "L1", "city": "Munich", "bucket": "-1\u00b0C", "price": 0.76, "dollars": 1.0, "date": "2026-12-21", "won": null}, {"t": "Dec 20, 7:43 PM", "kind": "Skipped", "rule": "L2", "city": "Shenzhen", "bucket": "7\u00b0C", "price": 0.99, "dollars": null, "date": "2026-12-21", "won": null}, {"t": "Dec 20, 7:07 PM", "kind": "Signal", "rule": "L1", "city": "Wellington", "bucket": "15\u00b0C", "price": 0.75, "dollars": 1.0, "date": "2026-12-21", "won": null}, {"t": "Dec 20, 7:07 PM", "kind": "Signal", "rule": "L2", "city": "Wellington", "bucket": "15\u00b0C", "price": 0.75, "dollars": 1.0, "date": "2026-12-21", "won": null}, {"t": "Dec 20, 6:07 PM", "kind": "Skipped", "rule": "L2", "city": "Los Angeles", "bucket": "54\u00b0F to 55\u00b0F", "price": 1.0, "dollars": null, "date": "2026-12-20", "won": null}, {"t": "Dec 20, 6:00 PM", "kind": "Signal", "rule": "L1", "city": "Warsaw", "bucket": "6\u00b0C", "price": 0.52, "dollars": 1.0, "date": "2026-12-21", "won": null}], "positions": [{"value_now": 138.34, "bid": 0.86, "mid": 0.865, "shares": 159.93, "open_pnl": 19.34, "open_pnl_mid": 20.14, "marked": "10:44 PM", "rule": "L1", "city": "Wellington", "bucket": "15\u00b0C", "date": "2026-12-21", "dollars": 118.2, "avg_price": 0.739, "fills": 2, "first": "Dec 20, 7:48 PM", "last": "Dec 20, 8:08 PM", "status": "open", "pnl": null}, {"value_now": 186.72, "bid": 0.86, "mid": 0.865, "shares": 215.86, "open_pnl": 18.22, "open_pnl_mid": 19.3, "marked": "10:44 PM", "rule": "L2", "city": "Wellington", "bucket": "15\u00b0C", "date": "2026-12-21", "dollars": 167.42, "avg_price": 0.776, "fills": 4, "first": "Dec 20, 7:48 PM", "last": "Dec 20, 8:08 PM", "status": "open", "pnl": null}, {"value_now": 81.0, "bid": null, "mid": 0.6, "shares": 135.0, "open_pnl": null, "open_pnl_mid": -17.5, "marked": "10:44 PM", "rule": "L1", "city": "Munich", "bucket": "-1\u00b0C", "date": "2026-12-21", "dollars": 98.5, "avg_price": 0.73, "fills": 5, "first": "Dec 20, 7:48 PM", "last": "Dec 20, 8:23 PM", "status": "open", "pnl": null}, {"value_now": 85.87, "bid": 0.51, "mid": 0.515, "shares": 166.73, "open_pnl": -14.97, "open_pnl_mid": -14.13, "marked": "10:44 PM", "rule": "L1", "city": "Warsaw", "bucket": "6\u00b0C", "date": "2026-12-21", "dollars": 100.0, "avg_price": 0.6, "fills": 5, "first": "Dec 20, 7:48 PM", "last": "Dec 20, 8:33 PM", "status": "open", "pnl": null}, {"value_now": 17.5, "bid": 0.34, "mid": 0.7, "shares": 25.0, "open_pnl": -12.7, "open_pnl_mid": -3.7, "marked": "10:44 PM", "rule": "L1", "city": "Ankara", "bucket": "-4\u00b0C", "date": "2026-12-21", "dollars": 21.2, "avg_price": 0.848, "fills": 1, "first": "Dec 20, 9:33 PM", "last": "Dec 20, 9:33 PM", "status": "open", "pnl": null}, {"value_now": 104.91, "bid": 0.77, "mid": 0.785, "shares": 133.64, "open_pnl": 2.9, "open_pnl_mid": 4.91, "marked": "10:44 PM", "rule": "H1", "city": "Busan", "bucket": "8\u00b0C", "date": "2026-12-21", "dollars": 100.0, "avg_price": 0.748, "fills": 1, "first": "Dec 20, 9:33 PM", "last": "Dec 20, 9:33 PM", "status": "open", "pnl": null}, {"value_now": 90.79, "bid": 0.66, "mid": 0.675, "shares": 134.51, "open_pnl": -11.22, "open_pnl_mid": -9.21, "marked": "10:44 PM", "rule": "H1", "city": "Qingdao", "bucket": "6\u00b0C", "date": "2026-12-21", "dollars": 100.0, "avg_price": 0.743, "fills": 1, "first": "Dec 20, 10:08 PM", "last": "Dec 20, 10:08 PM", "status": "open", "pnl": null}, {"value_now": 83.64, "bid": 0.58, "mid": 0.625, "shares": 133.83, "open_pnl": -22.38, "open_pnl_mid": -16.36, "marked": "10:44 PM", "rule": "H1", "city": "Tokyo", "bucket": "5\u00b0C", "date": "2026-12-21", "dollars": 100.0, "avg_price": 0.747, "fills": 1, "first": "Dec 20, 10:28 PM", "last": "Dec 20, 10:28 PM", "status": "open", "pnl": null}]}}};
+const root = document.querySelector('.viz-root');
+const css = n => getComputedStyle(root).getPropertyValue(n).trim();
+const COLORS = () => ({ free: css('--series-free'), free_bc: css('--series-free_bc'), wethr: css('--series-wethr'), market: css('--series-market') });
+const NAMES = { free: 'Free models', free_bc: 'Free + bias fix', wethr: 'Wethr', market: 'Market price' };
+let mode = (DATA.backtest && !(DATA.live && DATA.live.settled_rows)) ? 'backtest' : 'live';
+let thr = DATA.config.edge_thresholds[Math.min(1, DATA.config.edge_thresholds.length - 1)];
+let charts = {};
+const fmt$ = v => (v >= 0 ? '+$' : '−$') + Math.abs(v).toFixed(2);
+const pct = v => v == null ? '—' : (100 * v).toFixed(0) + '%';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+document.getElementById('generated').textContent = 'Updated ' + DATA.generated;
+const thrBox = document.getElementById('thr');
+DATA.config.edge_thresholds.forEach(t => {
+  const b = document.createElement('button');
+  b.textContent = 'edge ≥ ' + Math.round(t * 100) + '¢';
+  b.onclick = () => { thr = t; render(); };
+  b.dataset.t = t;
+  thrBox.appendChild(b);
+});
+const btnLive = document.getElementById('m-live'), btnBt = document.getElementById('m-backtest');
+btnLive.onclick = () => { mode = 'live'; render(); };
+btnBt.onclick = () => { mode = 'backtest'; render(); };
+if (!DATA.backtest) { btnBt.disabled = true; btnBt.title = 'Run backtest.bat first'; }
+
+function kpi(label, value, detail, color) {
+  return `<div class="card kpi"><div class="label">${color ? `<span class="dot" style="background:${color}"></span>` : ''}${esc(label)}</div>
+    <div class="value">${value}</div><div class="detail">${detail || ''}</div></div>`;
+}
+
+function render() {
+  const S = DATA[mode];
+  const SRC = S.sources || ['free'];
+  btnLive.classList.toggle('on', mode === 'live');
+  btnBt.classList.toggle('on', mode === 'backtest');
+  [...thrBox.children].forEach(b => b.classList.toggle('on', +b.dataset.t === thr));
+  const C = COLORS();
+  document.getElementById('modenote').textContent = mode === 'live'
+    ? `Forward paper trading since ${S.first_date || '—'}. Results arrive the day after each market's date.`
+    : `Replay of resolved markets ${S.first_date} to ${S.last_date}, deciding at ${DATA.config.backtest_local_hour}:00 local the evening before.`;
+
+  // Backtest profits per month (fixed backtest results)
+  renderBtProfits();
+  renderExchanges();
+  renderLive();
+  renderUS();
+
+  // Live paper rules
+  {
+    const P = DATA.paper, card = document.getElementById('paper-card');
+    const rules = P ? P.rules : [];
+    const anyEntries = rules.some(r => r.signals);
+    card.hidden = !anyEntries;
+    document.getElementById('paper-empty').hidden = !!anyEntries;
+    const PC = { H1: css('--series-free'), L1: css('--series-free_bc'), L2: css('--series-market') };
+    const sum = k => rules.reduce((s, r) => s + (r[k] || 0), 0);
+    const settled = sum('settled'), pnl = sum('pnl_at_ask');
+    const wins = rules.reduce((s, r) => s + (r.win_rate || 0) * (r.settled || 0), 0);
+    const btSp = BT.rules.reduce((s, r) => s + r.spend[0], 0), btUsd = BT.rules.reduce((s, r) => s + r.usd[0], 0);
+    document.getElementById('paperkpis').innerHTML =
+      kpi('Live paper profit', settled ? fmt$(pnl) : '—', settled ? `${settled} settled trades, at the real asking price` : 'waiting for the first markets to settle') +
+      kpi('Live trades bought', sum('entries'), `${sum('skipped_ask_too_high')} more skipped: asking price too high`) +
+      kpi('Live win rate', settled ? pct(wins / settled) : '—', settled ? 'of settled trades' : 'no results yet') +
+      kpi('Backtest return', '+' + (100 * btUsd / btSp).toFixed(0) + '%', 'untouched month, all three rules (Backtest tab)');
+    if (anyEntries) {
+      document.getElementById('paperhint').textContent = `Since ${P.first || 'today'}, updated ${P.updated}. A signal counts as bought only if the real asking price is still within a few cents of the rule's range. Profit is per $1 per trade ($2 for L2 under 70¢; H1 buys once an hour), at that asking price plus Polymarket's small fee. Paper only, not advice.`;
+      table('paperrules', ['Rule', 'Signals', 'Bought', 'Settled', 'Won', 'Profit', 'Return'],
+        rules.map(r => [{ html: `<span class="pill"><span class="dot" style="background:${PC[r.rule]}"></span><b>${r.rule}</b></span>`, v: r.rule },
+          { n: r.signals, t: r.signals }, { n: r.entries, t: r.entries }, { n: r.settled, t: r.settled }, { n: r.win_rate ?? 0, t: pct(r.win_rate) },
+          { n: r.pnl_at_ask, t: r.settled ? fmt$(r.pnl_at_ask) : '—' }, { n: r.roi_at_ask ?? 0, t: r.roi_at_ask == null ? '—' : (100 * r.roi_at_ask).toFixed(1) + '%' }]),
+        'No entries yet.');
+      const keys = Object.keys(P.daily).filter(k => P.daily[k].length);
+      const pd = [...new Set(keys.flatMap(k => P.daily[k].map(p => p[0])))].sort();
+      const ser = k => { const m = new Map(P.daily[k] || []); let last = null; return pd.map(d => { if (m.has(d)) last = m.get(d); return last; }); };
+      drawChart('paperchart', pd.length ? { type: 'line', data: { labels: pd, datasets: keys.map(k => ({ label: k, data: ser(k), borderColor: PC[k], backgroundColor: PC[k], borderWidth: 2, pointRadius: 3, spanGaps: true })) },
+        options: baseOpts({ y: { title: 'Live paper profit ($)', money: true }, x: {} }, true) } : null, 'The chart starts the day after the first trades settle.');
+      const SC = P.scaled;
+      if (SC) {
+        document.getElementById('scalehint').textContent = `Each trade aims for $${SC.target}, the maximum per position. Every 5 minutes it takes only shares actually offered at or below the rule's price cap, and keeps adding as sellers post more, until the target is reached, the price leaves the rule's range or the day ends. This shows how much you could really get filled.`;
+        table('scaletable', ['Rule', 'Positions', 'Average filled', 'At first look', 'Added later', 'Settled', 'Profit', 'Return'],
+          SC.rules.map(r => [{ html: `<span class="pill"><span class="dot" style="background:${PC[r.rule]}"></span><b>${r.rule}</b></span>`, v: r.rule },
+            { n: r.positions, t: r.positions }, { n: r.avg_dollars ?? 0, t: r.avg_dollars == null ? '—' : '$' + r.avg_dollars.toFixed(0) },
+            { n: r.avg_first ?? 0, t: r.avg_first == null ? '—' : '$' + r.avg_first.toFixed(0) }, { n: r.avg_added ?? 0, t: r.avg_added == null ? '—' : '$' + r.avg_added.toFixed(0) },
+            { n: r.settled, t: r.settled }, { n: r.pnl, t: r.settled ? fmt$(r.pnl) : '—' }, { n: r.roi ?? 0, t: r.roi == null ? '—' : (100 * r.roi).toFixed(1) + '%' }]),
+          'No positions yet: the first fills appear at the next 5-minute check after a signal.');
+      }
+      table('paperrecent', ['Time (Central)', 'Rule', 'City', 'Range', 'Asking price', 'Bought?', 'Position size'],
+        P.recent.map(r => [r.ct || r.local_time, r.rule, r.city, r.bucket, { n: +r.ask, t: (100 * r.ask).toFixed(0) + '¢' }, r.bought ? 'yes' : 'no, price too high',
+          { n: r.size || 0, t: r.size ? '$' + r.size.toFixed(2) : '—' }]),
+        'No signals yet.');
+    }
+  }
+
+  // Headline finding
+  {
+    const bb = S.brier_common, srcs = SRC.filter(k => bb[k] && bb[k][0] != null);
+    const fin = document.getElementById('finding');
+    if (!S.settled_rows || !srcs.length) fin.textContent = mode === 'live' ? 'Live paper trading has started; results appear as markets settle.' : '';
+    else {
+      const beat = srcs.filter(k => bb[k][0] < bb.market[0]);
+      const pos = srcs.filter(k => { const x = S.summary.find(s => s.source === k && s.threshold === thr); return x && x.trades && x.pnl > 0; });
+      fin.textContent = (beat.length ? beat.map(k => NAMES[k]).join(' and ') + ' beat the market\'s own prices' : 'The market\'s prices beat ' + (srcs.length > 1 ? 'every forecast source' : NAMES[srcs[0]]))
+        + ' on accuracy, and paper trading at a ' + Math.round(thr * 100) + '¢ edge ' + (pos.length ? 'made money for ' + pos.map(k => NAMES[k]).join(' and ') + '.' : 'lost money for every source.');
+    }
+  }
+
+  // KPIs
+  const b = S.brier_common, best = ['market', ...SRC].filter(k => b[k][0] != null).sort((x, y) => b[x][0] - b[y][0])[0];
+  const sum = src => S.summary.find(s => s.source === src && s.threshold === thr) || {};
+  let h = kpi('Settled markets', S.settled_events, `${S.events_tracked} tracked · ${S.cities.length} cities`);
+  ['market', ...SRC].forEach(k => {
+    const v = (b[k] || [null])[0];
+    h += kpi('Brier · ' + NAMES[k], v == null ? '—' : v.toFixed(4) + (k === best && S.settled_rows ? '<span class="best">best</span>' : ''),
+      v == null ? 'no data' : `${b[k][1]} comparable rows`, C[k]);
+  });
+  SRC.forEach(k => {
+    const s = sum(k);
+    h += kpi('Paper P&L · ' + NAMES[k], s.trades ? fmt$(s.pnl) : '—',
+      s.trades ? `${s.trades} trades · ${pct(s.win_rate)} won · ROI ${(100 * s.roi).toFixed(1)}%` : 'no trades yet', C[k]);
+  });
+  document.getElementById('kpis').innerHTML = h;
+
+  // Cumulative P&L
+  document.getElementById('pnlhint').textContent = `Running total of paper trades taken when a source's probability beat the price by ${Math.round(thr * 100)}¢ or more, by market date.`;
+  const dates = [...new Set(SRC.flatMap(k => (S.cumulative[k + '|' + thr] || []).map(p => p[0])))].sort();
+  const series = k => { const m = new Map(S.cumulative[k + '|' + thr] || []); let last = null; return dates.map(d => { if (m.has(d)) last = m.get(d); return last; }); };
+  drawChart('pnl', dates.length ? {
+    type: 'line',
+    data: { labels: dates, datasets: SRC.filter(k => (S.cumulative[k + '|' + thr] || []).length).map(k => ({
+      label: NAMES[k], data: series(k), borderColor: C[k], backgroundColor: C[k], borderWidth: 2,
+      pointRadius: dates.length > 40 ? 0 : 3, pointHoverRadius: 5, tension: 0, spanGaps: true })) },
+    options: baseOpts({ y: { title: 'Paper P&L ($ per 1-contract signals)', money: true }, x: {} }, true)
+  } : null, 'No settled paper trades yet.');
+
+  // Calibration
+  const hasCal = ['market', ...SRC].some(k => (S.calibration[k] || []).length);
+  drawChart('cal', hasCal ? {
+    type: 'scatter',
+    data: { datasets: [
+      { label: 'Perfect', data: [{ x: 0, y: 0 }, { x: 1, y: 1 }], showLine: true, borderColor: css('--ref'), borderDash: [5, 4], borderWidth: 1, pointRadius: 0 },
+      ...['market', ...SRC].filter(k => (S.calibration[k] || []).length).map(k => ({
+        label: NAMES[k], showLine: true, borderColor: C[k], backgroundColor: C[k], borderWidth: 2, pointRadius: 4, pointHoverRadius: 6,
+        data: S.calibration[k].filter(c => c.n >= 20).map(c => ({ x: c.avg, y: c.actual, n: c.n }))
+      }))] },
+    options: baseOpts({ x: { title: 'Forecast probability', pct: true, max: 1 }, y: { title: 'How often it happened', pct: true, max: 1 } }, false,
+      ctx => ctx.dataset.label === 'Perfect' ? null : `${ctx.dataset.label}: said ${(100 * ctx.raw.x).toFixed(0)}%, happened ${(100 * ctx.raw.y).toFixed(0)}% (n=${ctx.raw.n})`)
+  } : null, 'Calibration appears once markets settle.');
+
+  // Signals (live only)
+  const sigCard = document.getElementById('signals-card');
+  sigCard.hidden = mode !== 'live';
+  if (mode === 'live') {
+    const sig = (S.signals || []).filter(s => s.edge >= thr);
+    document.getElementById('sighint').textContent = S.latest_snapshot
+      ? `Snapshot ${S.latest_snapshot.replace('T', ' ').replace('Z', ' UTC')} · ${sig.length} bucket(s) where a source's probability beats the price by ${Math.round(thr * 100)}¢+. Paper only, not advice.`
+      : 'No snapshot yet.';
+    table('signals', ['City', 'Date', 'Bucket', 'Source', 'Side', 'Price', 'Model', 'Edge'],
+      sig.map(s => [s.city, s.date, s.bucket, { html: `<span class="pill"><span class="dot" style="background:${C[s.source]}"></span>${NAMES[s.source]}</span>`, v: s.source },
+        s.side, { n: s.price, t: (100 * s.price).toFixed(0) + '¢' }, { n: s.model_p, t: pct(s.model_p) }, { n: s.edge, t: '+' + (100 * s.edge).toFixed(0) + '¢' }]),
+      'No signals at this threshold right now.');
+  }
+
+  // By city
+  const cityRows = Object.entries(S.by_city).map(([city, v]) => {
+    const row = [city];
+    SRC.forEach(k => { const x = v[k + '|' + thr]; row.push(x ? { n: x[0], t: x[0] } : { n: 0, t: '—' }, x ? { n: x[1], t: fmt$(x[1]) } : { n: 0, t: '—' }); });
+    return row;
+  }).filter(r => r.slice(1).some((c, i) => i % 2 === 0 && c.n));
+  table('cities', ['City', ...SRC.flatMap(k => [NAMES[k] + ' trades', NAMES[k] + ' P&L'])], cityRows, 'No settled trades yet.', 2);
+
+  // Side x price band
+  const order = ['YES under 10c', 'YES 10-30c', 'YES 30-60c', 'YES 60c+', 'NO under 10c', 'NO 10-30c', 'NO 30-60c', 'NO 60c+'];
+  const bandRows = order.map(k => {
+    const row = [k.replace('c', '¢').replace('c+', '¢+')];
+    let any = false;
+    SRC.forEach(src => {
+      const g = ((S.by_band || {})[src + '|' + thr] || {})[k];
+      if (g) any = true;
+      row.push(g ? { n: g[0], t: g[0] } : { n: 0, t: '—' }, g ? { n: g[1], t: fmt$(g[1]) } : { n: 0, t: '—' },
+        g && g[2] ? { n: g[1] / g[2], t: (100 * g[1] / g[2]).toFixed(1) + '%' } : { n: 0, t: '—' });
+    });
+    return any ? row : null;
+  }).filter(Boolean);
+  table('bands', ['Side · entry price', ...SRC.flatMap(k => [NAMES[k] + ' trades', 'P&L', 'ROI'])], bandRows, 'No settled trades yet.');
+
+  // Coverage
+  const cov = S.coverage || [];
+  let covHint = `${cov.length} cities with recorded forecasts.`;
+  if (mode === 'live' && S.coverage_run) {
+    const counts = {};
+    S.coverage_run.events.forEach(e => { const k = e.status.split(':')[0]; counts[k] = (counts[k] || 0) + 1; });
+    const skipped = S.coverage_run.events.filter(e => e.status.startsWith('skipped: station') || e.status.startsWith('skipped: no forecast'));
+    covHint = `Last run: ${counts.recorded || 0} events recorded, ${counts.skipped || 0} skipped (mostly same-day markets, by design).`
+      + (skipped.length ? ` Not covered: ${[...new Set(skipped.map(e => e.city))].join(', ')}.` : ' Every city with a tomorrow market was covered.')
+      + (S.coverage_run.wethr_key ? '' : ' No Wethr key yet, so Wethr columns are empty.');
+  }
+  document.getElementById('covhint').textContent = covHint;
+  const hasW = SRC.includes('wethr');
+  table('coverage', ['City', 'Station', 'Markets', 'Free data', ...(hasW ? ['Wethr data'] : []), 'Latest date'],
+    cov.map(c => [c.city, c.station, { n: c.events, t: c.events }, { n: c.free_pct, t: pct(c.free_pct) }, ...(hasW ? [{ n: c.wethr_pct, t: pct(c.wethr_pct) }] : []), c.last_date]),
+    'No data yet: run setup.bat.');
+}
+
+const BT = {
+  start: '2026-10-23', tuneStart: '2026-11-20',
+  // Profit per day with $1 per trade ($2 for L2 under 70c), current rules, exact prices + 2c (highs) / 6c (lows).
+  daily: { H1: [-9.7,3.5,8.8,-5.8,3.5,-15.3,2.1,-8,2.4,10.2,0.2,-11,8.9,-0.5,-1.4,5.3,2.3,2.7,-4.7,-4.6,-5.6,1.2,5.4,-1.3,-1.6,0.2,-0.4,2.3,6.5,-2.2,-4,-2.2,-1.7,2.7,1.6,5.5,-2.4,3.1,3.7,2.7,3.2,0.4,4.8,2,-4.6,-0.2,-1,0.6,-2,4.2,-4.4,2.7,10,-0.5,0.6,-0.1,-0.9,0.2], L1: [0.35,2.02,-0.74,-0.98,3.11,1.61,4.41,1.08,1.28,0.23,-1.39,3.82,1.76,2.8,4,0.14,5.5,2.77,3.86,0.78,3.48,2.21,-0.11,3.61,1.2,1.98,0.56,1.55,1.86,1.32,2.96,4.32,2.53,5.89,0.65,2.44,3.91,0.85,-0.54,1.43,5.94,3.06,2.58,3.01,0.03,1.61,1.56,0.54,4.17,3.66,2.05,1.49,0.89,-0.14,1.91,2.17,0.89,0.57], L2: [0.02,2.58,-0.03,1.32,1.5,3,7.98,3,5.01,3.7,-2,5.2,8.69,8.03,2.63,3.1,3.41,7.8,4.66,6.5,8.67,4.87,3.27,5.37,3.44,2.48,-1.7,1.17,5.21,1.07,2.64,5.19,2.2,6.27,3.57,4.4,2.93,1.86,3.39,1.36,0.24,4.09,2.26,3.48,0.01,2.14,3.2,4.36,3.58,5.4,5.43,3.84,2.68,0.69,5.05,2.51,2.86,1.01] },
+  rules: [
+    { id: 'H1', name: 'H1 · Highs favourite', trades: [1030, 889], spend: [1030, 889], usd: [-11.0, 28.3] },
+    { id: 'L1', name: 'L1 · Cheap favourite', trades: [225, 206], spend: [225, 206], usd: [50.9, 63.7] },
+    { id: 'L2', name: 'L2 · Low already set', trades: [161, 147], spend: [254, 232], usd: [103.7, 92.9] }
+  ]
+};
+let btStake = 10;
+const BT_COLOR = () => ({ H1: css('--series-free'), L1: css('--series-free_bc'), L2: css('--series-market'), ALL: css('--series-wethr') });
+// Dashed vertical marker where the tuning month starts.
+const tuneLine = { id: 'tuneLine', afterDatasetsDraw(chart) {
+  const i = chart.data.labels.indexOf(BT.tuneStart); if (i < 0) return;
+  const x = chart.scales.x.getPixelForValue(i), { top, bottom } = chart.chartArea, c = chart.ctx;
+  c.save(); c.strokeStyle = css('--ref'); c.setLineDash([5, 4]); c.lineWidth = 1;
+  c.beginPath(); c.moveTo(x, top); c.lineTo(x, bottom); c.stroke(); c.setLineDash([]);
+  c.fillStyle = css('--text-secondary'); c.font = '11px system-ui, sans-serif'; c.fillText('tuning month starts →', x + 6, top + 12); c.restore();
+} };
+function stakeButtons(id, get, set) {
+  const box = document.getElementById(id);
+  if (!box.children.length) [1, 10, 25, 50, 100, 200].forEach(v => { const b = document.createElement('button'); b.textContent = '$' + v; b.dataset.v = v; b.onclick = () => { set(v); render(); }; box.appendChild(b); });
+  [...box.children].forEach(b => b.classList.toggle('on', +b.dataset.v === get()));
+}
+function renderBtProfits() {
+  stakeButtons('bt-stake', () => btStake, v => btStake = v);
+  const usd = v => (v >= 0 ? '+$' : '−$') + Math.round(Math.abs(v)).toLocaleString();
+  const C3 = BT_COLOR();
+  const rows = BT.rules.map(r => [{ html: `<span class="pill"><span class="dot" style="background:${C3[r.id]}"></span>${esc(r.name)}</span>`, v: r.id },
+    ...[0, 1].flatMap(i => [{ n: r.trades[i], t: r.trades[i].toLocaleString() }, { n: r.usd[i] / r.spend[i], t: (r.usd[i] >= 0 ? '+' : '−') + Math.abs(100 * r.usd[i] / r.spend[i]).toFixed(1) + '%' }, { n: r.usd[i], t: usd(r.usd[i] * btStake) }])]);
+  const tot = [0, 1].map(i => BT.rules.reduce((s, r) => s + r.usd[i], 0)), sp = [0, 1].map(i => BT.rules.reduce((s, r) => s + r.spend[i], 0));
+  rows.push([{ html: '<b>All three rules</b>', v: 'zz' }, ...[0, 1].flatMap(i => ['', { html: `<b>+${(100 * tot[i] / sp[i]).toFixed(1)}%</b>`, n: 0 }, { html: `<b>${usd(tot[i] * btStake)}</b>`, n: tot[i] }])]);
+  table('btprofit-table', ['Rule', 'Untouched month: trades', 'Return', 'Profit', 'Tuning month: trades', 'Return', 'Profit'], rows, 'No data.');
+  const n = BT.daily.L1.length, labels = [];
+  for (let i = 0; i < n; i++) labels.push(new Date(Date.parse(BT.start + 'T00:00:00Z') + i * 86400000).toISOString().slice(0, 10));
+  const cum = a => { let s = 0; return a.map(v => Math.round((s += v * btStake) * 100) / 100); };
+  const both = BT.daily.L1.map((v, i) => v + BT.daily.L2[i] + BT.daily.H1[i]);
+  drawChart('btprofitchart', {
+    type: 'line',
+    data: { labels, datasets: [
+      { label: 'All three', data: cum(both), borderColor: C3.ALL, backgroundColor: C3.ALL, borderWidth: 2, pointRadius: 0, pointHoverRadius: 5, tension: 0 },
+      ...['H1', 'L1', 'L2'].map(id => ({ label: BT.rules.find(r => r.id === id).name, data: cum(BT.daily[id]), borderColor: C3[id], backgroundColor: C3[id], borderWidth: 2, pointRadius: 0, pointHoverRadius: 5, tension: 0 }))] },
+    options: baseOpts({ y: { title: `Running backtest profit ($${btStake} per trade)`, money: true }, x: {} }, true),
+    plugins: [tuneLine]
+  }, '');
+}
+
+const EX = {
+  // Profit per day with $1 spent on each trade, real ask + taker fee.
+  K: {
+    H1: [-4.7,-10.3,-9.6,0.2,-2.6,-2.3,-1.1,4.6,-3.5,5,0.3,-2.8,-2.1,-2.9,-5.3,0.3,3.2,1.5,-10,-7.1,-4.6,-1.8,-6.7,-0.8,2,-0.7,-4.9,1.6,5.9,-11.1,-4.3,-2,-5.6,3.7,-5.9,2.4,-0.2,1,-0.6,2.4,-3.2,1.4,-1,-1.2,-0.7,1.3,-1.6,-4.4,2.5,2,-6,-0.7,2.6,-1.7,0.5,-4.1,-6.4,-6.8],
+    L1: [-3.1,3.1,0.9,-1.7,-0.2,0.8,0.5,-3,-4.8,-5.3,-4.9,0.8,-5.5,-1.2,-7.9,-4.7,-4.7,-5.4,-7.1,-1.4,-7.1,-5,-6.4,-5.1,-5.6,-4.4,-5,-4.1,-1.8,-7.2,-2.6,0.5,-6.8,0.2,-0.8,-6.8,1.1,-1.4,-5.2,0.1,-4.1,-3.6,3.2,0.1,-4.9,-1.3,0.7,-0.3,0,1,-6.8,-2.8,1,-8.4,4,-0.6,-6.1,-3.2],
+    L2: [-0.8,-0.4,-0.6,-1.6,0.3,-2.6,-1.6,-0.8,2.7,-2.2,-0.1,-0.4,-0.2,1.8,0.9,0.6,0,0.9,-1.8,0,-5.5,-0.7,-1.6,-0.1,-1.8,-0.6,0.2,0.8,-0.4,-0.8,1,-1.8,2.2,-1.8,-0.5,-1.6,-0.3,-0.6,-1.1,0,1.3,-0.1,0.5,-1.7,0.1,-1.2,-1.6,-0.5,-2.9,-1.1,0.9,0.9,-1.3,-5.2,0.4,-1,0.8,1.2]
+  },
+  P: {
+    H1: [-1.3,-2.9,-0.6,1,-2.1,-1.5,0,1.1,0.8,0.6,0.8,-1.2,-1.5,1.3,-1.3,0.2,-1,-0.6,0.4,0.5,-0.9,-2.9,-1.3,1.8,0.3,0.8,-3.9,-0.7,1.2,-0.1,-0.6,-0.5,-1.6,2.3,-6.8,0.6,-1.9,-1.3,0.6,1.3,1.8,-2.4,1.6,1.4,0.8,0,-2.3,-0.1,-1.2,-1.2,0.3,-1.9,-0.9,2.1,1.4,-5.8,-0.6,-3.3],
+    L1: [1.5,1.5,-0.5,-0.4,-0.4,0.6,-2,-1,0,-1,-1,0.1,0,0,0,-1,0,0,0,0.7,0,0,0,0,0,0,0,0,0,0,0.4,0,0,0,0.7,0.2,0,-1,0,0,0.7,0,0,-1,0,-1,0.6,-0.8,0.3,0,0.6,-0.4,-1,0,0.7,-1,0,0.6],
+    L2: [-0.9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.7,0,0,0,0,0,0.1,0,0,0,0,0,0,0,0,0.7,0,0,0,0,0,0,0,0.1,-1,0,-1,-1,0,0.3,0,0.6,0,0.6,0,0,0.8,0,0]
+  }
+};
+let exStake = 10;
+function renderExchanges() {
+  const box = document.getElementById('ex-stake');
+  if (!box) return;
+  if (!box.children.length) [10, 25, 50, 100, 200].forEach(v => { const b = document.createElement('button'); b.textContent = '$' + v; b.dataset.v = v; b.onclick = () => { exStake = v; render(); }; box.appendChild(b); });
+  [...box.children].forEach(b => b.classList.toggle('on', +b.dataset.v === exStake));
+  const C3 = BT_COLOR(), n = EX.K.H1.length, labels = [];
+  for (let i = 0; i < n; i++) labels.push(new Date(Date.parse(BT.start + 'T00:00:00Z') + i * 86400000).toISOString().slice(0, 10));
+  const cum = a => { let s = 0; return a.map(v => Math.round((s += v * exStake) * 100) / 100); };
+  const ds = [];
+  [['K', 'Kalshi', []], ['P', 'Polymarket US', [5, 4]]].forEach(([ex, name, dash]) => ['H1', 'L1', 'L2'].forEach(id => ds.push({
+    label: `${id} · ${name}`, data: cum(EX[ex][id]), borderColor: C3[id], backgroundColor: C3[id], borderDash: dash,
+    borderWidth: 2, pointRadius: ex === 'K' ? 3 : 0, pointHoverRadius: 5, tension: 0 })));
+  drawChart('exchart', { type: 'line', data: { labels, datasets: ds },
+    options: baseOpts({ y: { title: `Cumulative paper P&L ($${exStake} per trade)`, money: true }, x: {} }, true), plugins: [tuneLine] }, '');
+}
+
+
+function renderLive() {
+  const L = DATA.paper && DATA.paper.live;
+  const PC = { H1: css('--series-free'), L1: css('--series-free_bc'), L2: css('--series-market') };
+  const C3 = { H1: PC.H1, L1: PC.L1, L2: PC.L2 };
+  if (!L) { document.getElementById('livehint').textContent = 'No live data yet: the 5-minute checks fill this in.'; return; }
+  const ageMin = DATA.paper.updated ? Math.round((Date.now() - Date.parse(DATA.paper.updated.replace(' UTC', 'Z').replace(' ', 'T'))) / 60000) : null;
+  const ok = ageMin != null && ageMin <= 12;
+  document.getElementById('livebadge').innerHTML = `<span class="dot" style="background:${ok ? css('--series-market') : css('--series-free_bc')}"></span>${ok ? 'Running' : 'Not updated recently'} · last check ${esc(L.now)} Central`;
+  document.getElementById('livehint').textContent = (location.protocol === 'file:' || location.hostname.endsWith('github.io'))
+    ? 'The bot checks every 5 minutes; this page reloads itself every minute on this tab (every 5 minutes on the others). Paper only, no real trades.'
+    : 'Snapshot from the PC at the time shown. Open the dashboard on the PC (report.bat) for the version that updates itself.';
+  const chips = (k, label) => `<div class="rule"><div class="rname"><span class="dot" style="background:${PC[k]}"></span>${label}: ${L.active_now[k].length} cities</div><div>${esc(L.active_now[k].join(', ') || 'none right now')}</div></div>`;
+  document.getElementById('activenow').innerHTML = chips('L2', 'Inside the L2 window now (after 9 AM local)') + chips('H1', 'Inside the H1 window now (noon–5 PM local)');
+  {
+    const R = L.record || {}, OPn = L.open_pnl || {};
+    const won = Object.values(R).reduce((s, r) => s + r.won, 0), lost = Object.values(R).reduce((s, r) => s + r.lost, 0);
+    const realized = Object.values(R).reduce((s, r) => s + r.realized, 0);
+    const per = ['H1', 'L1', 'L2'].map(k => `${k} ${(R[k] || {}).won || 0}–${(R[k] || {}).lost || 0}`).join(' · ');
+    const col = v => v > 0 ? 'up' : v < 0 ? 'down' : '';
+    const openN = Object.values(L.open_now || {}).reduce((s, v) => s + v, 0);
+    document.getElementById('livekpis').innerHTML =
+      kpi('Record (won–lost)', `${won}–${lost}`, won + lost ? `${per} · ${Math.round(100 * won / (won + lost))}% won` : per + ' · no results yet') +
+      kpi('Realized P&L', `<span class="${col(realized)}">${fmt$(realized)}</span>`, 'settled positions') +
+      kpi('Unrealized P&L', `<span class="${col(OPn.mid || 0)}">${fmt$(OPn.mid || 0)}</span>`, `open positions at a fair price · ${fmt$(OPn.bid || 0)} if sold at the bid`) +
+      kpi('Open positions', openN, `$${Math.round(OPn.cost || 0)} invested · ${['H1', 'L1', 'L2'].map(k => k + ' ' + ((L.open_now || {})[k] || 0)).join(' · ')}`);
+  }
+  const OS = L.open_series || { t: [] };
+  document.getElementById('openchips').innerHTML = ['H1', 'L1', 'L2'].map(k => `<div class="c"><span class="dot" style="background:${PC[k]}"></span>${k} open <b>${(L.open_now || {})[k] ?? 0}</b></div>`).join('');
+  const PH = DATA.paper.pnl_history;
+  drawChart('openchart', PH && PH.t.length ? { type: 'line', data: { labels: PH.t, datasets: [
+      { label: 'All three', data: PH.ALL, borderColor: css('--series-wethr'), backgroundColor: css('--series-wethr'), borderWidth: 2, pointRadius: 0, pointHoverRadius: 5, tension: 0 },
+      ...['H1', 'L1', 'L2'].map(k => ({ label: k, data: PH[k], borderColor: PC[k], backgroundColor: PC[k], borderWidth: 2, pointRadius: 0, pointHoverRadius: 5, tension: 0 }))] },
+    options: baseOpts({ y: { title: 'Live paper P&L ($)', money: true }, x: {} }, true) } : null, 'The line starts with the next 5-minute check.');
+  const money = v => v == null ? '—' : '$' + v.toFixed(v < 10 ? 2 : 0);
+  const pill = k => ({ html: `<span class="pill"><span class="dot" style="background:${PC[k]}"></span><b>${k}</b></span>`, v: k });
+  const cents = v => v == null ? '—' : (100 * v).toFixed(0) + '¢';
+  const signed = v => v == null ? { n: 0, t: '—' } : { n: v, html: `<span class="${v > 0 ? 'up' : v < 0 ? 'down' : ''}">${fmt$(v)}</span>` };
+  const OP = L.open_pnl || {};
+  document.getElementById('pnlchips').innerHTML = `<div class="c">Open positions now worth <b class="${(OP.mid || 0) >= 0 ? 'up' : 'down'}">${fmt$(OP.mid || 0)}</b> vs cost (fair price)</div>`
+    + `<div class="c">If sold now at the bid <b class="${(OP.bid || 0) >= 0 ? 'up' : 'down'}">${fmt$(OP.bid || 0)}</b></div>`
+    + `<div class="c">Settled so far <b class="${(OP.settled || 0) >= 0 ? 'up' : 'down'}">${fmt$(OP.settled || 0)}</b></div>`;
+  table('livepos', ['Rule', 'City', 'Range', 'Market day', 'Position size', 'Bought at', 'Price now', 'Value now', 'Open P&L', 'If sold at bid', 'Buys', 'Latest buy (Central)', 'Status', 'Final profit'],
+    L.positions.map(x => [pill(x.rule), x.city, x.bucket, x.date, { n: x.dollars, t: money(x.dollars) }, { n: x.avg_price ?? 0, t: cents(x.avg_price) },
+      { n: x.mid ?? 0, t: x.status === 'open' ? cents(x.mid) + (x.marked ? ' · ' + x.marked : '') : '—' },
+      { n: x.value_now ?? 0, t: x.value_now == null ? '—' : money(x.value_now) },
+      x.status === 'open' ? signed(x.open_pnl_mid) : { n: 0, t: '—' }, x.status === 'open' ? signed(x.open_pnl) : { n: 0, t: '—' },
+      { n: x.fills, t: x.fills }, x.last || '', x.status, x.pnl == null ? { n: 0, t: '—' } : signed(x.pnl)]),
+    'No positions yet.');
+  table('livefeed', ['Time (Central)', 'What', 'Rule', 'City', 'Range', 'Price', 'Amount', 'Result'],
+    L.feed.map(x => [x.t, x.kind, pill(x.rule), x.city, x.bucket, { n: x.price ?? 0, t: x.price == null ? '—' : (100 * x.price).toFixed(0) + '¢' },
+      { n: x.dollars ?? 0, t: x.kind === 'Skipped' ? '—' : x.kind === 'Signal' ? 'signal' : money(x.dollars) },
+      x.won == null ? 'pending' : x.won ? 'won' : 'lost']),
+    'Nothing yet.');
+  const hrs = [...Array(24).keys()].map(h => (h % 12 || 12) + (h < 12 ? ' AM' : ' PM'));
+  document.getElementById('winhint').textContent = `How many cities are in each rule's time window, by hour of your day. Being in the window is not a trade: the price and the weather also have to line up, so only a few cities fire. In the backtests that meant about 7 L1 and 5 L2 positions a day, plus about 33 hourly H1 buys.`;
+  drawChart('winchart', { type: 'bar', data: { labels: hrs, datasets: ['L1', 'L2', 'H1'].map(k => ({ label: k, data: L.windows.map(w => w[k]), backgroundColor: C3[k], borderRadius: 4, borderSkipped: 'bottom' })) },
+    options: baseOpts({ y: { title: 'Cities' }, x: {} }, false) }, '');
+  const any = Object.values(L.by_hour).some(a => a.some(v => v));
+  drawChart('hourchart', any ? { type: 'bar', data: { labels: hrs, datasets: Object.keys(L.by_hour).map(k => ({ label: k, data: L.by_hour[k], backgroundColor: C3[k], borderRadius: 4, borderSkipped: 'bottom' })) },
+    options: { ...baseOpts({ y: { title: 'Signals' }, x: {} }, false), scales: { x: { stacked: true, ...baseOpts({ x: {} }, false).scales.x }, y: { stacked: true, ...baseOpts({ y: { title: 'Signals' } }, false).scales.y } } } } : null,
+    'Fills in as signals come in.');
+}
+
+
+const USBT = {
+  start: '2026-10-23',
+  daily: { KM: [0,0,0,0.05,0.1,0,0,0,0.07,0.04,0,0.09,0,0.16,0.14,0,0.22,0.1,0,0,0,0.29,0,0.04,0,0,0.06,0.17,0,0,0,0.12,0.15,0.17,0,0.14,0,0.24,0.3,0,0,0.2,0,0,0.32,0,0,0,0,0,0.05,0.4,0.11,0.32,0.12,0,0.09,0.14], KH: [0,0,0.12,0,0,0,0.29,0,0.23,0.08,0.2,0.15,0,0.33,0.25,0,0,0,0.23,0,0.22,0.23,0.2,0,0,0,0,0.27,0,0,0,0.37,0.4,0,0,0.2,0,0.53,0.23,0.1,0,0.29,-2,0.15,0,0,0,0,0,0,0,0.56,0,0.12,0.14,0,0,0.15], PH: [0,0,0.11,0,0,0,0,0,0.2,0,0,0,0,-0.69,0.28,0.17,0.53,0,0,0,0,1.77,0.15,0,0,0.16,0.36,0,0,0.62,0,0,1.29,0,0,0,0.24,0.9,0,0,0,-1,0,0,0.05,0,0,0,0.38,0.05,0,0.45,0.05,1.13,0.19,0.97,0.68,0.6], PL: [0,0,0,0.05,0,0.21,0.2,0,0,0.03,0,0.04,0.9,0.41,0,0.06,0,1.24,0.06,0,0.13,0.38,0.74,0.76,0,0,0,0,0.21,0,0.04,0,0.31,0,0.81,0,0,0.04,0,0,0,0,0.35,0,0.05,0,0,0.18,0.55,0.2,3.35,0,0.07,2.71,3.17,0.07,2.28,0.05] },
+  rules: [
+    { id: 'KC', name: 'KC · Kalshi highs, all day (cbbot, 120 days)', trades: [70, 71], roi: [0.068, 0.027], note: 'unseen / tuning halves' },
+    { id: 'KM', name: 'KM · Kalshi highs, morning, forecast agrees', trades: [18, 24], roi: [0.085, 0.119] },
+    { id: 'KH', name: 'KH · Kalshi highs, afternoon, forecast agrees', trades: [18, 24], roi: [0.156, 0.052] },
+    { id: 'PH', name: 'PH · Polymarket US highs, high already set', trades: [17, 22], roi: [0.178, 0.300] },
+    { id: 'PL', name: 'PL · Polymarket US lows, NO on ranges that can no longer win', trades: [22, 41], roi: [0.237, 0.352] }
+  ]
+};
+const US_COLOR = () => ({ KC: css('--us-kc'), KM: css('--series-wethr'), KH: css('--us-kh'), PH: css('--us-ph'), PL: css('--us-pl') });
+function renderUS() {
+  const C = US_COLOR(), U = DATA.paper && DATA.paper.us;
+  const pill = k => ({ html: `<span class="pill"><span class="dot" style="background:${C[k]}"></span><b>${k}</b></span>`, v: k });
+  const pctS = v => v == null ? '—' : (v >= 0 ? '+' : '−') + Math.abs(100 * v).toFixed(1) + '%';
+  document.getElementById('usrules').innerHTML = [
+    ['KC', 'Kalshi · highs, all day', 'From 10 AM local: the range holding the high so far once it is 2°F cooler, with the forecast keeping the rest of the day 4°F+ below it, priced 70–97¢. From the separate cbbot build (120 days, 13 cities).'],
+    ['KM', 'Kalshi · highs, morning', '10 AM–2 PM local: buy the range holding the high so far when it is 1°F cooler now and the HRRR forecast keeps the rest of the day 2°F+ below it, priced 80–95¢.'],
+    ['KH', 'Kalshi · highs, afternoon', '1–5 PM local: same range, 2°F cooler now, forecast keeps the rest of the day 2°F+ below the high, priced 70–90¢.'],
+    ['PH', 'Polymarket US · highs', 'From 11 AM local: the range holding the high so far once it is 3°F cooler, priced 50–90¢.'],
+    ['PL', 'Polymarket US · lows', 'From 6 AM local, buy NO on any range sitting entirely above the low so far (it can no longer win), NO priced 30–97¢.']
+  ].map(([k, t, d]) => `<div class="rule"><div class="rname"><span class="dot" style="background:${C[k]}"></span>${k} · ${t}</div><div>${d}</div></div>`).join('');
+  const live = U ? Object.fromEntries(U.rules.map(r => [r.rule, r])) : {};
+  table('ustable', ['Rule', 'Backtest untouched', 'Backtest tuning', 'Live signals', 'Settled', 'Won', 'Live profit', 'Live return'],
+    USBT.rules.map(r => { const L = live[r.id] || {}; return [pill(r.id), pctS(r.roi[0]) + ' (' + r.trades[0] + ')', pctS(r.roi[1]) + ' (' + r.trades[1] + ')',
+      { n: L.signals || 0, t: L.signals || 0 }, { n: L.settled || 0, t: L.settled || 0 }, { n: L.win_rate ?? 0, t: pct(L.win_rate) },
+      { n: L.pnl || 0, t: L.settled ? fmt$(L.pnl) : '—' }, { n: L.roi ?? 0, t: pctS(L.roi) }]; }), 'No data.');
+  table('usrecent', ['Time (Central)', 'Rule', 'City', 'Market', 'Range', 'Buy', 'Price', 'So far', 'Result'],
+    (U ? U.recent : []).map(x => [x.t, pill(x.rule), x.city, x.kind, x.range, x.side, { n: x.price ?? 0, t: x.price == null ? '—' : (100 * x.price).toFixed(0) + '¢' },
+      x.so_far ? x.so_far + '°F' : '—', x.result || 'pending']), 'No US signals yet: KC and KM fire from 10 AM local, PH after 11 AM, KH after 1 PM, PL after 6 AM.');
+  // backtest card
+  table('usbttable', ['Rule', 'Untouched month: trades', 'Return', 'Tuning month: trades', 'Return'],
+    USBT.rules.map(r => [{ html: `<span class="pill"><span class="dot" style="background:${C[r.id]}"></span>${esc(r.name)}</span>`, v: r.id },
+      { n: r.trades[0], t: r.trades[0] }, { n: r.roi[0], t: pctS(r.roi[0]) }, { n: r.trades[1], t: r.trades[1] }, { n: r.roi[1], t: pctS(r.roi[1]) }]), 'No data.');
+  const n = USBT.daily.KH.length, labels = [];
+  for (let i = 0; i < n; i++) labels.push(new Date(Date.parse(USBT.start + 'T00:00:00Z') + i * 86400000).toISOString().slice(0, 10));
+  const st = typeof btStake === 'number' ? btStake : 10;
+  const cum = a => { let s = 0; return a.map(v => Math.round((s += v * st) * 100) / 100); };
+  drawChart('usbtchart', { type: 'line', data: { labels, datasets: ['KM', 'KH', 'PH', 'PL'].filter(k => USBT.daily[k]).map(k => ({ label: k, data: cum(USBT.daily[k]), borderColor: C[k], backgroundColor: C[k], borderWidth: 2, pointRadius: 0, pointHoverRadius: 5, tension: 0 })) },
+    options: baseOpts({ y: { title: `Running backtest profit ($${st} per trade)`, money: true }, x: {} }, true), plugins: [tuneLine] }, '');
+}
+
+function baseOpts(axes, money, labelFn) {
+  const tc = css('--text-secondary'), gc = css('--grid');
+  const ax = a => ({
+    min: a.pct ? 0 : undefined, max: a.max, grid: { color: gc, drawTicks: false }, border: { display: false },
+    ticks: { color: tc, padding: 6, maxTicksLimit: 8, callback: function (v) { return a.pct ? Math.round(v * 100) + '%' : a.money ? (v >= 0 ? '$' : '−$') + Math.abs(v) : this.getLabelForValue ? this.getLabelForValue(v) : v; } },
+    title: a.title ? { display: true, text: a.title, color: tc, font: { size: 11 } } : undefined
+  });
+  return {
+    responsive: true, maintainAspectRatio: false, animation: false,
+    interaction: money ? { mode: 'index', intersect: false } : { mode: 'nearest', intersect: true },
+    plugins: {
+      legend: { labels: { color: css('--text-primary'), usePointStyle: true, boxWidth: 8, boxHeight: 8,
+        filter: i => i.text !== 'Perfect' } },
+      tooltip: { callbacks: labelFn ? { label: labelFn } : money ? { label: c => `${c.dataset.label}: ${c.parsed.y == null ? '—' : fmt$(c.parsed.y)}` } : {} }
+    },
+    scales: { x: ax(axes.x || {}), y: ax(axes.y || {}) }
+  };
+}
+
+function drawChart(id, cfg, emptyMsg) {
+  if (charts[id]) { charts[id].destroy(); delete charts[id]; }
+  const empty = document.getElementById(id + '-empty');
+  empty.hidden = !!cfg; empty.textContent = emptyMsg;
+  if (cfg) charts[id] = new Chart(document.getElementById(id), cfg);
+}
+
+const sortState = {};
+function table(id, head, rows, emptyMsg, defaultSort) {
+  const el = document.getElementById(id);
+  if (!rows.length) { el.innerHTML = `<tr><td style="color:var(--text-secondary)">${esc(emptyMsg)}</td></tr>`; return; }
+  const st = sortState[id] || (defaultSort != null ? { col: defaultSort, dir: -1 } : null);
+  const val = c => c && typeof c === 'object' ? (c.n ?? c.v ?? '') : c;
+  if (st) rows = [...rows].sort((a, b) => { const x = val(a[st.col]), y = val(b[st.col]); return (x > y ? 1 : x < y ? -1 : 0) * st.dir; });
+  const isNum = i => rows.some(r => r[i] && typeof r[i] === 'object' && 'n' in r[i]);
+  el.innerHTML = '<thead><tr>' + head.map((hd, i) => `<th class="${isNum(i) ? 'num' : ''}" data-i="${i}">${esc(hd)}${st && st.col === i ? (st.dir > 0 ? ' ▲' : ' ▼') : ''}</th>`).join('') + '</tr></thead><tbody>' +
+    rows.map(r => '<tr>' + r.map((c, i) => {
+      const t = c && typeof c === 'object' ? (c.html ?? esc(c.t ?? '')) : esc(c);
+      return `<td class="${isNum(i) ? 'num' : ''}">${t}</td>`;
+    }).join('') + '</tr>').join('') + '</tbody>';
+  el.querySelectorAll('th').forEach(th => th.onclick = () => {
+    const i = +th.dataset.i, cur = sortState[id];
+    sortState[id] = { col: i, dir: cur && cur.col === i ? -cur.dir : -1 };
+    render();
+  });
+}
+
+const TABS = ['paper', 'live', 'research', 'forecast'];
+document.getElementById('oldresearch').addEventListener('toggle', () => render());
+function showTab(name) {
+  if (!TABS.includes(name)) name = 'paper';
+  document.querySelectorAll('section[data-tab]').forEach(el => el.classList.toggle('on', el.dataset.tab === name));
+  document.querySelectorAll('.tabs button').forEach(b => { const on = b.dataset.go === name; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+  render();  // charts need a visible container to size themselves
+}
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { if (location.hash !== '#' + b.dataset.go) location.hash = b.dataset.go; else showTab(b.dataset.go); });
+addEventListener('hashchange', () => showTab(location.hash.slice(1)));
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', render);
+new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+showTab(location.hash.slice(1));
+// The bot rewrites this file every 5 minutes: reload to pick it up (Live tab every minute,
+// other tabs every 5 minutes), keeping the scroll position.
+if (location.protocol === 'file:' || location.hostname.endsWith('github.io')) {
+  try { const y = +sessionStorage.getItem('wt-scroll-' + location.hash); if (y) setTimeout(() => scrollTo(0, y), 50); } catch (e) {}
+  const started = Date.now();
+  setInterval(() => {
+    const due = location.hash === '#live' ? 60000 : 300000;
+    if (Date.now() - started >= due && !document.querySelector('details[open]:hover')) {
+      try { sessionStorage.setItem('wt-scroll-' + location.hash, String(scrollY)); } catch (e) {}
+      location.reload();
+    }
+  }, 15000);
+}
+</script>
+</body>
+</html>
