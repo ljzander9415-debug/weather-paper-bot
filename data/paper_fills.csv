@@ -87,3 +87,5 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-21T05:59:16Z,H1,highest-temperature-in-shenzhen-on-december-21-2026,14°C,2026-12-21,0.8,19.06,15.25,1
 2026-12-21T05:59:16Z,H1,highest-temperature-in-shenzhen-on-december-21-2026,14°C,2026-12-21,0.81,10.0,8.1,1
 2026-12-21T06:25:00Z,H1,highest-temperature-in-chongqing-on-december-21-2026,9°C,2026-12-21,0.78,5.03,3.92,1
+2026-12-21T07:00:00Z,H1,highest-temperature-in-kuala-lumpur-on-december-21-2026,34°C,2026-12-21,0.81,20.0,16.2,0
+2026-12-21T07:00:00Z,H1,highest-temperature-in-kuala-lumpur-on-december-21-2026,34°C,2026-12-21,0.82,19.03,15.6,0
