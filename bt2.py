@@ -33,6 +33,11 @@ COST_HIGH, COST_LOW = 0.02, 0.06       # same allowances as the original backtes
 COST_H2 = 0.04                         # between the two: a new rule, priced conservatively
 IEM = "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py"
 
+# GitHub's runners have no IPv6 route, and the Mesonet resolves to IPv6 first: force IPv4.
+import socket
+_gai = socket.getaddrinfo
+socket.getaddrinfo = lambda host, port, family=0, *a, **k: _gai(host, port, socket.AF_INET, *a, **k)
+
 # --- the variants -------------------------------------------------------------------------------
 H1_WINDOWS = [(s, e) for s in range(9, 16) for e in range(s, 19) if e - s <= 7]      # local hours, inclusive
 H1_BANDS = [(0.65, 0.80), (0.60, 0.80), (0.65, 0.85), (0.70, 0.85)]
@@ -55,7 +60,7 @@ def readings(station, unit):
                   "year2": e.year, "month2": e.month, "day2": e.day, "tz": "Etc/UTC", "format": "onlycomma",
                   "latlon": "no", "missing": "M", "trace": "T", "direct": "no", "report_type": 3}
         url = IEM + "?" + urllib.parse.urlencode(params, doseq=True)
-        for attempt in range(4):
+        for attempt in range(3):
             try:
                 with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "weather-paper-research"}), timeout=120) as r:
                     text = r.read().decode("utf-8", "replace")
@@ -63,7 +68,7 @@ def readings(station, unit):
             except Exception as ex:  # noqa: BLE001
                 text = None
                 print(f"  IEM {sid} attempt {attempt + 1}: {ex}", flush=True)
-                time.sleep(5 * (attempt + 1))
+                time.sleep(3 * (attempt + 1))
         if not text:
             continue
         out = []
