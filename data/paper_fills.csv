@@ -259,3 +259,13 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-21T19:25:00Z,L1,lowest-temperature-in-shenzhen-on-december-22-2026,12°C,2026-12-22,0.69,5.0,3.45,0
 2026-12-21T19:50:00Z,L1,lowest-temperature-in-karachi-on-december-22-2026,12°C or below,2026-12-22,0.74,10.0,7.4,0
 2026-12-21T19:50:00Z,L1,lowest-temperature-in-karachi-on-december-22-2026,12°C or below,2026-12-22,0.75,20.0,15.0,0
+2026-12-21T20:05:00Z,H1,highest-temperature-in-chicago-on-december-21-2026,44°F to 45°F,2026-12-21,0.81,52.67,42.66,1
+2026-12-21T20:05:00Z,H1,highest-temperature-in-chicago-on-december-21-2026,44°F to 45°F,2026-12-21,0.82,38.58,31.64,1
+2026-12-21T20:05:00Z,H1,highest-temperature-in-san-francisco-on-december-21-2026,54°F to 55°F,2026-12-21,0.69,10.7,7.38,1
+2026-12-21T20:05:00Z,H1,highest-temperature-in-san-francisco-on-december-21-2026,54°F to 55°F,2026-12-21,0.7,7.08,4.96,1
+2026-12-21T20:05:00Z,H1,highest-temperature-in-san-francisco-on-december-21-2026,54°F to 55°F,2026-12-21,0.71,7.21,5.12,1
+2026-12-21T20:05:00Z,H1,highest-temperature-in-san-francisco-on-december-21-2026,54°F to 55°F,2026-12-21,0.72,17.33,12.48,1
+2026-12-21T20:05:00Z,H1,highest-temperature-in-san-francisco-on-december-21-2026,54°F to 55°F,2026-12-21,0.73,57.46,41.95,1
+2026-12-21T20:05:00Z,H1,highest-temperature-in-san-francisco-on-december-21-2026,54°F to 55°F,2026-12-21,0.74,13.06,9.66,1
+2026-12-21T20:05:00Z,H1,highest-temperature-in-san-francisco-on-december-21-2026,54°F to 55°F,2026-12-21,0.75,18.0,13.5,1
+2026-12-21T20:05:00Z,H1,highest-temperature-in-san-francisco-on-december-21-2026,54°F to 55°F,2026-12-21,0.76,6.51,4.95,1
