@@ -803,9 +803,10 @@ function locTable(id, positions, money, C) {
   }
   const rows = Object.values(by).sort((a, b) => (a.decides || '').localeCompare(b.decides || ''));
   const pill = r => `<span class="pill"><span class="dot" style="background:${C[r] || css('--text-secondary')}"></span><b>${r}</b></span>`;
-  const tally = g => `<span class="tally"><b class="up">✓ ${g.right}</b> <b class="mid">~ ${g.close}</b> <b class="down">✗ ${g.wrong}</b></span>`;
+  const tally = g => '<span class="tally">' + [[g.right, 'up', '✓', 'Looking right'], [g.close, 'mid', '~', 'Too close'], [g.wrong, 'down', '✗', 'Looking wrong']]
+    .filter(c => c[0] > 0).map(c => `<b class="${c[1]}">${c[2]} ${c[3]}${g.n > 1 ? ' (' + c[0] + ')' : ''}</b>`).join(' ') + '</span>';
   const sgn = v => ({ n: v, html: `<span class="${v > 0 ? 'up' : v < 0 ? 'down' : ''}">${fmt$(v)}</span>` });
-  table(id, ['City', 'Market day', 'Local time now', 'Positions', 'Looking right · close · wrong', 'Invested', 'Worth now', 'Open P&L', 'Rules', 'Weather decides at (Central)', 'Time left'],
+  table(id, ['City', 'Market day', 'Local time now', 'Positions', 'Status', 'Invested', 'Worth now', 'Open P&L', 'Rules', 'Weather decides at (Central)', 'Time left'],
     rows.map(g => [g.city, g.date, g.local || '—', { n: g.n, t: g.n }, { n: g.right - g.wrong, html: tally(g) }, { n: g.dollars, t: money(g.dollars) },
       { n: g.worth, t: money(g.worth) }, sgn(g.pnl), { html: [...g.rules].map(pill).join(' '), v: [...g.rules].join() },
       { n: Date.parse(g.decides) || 0, t: g.decides ? centralAt(g.decides) : '—' }, { n: Date.parse(g.decides) || 0, html: leftHtml(g.decides) }]),
