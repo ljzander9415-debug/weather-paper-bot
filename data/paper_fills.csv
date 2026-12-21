@@ -60,3 +60,13 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-21T04:28:02Z,H1,highest-temperature-in-tokyo-on-december-21-2026,5°C,2026-12-21,0.75,10.0,7.5,1
 2026-12-21T04:28:02Z,H1,highest-temperature-in-tokyo-on-december-21-2026,5°C,2026-12-21,0.77,10.0,7.7,1
 2026-12-21T04:28:02Z,H1,highest-temperature-in-tokyo-on-december-21-2026,5°C,2026-12-21,0.8,29.16,23.33,1
+2026-12-21T05:02:01Z,H1,highest-temperature-in-hong-kong-on-december-21-2026,15°C,2026-12-21,0.67,5.0,3.35,1
+2026-12-21T05:02:01Z,H1,highest-temperature-in-hong-kong-on-december-21-2026,15°C,2026-12-21,0.69,25.0,17.25,1
+2026-12-21T05:02:01Z,H1,highest-temperature-in-hong-kong-on-december-21-2026,15°C,2026-12-21,0.7,12.66,8.86,1
+2026-12-21T05:02:01Z,H1,highest-temperature-in-hong-kong-on-december-21-2026,15°C,2026-12-21,0.72,33.0,23.76,1
+2026-12-21T05:02:01Z,H1,highest-temperature-in-hong-kong-on-december-21-2026,15°C,2026-12-21,0.73,60.5,44.16,1
+2026-12-21T05:02:01Z,H1,highest-temperature-in-singapore-on-december-21-2026,31°C,2026-12-21,0.78,6.29,4.91,1
+2026-12-21T05:02:01Z,H1,highest-temperature-in-singapore-on-december-21-2026,31°C,2026-12-21,0.79,9.97,7.88,1
+2026-12-21T05:02:01Z,H1,highest-temperature-in-singapore-on-december-21-2026,31°C,2026-12-21,0.8,27.03,21.62,1
+2026-12-21T05:02:01Z,H1,highest-temperature-in-singapore-on-december-21-2026,31°C,2026-12-21,0.81,53.93,43.68,1
+2026-12-21T05:02:01Z,H1,highest-temperature-in-singapore-on-december-21-2026,31°C,2026-12-21,0.82,13.0,10.66,1
