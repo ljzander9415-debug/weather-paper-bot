@@ -1,7 +1,11 @@
 name: paper-bot
 
 on:
-  workflow_dispatch: {}      # "Run workflow" button; loop.py also uses it to start the next run
+  workflow_dispatch:         # "Run workflow" button; loop.py also uses it to start the next run
+    inputs:
+      minutes:
+        description: "Minutes this run loops before starting the next (330 = 5.5 hours)"
+        default: "330"
   schedule:
     # backup only: restarts the loop if the chain of runs ever breaks (GitHub can run this late)
     - cron: "7 * * * *"
@@ -26,4 +30,5 @@ jobs:
       - name: Paper checks every 5 minutes, then start the next run (never trades)
         env:
           GH_TOKEN: ${{ github.token }}
+          RUN_MINUTES: ${{ inputs.minutes || '330' }}
         run: python loop.py
