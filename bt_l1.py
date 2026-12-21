@@ -130,6 +130,10 @@ def main():
            and x["station"] not in P.L1_SKIP_STATIONS and all(b["token"] for b in x["buckets"])]
     print(f"{len(evs)} low-temperature events to replay", flush=True)
     tzc = TZC
+    try:
+        tzc.update(json.loads(P.TZ_JSON.read_text(encoding="utf-8")))  # the live bot's saved time zones
+    except Exception as ex:  # noqa: BLE001
+        print(f"  no saved time zones: {ex}", flush=True)
     t_tz = time.time()
     for e in evs:
         P.station_tz(e["station"], tzc)
