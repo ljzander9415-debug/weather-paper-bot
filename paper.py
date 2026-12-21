@@ -494,6 +494,8 @@ def live_stats(entries, res):
                   "lost": sum(1 for x in positions if x["rule"] == r and x["status"] == "lost"),
                   "realized": round(sum(x["pnl"] or 0 for x in positions if x["rule"] == r and x["status"] != "open"), 2)}
               for r in RULES}
+    import us_paper as U
+    cal = U.calendar(positions)
     positions = [x for x in positions if x["status"] == "open"] + \
         sorted([x for x in positions if x["status"] != "open"], key=lambda x: x["last"] or "", reverse=True)[:20]
     # open positions per rule over time: opened at the first bought entry, closed when the market settles
@@ -541,7 +543,7 @@ def live_stats(entries, res):
     for x in positions:
         x["first"], x["last"] = ampm(x["first"] or ""), ampm(x["last"] or "")
     return {"tz": HOME_TZ, "now": ampm(now.astimezone(home).strftime("%Y-%m-%d %H:%M")), "windows": windows,
-            "open_series": series, "open_now": open_now, "open_pnl": open_pnl, "record": record,
+            "open_series": series, "open_now": open_now, "calendar": cal, "open_pnl": open_pnl, "record": record,
             "active_now": {k: sorted(v) for k, v in act.items()}, "by_hour": by_hour,
             "feed": feed[:60], "positions": positions}
 

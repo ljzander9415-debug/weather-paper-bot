@@ -85,6 +85,21 @@ td.num, th.num { text-align: right; }
 .rulebox { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-top: 8px; }
 @media (max-width: 760px) { .rulebox { grid-template-columns: 1fr; } }
 .rule { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+.cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.cal .dow { font-size: 11px; color: var(--text-secondary); text-align: center; padding-bottom: 2px; }
+.cal .day { border: 1px solid var(--border); border-radius: 8px; min-height: 92px; padding: 6px 7px; font-size: 11px; display: flex; flex-direction: column; gap: 2px; }
+.cal .day.blank { border: none; }
+.cal .day.open { border-style: dashed; }
+.cal .day.today { box-shadow: inset 0 0 0 2px var(--text-secondary); }
+.cal .dn { color: var(--text-secondary); font-size: 11px; display: flex; justify-content: space-between; }
+.cal .tot { font-size: 15px; font-weight: 700; margin: 1px 0 3px; }
+.cal .rl { display: flex; align-items: center; gap: 4px; color: var(--text-secondary); white-space: nowrap; overflow: hidden; }
+.cal .rl b { color: var(--text-primary); font-weight: 600; margin-left: auto; }
+.cal .rl .dot { width: 7px; height: 7px; }
+.calnav { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.calnav button { border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary); border-radius: 6px; padding: 2px 10px; cursor: pointer; font-size: 14px; }
+.calnav .mname { font-weight: 600; min-width: 130px; text-align: center; }
+@media (max-width: 640px) { .cal { gap: 3px; } .cal .day { min-height: 70px; padding: 4px; font-size: 9px; } .cal .tot { font-size: 12px; } .cal .rl .nm { display: none; } }
 .rname { font-weight: 600; display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
 td.ok { font-weight: 600; }
 td.no { color: var(--text-secondary); }
@@ -125,6 +140,7 @@ footer li { margin: 3px 0; }
         <button role="tab" data-view="live">Live</button>
         <button role="tab" data-view="backtest">Backtest</button>
         <button role="tab" data-view="liquidity">Liquidity</button>
+        <button role="tab" data-view="calendar">Calendar</button>
       </div>
     </nav>
   </header>
@@ -263,6 +279,9 @@ footer li { margin: 3px 0; }
   <section data-tab="pmus-live"><div id="ex-pmus-live"></div></section>
   <section data-tab="pmus-bt"><div id="ex-pmus-bt"></div></section>
   <section data-tab="pmus-liq"><div id="liq-pmus"></div></section>
+  <section data-tab="pm-cal"><div id="cal-pm"></div></section>
+  <section data-tab="kalshi-cal"><div id="cal-kalshi"></div></section>
+  <section data-tab="pmus-cal"><div id="cal-pmus"></div></section>
 
   <section data-tab="forecast">
   <details class="card section" id="oldresearch">
@@ -469,6 +488,7 @@ function render() {
   renderLive();
   renderUS();
   renderLiq();
+  renderCal();
 
   // Live paper rules
   {
@@ -1142,9 +1162,77 @@ function table(id, head, rows, emptyMsg, defaultSort) {
   });
 }
 
-const TABS = ['paper', 'live', 'research', 'pm-liq', 'kalshi', 'kalshi-live', 'kalshi-bt', 'kalshi-liq', 'pmus', 'pmus-live', 'pmus-bt', 'pmus-liq', 'forecast'];
-const TAB_OF = { pm: { overview: 'paper', live: 'live', backtest: 'research', liquidity: 'pm-liq' }, kalshi: { overview: 'kalshi', live: 'kalshi-live', backtest: 'kalshi-bt', liquidity: 'kalshi-liq' },
-  pmus: { overview: 'pmus', live: 'pmus-live', backtest: 'pmus-bt', liquidity: 'pmus-liq' }, archive: { overview: 'forecast' } };
+// ---------------------------------------------------------------- calendar: P&L per market day
+const CAL = {
+  pm: { name: 'Polymarket.com', rules: ['H1', 'L1', 'L2', 'L1L'], test: ['L1L'], get: () => DATA.paper && DATA.paper.live && DATA.paper.live.calendar, color: () => LIQ.pm.color() },
+  kalshi: { name: 'Kalshi', rules: ['KM', 'KC'], test: [], get: () => DATA.paper && DATA.paper.us && DATA.paper.us.live && DATA.paper.us.live.kalshi && DATA.paper.us.live.kalshi.calendar, color: () => US_COLOR() },
+  pmus: { name: 'Polymarket US', rules: ['PL', 'PH'], test: [], get: () => DATA.paper && DATA.paper.us && DATA.paper.us.live && DATA.paper.us.live.pmus && DATA.paper.us.live.pmus.calendar, color: () => US_COLOR() }
+};
+const calMonth = {};
+function calShell(k) {
+  const tnote = CAL[k].test.length ? ` ${CAL[k].test.join(', ')} is a test rule: shown in the square but left out of the day's total.` : '';
+  return `<div class="exname">${esc(CAL[k].name)}</div><div class="kpis" id="${k}-calkpis"></div>
+  <div class="card section">
+    <h2>Daily P&amp;L calendar</h2>
+    <div class="hint">Each square is one market day (the day the weather is measured). The big number is that day's total; the small lines are what each rule made. Settled positions count their final profit; a dashed square still has open positions, counted at today's fair price, so it can still change.${tnote}</div>
+    <div class="calnav"><button type="button" data-cal="${k}" data-step="-1" aria-label="Previous month">‹</button><span class="mname" id="${k}-calname"></span><button type="button" data-cal="${k}" data-step="1" aria-label="Next month">›</button></div>
+    <div class="cal" id="${k}-cal"></div>
+  </div>`;
+}
+for (const k of Object.keys(CAL)) document.getElementById('cal-' + k).innerHTML = calShell(k);
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('button[data-cal]');
+  if (!b) return;
+  const k = b.dataset.cal, [y, m] = calMonth[k];
+  const d = new Date(Date.UTC(y, m - 1 + +b.dataset.step, 1));
+  calMonth[k] = [d.getUTCFullYear(), d.getUTCMonth() + 1];
+  renderCal();
+});
+function renderCal() {
+  const todayC = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Chicago' });
+  const sgn = v => `<span class="${v > 0.004 ? 'up' : v < -0.004 ? 'down' : ''}">${v < 0 ? '−' : v > 0 ? '+' : ''}$${Math.abs(v).toFixed(Math.abs(v) < 100 ? 2 : 0)}</span>`;
+  for (const [k, Q] of Object.entries(CAL)) {
+    const D = Q.get() || {}, C = Q.color(), main = Q.rules.filter(r => !Q.test.includes(r));
+    const days = Object.keys(D).sort();
+    if (!calMonth[k]) { const last = days.length ? days[days.length - 1] : todayC; calMonth[k] = [+last.slice(0, 4), +last.slice(5, 7)]; }
+    const [y, m] = calMonth[k];
+    const tot = d => main.reduce((s, r) => s + ((D[d] || {})[r] ? D[d][r].pnl : 0), 0);
+    const isOpen = d => Object.values(D[d] || {}).some(v => v.open);
+    // KPIs over every day with positions, and this month
+    const mk = `${y}-${String(m).padStart(2, '0')}`;
+    const mdays = days.filter(d => d.startsWith(mk));
+    const closed = days.filter(d => !isOpen(d));
+    const green = closed.filter(d => tot(d) > 0).length, red = closed.filter(d => tot(d) < 0).length;
+    const best = closed.length ? closed.reduce((a, d) => tot(d) > tot(a) ? d : a) : null;
+    const worst = closed.length ? closed.reduce((a, d) => tot(d) < tot(a) ? d : a) : null;
+    document.getElementById(k + '-calkpis').innerHTML =
+      kpi('This month', sgn(mdays.reduce((s, d) => s + tot(d), 0)), `${mdays.length} market day${mdays.length === 1 ? '' : 's'} with positions`) +
+      kpi('Green / red days', closed.length ? `${green} / ${red}` : '—', closed.length ? 'fully settled days only' : 'no fully settled days yet') +
+      kpi('Best day', best ? sgn(tot(best)) : '—', best || 'settled days only') +
+      kpi('Worst day', worst ? sgn(tot(worst)) : '—', worst || 'settled days only');
+    document.getElementById(k + '-calname').textContent = new Date(Date.UTC(y, m - 1, 1)).toLocaleString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+    const first = new Date(Date.UTC(y, m - 1, 1)).getUTCDay(), n = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    let h = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(x => `<div class="dow">${x}</div>`).join('');
+    for (let i = 0; i < first; i++) h += '<div class="day blank"></div>';
+    for (let dd = 1; dd <= n; dd++) {
+      const d = `${mk}-${String(dd).padStart(2, '0')}`, row = D[d];
+      const cls = ['day', row && isOpen(d) ? 'open' : '', d === todayC ? 'today' : ''].join(' ');
+      let inner = `<div class="dn"><span>${dd}</span>${row && isOpen(d) ? '<span>open</span>' : ''}</div>`;
+      if (row) {
+        const t = tot(d), n2 = Object.values(row).reduce((s, v) => s + v.won + v.lost + v.open, 0);
+        inner += `<div class="tot">${sgn(t)}</div>`;
+        inner += Q.rules.filter(r => row[r]).map(r => `<div class="rl" title="${r}: ${row[r].won} won, ${row[r].lost} lost, ${row[r].open} open"><span class="dot" style="background:${C[r]}"></span><span class="nm">${r}${Q.test.includes(r) ? ' (test)' : ''}</span><b>${sgn(row[r].pnl)}</b></div>`).join('');
+        inner = inner.replace('<div class="tot">', `<div class="tot" title="${n2} positions">`);
+      }
+      h += `<div class="${cls}">${inner}</div>`;
+    }
+    document.getElementById(k + '-cal').innerHTML = h;
+  }
+}
+
+const TABS = ['paper', 'live', 'research', 'pm-liq', 'pm-cal', 'kalshi', 'kalshi-live', 'kalshi-bt', 'kalshi-liq', 'kalshi-cal', 'pmus', 'pmus-live', 'pmus-bt', 'pmus-liq', 'pmus-cal', 'forecast'];
+const TAB_OF = { pm: { overview: 'paper', live: 'live', backtest: 'research', liquidity: 'pm-liq', calendar: 'pm-cal' }, kalshi: { overview: 'kalshi', live: 'kalshi-live', backtest: 'kalshi-bt', liquidity: 'kalshi-liq', calendar: 'kalshi-cal' },
+  pmus: { overview: 'pmus', live: 'pmus-live', backtest: 'pmus-bt', liquidity: 'pmus-liq', calendar: 'pmus-cal' }, archive: { overview: 'forecast' } };
 const WHERE = {};
 for (const [ex, v] of Object.entries(TAB_OF)) for (const [view, t] of Object.entries(v)) WHERE[t] = { ex, view };
 document.getElementById('oldresearch').addEventListener('toggle', () => render());

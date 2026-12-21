@@ -695,6 +695,23 @@ def depth_stats(rows, rules, fmt_time):
     return {"per": per, "recent": recent}
 
 
+def calendar(ps):
+    """{market day: {rule: {pnl, won, lost, open, settled}}}: settled P&L plus open positions at a fair price."""
+    cal = {}
+    for p in ps:
+        d = cal.setdefault(p["date"], {}).setdefault(p["rule"], {"pnl": 0.0, "won": 0, "lost": 0, "open": 0})
+        if p["status"] == "open":
+            d["open"] += 1
+            d["pnl"] += p.get("open_pnl_mid") or 0
+        else:
+            d["won" if p["status"] == "won" else "lost"] += 1
+            d["pnl"] += p.get("pnl") or 0
+    for day in cal.values():
+        for v in day.values():
+            v["pnl"] = round(v["pnl"], 2)
+    return cal
+
+
 def us_stats():
     from zoneinfo import ZoneInfo
     from paper import ampm, utc_to_home, HOME_TZ
@@ -731,6 +748,7 @@ def us_stats():
                            "realized": round(sum(p.get("pnl") or 0 for p in ps if p["rule"] == r and p["status"] != "open"), 2)} for r in rules}
         op = [p for p in ps if p["status"] == "open"]
         L["open_now"] = {r: sum(1 for p in op if p["rule"] == r) for r in rules}
+        L["calendar"] = calendar(ps)
         L["open_pnl"] = {"mid": round(sum(p["open_pnl_mid"] for p in op), 2),
                          "bid": round(sum(p["open_pnl"] if p["open_pnl"] is not None else p["open_pnl_mid"] for p in op), 2),
                          "cost": round(sum(p["cost"] for p in op), 2),

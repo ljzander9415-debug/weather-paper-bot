@@ -1,0 +1,153 @@
+"""One-off backtest: does L1 do better if it waits until a later local hour before buying?
+
+Replays Polymarket.com "lowest temperature" markets for Oct 23 - Dec 19 from Polymarket's
+recorded price history (10-minute points) and runs L1 with different earliest-entry hours.
+Same rule as live L1: range priced 50-80c, all ranges adding up to 90-115c, first time per range,
+skips London / Paris / New York, cost = price + 6c (the backtest's spread + fee allowance).
+Writes data/l1_hour_backtest.json. Research only: never trades.
+"""
+import datetime as dt
+import json
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+import tracker as T
+import paper as P
+
+START, END = dt.date(2026, 10, 23), dt.date(2026, 12, 19)
+SPLIT = dt.date(2026, 11, 20)       # month 1 = Oct 23 - Nov 19, month 2 = Nov 20 - Dec 19
+HOURS = list(range(0, 13))          # earliest local entry hour to test
+COST = 0.06
+OUT = Path("data/l1_hour_backtest.json")
+
+
+def closed_events():
+    out, offset = [], 0
+    since = (START - dt.timedelta(days=2)).isoformat() + "T00:00:00Z"
+    until = (END + dt.timedelta(days=3)).isoformat() + "T00:00:00Z"
+    while offset < 40000:
+        batch = T.get_json(f"{T.GAMMA}/events", {
+            "tag_slug": "daily-temperature", "closed": "true", "limit": 100, "offset": offset,
+            "end_date_min": since, "end_date_max": until, "order": "endDate", "ascending": "true"})
+        if not batch:
+            break
+        out.extend(batch)
+        offset += len(batch)
+        if len(batch) < 100:
+            break
+    return out
+
+
+def history(token, t0, t1):
+    """[(unix t, price)] from Polymarket's price history, 10-minute points."""
+    for params in ({"market": token, "startTs": t0, "endTs": t1, "fidelity": 10},
+                   {"market": token, "interval": "max", "fidelity": 10}):
+        try:
+            j = T.get_json(f"{P.CLOB}/prices-history", params, retries=4)
+        except Exception:  # noqa: BLE001
+            continue
+        pts = [(int(h["t"]), float(h["p"])) for h in j.get("history") or []]
+        pts = [x for x in pts if t0 - 6 * 3600 <= x[0] <= t1]
+        if pts:
+            return sorted(pts)
+    return []
+
+
+def run_event(e, tz):
+    t0 = int(P.local_midnight_utc(tz, e["date"]).replace(tzinfo=dt.timezone.utc).timestamp())
+    t1 = t0 + 24 * 3600
+    series = [history(b["token"], t0, t1) for b in e["buckets"]]
+    if sum(1 for s in series if s) < len(series) * 0.6:
+        return None
+    won = [1.0 if (b["yes_price"] or 0) > 0.5 else 0.0 for b in e["buckets"]]
+    if sum(won) != 1:
+        return None
+    from zoneinfo import ZoneInfo
+    z = ZoneInfo(tz)
+    # first qualifying moment per range, for each earliest-hour setting
+    first = {h: {} for h in HOURS}
+    idx = [0] * len(series)
+    last = [None] * len(series)
+    for t in range(t0, t1, 600):
+        for i, s in enumerate(series):
+            while idx[i] < len(s) and s[idx[i]][0] <= t:
+                last[i] = s[idx[i]][1]
+                idx[i] += 1
+        known = [p for p in last if p is not None]
+        if len(known) < len(series) * 0.6:
+            continue
+        total = sum(known)
+        if not (0.90 <= total <= 1.15):
+            continue
+        hr = dt.datetime.fromtimestamp(t, z).hour
+        for i, p in enumerate(last):
+            if p is None or not (0.50 <= p < 0.80):
+                continue
+            for h in HOURS:
+                if hr >= h and i not in first[h]:
+                    first[h][i] = (hr, p)
+    trades = {}
+    for h in HOURS:
+        trades[h] = [{"hour": hr, "price": round(p, 3), "won": won[i],
+                      "pnl": round(won[i] / (p + COST) - 1, 4)} for i, (hr, p) in first[h].items()]
+    return trades
+
+
+def safe_run(e):
+    try:
+        return run_event(e, TZC[e["station"]])
+    except Exception as ex:  # noqa: BLE001
+        print(f"  {e['slug']}: {ex}", flush=True)
+        return None
+
+
+TZC = {}
+
+
+def main():
+    evs = [x for x in (P.parse_market_event(e) for e in closed_events()) if x]
+    evs = [x for x in evs if x["kind"] == "low" and x["station"] and START <= x["date"] <= END
+           and x["station"] not in P.L1_SKIP_STATIONS and all(b["token"] for b in x["buckets"])]
+    print(f"{len(evs)} low-temperature events to replay", flush=True)
+    tzc = TZC
+    for e in evs:
+        P.station_tz(e["station"], tzc)
+    jobs = [e for e in evs if tzc.get(e["station"])]
+    res, done = [], 0
+    t_start = time.time()
+    with ThreadPoolExecutor(6) as ex:
+        for e, r in zip(jobs, ex.map(safe_run, jobs)):
+            done += 1
+            if r:
+                res.append((e, r))
+            if done % 100 == 0:
+                print(f"  {done}/{len(jobs)} events, {time.time() - t_start:.0f}s", flush=True)
+    out = {"events": len(res), "cost": COST, "by_start_hour": {}, "by_entry_hour_L1": {}}
+    for h in HOURS:
+        row = {}
+        for name, lo, hi in (("m1", START, SPLIT - dt.timedelta(days=1)), ("m2", SPLIT, END), ("all", START, END)):
+            ts = [t for e, r in res if lo <= e["date"] <= hi for t in r[h]]
+            n, pnl = len(ts), sum(t["pnl"] for t in ts)
+            row[name] = {"trades": n, "won": sum(t["won"] for t in ts), "pnl": round(pnl, 2),
+                         "roi": round(pnl / n, 4) if n else None}
+        out["by_start_hour"][h] = row
+    for t in (t for e, r in res for t in r[0]):
+        b = out["by_entry_hour_L1"].setdefault(t["hour"], {"trades": 0, "won": 0, "pnl": 0.0})
+        b["trades"] += 1
+        b["won"] += t["won"]
+        b["pnl"] = round(b["pnl"] + t["pnl"], 4)
+    out["generated"] = T.utcnow().strftime("%Y-%m-%d %H:%M UTC")
+    OUT.parent.mkdir(exist_ok=True)
+    OUT.write_text(json.dumps(out, indent=1), encoding="utf-8")
+    print("start hour | trades | win% | profit per $1 | return  (all, m1, m2)")
+    for h, r in out["by_start_hour"].items():
+        a = r["all"]
+        print(h, a["trades"], round(100 * a["won"] / max(a["trades"], 1), 1), a["pnl"], a["roi"],
+              r["m1"]["roi"], r["m2"]["roi"])
+    print("L1 by entry hour:", json.dumps(out["by_entry_hour_L1"]))
+
+
+if __name__ == "__main__":
+    sys.exit(main())
