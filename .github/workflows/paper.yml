@@ -1,0 +1,41 @@
+name: paper-bot
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"   # every 5 minutes (GitHub may start runs a few minutes late)
+  workflow_dispatch: {}      # "Run workflow" button for a manual run
+
+permissions:
+  contents: write
+
+concurrency:
+  group: paper-bot
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Paper check (never trades)
+        run: |
+          python paper.py
+          python us_paper.py
+      - name: Rebuild dashboard
+        run: |
+          python tracker.py report
+          cp dashboard.html docs/index.html
+      - name: Save results
+        run: |
+          if [ -f data/paper_log.txt ]; then tail -n 3000 data/paper_log.txt > data/log.tmp && mv data/log.tmp data/paper_log.txt; fi
+          git config user.name "paper-bot"
+          git config user.email "paper-bot@users.noreply.github.com"
+          git add data docs
+          git diff --cached --quiet && exit 0
+          git commit -q -m "paper check $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 5; done
+          exit 1
