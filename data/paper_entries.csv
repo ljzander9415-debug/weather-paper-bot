@@ -107,3 +107,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-21T18:10:00Z,H1,high,highest-temperature-in-buenos-aires-on-december-21-2026,Buenos Aires,SAEZ,2026-12-21,C,2026-12-21 15:10,33°C,0.7855,0.719,0.852,5.0,0.75,0.984,,,1000
 2026-12-21T18:10:00Z,L1,low,lowest-temperature-in-shanghai-on-december-22-2026,Shanghai,ZSPD,2026-12-22,C,2026-12-22 02:10,1°C,0.605,0.58,0.63,40.75,0.53,1.0,,,1000
 2026-12-21T18:15:00Z,L1,low,lowest-temperature-in-beijing-on-december-22-2026,Beijing,ZBAA,2026-12-22,C,2026-12-22 02:15,-11°C,0.5,0.47,0.53,20.0,0.53,1.079,,,1000
+2026-12-21T18:20:00Z,L1,low,lowest-temperature-in-shenzhen-on-december-22-2026,Shenzhen,ZGSZ,2026-12-22,C,2026-12-22 02:20,12°C,0.505,0.32,0.69,5.0,0.32,0.956,,,1000
