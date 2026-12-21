@@ -194,7 +194,7 @@ footer li { margin: 3px 0; }
   </div>
   <div class="card section">
     <h2>Positions</h2>
-    <div class="hint">Every trade aims for $100 (the maximum per position) and adds as sellers offer more, at or below the rule's price cap. Prices refresh every 5 minutes. Open P&amp;L values the shares at a fair price: the middle of bid and ask when they are within 10¢, otherwise the last fair value (so one order on a thin book can't swing it). "If sold at bid" is what selling right now would give back. Open positions first, then the latest finished ones.</div>
+    <div class="hint">Every trade aims for $100 (the maximum per position) and adds as sellers offer more, at or below the rule's price cap. Prices refresh every 5 minutes. Open P&amp;L values the shares at a fair price: the middle of bid and ask when they are within 10¢, otherwise the last fair value (so one order on a thin book can't swing it). "If sold at bid" is what selling right now would give back. Ordered by when the weather decides each one: already decided first, then soonest to latest, then finished positions.</div>
     <div class="openchips" id="pnlchips" style="margin-bottom:8px"></div>
     <div class="tablewrap"><table id="livepos"></table></div>
   </div>
@@ -746,7 +746,7 @@ function renderLive() {
     + `<div class="c">Settled so far <b class="${(OP.settled || 0) >= 0 ? 'up' : 'down'}">${fmt$(OP.settled || 0)}</b></div>`;
   locTable('liveloc', L.positions, money, { H1: css('--series-free'), L1: css('--series-free_bc'), L2: css('--series-market') });
   table('livepos', ['Rule', 'City', 'Range', 'Market day', 'Time left', 'Position size', 'Bought at', 'Price now', 'Value now', 'Open P&L', 'If sold at bid', 'Buys', 'Latest buy (Central)', 'Status', 'Final profit'],
-    L.positions.map(x => [pill(x.rule), x.city, x.bucket, x.date, x.status === 'open' ? { n: Date.parse(x.decides) || 0, html: leftHtml(x.decides) } : { n: 0, t: '—' }, { n: x.dollars, t: money(x.dollars) }, { n: x.avg_price ?? 0, t: cents(x.avg_price) },
+    byDecides(L.positions).map(x => [pill(x.rule), x.city, x.bucket, x.date, x.status === 'open' ? { n: Date.parse(x.decides) || 0, html: leftHtml(x.decides) } : { n: 0, t: '—' }, { n: x.dollars, t: money(x.dollars) }, { n: x.avg_price ?? 0, t: cents(x.avg_price) },
       { n: x.mid ?? 0, t: x.status === 'open' ? cents(x.mid) + (x.marked ? ' · ' + x.marked : '') : '—' },
       { n: x.value_now ?? 0, t: x.value_now == null ? '—' : money(x.value_now) },
       x.status === 'open' ? signed(x.open_pnl_mid) : { n: 0, t: '—' }, x.status === 'open' ? signed(x.open_pnl) : { n: 0, t: '—' },
@@ -790,6 +790,14 @@ function tickLeft() {
 }
 setInterval(tickLeft, 30000);
 const centralAt = iso => new Date(iso).toLocaleString('en-US', { timeZone: 'America/Chicago', weekday: 'short', hour: 'numeric', minute: '2-digit' });
+// Positions: open ones ordered by when the weather decides them (already decided first, then soonest
+// to furthest), then finished ones, newest market day first.
+const byDecides = ps => [...ps].sort((a, b) => {
+  const ao = a.status === 'open', bo = b.status === 'open';
+  if (ao !== bo) return ao ? -1 : 1;
+  if (ao) return (Date.parse(a.decides) || 9e15) - (Date.parse(b.decides) || 9e15);
+  return (b.date || '').localeCompare(a.date || '');
+});
 function locTable(id, positions, money, C) {
   // "Looks right" = the market now prices the position at 70¢+ (likely win); "looks wrong" = 30¢ or less.
   const open = positions.filter(x => x.status === 'open');
@@ -897,7 +905,7 @@ function exLive(k) {
   </div>
   <div class="card section">
     <h2>Positions</h2>
-    <div class="hint">Every trade aims for $${US_STAKE} (the maximum per position) and adds as sellers offer more, at or below the rule's price cap and never below the first price. Prices refresh every 5 minutes. Open P&amp;L values the shares at a fair price: the middle of bid and ask when they are within 10¢, otherwise the last fair value. "If sold at bid" is what selling right now would give back. Open positions first, then the latest finished ones.</div>
+    <div class="hint">Every trade aims for $${US_STAKE} (the maximum per position) and adds as sellers offer more, at or below the rule's price cap and never below the first price. Prices refresh every 5 minutes. Open P&amp;L values the shares at a fair price: the middle of bid and ask when they are within 10¢, otherwise the last fair value. "If sold at bid" is what selling right now would give back. Ordered by when the weather decides each one: already decided first, then soonest to latest, then finished positions.</div>
     <div class="openchips" id="${k}-pnlchips" style="margin-bottom:8px"></div>
     <div class="tablewrap"><table id="${k}-livepos"></table></div>
   </div>
@@ -1054,7 +1062,7 @@ function renderUS() {
         + `<div class="c">Settled so far <b class="${OP.settled >= 0 ? 'up' : 'down'}">${fmt$(OP.settled)}</b></div>`;
       locTable(k + '-liveloc', L.positions, money, C);
       table(k + '-livepos', ['Rule', 'City', 'Market', 'Range', 'Market day', 'Time left', 'Position size', 'Bought at', 'Price now', 'Value now', 'Open P&L', 'If sold at bid', 'Buys', 'Latest buy (Central)', 'Status', 'Final profit'],
-        L.positions.map(x => [pill(x.rule), x.city, x.market, x.bucket, x.date, x.status === 'open' ? { n: Date.parse(x.decides) || 0, html: leftHtml(x.decides) } : { n: 0, t: '—' }, { n: x.dollars, t: money(x.dollars) }, { n: x.avg_price ?? 0, t: cents(x.avg_price) },
+        byDecides(L.positions).map(x => [pill(x.rule), x.city, x.market, x.bucket, x.date, x.status === 'open' ? { n: Date.parse(x.decides) || 0, html: leftHtml(x.decides) } : { n: 0, t: '—' }, { n: x.dollars, t: money(x.dollars) }, { n: x.avg_price ?? 0, t: cents(x.avg_price) },
           { n: x.mid ?? 0, t: x.status === 'open' ? cents(x.mid) + (x.marked ? ' · ' + x.marked : '') : '—' },
           { n: x.value_now ?? 0, t: x.value_now == null ? '—' : money(x.value_now) },
           x.status === 'open' ? signed(x.open_pnl_mid) : { n: 0, t: '—' }, x.status === 'open' ? signed(x.open_pnl) : { n: 0, t: '—' },
