@@ -96,3 +96,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-21T16:00:00Z,L1,low,lowest-temperature-in-hong-kong-on-december-22-2026,Hong Kong,VHKO,2026-12-22,C,2026-12-22 00:00,13°C,0.55,0.45,0.65,5.0,0.5,1.011,,,1000
 2026-12-21T16:05:00Z,L2,low,lowest-temperature-in-london-on-december-21-2026,London,EGLC,2026-12-21,C,2026-12-21 16:05,7°C,0.8445,0.711,0.978,5.0,0.776,0.938,7,9,1000
 2026-12-21T16:10:00Z,L1,low,lowest-temperature-in-seoul-on-december-22-2026,Seoul (Incheon),RKSI,2026-12-22,C,2026-12-22 01:10,0°C,0.66,0.5,0.82,20.0,0.4,0.966,,,1000
+2026-12-21T16:20:00Z,L1,low,lowest-temperature-in-shenzhen-on-december-22-2026,Shenzhen,ZGSZ,2026-12-22,C,2026-12-22 00:20,11°C,0.635,0.62,0.65,20.0,,0.997,,,1000
