@@ -34,6 +34,7 @@ Rules (tuned Nov 20 - Dec 19, 2026, checked on Oct 23 - Nov 19; real bid/ask + f
 Run every 5 minutes (run_paper.bat runs it after paper.py). Stdlib only.
 """
 import datetime as dt
+import sys
 import re
 
 import tracker as T
@@ -288,13 +289,20 @@ def check_rule(rule, mk, lo_sf, hi_sf, last, hour, rest_max=None):
     return {"side": "no", "price": no_price, "mid": mid, "size": mk.get("no_size")}
 
 
+ONLY = {"kalshi": "Kalshi", "pmus": "Polymarket US"}.get((sys.argv[1:] or [""])[0].lower(), "")
+
+
 def cmd_snapshot():
     now = T.utcnow()
     entries = T.read_csv(ENTRIES_CSV)
     have = {(r["rule"], r["market"]) for r in entries}
     have_event = {(r["rule"], r["event"]) for r in entries}
     stations = set(KALSHI_SERIES) | set(PMUS_CITY.values())
-    wx = fetch_metars(stations)
+    try:
+        wx = fetch_metars(stations)
+    except Exception as ex:  # noqa: BLE001
+        T.log(f"  US airport readings failed: {ex}")
+        wx = {}
     new = []
 
     def add(rule, st, day, kind, mk, sig, lo_sf, hi_sf, last, event):
@@ -306,80 +314,89 @@ def cmd_snapshot():
         have.add((rule, mk["market"]))
         have_event.add((rule, event))
 
-    # Kalshi (KM morning, KH afternoon, KC all day)
-    k_rules = [r for r, R in RULES.items() if R["exchange"] == "Kalshi"]
-    k_from = min(RULES[r]["hour"] for r in k_rules)
-    k_to = max(RULES[r].get("hour_to", 23) for r in k_rules)
-    hrrr = {}
-    if any(k_from <= lst_now(s, now).hour <= k_to for s in KALSHI_SERIES):
-        try:
-            hrrr = fetch_hrrr(set(KALSHI_SERIES))
-        except Exception as ex:  # noqa: BLE001
-            T.log(f"  HRRR forecast failed: {ex}")
-    for st, ser in KALSHI_SERIES.items():
-        ln = lst_now(st, now)
-        day, hour = ln.date(), ln.hour
-        if not (k_from <= hour <= k_to):
-            continue
-        lo_sf, hi_sf, last = day_extremes(wx.get(st, []), st, day, now - dt.timedelta(minutes=5))
-        if hi_sf is None or last is None:
-            continue
-        rest = rest_of_day_max(hrrr.get(st), st, day, now, last)
-        mks = None
-        for rule in k_rules:
-            R = RULES[rule]
-            if not (R["hour"] <= hour <= R["hour_to"]):
+    def do_kalshi():
+        k_rules = [r for r, R in RULES.items() if R["exchange"] == "Kalshi"]
+        k_from = min(RULES[r]["hour"] for r in k_rules)
+        k_to = max(RULES[r].get("hour_to", 23) for r in k_rules)
+        hrrr = {}
+        if any(k_from <= lst_now(s, now).hour <= k_to for s in KALSHI_SERIES):
+            try:
+                hrrr = fetch_hrrr(set(KALSHI_SERIES))
+            except Exception as ex:  # noqa: BLE001
+                T.log(f"  HRRR forecast failed: {ex}")
+        for st, ser in KALSHI_SERIES.items():
+            ln = lst_now(st, now)
+            day, hour = ln.date(), ln.hour
+            if not (k_from <= hour <= k_to):
                 continue
-            if mks is None:
-                try:
-                    mks = kalshi_markets(ser["H"], day)
-                except Exception as ex:  # noqa: BLE001
-                    T.log(f"  Kalshi {ser['H']} failed: {ex}")
-                    mks = []
-            for mk in mks:
-                if not mk["open"] or (rule, mk["event"]) in have_event:
+            lo_sf, hi_sf, last = day_extremes(wx.get(st, []), st, day, now - dt.timedelta(minutes=5))
+            if hi_sf is None or last is None:
+                continue
+            rest = rest_of_day_max(hrrr.get(st), st, day, now, last)
+            mks = None
+            for rule in k_rules:
+                R = RULES[rule]
+                if not (R["hour"] <= hour <= R["hour_to"]):
                     continue
-                sig = check_rule(rule, mk, lo_sf, hi_sf, last, hour, rest)
-                if sig:
-                    add(rule, st, day, "H", mk, sig, lo_sf, hi_sf, last, mk["event"])
-                    break
+                if mks is None:
+                    try:
+                        mks = kalshi_markets(ser["H"], day)
+                    except Exception as ex:  # noqa: BLE001
+                        T.log(f"  Kalshi {ser['H']} failed: {ex}")
+                        mks = []
+                for mk in mks:
+                    if not mk["open"] or (rule, mk["event"]) in have_event:
+                        continue
+                    sig = check_rule(rule, mk, lo_sf, hi_sf, last, hour, rest)
+                    if sig:
+                        add(rule, st, day, "H", mk, sig, lo_sf, hi_sf, last, mk["event"])
+                        break
 
-    # Polymarket US
-    try:
-        pm = pmus_open_markets()
-    except Exception as ex:  # noqa: BLE001
-        T.log(f"  Polymarket US list failed: {ex}")
-        pm = []
-    for m in pm:
-        info = pmus_range(m.get("slug", ""))
-        if not info or info["city"] not in PMUS_CITY:
-            continue
-        st = PMUS_CITY[info["city"]]
-        ln = lst_now(st, now)
-        if info["date"] != ln.date().isoformat():
-            continue
-        rule = "PH" if info["kind"] == "H" else "PL"
-        if ln.hour < RULES[rule]["hour"] or (rule, m["slug"]) in have:
-            continue
-        event = m["slug"].rsplit("-", 1)[0]
-        if rule == "PH" and (rule, event) in have_event:
-            continue
-        lo_sf, hi_sf, last = day_extremes(wx.get(st, []), st, ln.date(), now - dt.timedelta(minutes=5))
-        if lo_sf is None:
-            continue
-        # cheap pre-check before asking for the order book
-        if rule == "PH" and not (info["lo"] <= hi_sf <= info["hi"]):
-            continue
-        if rule == "PL" and info["lo"] < lo_sf + 1:
+    def do_pmus():
+        try:
+            pm = pmus_open_markets()
+        except Exception as ex:  # noqa: BLE001
+            T.log(f"  Polymarket US list failed: {ex}")
+            pm = []
+        for m in pm:
+            info = pmus_range(m.get("slug", ""))
+            if not info or info["city"] not in PMUS_CITY:
+                continue
+            st = PMUS_CITY[info["city"]]
+            ln = lst_now(st, now)
+            if info["date"] != ln.date().isoformat():
+                continue
+            rule = "PH" if info["kind"] == "H" else "PL"
+            if ln.hour < RULES[rule]["hour"] or (rule, m["slug"]) in have:
+                continue
+            event = m["slug"].rsplit("-", 1)[0]
+            if rule == "PH" and (rule, event) in have_event:
+                continue
+            lo_sf, hi_sf, last = day_extremes(wx.get(st, []), st, ln.date(), now - dt.timedelta(minutes=5))
+            if lo_sf is None:
+                continue
+            # cheap pre-check before asking for the order book
+            if rule == "PH" and not (info["lo"] <= hi_sf <= info["hi"]):
+                continue
+            if rule == "PL" and info["lo"] < lo_sf + 1:
+                continue
+            try:
+                q = pmus_bbo(m["slug"])
+            except Exception:  # noqa: BLE001
+                continue
+            mk = {"market": m["slug"], "lo": info["lo"], "hi": info["hi"], "fee": T.fnum(m.get("feeCoefficient")) or 0.095, **q}
+            sig = check_rule(rule, mk, lo_sf, hi_sf, last, ln.hour)
+            if sig:
+                add(rule, st, ln.date(), info["kind"], mk, sig, lo_sf, hi_sf, last, event)
+    # Each exchange runs on its own: a failure on one never stops the other (or Polymarket.com,
+    # which runs from paper.py with its own files).
+    for name, fn in (("Kalshi", do_kalshi), ("Polymarket US", do_pmus)):
+        if ONLY and ONLY != name:
             continue
         try:
-            q = pmus_bbo(m["slug"])
-        except Exception:  # noqa: BLE001
-            continue
-        mk = {"market": m["slug"], "lo": info["lo"], "hi": info["hi"], "fee": T.fnum(m.get("feeCoefficient")) or 0.095, **q}
-        sig = check_rule(rule, mk, lo_sf, hi_sf, last, ln.hour)
-        if sig:
-            add(rule, st, ln.date(), info["kind"], mk, sig, lo_sf, hi_sf, last, event)
+            fn()
+        except Exception as ex:  # noqa: BLE001
+            T.log(f"  {name} check failed: {ex}")
     T.append_csv(ENTRIES_CSV, ENTRY_FIELDS, new)
     T.log(f"US exchanges: logged {len(new)} entries {[r['rule'] for r in new]}")
 
@@ -388,7 +405,8 @@ def cmd_settle():
     entries = T.read_csv(ENTRIES_CSV)
     done = {r["market"] for r in T.read_csv(RESULTS_CSV)}
     today = T.utcnow().date()
-    pending = {r["market"]: r for r in entries if r["market"] not in done and dt.date.fromisoformat(r["date"]) < today}
+    pending = {r["market"]: r for r in entries if r["market"] not in done and dt.date.fromisoformat(r["date"]) < today
+               and (not ONLY or r["exchange"] == ONLY)}
     if not pending:
         return
     rows, ts = [], T.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
