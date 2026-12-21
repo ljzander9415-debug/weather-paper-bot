@@ -55,3 +55,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-21T14:00:00Z,Polymarket.com,L2,lowest-temperature-in-nyc-on-december-21-2026|42°F to 43°F,NYC,2026-12-21,yes,0.93,0.92,4.6,9.25,10.0,2,0.77,
 2026-12-21T14:05:00Z,Polymarket.com,L2,lowest-temperature-in-sao-paulo-on-december-21-2026|21°C,Sao Paulo,2026-12-21,yes,0.93,,0,0,0,0,0.73,
 2026-12-21T14:10:00Z,Polymarket.com,L2,lowest-temperature-in-sao-paulo-on-december-21-2026|21°C,Sao Paulo,2026-12-21,yes,0.93,,0,0,0,0,0.73,
+2026-12-21T14:15:00Z,Polymarket.com,L2,lowest-temperature-in-sao-paulo-on-december-21-2026|21°C,Sao Paulo,2026-12-21,yes,0.93,,0,0,0,0,0.73,
