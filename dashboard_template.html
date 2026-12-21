@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weather Market Paper Tracker</title>
+<meta name="claude:search" content="A dashboard scoring free weather forecasts against Polymarket daily high-temperature market prices. Switch between live paper trading and a backtest, and between edge thresholds, to see accuracy, calibration, cumulative paper profit and loss, results by city and coverage. Charts and sortable tables in a clean light or dark layout.">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+.viz-root {
+  color-scheme: light;
+  --bg: #f6f6f4; --surface-1: #ffffff; --border: #e4e4e0;
+  --text-primary: #191919; --text-secondary: #666666; --grid: #ececec;
+  --series-free: #257de0; --series-free_bc: #f47230; --series-market: #00b894; --series-wethr: #f2a600; --us-kh: #7c4dff; --us-kc: #0e9aa7; --us-ph: #d6338a; --us-pl: #6b7a8f;
+  --ref: #9c9c9c; --chip: #efefef;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --bg: #111111; --surface-1: #191919; --border: #2c2c2c;
+    --text-primary: #efefef; --text-secondary: #9c9c9c; --grid: #2a2a2a;
+    --series-free: #338ced; --series-free_bc: #e76624; --series-market: #00a888; --series-wethr: #d28e05; --us-kh: #9d7bff; --us-kc: #2bbcc8; --us-ph: #ec5fa6; --us-pl: #93a1b5;
+    --ref: #6b6b6b; --chip: #262626;
+  }
+}
+:root[data-theme="dark"] .viz-root {
+    color-scheme: dark;
+    --bg: #111111; --surface-1: #191919; --border: #2c2c2c;
+    --text-primary: #efefef; --text-secondary: #9c9c9c; --grid: #2a2a2a;
+    --series-free: #338ced; --series-free_bc: #e76624; --series-market: #00a888; --series-wethr: #d28e05; --us-kh: #9d7bff; --us-kc: #2bbcc8; --us-ph: #ec5fa6; --us-pl: #93a1b5;
+    --ref: #6b6b6b; --chip: #262626;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.viz-root { background: var(--bg); color: var(--text-primary); min-height: 100vh;
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding: 24px; }
+.wrap { max-width: 1180px; margin: 0 auto; }
+header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+h1 { font-size: 22px; margin: 0; font-weight: 650; letter-spacing: -0.01em; }
+.sub { color: var(--text-secondary); font-size: 13px; }
+.controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.seg { display: inline-flex; background: var(--chip); border-radius: 8px; padding: 3px; }
+.seg button { border: 0; background: transparent; color: var(--text-secondary); padding: 6px 12px;
+  border-radius: 6px; font: inherit; cursor: pointer; }
+.seg button.on { background: var(--surface-1); color: var(--text-primary); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+.seg button:disabled { opacity: .45; cursor: not-allowed; }
+.note { color: var(--text-secondary); font-size: 13px; margin: 4px 0 18px; }
+.tabs { margin-left: auto; }
+.tabs button { padding: 8px 14px; }
+section[data-tab] { display: none; }
+section[data-tab].on { display: block; }
+.forecast-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.finding { font-size: 20px; font-weight: 600; line-height: 1.3; margin: 0 0 16px; max-width: 900px; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.kpi .label { color: var(--text-secondary); font-size: 12px; display: flex; align-items: center; gap: 6px; }
+.kpi .value { font-size: 26px; font-weight: 650; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.kpi .detail { color: var(--text-secondary); font-size: 12px; margin-top: 2px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex: none; }
+.grid2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; margin-bottom: 16px; }
+@media (max-width: 860px) { .grid2 { grid-template-columns: 1fr; } }
+.card h2 { font-size: 15px; margin: 0 0 2px; font-weight: 600; }
+.card .hint { color: var(--text-secondary); font-size: 12px; margin-bottom: 10px; }
+.chartbox { position: relative; height: 280px; }
+.empty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  color: var(--text-secondary); text-align: center; padding: 20px; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th { text-align: left; color: var(--text-secondary); font-weight: 500; font-size: 12px;
+  border-bottom: 1px solid var(--border); padding: 6px 8px; cursor: pointer; white-space: nowrap; }
+td { border-bottom: 1px solid var(--border); padding: 6px 8px; }
+td.num, th.num { text-align: right; }
+.tablewrap { max-height: 360px; overflow: auto; }
+.empty[hidden] { display: none; }
+.grid2 > .card { min-width: 0; }
+.section { margin-bottom: 16px; }
+.pill { display: inline-flex; align-items: center; gap: 6px; }
+.best { font-size: 11px; color: var(--text-secondary); border: 1px solid var(--border); border-radius: 10px; padding: 0 6px; margin-left: 4px; }
+.rulebox { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-top: 8px; }
+@media (max-width: 760px) { .rulebox { grid-template-columns: 1fr; } }
+.rule { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+.rname { font-weight: 600; display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+td.ok { font-weight: 600; }
+td.no { color: var(--text-secondary); }
+details > summary { cursor: pointer; }
+.inner { border: 0; padding: 4px 0 12px; border-bottom: 1px solid var(--border); border-radius: 0; }
+.openchips { display: flex; gap: 14px; flex-wrap: wrap; }
+.openchips .c { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-secondary); }
+.openchips .c b { color: var(--text-primary); font-size: 18px; font-variant-numeric: tabular-nums; }
+.up, .openchips .c b.up { color: #1a8f5a; font-weight: 600; }
+.down, .openchips .c b.down { color: #d8452e; font-weight: 600; }
+.livebadge { font-size: 12px; color: var(--text-secondary); display: flex; align-items: center; gap: 6px; }
+.livebadge .dot { animation: pulse 2s infinite; }
+@keyframes pulse { 50% { opacity: .35; } }
+.activenow { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+@media (max-width: 760px) { .activenow { grid-template-columns: 1fr; } }
+.activenow .rule div:last-child { color: var(--text-secondary); font-size: 13px; }
+footer { color: var(--text-secondary); font-size: 12px; margin-top: 20px; }
+footer li { margin: 3px 0; }
+</style>
+</head>
+<body>
+<div class="viz-root">
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Weather Market Paper Tracker</h1>
+      <div class="sub" id="generated"></div>
+    </div>
+    <nav class="seg tabs" role="tablist" aria-label="Sections">
+      <button role="tab" data-go="paper">Overview</button>
+      <button role="tab" data-go="live">Live</button>
+      <button role="tab" data-go="research">Backtest</button>
+      <button role="tab" data-go="forecast">Archive</button>
+    </nav>
+  </header>
+
+  <section data-tab="paper">
+  <div class="card section" id="plan">
+    <h2>What the bot paper-trades</h2>
+    <div class="hint">Polymarket.com daily highest- and lowest-temperature markets in about 45 cities. It checks every 5 minutes and only records what it would buy; it never places a real trade.</div>
+    <div class="rulebox">
+      <div class="rule"><div class="rname"><span class="dot" style="background:var(--series-free)"></span>H1 · Highs favourite</div>
+        <div>In "highest temperature" markets, buy any range priced <b>65–80¢</b>, every hour from noon to 5 PM local. The weakest rule: about break-even in backtests.</div></div>
+      <div class="rule"><div class="rname"><span class="dot" style="background:var(--series-free_bc)"></span>L1 · Cheap favourite</div>
+        <div>Buy the range priced <b>50–80¢</b>, once per range per day, when the market's prices look real (all ranges add up to 90–115¢). Skips London, Paris and New York.</div></div>
+      <div class="rule"><div class="rname"><span class="dot" style="background:var(--series-market)"></span>L2 · Low already set</div>
+        <div>After 9 AM local, buy the range holding the day's low so far once the temperature is 2°C / 3°F above it, priced <b>50–90¢</b>. <b>$2</b> instead of $1 when under 70¢.</div></div>
+    </div>
+  </div>
+  <div class="kpis" id="paperkpis"></div>
+  <div class="card section" id="paper-empty" hidden>
+    <h2>No paper entries yet</h2>
+    <div class="hint" style="margin:0">Entries appear when a rule triggers, mostly in each city's morning. If nothing shows after a few hours, double-click <b>check</b> in the WeatherTracker folder and look at data\paper_log.txt.</div>
+  </div>
+  <div class="card section" id="paper-card">
+    <h2>Live paper results</h2>
+    <div class="hint" id="paperhint"></div>
+    <div class="tablewrap"><table id="paperrules"></table></div>
+    <div class="chartbox" style="height:220px;margin-top:12px"><canvas id="paperchart"></canvas><div class="empty" id="paperchart-empty" hidden></div></div>
+    <h2 style="margin-top:14px">Bigger trades: adding as more becomes available</h2>
+    <div class="hint" id="scalehint"></div>
+    <div class="tablewrap"><table id="scaletable"></table></div>
+    <h2 style="margin-top:14px">Latest signals</h2>
+    <div class="tablewrap" style="max-height:260px"><table id="paperrecent"></table></div>
+  </div>
+  <div class="card section" id="uscard">
+    <h2>US-legal exchanges: Kalshi and Polymarket US</h2>
+    <div class="hint">These settle on the National Weather Service daily climate report. The rules use the airports' 6-hourly max/min reports as well as the hourly ones, which brought our readings from about 50% to about 92–96% agreement with that report. The Kalshi rules also check the free HRRR short-range forecast to make sure the day's high isn't still to come. Paper only, $1 per signal, at the real asking price plus each exchange's fee.</div>
+    <div class="rulebox" id="usrules" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr))"></div>
+    <div class="tablewrap" style="margin-top:12px"><table id="ustable"></table></div>
+    <h2 style="margin-top:14px">Latest US signals</h2>
+    <div class="tablewrap" style="max-height:240px"><table id="usrecent"></table></div>
+  </div>
+  </section>
+
+  <section data-tab="live">
+  <div class="kpis" id="livekpis"></div>
+  <div class="card section" id="livestatus">
+    <div class="forecast-head">
+      <div>
+        <h2>Live paper trading</h2>
+        <div class="hint" style="margin:0" id="livehint"></div>
+      </div>
+      <div class="livebadge" id="livebadge"></div>
+    </div>
+    <div class="activenow" id="activenow"></div>
+  </div>
+  <div class="card section">
+    <div class="forecast-head">
+      <div>
+        <h2>Live paper P&amp;L</h2>
+        <div class="hint" style="margin:0">Running profit or loss per rule, updated every 5 minutes: settled results plus open positions at a fair price (the middle price when the market is tight; thin, wide quotes are ignored). It grows into a line like the backtest chart as days pass.</div>
+      </div>
+      <div class="openchips" id="openchips"></div>
+    </div>
+    <div class="chartbox" style="height:240px;margin-top:10px"><canvas id="openchart"></canvas><div class="empty" id="openchart-empty" hidden></div></div>
+  </div>
+  <div class="card section">
+    <h2>Positions</h2>
+    <div class="hint">Every trade aims for $100 (the maximum per position) and adds as sellers offer more, at or below the rule's price cap. Prices refresh every 5 minutes. Open P&amp;L values the shares at a fair price: the middle of bid and ask when they are within 10¢, otherwise the last fair value (so one order on a thin book can't swing it). "If sold at bid" is what selling right now would give back. Open positions first, then the latest finished ones.</div>
+    <div class="openchips" id="pnlchips" style="margin-bottom:8px"></div>
+    <div class="tablewrap"><table id="livepos"></table></div>
+  </div>
+  <div class="card section">
+    <h2>Activity</h2>
+    <div class="hint">Newest first. Signal = a rule triggered and the asking price was acceptable; Added = more shares bought on paper; Skipped = the asking price was too high.</div>
+    <div class="tablewrap"><table id="livefeed"></table></div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h2>Cities inside each rule's window (not trades)</h2>
+      <div class="hint" id="winhint"></div>
+      <div class="chartbox"><canvas id="winchart"></canvas><div class="empty" id="winchart-empty" hidden></div></div>
+    </div>
+    <div class="card">
+      <h2>When signals actually came (your time)</h2>
+      <div class="hint">Live paper signals so far, counted by the hour they were logged.</div>
+      <div class="chartbox"><canvas id="hourchart"></canvas><div class="empty" id="hourchart-empty" hidden></div></div>
+    </div>
+  </div>
+  </section>
+
+  <section data-tab="research">
+  <div class="card section" id="btprofits">
+    <div class="forecast-head">
+      <div>
+        <h2>Backtest: what the current rules would have made</h2>
+        <div class="hint" style="margin:0">Every signal bought with the same dollar amount ($2× for L2 under 70¢), at the price 5 minutes after the decision plus the gap to the asking price (2¢ highs, 6¢ lows). Oct 23 – Nov 19 was never used for tuning; Nov 20 – Dec 19 was.</div>
+      </div>
+      <div class="controls"><span class="sub">Per trade:</span><div class="seg" role="group" aria-label="Trade size" id="bt-stake"></div></div>
+    </div>
+    <div class="tablewrap" style="margin-top:12px"><table id="btprofit-table"></table></div>
+    <div class="chartbox" style="height:300px;margin-top:12px"><canvas id="btprofitchart"></canvas><div class="empty" id="btprofitchart-empty" hidden></div></div>
+    <div class="hint" style="margin-top:10px"><b>Read with care:</b> lows markets are thin (about $57 offered per range), so at $50–$200 per trade most orders would only partly fill, or push the price up; the profits at those sizes assume every trade fills in full, which it won't. The real asking price is also often further from the middle than 6¢. The live paper test on the Overview tab records the real asking price and is the real check. Backtest only, not advice.</div>
+  </div>
+
+  <div class="card section" id="usbt">
+    <h2>Backtest: Kalshi and Polymarket US rules</h2>
+    <div class="hint">Same months, real hourly bid/ask (Kalshi) or price samples (Polymarket US), plus fees. Far fewer trades than on Polymarket.com: these markets are priced more tightly, so only the clearest moments qualify.</div>
+    <div class="tablewrap"><table id="usbttable"></table></div>
+    <div class="chartbox" style="height:240px;margin-top:12px"><canvas id="usbtchart"></canvas><div class="empty" id="usbtchart-empty" hidden></div></div>
+    <div class="hint" style="margin-top:8px">Small samples (34–42 trades per rule) except KC, which comes from the separate cbbot build: 141 trades over 120 days in 13 cities, 6 losses, with a strong statistical result on its unseen half. KC has no daily line in the chart because only its totals were available. Polymarket US's price history records trade samples rather than real asking prices, so the PL result in particular needs the live test.</div>
+  </div>
+
+  <div class="card section" id="tried">
+    <h2>Everything we tried to improve the numbers</h2>
+    <div class="hint">Each idea was tested on its own. Return = profit per dollar spent, untouched month / tuning month. Kept only if it helped in <i>both</i> months.</div>
+    <div class="tablewrap" style="max-height:none"><table>
+      <thead><tr><th>Idea</th><th>Before</th><th>After</th><th>Verdict</th></tr></thead>
+      <tbody>
+        <tr><td><b>Check every 5 minutes</b> so L2 buys within 5 min of a new weather report instead of about 15</td><td>+28.6% / +25.9%</td><td>+32.7% / +32.7%</td><td class="ok">Added</td></tr>
+        <tr><td><b>Narrower price range</b>: L1 50–80¢ (was 50–90¢)</td><td>+11.2% / +17.9%</td><td>+15.5% / +21.1%</td><td class="ok">Added</td></tr>
+        <tr><td><b>Narrower price range</b>: L2 50–90¢ (was 40–95¢)</td><td>+17.9% / +20.6%</td><td>+30.3% / +36.9%</td><td class="ok">Added</td></tr>
+        <tr><td><b>Skip weak cities</b> in L1: London, Paris, New York</td><td>+15.5% / +21.1%</td><td>+22.6% / +30.9%</td><td class="ok">Added</td></tr>
+        <tr><td><b>Bigger bets where the edge is biggest</b>: L2 $2 under 70¢ (won 98% of 168)</td><td>+32.7% / +32.7%</td><td>+40.8% / +40.1%, about 2× the profit</td><td class="ok">Added</td></tr>
+        <tr><td>Limit orders (wait at the bid instead of paying the ask)</td><td>L1 +13.8% / +20.4%</td><td>L1 −5.9% / +17.6%; L2 fewer trades, less profit</td><td class="no">Dropped: bids mostly fill when the price is falling, i.e. on losers</td></tr>
+        <tr><td>Take profit early at 90 / 95 / 97¢</td><td>L1 +13.8% / +20.4%</td><td>+6% to +10% / +10% to +13%</td><td class="no">Dropped</td></tr>
+        <tr><td>Stop loss at 30¢ / 20¢</td><td>L1 +13.8% / +20.4%</td><td>+13% / +20–21%</td><td class="no">Dropped: no change</td></tr>
+        <tr><td>Highs rule H1, any price window, at exact prices</td><td>65–97¢: −3.4% / +1.5%</td><td>65–80¢: −1.1% / +3.2%</td><td>Kept at 65–80¢, but weak</td></tr>
+        <tr><td>Same rules on Kalshi and Polymarket US</td><td>—</td><td>−3% to −17% in both months</td><td class="no">Dropped (details in Archive)</td></tr>
+      </tbody></table></div>
+  </div>
+  </section>
+
+  <section data-tab="forecast">
+  <details class="card section" id="oldresearch">
+    <summary><b>Older research</b> <span class="sub">— other exchanges, highs studies, the first lows study</span></summary>
+    <div style="margin-top:12px">
+  <div class="card section inner" id="exchanges">
+    <div class="forecast-head">
+      <div>
+        <h2>Same rules on Kalshi and Polymarket US: they lose money there</h2>
+        <div class="hint" style="margin:0">H1, L1 and L2 run unchanged on every settled daily high/low market Oct 23 – Dec 19: Kalshi (2,668 markets-days, 23 US cities, real hourly bid/ask) and Polymarket US (532, 10 cities). Each trade buys at the real asking price plus that exchange's taker fee. Profit per $1 spent.</div>
+      </div>
+      <div class="controls"><span class="sub">Per trade:</span><div class="seg" role="group" aria-label="Trade size" id="ex-stake"></div></div>
+    </div>
+    <div class="tablewrap" style="margin-top:12px"><table>
+      <thead><tr><th>Rule</th><th class="num">Polymarket.com untouched / tuning</th><th class="num">Kalshi trades</th><th class="num">Kalshi untouched / tuning</th><th class="num">Polymarket US trades</th><th class="num">Polymarket US untouched / tuning</th></tr></thead>
+      <tbody>
+        <tr><td><b>H1</b> Highs 65–97¢, hourly midday</td><td class="num">+0.1% / +3.9%</td><td class="num">1,509 / 1,506</td><td class="num"><b>−4.3% / −2.8%</b></td><td class="num">252 / 317</td><td class="num"><b>−5.7% / −5.5%</b></td></tr>
+        <tr><td><b>L1</b> Lows 50–90¢, first entry</td><td class="num">+12.5% / +20.3%</td><td class="num">565 / 615</td><td class="num"><b>−17.3% / −10.2%</b></td><td class="num">19 / 19</td><td class="num"><b>−15.5% / −7.6%</b></td></tr>
+        <tr><td><b>L2</b> Lows, low looks set</td><td class="num">+12.8% / +14.3%</td><td class="num">223 / 172</td><td class="num"><b>−6.9% / −9.4%</b></td><td class="num">4 / 9</td><td class="num">−2.2% / +0.4%</td></tr>
+        <tr><td>Kalshi: lows 85–95¢ before 9 AM, spread ≤3¢ (best new setting)</td><td class="num">—</td><td class="num">90 / 47</td><td class="num">+5.0% / +4.3%</td><td class="num">—</td><td class="num">—</td></tr>
+      </tbody></table></div>
+    <div class="chartbox" style="height:300px;margin-top:12px"><canvas id="exchart"></canvas><div class="empty" id="exchart-empty" hidden></div></div>
+    <div class="hint" style="margin-top:10px"><b>Why the edge disappears:</b> Polymarket.com settles on the routine hourly airport reports, which we can read (rebuilt lows matched its settlement 93% of the time). Kalshi and Polymarket US settle on the National Weather Service daily climate report, which also counts readings between the hourly reports: the hourly reports matched it only 74% (Kalshi) and 71% (Polymarket US) of the time, so “the low looks set” is often wrong there. Their prices are also tighter: even buying at the mid price with no fee, Kalshi H1 made only +0.7% / +2.5% and L1 −4.5% / +4.7%.</div>
+    <div class="hint" style="margin-top:6px"><b>Looking for something better:</b> 232 settings per exchange (time of day, price band, YES or NO side, spread limit, high/low-so-far rules) were tuned on Nov 20 – Dec 19 and checked on Oct 23 – Nov 19. On Kalshi only 15 of 164 with enough trades made money in both months, almost all by under 1.5% on 95–99¢ near-certainties. The best, early-morning lows at 85–95¢, won 97% of 137 trades for about +5%, but four losses take away most of the profit, so it is a watch-only idea. Polymarket US's best settings failed when run on Kalshi's matching cities and days, so they look like luck. Backtest only, not advice.</div>
+  </div>
+
+  <div class="card section inner" id="lows">
+    <h2>Lowest-temperature markets: a stronger favourite bias that held on the untouched month, in very thin markets</h2>
+    <div class="hint">2,048 resolved “Lowest temperature” markets in 45 cities (tuned on Nov 20–Dec 19, checked on Oct 23–Nov 19), using Polymarket's 3-hour price history. Most low-temperature ranges barely trade: at a typical moment a market's ranges summed to 181¢, not 100¢, so only snapshots summing to 90–115¢ (18%) were kept as real prices. Rebuilt daily lows matched the official settlement for 93% of markets. First entry per range, market day only.</div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Rule</th><th class="num">Trades tune / untouched</th><th class="num">Tune @6¢</th><th class="num">Untouched @6¢</th><th class="num">Tune @10¢</th><th class="num">Untouched @10¢</th></tr></thead>
+      <tbody>
+        <tr><td><b>Buy YES on ranges at 50–90¢</b></td><td class="num">222 / 375</td><td class="num">+20.3%</td><td class="num"><b>+12.5%</b></td><td class="num">+13.7%</td><td class="num"><b>+6.4%</b></td></tr>
+        <tr><td><b>Low looks set: range holding the low so far, after 9 AM, temperature 2–3° above it, 40–95¢</b></td><td class="num">154 / 255</td><td class="num">+14.2%</td><td class="num"><b>+12.8%</b></td><td class="num">+9.0%</td><td class="num"><b>+7.7%</b></td></tr>
+        <tr><td>Buy YES on ranges at 50–97¢</td><td class="num">356 / 501</td><td class="num">+9.3%</td><td class="num">+7.4%</td><td class="num">+4.2%</td><td class="num">+2.2%</td></tr>
+        <tr><td>Buy YES at 90–97¢</td><td class="num">220 / 262</td><td class="num">−1.0%</td><td class="num">−1.8%</td><td class="num">−4.8%</td><td class="num">−5.6%</td></tr>
+        <tr><td>Buy NO on long shots at 5–35¢</td><td class="num">885 / 1,055</td><td class="num">0.0%</td><td class="num">−1.1%</td><td class="num">−4.1%</td><td class="num">−5.2%</td></tr>
+      </tbody></table></div>
+    <div class="hint" style="margin-top:10px">Real prices only: 50–65¢ ranges won 79–82% and 5–10¢ ranges won 1–2%, in both months. Today's open low-temperature markets in the 50–97¢ zone have a median bid/ask spread of 12¢ (a quarter are 22¢+) and about $57 of liquidity per range, versus 4¢ and $750 for highs.</div>
+  </div>
+
+  <div class="card section inner" id="validation">
+    <h2>Highs on the untouched month: the edges did not survive Oct 23–Nov 19</h2>
+    <div class="hint">About 6,500 rule settings were tuned on Nov 20–Dec 19, using only readings taken <i>before</i> each price. Four finalists were then run unchanged on 1,372 earlier markets, buying at the exact price 5 minutes after each decision.</div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Rule</th><th class="num">Tuning period @2¢</th><th class="num">Untouched trades</th><th class="num">Untouched @2¢</th><th class="num">Untouched @3¢</th></tr></thead>
+      <tbody>
+        <tr><td>Any range 65–97¢, every hour noon–4 PM, all cities</td><td class="num">+3.5% to +4.8%</td><td class="num">2,408</td><td class="num"><b>+0.1%</b></td><td class="num">−1.0%</td></tr>
+        <tr><td>Range holding the high so far, temperature falling, 55–90¢, 11 AM–3 PM</td><td class="num">+15.0% / +16.3%</td><td class="num">158</td><td class="num"><b>+0.8%</b></td><td class="num">−0.4%</td></tr>
+        <tr><td>Range holding the high so far, US cities, 55–90¢, 11 AM–3 PM</td><td class="num">+13.8% / +16.4%</td><td class="num">263</td><td class="num"><b>−0.7%</b></td><td class="num">−2.0%</td></tr>
+        <tr><td>Range holding the high so far, all cities, 55–90¢, 11 AM–3 PM</td><td class="num">—</td><td class="num">1,028</td><td class="num"><b>+0.5%</b></td><td class="num">−0.8%</td></tr>
+      </tbody></table></div>
+    <div class="hint" style="margin-top:10px">Favourites were still a little underpriced (about 1–3¢) but roughly half as much as in Nov 20–Dec 19, and the 2¢ cost of crossing the spread uses it up.</div>
+  </div>
+
+  <div class="card section inner" id="allday">
+    <h2>Highs by time of day (tuning month): the favourites edge lives between noon and 5 PM local</h2>
+    <div class="hint">Buy YES on every range priced 65–97¢, entered at each hour (Nov 20–Dec 19). A = Nov 20–Dec 5, B = Dec 6–19.</div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Entry time (local)</th><th class="num">A @1¢</th><th class="num">B @1¢</th><th class="num">A @2¢</th><th class="num">B @2¢</th><th>Verdict</th></tr></thead>
+      <tbody>
+        <tr><td>Evening before</td><td class="num">+1.6%</td><td class="num">+11.0%</td><td class="num">+0.2%</td><td class="num">+9.5%</td><td>halves disagree</td></tr>
+        <tr><td>Midnight–9 AM</td><td class="num">−1.2%</td><td class="num">+2.9%</td><td class="num">−2.5%</td><td class="num">+1.6%</td><td>no edge</td></tr>
+        <tr><td><b>10 AM–2 PM</b></td><td class="num">+4.9%</td><td class="num">+5.0%</td><td class="num">+3.5%</td><td class="num">+3.7%</td><td>consistent</td></tr>
+        <tr><td><b>3–6 PM</b></td><td class="num">+3.7%</td><td class="num">+4.7%</td><td class="num">+2.5%</td><td class="num">+3.5%</td><td>consistent</td></tr>
+        <tr><td>7–11 PM</td><td class="num">−0.5%</td><td class="num">+8.1%</td><td class="num">−1.6%</td><td class="num">+6.9%</td><td>halves disagree</td></tr>
+        <tr><td><b>Every hour noon–5 PM</b></td><td class="num">+4.9%</td><td class="num">+5.3%</td><td class="num">+3.7%</td><td class="num">+4.1%</td><td>best window</td></tr>
+      </tbody></table></div>
+  </div>
+
+  <div class="card section inner" id="pricelevels">
+    <h2>Highs, every range at every price (tuning month): long shots overpriced, favourites underpriced</h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Market price</th><th class="num">Prices</th><th class="num">Avg price</th><th class="num">Actually won</th><th>Reading</th></tr></thead>
+      <tbody>
+        <tr><td>2–5¢</td><td class="num">1,344</td><td class="num">3.2¢</td><td class="num">1.9%</td><td>overpriced</td></tr>
+        <tr><td>5–10¢</td><td class="num">914</td><td class="num">7.0¢</td><td class="num">5.6%</td><td>overpriced</td></tr>
+        <tr><td>10–20¢</td><td class="num">929</td><td class="num">14.4¢</td><td class="num">12.1%</td><td>overpriced</td></tr>
+        <tr><td>20–50¢</td><td class="num">1,996</td><td class="num">34¢</td><td class="num">about the same</td><td>fair</td></tr>
+        <tr><td>50–65¢</td><td class="num">746</td><td class="num">56.7¢</td><td class="num">58.8%</td><td>slightly cheap</td></tr>
+        <tr><td><b>65–80¢</b></td><td class="num">454</td><td class="num">72.0¢</td><td class="num"><b>79.7%</b></td><td><b>underpriced</b></td></tr>
+        <tr><td><b>80–90¢</b></td><td class="num">271</td><td class="num">85.2¢</td><td class="num"><b>87.8%</b></td><td><b>underpriced</b></td></tr>
+        <tr><td><b>90–97¢</b></td><td class="num">517</td><td class="num">94.3¢</td><td class="num"><b>98.1%</b></td><td><b>underpriced</b></td></tr>
+      </tbody></table></div>
+  </div>
+
+    </div>
+  </details>
+  <div class="forecast-head">
+    <div>
+      <h2 style="font-size:17px;margin:4px 0 4px">Forecast tracker: trading the evening before on weather forecasts</h2>
+      <div class="note" style="margin:0 0 12px">This first strategy lost money in the backtest and keeps running only as a record.</div>
+    </div>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Data set">
+        <button id="m-live" class="on">Live</button>
+        <button id="m-backtest">Backtest</button>
+      </div>
+      <div class="seg" role="group" aria-label="Edge threshold" id="thr"></div>
+    </div>
+  </div>
+
+  <div class="note" id="modenote"></div>
+  <div class="finding" id="finding"></div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>Cumulative paper P&amp;L</h2>
+      <div class="hint" id="pnlhint"></div>
+      <div class="chartbox"><canvas id="pnl"></canvas><div class="empty" id="pnl-empty" hidden></div></div>
+    </div>
+    <div class="card">
+      <h2>Calibration</h2>
+      <div class="hint">When a source says X%, how often did it happen? Closer to the dashed line is better. Groups with fewer than 20 cases are hidden.</div>
+      <div class="chartbox"><canvas id="cal"></canvas><div class="empty" id="cal-empty" hidden></div></div>
+    </div>
+  </div>
+
+  <div class="card section" id="signals-card">
+    <h2>Paper signals from the latest snapshot</h2>
+    <div class="hint" id="sighint"></div>
+    <div class="tablewrap"><table id="signals"></table></div>
+  </div>
+
+  <div class="card section">
+    <h2>Where the paper P&amp;L comes from</h2>
+    <div class="hint">Paper trades split by side and entry price, at the selected edge threshold. Cheap long shots and expensive favourites often behave very differently.</div>
+    <div class="tablewrap"><table id="bands"></table></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>Paper P&amp;L by city</h2>
+      <div class="hint">At the selected edge threshold. Click a column to sort.</div>
+      <div class="tablewrap"><table id="cities"></table></div>
+    </div>
+    <div class="card">
+      <h2>Coverage</h2>
+      <div class="hint" id="covhint"></div>
+      <div class="tablewrap"><table id="coverage"></table></div>
+    </div>
+  </div>
+
+  <footer>
+    <ul>
+      <li>Paper trades: 1 contract per signal, first signal per bucket and side, minus the configured cost per contract for fees and slippage. Same-day markets are never traded.</li>
+      <li>Brier score: average squared error of the probabilities (0 = perfect). A source only has an edge if it beats the <b>market's own prices</b>.</li>
+      <li><b>Free models</b>: 10 free weather models (ECMWF, ECMWF AI, GFS, ICON, GEM, JMA, Météo-France, UKMO, CMA, NBM where available) treated as equal votes, each widened by a fixed spread. <b>Free + bias fix</b>: the same models' average, shifted by each station's typical past error and using its past error spread, learned only from days <i>before</i> the day being predicted.</li>
+      <li>Backtest caveats: prices are Polymarket's recorded price at the decision time (8 PM local the evening before) with an assumed ±1¢ spread, not the real order book, so fills are optimistic. Settled-bucket midpoints stand in for the exact observed high when learning the bias. Treat it as a first filter, not proof.</li>
+    </ul>
+  </footer>
+  </section>
+</div>
+</div>
+
+<script>
+const DATA = /*__DATA__*/null;
+const root = document.querySelector('.viz-root');
+const css = n => getComputedStyle(root).getPropertyValue(n).trim();
+const COLORS = () => ({ free: css('--series-free'), free_bc: css('--series-free_bc'), wethr: css('--series-wethr'), market: css('--series-market') });
+const NAMES = { free: 'Free models', free_bc: 'Free + bias fix', wethr: 'Wethr', market: 'Market price' };
+let mode = (DATA.backtest && !(DATA.live && DATA.live.settled_rows)) ? 'backtest' : 'live';
+let thr = DATA.config.edge_thresholds[Math.min(1, DATA.config.edge_thresholds.length - 1)];
+let charts = {};
+const fmt$ = v => (v >= 0 ? '+$' : '−$') + Math.abs(v).toFixed(2);
+const pct = v => v == null ? '—' : (100 * v).toFixed(0) + '%';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+document.getElementById('generated').textContent = 'Updated ' + DATA.generated;
+const thrBox = document.getElementById('thr');
+DATA.config.edge_thresholds.forEach(t => {
+  const b = document.createElement('button');
+  b.textContent = 'edge ≥ ' + Math.round(t * 100) + '¢';
+  b.onclick = () => { thr = t; render(); };
+  b.dataset.t = t;
+  thrBox.appendChild(b);
+});
+const btnLive = document.getElementById('m-live'), btnBt = document.getElementById('m-backtest');
+btnLive.onclick = () => { mode = 'live'; render(); };
+btnBt.onclick = () => { mode = 'backtest'; render(); };
+if (!DATA.backtest) { btnBt.disabled = true; btnBt.title = 'Run backtest.bat first'; }
+
+function kpi(label, value, detail, color) {
+  return `<div class="card kpi"><div class="label">${color ? `<span class="dot" style="background:${color}"></span>` : ''}${esc(label)}</div>
+    <div class="value">${value}</div><div class="detail">${detail || ''}</div></div>`;
+}
+
+function render() {
+  const S = DATA[mode];
+  const SRC = S.sources || ['free'];
+  btnLive.classList.toggle('on', mode === 'live');
+  btnBt.classList.toggle('on', mode === 'backtest');
+  [...thrBox.children].forEach(b => b.classList.toggle('on', +b.dataset.t === thr));
+  const C = COLORS();
+  document.getElementById('modenote').textContent = mode === 'live'
+    ? `Forward paper trading since ${S.first_date || '—'}. Results arrive the day after each market's date.`
+    : `Replay of resolved markets ${S.first_date} to ${S.last_date}, deciding at ${DATA.config.backtest_local_hour}:00 local the evening before.`;
+
+  // Backtest profits per month (fixed backtest results)
+  renderBtProfits();
+  renderExchanges();
+  renderLive();
+  renderUS();
+
+  // Live paper rules
+  {
+    const P = DATA.paper, card = document.getElementById('paper-card');
+    const rules = P ? P.rules : [];
+    const anyEntries = rules.some(r => r.signals);
+    card.hidden = !anyEntries;
+    document.getElementById('paper-empty').hidden = !!anyEntries;
+    const PC = { H1: css('--series-free'), L1: css('--series-free_bc'), L2: css('--series-market') };
+    const sum = k => rules.reduce((s, r) => s + (r[k] || 0), 0);
+    const settled = sum('settled'), pnl = sum('pnl_at_ask');
+    const wins = rules.reduce((s, r) => s + (r.win_rate || 0) * (r.settled || 0), 0);
+    const btSp = BT.rules.reduce((s, r) => s + r.spend[0], 0), btUsd = BT.rules.reduce((s, r) => s + r.usd[0], 0);
+    document.getElementById('paperkpis').innerHTML =
+      kpi('Live paper profit', settled ? fmt$(pnl) : '—', settled ? `${settled} settled trades, at the real asking price` : 'waiting for the first markets to settle') +
+      kpi('Live trades bought', sum('entries'), `${sum('skipped_ask_too_high')} more skipped: asking price too high`) +
+      kpi('Live win rate', settled ? pct(wins / settled) : '—', settled ? 'of settled trades' : 'no results yet') +
+      kpi('Backtest return', '+' + (100 * btUsd / btSp).toFixed(0) + '%', 'untouched month, all three rules (Backtest tab)');
+    if (anyEntries) {
+      document.getElementById('paperhint').textContent = `Since ${P.first || 'today'}, updated ${P.updated}. A signal counts as bought only if the real asking price is still within a few cents of the rule's range. Profit is per $1 per trade ($2 for L2 under 70¢; H1 buys once an hour), at that asking price plus Polymarket's small fee. Paper only, not advice.`;
+      table('paperrules', ['Rule', 'Signals', 'Bought', 'Settled', 'Won', 'Profit', 'Return'],
+        rules.map(r => [{ html: `<span class="pill"><span class="dot" style="background:${PC[r.rule]}"></span><b>${r.rule}</b></span>`, v: r.rule },
+          { n: r.signals, t: r.signals }, { n: r.entries, t: r.entries }, { n: r.settled, t: r.settled }, { n: r.win_rate ?? 0, t: pct(r.win_rate) },
+          { n: r.pnl_at_ask, t: r.settled ? fmt$(r.pnl_at_ask) : '—' }, { n: r.roi_at_ask ?? 0, t: r.roi_at_ask == null ? '—' : (100 * r.roi_at_ask).toFixed(1) + '%' }]),
+        'No entries yet.');
+      const keys = Object.keys(P.daily).filter(k => P.daily[k].length);
+      const pd = [...new Set(keys.flatMap(k => P.daily[k].map(p => p[0])))].sort();
+      const ser = k => { const m = new Map(P.daily[k] || []); let last = null; return pd.map(d => { if (m.has(d)) last = m.get(d); return last; }); };
+      drawChart('paperchart', pd.length ? { type: 'line', data: { labels: pd, datasets: keys.map(k => ({ label: k, data: ser(k), borderColor: PC[k], backgroundColor: PC[k], borderWidth: 2, pointRadius: 3, spanGaps: true })) },
+        options: baseOpts({ y: { title: 'Live paper profit ($)', money: true }, x: {} }, true) } : null, 'The chart starts the day after the first trades settle.');
+      const SC = P.scaled;
+      if (SC) {
+        document.getElementById('scalehint').textContent = `Each trade aims for $${SC.target}, the maximum per position. Every 5 minutes it takes only shares actually offered at or below the rule's price cap, and keeps adding as sellers post more, until the target is reached, the price leaves the rule's range or the day ends. This shows how much you could really get filled.`;
+        table('scaletable', ['Rule', 'Positions', 'Average filled', 'At first look', 'Added later', 'Settled', 'Profit', 'Return'],
+          SC.rules.map(r => [{ html: `<span class="pill"><span class="dot" style="background:${PC[r.rule]}"></span><b>${r.rule}</b></span>`, v: r.rule },
+            { n: r.positions, t: r.positions }, { n: r.avg_dollars ?? 0, t: r.avg_dollars == null ? '—' : '$' + r.avg_dollars.toFixed(0) },
+            { n: r.avg_first ?? 0, t: r.avg_first == null ? '—' : '$' + r.avg_first.toFixed(0) }, { n: r.avg_added ?? 0, t: r.avg_added == null ? '—' : '$' + r.avg_added.toFixed(0) },
+            { n: r.settled, t: r.settled }, { n: r.pnl, t: r.settled ? fmt$(r.pnl) : '—' }, { n: r.roi ?? 0, t: r.roi == null ? '—' : (100 * r.roi).toFixed(1) + '%' }]),
+          'No positions yet: the first fills appear at the next 5-minute check after a signal.');
+      }
+      table('paperrecent', ['Time (Central)', 'Rule', 'City', 'Range', 'Asking price', 'Bought?', 'Position size'],
+        P.recent.map(r => [r.ct || r.local_time, r.rule, r.city, r.bucket, { n: +r.ask, t: (100 * r.ask).toFixed(0) + '¢' }, r.bought ? 'yes' : 'no, price too high',
+          { n: r.size || 0, t: r.size ? '$' + r.size.toFixed(2) : '—' }]),
+        'No signals yet.');
+    }
+  }
+
+  // Headline finding
+  {
+    const bb = S.brier_common, srcs = SRC.filter(k => bb[k] && bb[k][0] != null);
+    const fin = document.getElementById('finding');
+    if (!S.settled_rows || !srcs.length) fin.textContent = mode === 'live' ? 'Live paper trading has started; results appear as markets settle.' : '';
+    else {
+      const beat = srcs.filter(k => bb[k][0] < bb.market[0]);
+      const pos = srcs.filter(k => { const x = S.summary.find(s => s.source === k && s.threshold === thr); return x && x.trades && x.pnl > 0; });
+      fin.textContent = (beat.length ? beat.map(k => NAMES[k]).join(' and ') + ' beat the market\'s own prices' : 'The market\'s prices beat ' + (srcs.length > 1 ? 'every forecast source' : NAMES[srcs[0]]))
+        + ' on accuracy, and paper trading at a ' + Math.round(thr * 100) + '¢ edge ' + (pos.length ? 'made money for ' + pos.map(k => NAMES[k]).join(' and ') + '.' : 'lost money for every source.');
+    }
+  }
+
+  // KPIs
+  const b = S.brier_common, best = ['market', ...SRC].filter(k => b[k][0] != null).sort((x, y) => b[x][0] - b[y][0])[0];
+  const sum = src => S.summary.find(s => s.source === src && s.threshold === thr) || {};
+  let h = kpi('Settled markets', S.settled_events, `${S.events_tracked} tracked · ${S.cities.length} cities`);
+  ['market', ...SRC].forEach(k => {
+    const v = (b[k] || [null])[0];
+    h += kpi('Brier · ' + NAMES[k], v == null ? '—' : v.toFixed(4) + (k === best && S.settled_rows ? '<span class="best">best</span>' : ''),
+      v == null ? 'no data' : `${b[k][1]} comparable rows`, C[k]);
+  });
+  SRC.forEach(k => {
+    const s = sum(k);
+    h += kpi('Paper P&L · ' + NAMES[k], s.trades ? fmt$(s.pnl) : '—',
+      s.trades ? `${s.trades} trades · ${pct(s.win_rate)} won · ROI ${(100 * s.roi).toFixed(1)}%` : 'no trades yet', C[k]);
+  });
+  document.getElementById('kpis').innerHTML = h;
+
+  // Cumulative P&L
+  document.getElementById('pnlhint').textContent = `Running total of paper trades taken when a source's probability beat the price by ${Math.round(thr * 100)}¢ or more, by market date.`;
+  const dates = [...new Set(SRC.flatMap(k => (S.cumulative[k + '|' + thr] || []).map(p => p[0])))].sort();
+  const series = k => { const m = new Map(S.cumulative[k + '|' + thr] || []); let last = null; return dates.map(d => { if (m.has(d)) last = m.get(d); return last; }); };
+  drawChart('pnl', dates.length ? {
+    type: 'line',
+    data: { labels: dates, datasets: SRC.filter(k => (S.cumulative[k + '|' + thr] || []).length).map(k => ({
+      label: NAMES[k], data: series(k), borderColor: C[k], backgroundColor: C[k], borderWidth: 2,
+      pointRadius: dates.length > 40 ? 0 : 3, pointHoverRadius: 5, tension: 0, spanGaps: true })) },
+    options: baseOpts({ y: { title: 'Paper P&L ($ per 1-contract signals)', money: true }, x: {} }, true)
+  } : null, 'No settled paper trades yet.');
+
+  // Calibration
+  const hasCal = ['market', ...SRC].some(k => (S.calibration[k] || []).length);
+  drawChart('cal', hasCal ? {
+    type: 'scatter',
+    data: { datasets: [
+      { label: 'Perfect', data: [{ x: 0, y: 0 }, { x: 1, y: 1 }], showLine: true, borderColor: css('--ref'), borderDash: [5, 4], borderWidth: 1, pointRadius: 0 },
+      ...['market', ...SRC].filter(k => (S.calibration[k] || []).length).map(k => ({
+        label: NAMES[k], showLine: true, borderColor: C[k], backgroundColor: C[k], borderWidth: 2, pointRadius: 4, pointHoverRadius: 6,
+        data: S.calibration[k].filter(c => c.n >= 20).map(c => ({ x: c.avg, y: c.actual, n: c.n }))
+      }))] },
+    options: baseOpts({ x: { title: 'Forecast probability', pct: true, max: 1 }, y: { title: 'How often it happened', pct: true, max: 1 } }, false,
+      ctx => ctx.dataset.label === 'Perfect' ? null : `${ctx.dataset.label}: said ${(100 * ctx.raw.x).toFixed(0)}%, happened ${(100 * ctx.raw.y).toFixed(0)}% (n=${ctx.raw.n})`)
+  } : null, 'Calibration appears once markets settle.');
+
+  // Signals (live only)
+  const sigCard = document.getElementById('signals-card');
+  sigCard.hidden = mode !== 'live';
+  if (mode === 'live') {
+    const sig = (S.signals || []).filter(s => s.edge >= thr);
+    document.getElementById('sighint').textContent = S.latest_snapshot
+      ? `Snapshot ${S.latest_snapshot.replace('T', ' ').replace('Z', ' UTC')} · ${sig.length} bucket(s) where a source's probability beats the price by ${Math.round(thr * 100)}¢+. Paper only, not advice.`
+      : 'No snapshot yet.';
+    table('signals', ['City', 'Date', 'Bucket', 'Source', 'Side', 'Price', 'Model', 'Edge'],
+      sig.map(s => [s.city, s.date, s.bucket, { html: `<span class="pill"><span class="dot" style="background:${C[s.source]}"></span>${NAMES[s.source]}</span>`, v: s.source },
+        s.side, { n: s.price, t: (100 * s.price).toFixed(0) + '¢' }, { n: s.model_p, t: pct(s.model_p) }, { n: s.edge, t: '+' + (100 * s.edge).toFixed(0) + '¢' }]),
+      'No signals at this threshold right now.');
+  }
+
+  // By city
+  const cityRows = Object.entries(S.by_city).map(([city, v]) => {
+    const row = [city];
+    SRC.forEach(k => { const x = v[k + '|' + thr]; row.push(x ? { n: x[0], t: x[0] } : { n: 0, t: '—' }, x ? { n: x[1], t: fmt$(x[1]) } : { n: 0, t: '—' }); });
+    return row;
+  }).filter(r => r.slice(1).some((c, i) => i % 2 === 0 && c.n));
+  table('cities', ['City', ...SRC.flatMap(k => [NAMES[k] + ' trades', NAMES[k] + ' P&L'])], cityRows, 'No settled trades yet.', 2);
+
+  // Side x price band
+  const order = ['YES under 10c', 'YES 10-30c', 'YES 30-60c', 'YES 60c+', 'NO under 10c', 'NO 10-30c', 'NO 30-60c', 'NO 60c+'];
+  const bandRows = order.map(k => {
+    const row = [k.replace('c', '¢').replace('c+', '¢+')];
+    let any = false;
+    SRC.forEach(src => {
+      const g = ((S.by_band || {})[src + '|' + thr] || {})[k];
+      if (g) any = true;
+      row.push(g ? { n: g[0], t: g[0] } : { n: 0, t: '—' }, g ? { n: g[1], t: fmt$(g[1]) } : { n: 0, t: '—' },
+        g && g[2] ? { n: g[1] / g[2], t: (100 * g[1] / g[2]).toFixed(1) + '%' } : { n: 0, t: '—' });
+    });
+    return any ? row : null;
+  }).filter(Boolean);
+  table('bands', ['Side · entry price', ...SRC.flatMap(k => [NAMES[k] + ' trades', 'P&L', 'ROI'])], bandRows, 'No settled trades yet.');
+
+  // Coverage
+  const cov = S.coverage || [];
+  let covHint = `${cov.length} cities with recorded forecasts.`;
+  if (mode === 'live' && S.coverage_run) {
+    const counts = {};
+    S.coverage_run.events.forEach(e => { const k = e.status.split(':')[0]; counts[k] = (counts[k] || 0) + 1; });
+    const skipped = S.coverage_run.events.filter(e => e.status.startsWith('skipped: station') || e.status.startsWith('skipped: no forecast'));
+    covHint = `Last run: ${counts.recorded || 0} events recorded, ${counts.skipped || 0} skipped (mostly same-day markets, by design).`
+      + (skipped.length ? ` Not covered: ${[...new Set(skipped.map(e => e.city))].join(', ')}.` : ' Every city with a tomorrow market was covered.')
+      + (S.coverage_run.wethr_key ? '' : ' No Wethr key yet, so Wethr columns are empty.');
+  }
+  document.getElementById('covhint').textContent = covHint;
+  const hasW = SRC.includes('wethr');
+  table('coverage', ['City', 'Station', 'Markets', 'Free data', ...(hasW ? ['Wethr data'] : []), 'Latest date'],
+    cov.map(c => [c.city, c.station, { n: c.events, t: c.events }, { n: c.free_pct, t: pct(c.free_pct) }, ...(hasW ? [{ n: c.wethr_pct, t: pct(c.wethr_pct) }] : []), c.last_date]),
+    'No data yet: run setup.bat.');
+}
+
+const BT = {
+  start: '2026-10-23', tuneStart: '2026-11-20',
+  // Profit per day with $1 per trade ($2 for L2 under 70c), current rules, exact prices + 2c (highs) / 6c (lows).
+  daily: { H1: [-9.7,3.5,8.8,-5.8,3.5,-15.3,2.1,-8,2.4,10.2,0.2,-11,8.9,-0.5,-1.4,5.3,2.3,2.7,-4.7,-4.6,-5.6,1.2,5.4,-1.3,-1.6,0.2,-0.4,2.3,6.5,-2.2,-4,-2.2,-1.7,2.7,1.6,5.5,-2.4,3.1,3.7,2.7,3.2,0.4,4.8,2,-4.6,-0.2,-1,0.6,-2,4.2,-4.4,2.7,10,-0.5,0.6,-0.1,-0.9,0.2], L1: [0.35,2.02,-0.74,-0.98,3.11,1.61,4.41,1.08,1.28,0.23,-1.39,3.82,1.76,2.8,4,0.14,5.5,2.77,3.86,0.78,3.48,2.21,-0.11,3.61,1.2,1.98,0.56,1.55,1.86,1.32,2.96,4.32,2.53,5.89,0.65,2.44,3.91,0.85,-0.54,1.43,5.94,3.06,2.58,3.01,0.03,1.61,1.56,0.54,4.17,3.66,2.05,1.49,0.89,-0.14,1.91,2.17,0.89,0.57], L2: [0.02,2.58,-0.03,1.32,1.5,3,7.98,3,5.01,3.7,-2,5.2,8.69,8.03,2.63,3.1,3.41,7.8,4.66,6.5,8.67,4.87,3.27,5.37,3.44,2.48,-1.7,1.17,5.21,1.07,2.64,5.19,2.2,6.27,3.57,4.4,2.93,1.86,3.39,1.36,0.24,4.09,2.26,3.48,0.01,2.14,3.2,4.36,3.58,5.4,5.43,3.84,2.68,0.69,5.05,2.51,2.86,1.01] },
+  rules: [
+    { id: 'H1', name: 'H1 · Highs favourite', trades: [1030, 889], spend: [1030, 889], usd: [-11.0, 28.3] },
+    { id: 'L1', name: 'L1 · Cheap favourite', trades: [225, 206], spend: [225, 206], usd: [50.9, 63.7] },
+    { id: 'L2', name: 'L2 · Low already set', trades: [161, 147], spend: [254, 232], usd: [103.7, 92.9] }
+  ]
+};
+let btStake = 10;
+const BT_COLOR = () => ({ H1: css('--series-free'), L1: css('--series-free_bc'), L2: css('--series-market'), ALL: css('--series-wethr') });
+// Dashed vertical marker where the tuning month starts.
+const tuneLine = { id: 'tuneLine', afterDatasetsDraw(chart) {
+  const i = chart.data.labels.indexOf(BT.tuneStart); if (i < 0) return;
+  const x = chart.scales.x.getPixelForValue(i), { top, bottom } = chart.chartArea, c = chart.ctx;
+  c.save(); c.strokeStyle = css('--ref'); c.setLineDash([5, 4]); c.lineWidth = 1;
+  c.beginPath(); c.moveTo(x, top); c.lineTo(x, bottom); c.stroke(); c.setLineDash([]);
+  c.fillStyle = css('--text-secondary'); c.font = '11px system-ui, sans-serif'; c.fillText('tuning month starts →', x + 6, top + 12); c.restore();
+} };
+function stakeButtons(id, get, set) {
+  const box = document.getElementById(id);
+  if (!box.children.length) [1, 10, 25, 50, 100, 200].forEach(v => { const b = document.createElement('button'); b.textContent = '$' + v; b.dataset.v = v; b.onclick = () => { set(v); render(); }; box.appendChild(b); });
+  [...box.children].forEach(b => b.classList.toggle('on', +b.dataset.v === get()));
+}
+function renderBtProfits() {
+  stakeButtons('bt-stake', () => btStake, v => btStake = v);
+  const usd = v => (v >= 0 ? '+$' : '−$') + Math.round(Math.abs(v)).toLocaleString();
+  const C3 = BT_COLOR();
+  const rows = BT.rules.map(r => [{ html: `<span class="pill"><span class="dot" style="background:${C3[r.id]}"></span>${esc(r.name)}</span>`, v: r.id },
+    ...[0, 1].flatMap(i => [{ n: r.trades[i], t: r.trades[i].toLocaleString() }, { n: r.usd[i] / r.spend[i], t: (r.usd[i] >= 0 ? '+' : '−') + Math.abs(100 * r.usd[i] / r.spend[i]).toFixed(1) + '%' }, { n: r.usd[i], t: usd(r.usd[i] * btStake) }])]);
+  const tot = [0, 1].map(i => BT.rules.reduce((s, r) => s + r.usd[i], 0)), sp = [0, 1].map(i => BT.rules.reduce((s, r) => s + r.spend[i], 0));
+  rows.push([{ html: '<b>All three rules</b>', v: 'zz' }, ...[0, 1].flatMap(i => ['', { html: `<b>+${(100 * tot[i] / sp[i]).toFixed(1)}%</b>`, n: 0 }, { html: `<b>${usd(tot[i] * btStake)}</b>`, n: tot[i] }])]);
+  table('btprofit-table', ['Rule', 'Untouched month: trades', 'Return', 'Profit', 'Tuning month: trades', 'Return', 'Profit'], rows, 'No data.');
+  const n = BT.daily.L1.length, labels = [];
+  for (let i = 0; i < n; i++) labels.push(new Date(Date.parse(BT.start + 'T00:00:00Z') + i * 86400000).toISOString().slice(0, 10));
+  const cum = a => { let s = 0; return a.map(v => Math.round((s += v * btStake) * 100) / 100); };
+  const both = BT.daily.L1.map((v, i) => v + BT.daily.L2[i] + BT.daily.H1[i]);
+  drawChart('btprofitchart', {
+    type: 'line',
+    data: { labels, datasets: [
+      { label: 'All three', data: cum(both), borderColor: C3.ALL, backgroundColor: C3.ALL, borderWidth: 2, pointRadius: 0, pointHoverRadius: 5, tension: 0 },
+      ...['H1', 'L1', 'L2'].map(id => ({ label: BT.rules.find(r => r.id === id).name, data: cum(BT.daily[id]), borderColor: C3[id], backgroundColor: C3[id], borderWidth: 2, pointRadius: 0, pointHoverRadius: 5, tension: 0 }))] },
+    options: baseOpts({ y: { title: `Running backtest profit ($${btStake} per trade)`, money: true }, x: {} }, true),
+    plugins: [tuneLine]
+  }, '');
+}
+
+const EX = {
+  // Profit per day with $1 spent on each trade, real ask + taker fee.
+  K: {
+    H1: [-4.7,-10.3,-9.6,0.2,-2.6,-2.3,-1.1,4.6,-3.5,5,0.3,-2.8,-2.1,-2.9,-5.3,0.3,3.2,1.5,-10,-7.1,-4.6,-1.8,-6.7,-0.8,2,-0.7,-4.9,1.6,5.9,-11.1,-4.3,-2,-5.6,3.7,-5.9,2.4,-0.2,1,-0.6,2.4,-3.2,1.4,-1,-1.2,-0.7,1.3,-1.6,-4.4,2.5,2,-6,-0.7,2.6,-1.7,0.5,-4.1,-6.4,-6.8],
+    L1: [-3.1,3.1,0.9,-1.7,-0.2,0.8,0.5,-3,-4.8,-5.3,-4.9,0.8,-5.5,-1.2,-7.9,-4.7,-4.7,-5.4,-7.1,-1.4,-7.1,-5,-6.4,-5.1,-5.6,-4.4,-5,-4.1,-1.8,-7.2,-2.6,0.5,-6.8,0.2,-0.8,-6.8,1.1,-1.4,-5.2,0.1,-4.1,-3.6,3.2,0.1,-4.9,-1.3,0.7,-0.3,0,1,-6.8,-2.8,1,-8.4,4,-0.6,-6.1,-3.2],
+    L2: [-0.8,-0.4,-0.6,-1.6,0.3,-2.6,-1.6,-0.8,2.7,-2.2,-0.1,-0.4,-0.2,1.8,0.9,0.6,0,0.9,-1.8,0,-5.5,-0.7,-1.6,-0.1,-1.8,-0.6,0.2,0.8,-0.4,-0.8,1,-1.8,2.2,-1.8,-0.5,-1.6,-0.3,-0.6,-1.1,0,1.3,-0.1,0.5,-1.7,0.1,-1.2,-1.6,-0.5,-2.9,-1.1,0.9,0.9,-1.3,-5.2,0.4,-1,0.8,1.2]
+  },
+  P: {
+    H1: [-1.3,-2.9,-0.6,1,-2.1,-1.5,0,1.1,0.8,0.6,0.8,-1.2,-1.5,1.3,-1.3,0.2,-1,-0.6,0.4,0.5,-0.9,-2.9,-1.3,1.8,0.3,0.8,-3.9,-0.7,1.2,-0.1,-0.6,-0.5,-1.6,2.3,-6.8,0.6,-1.9,-1.3,0.6,1.3,1.8,-2.4,1.6,1.4,0.8,0,-2.3,-0.1,-1.2,-1.2,0.3,-1.9,-0.9,2.1,1.4,-5.8,-0.6,-3.3],
+    L1: [1.5,1.5,-0.5,-0.4,-0.4,0.6,-2,-1,0,-1,-1,0.1,0,0,0,-1,0,0,0,0.7,0,0,0,0,0,0,0,0,0,0,0.4,0,0,0,0.7,0.2,0,-1,0,0,0.7,0,0,-1,0,-1,0.6,-0.8,0.3,0,0.6,-0.4,-1,0,0.7,-1,0,0.6],
+    L2: [-0.9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.7,0,0,0,0,0,0.1,0,0,0,0,0,0,0,0,0.7,0,0,0,0,0,0,0,0.1,-1,0,-1,-1,0,0.3,0,0.6,0,0.6,0,0,0.8,0,0]
+  }
+};
+let exStake = 10;
+function renderExchanges() {
+  const box = document.getElementById('ex-stake');
+  if (!box) return;
+  if (!box.children.length) [10, 25, 50, 100, 200].forEach(v => { const b = document.createElement('button'); b.textContent = '$' + v; b.dataset.v = v; b.onclick = () => { exStake = v; render(); }; box.appendChild(b); });
+  [...box.children].forEach(b => b.classList.toggle('on', +b.dataset.v === exStake));
+  const C3 = BT_COLOR(), n = EX.K.H1.length, labels = [];
+  for (let i = 0; i < n; i++) labels.push(new Date(Date.parse(BT.start + 'T00:00:00Z') + i * 86400000).toISOString().slice(0, 10));
+  const cum = a => { let s = 0; return a.map(v => Math.round((s += v * exStake) * 100) / 100); };
+  const ds = [];
+  [['K', 'Kalshi', []], ['P', 'Polymarket US', [5, 4]]].forEach(([ex, name, dash]) => ['H1', 'L1', 'L2'].forEach(id => ds.push({
+    label: `${id} · ${name}`, data: cum(EX[ex][id]), borderColor: C3[id], backgroundColor: C3[id], borderDash: dash,
+    borderWidth: 2, pointRadius: ex === 'K' ? 3 : 0, pointHoverRadius: 5, tension: 0 })));
+  drawChart('exchart', { type: 'line', data: { labels, datasets: ds },
+    options: baseOpts({ y: { title: `Cumulative paper P&L ($${exStake} per trade)`, money: true }, x: {} }, true), plugins: [tuneLine] }, '');
+}
+
+
+function renderLive() {
+  const L = DATA.paper && DATA.paper.live;
+  const PC = { H1: css('--series-free'), L1: css('--series-free_bc'), L2: css('--series-market') };
+  const C3 = { H1: PC.H1, L1: PC.L1, L2: PC.L2 };
+  if (!L) { document.getElementById('livehint').textContent = 'No live data yet: the 5-minute checks fill this in.'; return; }
+  const ageMin = DATA.paper.updated ? Math.round((Date.now() - Date.parse(DATA.paper.updated.replace(' UTC', 'Z').replace(' ', 'T'))) / 60000) : null;
+  const ok = ageMin != null && ageMin <= 12;
+  document.getElementById('livebadge').innerHTML = `<span class="dot" style="background:${ok ? css('--series-market') : css('--series-free_bc')}"></span>${ok ? 'Running' : 'Not updated recently'} · last check ${esc(L.now)} Central`;
+  document.getElementById('livehint').textContent = (location.protocol === 'file:' || location.hostname.endsWith('github.io'))
+    ? 'The bot checks every 5 minutes; this page reloads itself every minute on this tab (every 5 minutes on the others). Paper only, no real trades.'
+    : 'Snapshot from the PC at the time shown. Open the dashboard on the PC (report.bat) for the version that updates itself.';
+  const chips = (k, label) => `<div class="rule"><div class="rname"><span class="dot" style="background:${PC[k]}"></span>${label}: ${L.active_now[k].length} cities</div><div>${esc(L.active_now[k].join(', ') || 'none right now')}</div></div>`;
+  document.getElementById('activenow').innerHTML = chips('L2', 'Inside the L2 window now (after 9 AM local)') + chips('H1', 'Inside the H1 window now (noon–5 PM local)');
+  {
+    const R = L.record || {}, OPn = L.open_pnl || {};
+    const won = Object.values(R).reduce((s, r) => s + r.won, 0), lost = Object.values(R).reduce((s, r) => s + r.lost, 0);
+    const realized = Object.values(R).reduce((s, r) => s + r.realized, 0);
+    const per = ['H1', 'L1', 'L2'].map(k => `${k} ${(R[k] || {}).won || 0}–${(R[k] || {}).lost || 0}`).join(' · ');
+    const col = v => v > 0 ? 'up' : v < 0 ? 'down' : '';
+    const openN = Object.values(L.open_now || {}).reduce((s, v) => s + v, 0);
+    document.getElementById('livekpis').innerHTML =
+      kpi('Record (won–lost)', `${won}–${lost}`, won + lost ? `${per} · ${Math.round(100 * won / (won + lost))}% won` : per + ' · no results yet') +
+      kpi('Realized P&L', `<span class="${col(realized)}">${fmt$(realized)}</span>`, 'settled positions') +
+      kpi('Unrealized P&L', `<span class="${col(OPn.mid || 0)}">${fmt$(OPn.mid || 0)}</span>`, `open positions at a fair price · ${fmt$(OPn.bid || 0)} if sold at the bid`) +
+      kpi('Open positions', openN, `$${Math.round(OPn.cost || 0)} invested · ${['H1', 'L1', 'L2'].map(k => k + ' ' + ((L.open_now || {})[k] || 0)).join(' · ')}`);
+  }
+  const OS = L.open_series || { t: [] };
+  document.getElementById('openchips').innerHTML = ['H1', 'L1', 'L2'].map(k => `<div class="c"><span class="dot" style="background:${PC[k]}"></span>${k} open <b>${(L.open_now || {})[k] ?? 0}</b></div>`).join('');
+  const PH = DATA.paper.pnl_history;
+  drawChart('openchart', PH && PH.t.length ? { type: 'line', data: { labels: PH.t, datasets: [
+      { label: 'All three', data: PH.ALL, borderColor: css('--series-wethr'), backgroundColor: css('--series-wethr'), borderWidth: 2, pointRadius: 0, pointHoverRadius: 5, tension: 0 },
+      ...['H1', 'L1', 'L2'].map(k => ({ label: k, data: PH[k], borderColor: PC[k], backgroundColor: PC[k], borderWidth: 2, pointRadius: 0, pointHoverRadius: 5, tension: 0 }))] },
+    options: baseOpts({ y: { title: 'Live paper P&L ($)', money: true }, x: {} }, true) } : null, 'The line starts with the next 5-minute check.');
+  const money = v => v == null ? '—' : '$' + v.toFixed(v < 10 ? 2 : 0);
+  const pill = k => ({ html: `<span class="pill"><span class="dot" style="background:${PC[k]}"></span><b>${k}</b></span>`, v: k });
+  const cents = v => v == null ? '—' : (100 * v).toFixed(0) + '¢';
+  const signed = v => v == null ? { n: 0, t: '—' } : { n: v, html: `<span class="${v > 0 ? 'up' : v < 0 ? 'down' : ''}">${fmt$(v)}</span>` };
+  const OP = L.open_pnl || {};
+  document.getElementById('pnlchips').innerHTML = `<div class="c">Open positions now worth <b class="${(OP.mid || 0) >= 0 ? 'up' : 'down'}">${fmt$(OP.mid || 0)}</b> vs cost (fair price)</div>`
+    + `<div class="c">If sold now at the bid <b class="${(OP.bid || 0) >= 0 ? 'up' : 'down'}">${fmt$(OP.bid || 0)}</b></div>`
+    + `<div class="c">Settled so far <b class="${(OP.settled || 0) >= 0 ? 'up' : 'down'}">${fmt$(OP.settled || 0)}</b></div>`;
+  table('livepos', ['Rule', 'City', 'Range', 'Market day', 'Position size', 'Bought at', 'Price now', 'Value now', 'Open P&L', 'If sold at bid', 'Buys', 'Latest buy (Central)', 'Status', 'Final profit'],
+    L.positions.map(x => [pill(x.rule), x.city, x.bucket, x.date, { n: x.dollars, t: money(x.dollars) }, { n: x.avg_price ?? 0, t: cents(x.avg_price) },
+      { n: x.mid ?? 0, t: x.status === 'open' ? cents(x.mid) + (x.marked ? ' · ' + x.marked : '') : '—' },
+      { n: x.value_now ?? 0, t: x.value_now == null ? '—' : money(x.value_now) },
+      x.status === 'open' ? signed(x.open_pnl_mid) : { n: 0, t: '—' }, x.status === 'open' ? signed(x.open_pnl) : { n: 0, t: '—' },
+      { n: x.fills, t: x.fills }, x.last || '', x.status, x.pnl == null ? { n: 0, t: '—' } : signed(x.pnl)]),
+    'No positions yet.');
+  table('livefeed', ['Time (Central)', 'What', 'Rule', 'City', 'Range', 'Price', 'Amount', 'Result'],
+    L.feed.map(x => [x.t, x.kind, pill(x.rule), x.city, x.bucket, { n: x.price ?? 0, t: x.price == null ? '—' : (100 * x.price).toFixed(0) + '¢' },
+      { n: x.dollars ?? 0, t: x.kind === 'Skipped' ? '—' : x.kind === 'Signal' ? 'signal' : money(x.dollars) },
+      x.won == null ? 'pending' : x.won ? 'won' : 'lost']),
+    'Nothing yet.');
+  const hrs = [...Array(24).keys()].map(h => (h % 12 || 12) + (h < 12 ? ' AM' : ' PM'));
+  document.getElementById('winhint').textContent = `How many cities are in each rule's time window, by hour of your day. Being in the window is not a trade: the price and the weather also have to line up, so only a few cities fire. In the backtests that meant about 7 L1 and 5 L2 positions a day, plus about 33 hourly H1 buys.`;
+  drawChart('winchart', { type: 'bar', data: { labels: hrs, datasets: ['L1', 'L2', 'H1'].map(k => ({ label: k, data: L.windows.map(w => w[k]), backgroundColor: C3[k], borderRadius: 4, borderSkipped: 'bottom' })) },
+    options: baseOpts({ y: { title: 'Cities' }, x: {} }, false) }, '');
+  const any = Object.values(L.by_hour).some(a => a.some(v => v));
+  drawChart('hourchart', any ? { type: 'bar', data: { labels: hrs, datasets: Object.keys(L.by_hour).map(k => ({ label: k, data: L.by_hour[k], backgroundColor: C3[k], borderRadius: 4, borderSkipped: 'bottom' })) },
+    options: { ...baseOpts({ y: { title: 'Signals' }, x: {} }, false), scales: { x: { stacked: true, ...baseOpts({ x: {} }, false).scales.x }, y: { stacked: true, ...baseOpts({ y: { title: 'Signals' } }, false).scales.y } } } } : null,
+    'Fills in as signals come in.');
+}
+
+
+const USBT = {
+  start: '2026-10-23',
+  daily: { KM: [0,0,0,0.05,0.1,0,0,0,0.07,0.04,0,0.09,0,0.16,0.14,0,0.22,0.1,0,0,0,0.29,0,0.04,0,0,0.06,0.17,0,0,0,0.12,0.15,0.17,0,0.14,0,0.24,0.3,0,0,0.2,0,0,0.32,0,0,0,0,0,0.05,0.4,0.11,0.32,0.12,0,0.09,0.14], KH: [0,0,0.12,0,0,0,0.29,0,0.23,0.08,0.2,0.15,0,0.33,0.25,0,0,0,0.23,0,0.22,0.23,0.2,0,0,0,0,0.27,0,0,0,0.37,0.4,0,0,0.2,0,0.53,0.23,0.1,0,0.29,-2,0.15,0,0,0,0,0,0,0,0.56,0,0.12,0.14,0,0,0.15], PH: [0,0,0.11,0,0,0,0,0,0.2,0,0,0,0,-0.69,0.28,0.17,0.53,0,0,0,0,1.77,0.15,0,0,0.16,0.36,0,0,0.62,0,0,1.29,0,0,0,0.24,0.9,0,0,0,-1,0,0,0.05,0,0,0,0.38,0.05,0,0.45,0.05,1.13,0.19,0.97,0.68,0.6], PL: [0,0,0,0.05,0,0.21,0.2,0,0,0.03,0,0.04,0.9,0.41,0,0.06,0,1.24,0.06,0,0.13,0.38,0.74,0.76,0,0,0,0,0.21,0,0.04,0,0.31,0,0.81,0,0,0.04,0,0,0,0,0.35,0,0.05,0,0,0.18,0.55,0.2,3.35,0,0.07,2.71,3.17,0.07,2.28,0.05] },
+  rules: [
+    { id: 'KC', name: 'KC · Kalshi highs, all day (cbbot, 120 days)', trades: [70, 71], roi: [0.068, 0.027], note: 'unseen / tuning halves' },
+    { id: 'KM', name: 'KM · Kalshi highs, morning, forecast agrees', trades: [18, 24], roi: [0.085, 0.119] },
+    { id: 'KH', name: 'KH · Kalshi highs, afternoon, forecast agrees', trades: [18, 24], roi: [0.156, 0.052] },
+    { id: 'PH', name: 'PH · Polymarket US highs, high already set', trades: [17, 22], roi: [0.178, 0.300] },
+    { id: 'PL', name: 'PL · Polymarket US lows, NO on ranges that can no longer win', trades: [22, 41], roi: [0.237, 0.352] }
+  ]
+};
+const US_COLOR = () => ({ KC: css('--us-kc'), KM: css('--series-wethr'), KH: css('--us-kh'), PH: css('--us-ph'), PL: css('--us-pl') });
+function renderUS() {
+  const C = US_COLOR(), U = DATA.paper && DATA.paper.us;
+  const pill = k => ({ html: `<span class="pill"><span class="dot" style="background:${C[k]}"></span><b>${k}</b></span>`, v: k });
+  const pctS = v => v == null ? '—' : (v >= 0 ? '+' : '−') + Math.abs(100 * v).toFixed(1) + '%';
+  document.getElementById('usrules').innerHTML = [
+    ['KC', 'Kalshi · highs, all day', 'From 10 AM local: the range holding the high so far once it is 2°F cooler, with the forecast keeping the rest of the day 4°F+ below it, priced 70–97¢. From the separate cbbot build (120 days, 13 cities).'],
+    ['KM', 'Kalshi · highs, morning', '10 AM–2 PM local: buy the range holding the high so far when it is 1°F cooler now and the HRRR forecast keeps the rest of the day 2°F+ below it, priced 80–95¢.'],
+    ['KH', 'Kalshi · highs, afternoon', '1–5 PM local: same range, 2°F cooler now, forecast keeps the rest of the day 2°F+ below the high, priced 70–90¢.'],
+    ['PH', 'Polymarket US · highs', 'From 11 AM local: the range holding the high so far once it is 3°F cooler, priced 50–90¢.'],
+    ['PL', 'Polymarket US · lows', 'From 6 AM local, buy NO on any range sitting entirely above the low so far (it can no longer win), NO priced 30–97¢.']
+  ].map(([k, t, d]) => `<div class="rule"><div class="rname"><span class="dot" style="background:${C[k]}"></span>${k} · ${t}</div><div>${d}</div></div>`).join('');
+  const live = U ? Object.fromEntries(U.rules.map(r => [r.rule, r])) : {};
+  table('ustable', ['Rule', 'Backtest untouched', 'Backtest tuning', 'Live signals', 'Settled', 'Won', 'Live profit', 'Live return'],
+    USBT.rules.map(r => { const L = live[r.id] || {}; return [pill(r.id), pctS(r.roi[0]) + ' (' + r.trades[0] + ')', pctS(r.roi[1]) + ' (' + r.trades[1] + ')',
+      { n: L.signals || 0, t: L.signals || 0 }, { n: L.settled || 0, t: L.settled || 0 }, { n: L.win_rate ?? 0, t: pct(L.win_rate) },
+      { n: L.pnl || 0, t: L.settled ? fmt$(L.pnl) : '—' }, { n: L.roi ?? 0, t: pctS(L.roi) }]; }), 'No data.');
+  table('usrecent', ['Time (Central)', 'Rule', 'City', 'Market', 'Range', 'Buy', 'Price', 'So far', 'Result'],
+    (U ? U.recent : []).map(x => [x.t, pill(x.rule), x.city, x.kind, x.range, x.side, { n: x.price ?? 0, t: x.price == null ? '—' : (100 * x.price).toFixed(0) + '¢' },
+      x.so_far ? x.so_far + '°F' : '—', x.result || 'pending']), 'No US signals yet: KC and KM fire from 10 AM local, PH after 11 AM, KH after 1 PM, PL after 6 AM.');
+  // backtest card
+  table('usbttable', ['Rule', 'Untouched month: trades', 'Return', 'Tuning month: trades', 'Return'],
+    USBT.rules.map(r => [{ html: `<span class="pill"><span class="dot" style="background:${C[r.id]}"></span>${esc(r.name)}</span>`, v: r.id },
+      { n: r.trades[0], t: r.trades[0] }, { n: r.roi[0], t: pctS(r.roi[0]) }, { n: r.trades[1], t: r.trades[1] }, { n: r.roi[1], t: pctS(r.roi[1]) }]), 'No data.');
+  const n = USBT.daily.KH.length, labels = [];
+  for (let i = 0; i < n; i++) labels.push(new Date(Date.parse(USBT.start + 'T00:00:00Z') + i * 86400000).toISOString().slice(0, 10));
+  const st = typeof btStake === 'number' ? btStake : 10;
+  const cum = a => { let s = 0; return a.map(v => Math.round((s += v * st) * 100) / 100); };
+  drawChart('usbtchart', { type: 'line', data: { labels, datasets: ['KM', 'KH', 'PH', 'PL'].filter(k => USBT.daily[k]).map(k => ({ label: k, data: cum(USBT.daily[k]), borderColor: C[k], backgroundColor: C[k], borderWidth: 2, pointRadius: 0, pointHoverRadius: 5, tension: 0 })) },
+    options: baseOpts({ y: { title: `Running backtest profit ($${st} per trade)`, money: true }, x: {} }, true), plugins: [tuneLine] }, '');
+}
+
+function baseOpts(axes, money, labelFn) {
+  const tc = css('--text-secondary'), gc = css('--grid');
+  const ax = a => ({
+    min: a.pct ? 0 : undefined, max: a.max, grid: { color: gc, drawTicks: false }, border: { display: false },
+    ticks: { color: tc, padding: 6, maxTicksLimit: 8, callback: function (v) { return a.pct ? Math.round(v * 100) + '%' : a.money ? (v >= 0 ? '$' : '−$') + Math.abs(v) : this.getLabelForValue ? this.getLabelForValue(v) : v; } },
+    title: a.title ? { display: true, text: a.title, color: tc, font: { size: 11 } } : undefined
+  });
+  return {
+    responsive: true, maintainAspectRatio: false, animation: false,
+    interaction: money ? { mode: 'index', intersect: false } : { mode: 'nearest', intersect: true },
+    plugins: {
+      legend: { labels: { color: css('--text-primary'), usePointStyle: true, boxWidth: 8, boxHeight: 8,
+        filter: i => i.text !== 'Perfect' } },
+      tooltip: { callbacks: labelFn ? { label: labelFn } : money ? { label: c => `${c.dataset.label}: ${c.parsed.y == null ? '—' : fmt$(c.parsed.y)}` } : {} }
+    },
+    scales: { x: ax(axes.x || {}), y: ax(axes.y || {}) }
+  };
+}
+
+function drawChart(id, cfg, emptyMsg) {
+  if (charts[id]) { charts[id].destroy(); delete charts[id]; }
+  const empty = document.getElementById(id + '-empty');
+  empty.hidden = !!cfg; empty.textContent = emptyMsg;
+  if (cfg) charts[id] = new Chart(document.getElementById(id), cfg);
+}
+
+const sortState = {};
+function table(id, head, rows, emptyMsg, defaultSort) {
+  const el = document.getElementById(id);
+  if (!rows.length) { el.innerHTML = `<tr><td style="color:var(--text-secondary)">${esc(emptyMsg)}</td></tr>`; return; }
+  const st = sortState[id] || (defaultSort != null ? { col: defaultSort, dir: -1 } : null);
+  const val = c => c && typeof c === 'object' ? (c.n ?? c.v ?? '') : c;
+  if (st) rows = [...rows].sort((a, b) => { const x = val(a[st.col]), y = val(b[st.col]); return (x > y ? 1 : x < y ? -1 : 0) * st.dir; });
+  const isNum = i => rows.some(r => r[i] && typeof r[i] === 'object' && 'n' in r[i]);
+  el.innerHTML = '<thead><tr>' + head.map((hd, i) => `<th class="${isNum(i) ? 'num' : ''}" data-i="${i}">${esc(hd)}${st && st.col === i ? (st.dir > 0 ? ' ▲' : ' ▼') : ''}</th>`).join('') + '</tr></thead><tbody>' +
+    rows.map(r => '<tr>' + r.map((c, i) => {
+      const t = c && typeof c === 'object' ? (c.html ?? esc(c.t ?? '')) : esc(c);
+      return `<td class="${isNum(i) ? 'num' : ''}">${t}</td>`;
+    }).join('') + '</tr>').join('') + '</tbody>';
+  el.querySelectorAll('th').forEach(th => th.onclick = () => {
+    const i = +th.dataset.i, cur = sortState[id];
+    sortState[id] = { col: i, dir: cur && cur.col === i ? -cur.dir : -1 };
+    render();
+  });
+}
+
+const TABS = ['paper', 'live', 'research', 'forecast'];
+document.getElementById('oldresearch').addEventListener('toggle', () => render());
+function showTab(name) {
+  if (!TABS.includes(name)) name = 'paper';
+  document.querySelectorAll('section[data-tab]').forEach(el => el.classList.toggle('on', el.dataset.tab === name));
+  document.querySelectorAll('.tabs button').forEach(b => { const on = b.dataset.go === name; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+  render();  // charts need a visible container to size themselves
+}
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { if (location.hash !== '#' + b.dataset.go) location.hash = b.dataset.go; else showTab(b.dataset.go); });
+addEventListener('hashchange', () => showTab(location.hash.slice(1)));
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', render);
+new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+showTab(location.hash.slice(1));
+// The bot rewrites this file every 5 minutes: reload to pick it up (Live tab every minute,
+// other tabs every 5 minutes), keeping the scroll position.
+if (location.protocol === 'file:' || location.hostname.endsWith('github.io')) {
+  try { const y = +sessionStorage.getItem('wt-scroll-' + location.hash); if (y) setTimeout(() => scrollTo(0, y), 50); } catch (e) {}
+  const started = Date.now();
+  setInterval(() => {
+    const due = location.hash === '#live' ? 60000 : 300000;
+    if (Date.now() - started >= due && !document.querySelector('details[open]:hover')) {
+      try { sessionStorage.setItem('wt-scroll-' + location.hash, String(scrollY)); } catch (e) {}
+      location.reload();
+    }
+  }, 15000);
+}
+</script>
+</body>
+</html>

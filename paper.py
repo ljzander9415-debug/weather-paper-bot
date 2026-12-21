@@ -1,0 +1,855 @@
+#!/usr/bin/env python3
+"""
+Live paper trading of the three backtested rules. Never places a trade.
+
+Run every 5 minutes:   python paper.py          (records entries + settles finished markets)
+
+Rules (tuned on Nov 20 - Dec 19, 2026 backtests, checked on Oct 23 - Nov 19):
+  H1  Highest temperature: buy YES on any range whose price is 65-80c, every hour
+      from 12:00 to 16:59 local (one entry per range per hour). Narrowed from 65-97c
+      on Dec 20; at exact prices it was -1.1% (untouched month) / +3.2% (tuning month).
+  L1  Lowest temperature: buy YES on any range whose price is 50-80c,
+      first time it qualifies on the market day (one entry per range per day).
+      Only when the market's prices look real (all ranges sum to 90-115c).
+      Skips London, Paris and New York (they lost money in both backtest months).
+  L2  Lowest temperature, "low looks set": the range holding the day's low so far,
+      after 09:00 local, with the latest reading 2C/3F or more above that low,
+      priced 50-90c. First entry per range per day. Double stake below 70c.
+
+Updated Dec 20, 2026 after testing improvements: run every 5 minutes so L2 buys
+within minutes of a new weather report (prices rise about 4c in the next 10 min).
+
+Every entry records the real best ask, best bid and ask size at that moment.
+Results are scored at the real ask (what you would actually pay), and also the
+way the backtest scored them (middle price + 2c for highs, + 6c for lows).
+"""
+import csv
+import datetime as dt
+import json
+import math
+import re
+import sys
+import time
+from pathlib import Path
+
+import tracker as T  # shared helpers: get_json, parse_bucket, fnum, read_csv, append_csv, log
+
+DATA = T.DATA
+ENTRIES_CSV = DATA / "paper_entries.csv"
+RESULTS_CSV = DATA / "paper_results.csv"
+TZ_JSON = DATA / "station_tz.json"
+CLOB = "https://clob.polymarket.com"
+AWC_METAR = "https://aviationweather.gov/api/data/metar"
+
+ENTRY_FIELDS = ["logged_utc", "rule", "kind", "event_slug", "city", "station", "date", "unit",
+                "local_time", "bucket", "mid", "bid", "ask", "ask_size", "last", "sum_mid",
+                "extreme_so_far", "latest_reading", "taker_fee_bps"]
+RESULT_FIELDS = ["event_slug", "bucket", "won", "settled_utc"]
+
+RULES = {
+    "H1": {"kind": "high", "desc": "Highs: any range 65-80c, hourly 12:00-16:59 local",
+           "bt_cost": 0.02, "max_ask": 0.82, "mid": (0.65, 0.80)},
+    "L1": {"kind": "low", "desc": "Lows: any range 50-80c, first entry per day (not London/Paris/NYC)",
+           "bt_cost": 0.06, "max_ask": 0.85, "mid": (0.50, 0.80)},
+    "L2": {"kind": "low", "desc": "Lows: low looks set (low-so-far range, 9 AM+, reading 2C/3F above), 50-90c",
+           "bt_cost": 0.06, "max_ask": 0.93, "mid": (0.50, 0.90)},
+}
+L1_SKIP_STATIONS = {"EGLC", "LFPB", "KLGA"}
+FEE_RATE = 0.01  # Polymarket weather taker fee: 0.01 x price x (1 - price) per share
+
+# Scaling in: aim for this many dollars per trade ($2x for L2 under 70c). Each 5-minute
+# check buys whatever NEW shares are offered at or below the rule's price cap, until the
+# target is reached or the market day ends. Only increases in offered size count as new,
+# so a resting order we already "bought" on paper is never counted twice.
+SCALE_TARGET = 100.0
+SCALE_MAX = 100.0  # no position grows past this, whatever the rule
+MIN_SHARES = 5  # Polymarket's minimum order
+FILLS_CSV = DATA / "paper_fills.csv"
+BOOK_STATE_JSON = DATA / "paper_book_state.json"
+MARKS_JSON = DATA / "paper_marks.json"  # latest bid/ask for every range we hold
+FAIR_MAX_SPREAD = 0.10  # value positions at the middle price only when bid and ask are this close
+PNL_HISTORY_CSV = DATA / "paper_pnl_history.csv"  # one row per rule per 5-minute check
+PNL_FIELDS = ["logged_utc", "rule", "realized", "unrealized", "open"]
+FILL_FIELDS = ["logged_utc", "rule", "event_slug", "bucket", "date", "price", "shares", "dollars", "first"]
+
+
+def stake_of(r):
+    """Dollars put on an entry: L2 doubles below 70c (the cheapest L2 prices won most in backtests)."""
+    m = T.fnum(r.get("mid"))
+    return 2.0 if r.get("rule") == "L2" and m is not None and m < 0.70 else 1.0
+
+
+def counts(r):
+    """Whether an entry fits the current rule (older entries were logged under wider ranges)."""
+    meta = RULES.get(r["rule"])
+    if meta is None:
+        return False
+    m = T.fnum(r.get("mid"))
+    if m is None or not (meta["mid"][0] <= m < meta["mid"][1]):
+        return False
+    return not (r["rule"] == "L1" and r.get("station") in L1_SKIP_STATIONS)
+
+TITLE_RE = re.compile(r"^(Highest|Lowest) temperature in (.+?) on ([A-Za-z]+) (\d{1,2})\??$")
+
+
+# ------------------------------------------------------------------ time zones
+def load_tz_cache():
+    return json.loads(TZ_JSON.read_text(encoding="utf-8")) if TZ_JSON.exists() else {}
+
+
+def station_tz(code, cache):
+    if code in cache:
+        return cache[code]
+    if code == "VHKO":
+        cache[code] = "Asia/Hong_Kong"
+        return cache[code]
+    try:
+        j = T.get_json("https://geocoding-api.open-meteo.com/v1/search", {"name": code, "count": 5})
+        for r in j.get("results") or []:
+            if r.get("feature_code") == "AIRP" and r.get("timezone"):
+                cache[code] = r["timezone"]
+                return cache[code]
+    except Exception as e:  # noqa: BLE001
+        T.log(f"  no time zone for {code}: {e}")
+    cache[code] = None
+    return None
+
+
+def local_now(tzname, now_utc):
+    """Station-local datetime (naive). Uses zoneinfo (needs the tzdata package on Windows)."""
+    try:
+        from zoneinfo import ZoneInfo
+        return now_utc.replace(tzinfo=dt.timezone.utc).astimezone(ZoneInfo(tzname)).replace(tzinfo=None)
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def local_midnight_utc(tzname, day):
+    from zoneinfo import ZoneInfo
+    z = ZoneInfo(tzname)
+    return dt.datetime(day.year, day.month, day.day, tzinfo=z).astimezone(dt.timezone.utc).replace(tzinfo=None)
+
+
+# -------------------------------------------------------------------- markets
+def parse_market_event(e):
+    m = TITLE_RE.match((e.get("title") or "").strip())
+    if not m:
+        return None
+    kind = "high" if m.group(1) == "Highest" else "low"
+    month = T.MONTHS.get(m.group(3).lower())
+    if not month:
+        return None
+    end = (e.get("endDate") or "")[:10]
+    year = int(end[:4]) if end else T.utcnow().year
+    try:
+        date = dt.date(year, month, int(m.group(4)))
+    except ValueError:
+        return None
+    station = T.find_station(e)
+    buckets = []
+    for mk in e.get("markets") or []:
+        label = (mk.get("groupItemTitle") or "").strip()
+        rng = T.parse_bucket(label)
+        if not rng:
+            return None
+        bid, ask = T.fnum(mk.get("bestBid")), T.fnum(mk.get("bestAsk"))
+        outcomes = mk.get("outcomePrices")
+        if isinstance(outcomes, str):
+            try:
+                outcomes = json.loads(outcomes)
+            except ValueError:
+                outcomes = None
+        buckets.append({"label": label, "lo": rng[0], "hi": rng[1], "bid": bid, "ask": ask,
+                        "last": T.fnum(mk.get("lastTradePrice")), "closed": bool(mk.get("closed")),
+                        "token": T.first_token(mk.get("clobTokenIds")),
+                        "fee": mk.get("takerBaseFee"),
+                        "yes_price": T.fnum(outcomes[0]) if outcomes else None})
+    unit = "F" if any(re.search(r"\d\s*°?\s*F\b", b["label"]) for b in buckets) else "C"
+    return {"slug": e.get("slug"), "kind": kind, "city": m.group(2), "date": date,
+            "station": station, "unit": unit, "buckets": buckets}
+
+
+def fetch_open_events():
+    since = (T.utcnow() - dt.timedelta(days=1)).strftime("%Y-%m-%dT00:00:00Z")
+    out, offset = [], 0
+    while offset < 3000:
+        batch = T.get_json(f"{T.GAMMA}/events", {"tag_slug": "daily-temperature", "closed": "false",
+                                                 "limit": 100, "offset": offset, "end_date_min": since})
+        if not batch:
+            break
+        out.extend(batch)
+        offset += len(batch)
+        if len(batch) < 100:
+            break
+    return out
+
+
+def mid_of(b):
+    if b["bid"] is None or b["ask"] is None or b["ask"] <= 0:
+        return None
+    return (b["bid"] + b["ask"]) / 2
+
+
+def ask_size(token):
+    """Shares offered at the best ask (from the order book)."""
+    if not token:
+        return None
+    try:
+        book = T.get_json(f"{CLOB}/book", {"token_id": token}, retries=2)
+        asks = sorted(((float(a["price"]), float(a["size"])) for a in book.get("asks") or []))
+        return round(asks[0][1], 2) if asks else None
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def ask_levels(token):
+    """{price: shares} offered on the ask side, or None if the book could not be read."""
+    if not token:
+        return None
+    try:
+        book = T.get_json(f"{CLOB}/book", {"token_id": token}, retries=2)
+    except Exception:  # noqa: BLE001
+        return None
+    lv = {}
+    for a in book.get("asks") or []:
+        try:
+            pr, sz = round(float(a["price"]), 3), float(a["size"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        lv[pr] = lv.get(pr, 0.0) + sz
+    return lv
+
+
+def save_marks(events, now):
+    """Record the current bid/ask of every range we hold a paper position in."""
+    held = {(x["event_slug"], x["bucket"]) for x in T.read_csv(FILLS_CSV)}
+    try:
+        marks = json.loads(MARKS_JSON.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        marks = {}
+    for e in events:
+        for b in e["buckets"]:
+            if (e["slug"], b["label"]) in held:
+                k = f'{e["slug"]}|{b["label"]}'
+                prev = marks.get(k) or {}
+                bid, ask, last = T.fnum(b["bid"]), T.fnum(b["ask"]), T.fnum(b["last"])
+                fair, fair_t = prev.get("fair"), prev.get("fair_t")
+                if bid is not None and ask is not None and ask - bid <= FAIR_MAX_SPREAD:
+                    fair, fair_t = round((bid + ask) / 2, 4), now.strftime("%Y-%m-%dT%H:%M:%SZ")
+                elif fair is None:
+                    # first look and the quotes are wide: last trade if it sits inside them, else the middle
+                    if last is not None and (bid is None or last >= bid) and (ask is None or last <= ask):
+                        fair = last
+                    elif bid is not None and ask is not None:
+                        fair = round((bid + ask) / 2, 4)
+                    fair_t = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+                marks[k] = {"bid": b["bid"], "ask": b["ask"], "last": b["last"], "fair": fair, "fair_t": fair_t,
+                            "t": now.strftime("%Y-%m-%dT%H:%M:%SZ")}
+    live_keys = {f"{s}|{l}" for s, l in held}
+    marks = {k: v for k, v in marks.items() if k in live_keys}
+    MARKS_JSON.write_text(json.dumps(marks), encoding="utf-8")
+
+
+def scale_in(events, entries, now):
+    """Paper-add to today's open positions as new liquidity appears at acceptable prices."""
+    try:
+        state = json.loads(BOOK_STATE_JSON.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        state = {}
+    live = {}
+    for e in events:
+        if e.get("_today"):
+            for b in e["buckets"]:
+                if not b["closed"]:
+                    live[(e["slug"], b["label"])] = b
+    fills, done_keys = [], set()
+    for r in entries:
+        if r["rule"] not in RULES or not counts(r):
+            continue
+        key = f'{r["rule"]}|{r["event_slug"]}|{r["bucket"]}'
+        if key in done_keys:
+            continue  # H1 logs one entry per hour; it is still one position
+        done_keys.add(key)
+        st = state.setdefault(key, {"seen": {}, "dollars": 0.0, "date": r["date"]})
+        b = live.get((r["event_slug"], r["bucket"]))
+        target = min(SCALE_TARGET * stake_of(r), SCALE_MAX)
+        if b is None or st["dollars"] >= target - 1:
+            continue
+        m = mid_of(b)
+        if m is None or m >= RULES[r["rule"]]["mid"][1]:
+            continue  # price has left the rule's range: stop adding
+        if st.get("first_price") is not None and m < st["first_price"] - 0.005:
+            continue  # never average down: only add while the price is at or above the first buy
+        lv = ask_levels(b["token"])
+        if lv is None:
+            continue
+        cap = RULES[r["rule"]]["max_ask"]
+        seen = {float(k): v for k, v in st["seen"].items()}
+        first = not seen and st["dollars"] == 0
+        left = target - st["dollars"]
+        for pr in sorted(lv):
+            if pr > cap or left < 1:
+                break
+            new = lv[pr] - seen.get(pr, 0.0)
+            if new < MIN_SHARES:
+                continue
+            sh = min(new, left / pr)
+            if sh < MIN_SHARES:
+                break
+            d = round(sh * pr, 2)
+            fills.append({"logged_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "rule": r["rule"],
+                          "event_slug": r["event_slug"], "bucket": r["bucket"], "date": r["date"],
+                          "price": pr, "shares": round(sh, 2), "dollars": d, "first": 1 if first else 0})
+            st["dollars"] = round(st["dollars"] + d, 2)
+            if st.get("first_price") is None:
+                st["first_price"] = pr
+            left -= d
+        st["seen"] = {str(k): v for k, v in lv.items()}
+    # forget positions from older market days
+    cutoff = (now.date() - dt.timedelta(days=3)).isoformat()
+    state = {k: v for k, v in state.items() if v.get("date", "9999") >= cutoff}
+    BOOK_STATE_JSON.write_text(json.dumps(state), encoding="utf-8")
+    T.append_csv(FILLS_CSV, FILL_FIELDS, fills)
+    if fills:
+        T.log(f"Paper: scaled in {len(fills)} fills, ${sum(x['dollars'] for x in fills):.0f}")
+
+
+HOME_TZ = "America/Chicago"  # times on the Live tab are shown in this zone
+CITY_NAMES = {
+    "EGLC": "London", "LFPB": "Paris", "RKSI": "Seoul", "LTAC": "Ankara", "NZWN": "Wellington", "EDDM": "Munich",
+    "LLBG": "Tel Aviv", "RJTT": "Tokyo", "ZSPD": "Shanghai", "LIMC": "Milan", "LEMD": "Madrid", "EPWA": "Warsaw",
+    "RCSS": "Taipei", "ZUCK": "Chongqing", "ZBAA": "Beijing", "ZHHH": "Wuhan", "ZUUU": "Chengdu", "ZGSZ": "Shenzhen",
+    "UUWW": "Moscow", "LTFM": "Istanbul", "RKPK": "Busan", "EHAM": "Amsterdam", "EFHK": "Helsinki", "OEJN": "Jeddah",
+    "ZGGG": "Guangzhou", "ZSQD": "Qingdao", "VILK": "Lucknow", "WSSS": "Singapore", "WMKK": "Kuala Lumpur",
+    "FACT": "Cape Town", "OPKC": "Karachi", "RPLL": "Manila", "KLGA": "New York", "KDAL": "Dallas", "KATL": "Atlanta",
+    "KMIA": "Miami", "KORD": "Chicago", "KAUS": "Austin", "KDEN": "Denver", "KHOU": "Houston", "KSEA": "Seattle",
+    "KLAX": "Los Angeles", "KSFO": "San Francisco", "SBGR": "Sao Paulo", "SAEZ": "Buenos Aires", "CYYZ": "Toronto",
+    "MMMX": "Mexico City", "MPMG": "Panama City", "VHKO": "Hong Kong"}
+
+
+def ampm(s, with_day=True):
+    """'2026-12-20 19:48' -> 'Dec 20, 7:48 PM' (or '7:48 PM')."""
+    try:
+        t = dt.datetime.strptime(s, "%Y-%m-%d %H:%M")
+    except Exception:  # noqa: BLE001
+        return s
+    hm = f"{t.hour % 12 or 12}:{t.minute:02d} {'AM' if t.hour < 12 else 'PM'}"
+    return f"{t:%b} {t.day}, {hm}" if with_day else hm
+
+
+def utc_to_home(iso):
+    """'2026-12-21T01:48:00Z' -> 'Dec 20, 7:48 PM' in HOME_TZ."""
+    try:
+        from zoneinfo import ZoneInfo
+        t = dt.datetime.strptime(iso, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
+        return ampm(t.astimezone(ZoneInfo(HOME_TZ)).strftime("%Y-%m-%d %H:%M"))
+    except Exception:  # noqa: BLE001
+        return iso
+
+
+def live_stats(entries, res):
+    """What the bot is doing right now, for the Live tab (times in HOME_TZ)."""
+    try:
+        from zoneinfo import ZoneInfo
+        home = ZoneInfo(HOME_TZ)
+    except Exception:  # noqa: BLE001
+        return None
+    now = T.utcnow().replace(tzinfo=dt.timezone.utc)
+    tzc = load_tz_cache()
+    zones = {}
+    for st, z in tzc.items():
+        try:
+            zones[st] = ZoneInfo(z)
+        except Exception:  # noqa: BLE001
+            pass
+    city_of = dict(CITY_NAMES)
+    city_of.update({r["station"]: r["city"] for r in entries if r.get("station")})
+
+    def name(st):
+        return city_of.get(st, st)
+
+    # how many cities are inside each rule's busiest local hours, for every hour of the home day
+    base = now.astimezone(home).replace(hour=0, minute=0, second=0, microsecond=0)
+    windows = []
+    for h in range(24):
+        t = base + dt.timedelta(hours=h)
+        loc = [t.astimezone(z).hour for z in zones.values()]
+        windows.append({"h": h, "H1": sum(12 <= x <= 16 for x in loc), "L2": sum(9 <= x <= 13 for x in loc),
+                        "L1": sum(0 <= x <= 9 for x in loc)})
+    act = {"H1": [], "L2": []}
+    for st, z in zones.items():
+        hr = now.astimezone(z).hour
+        if 12 <= hr <= 16:
+            act["H1"].append(name(st))
+        if 9 <= hr <= 23:
+            act["L2"].append(name(st))
+
+    def home_time(iso):
+        try:
+            t = dt.datetime.strptime(iso, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
+            return t.astimezone(home)
+        except Exception:  # noqa: BLE001
+            return None
+
+    by_hour = {k: [0] * 24 for k in RULES}
+    feed = []
+    for r in entries:
+        if r["rule"] not in RULES or not counts(r):
+            continue
+        t = home_time(r["logged_utc"])
+        if t is None:
+            continue
+        by_hour[r["rule"]][t.hour] += 1
+        a = T.fnum(r["ask"])
+        bought = a is not None and a <= RULES[r["rule"]]["max_ask"]
+        feed.append({"t": t.strftime("%Y-%m-%d %H:%M"), "kind": "Signal" if bought else "Skipped",
+                     "rule": r["rule"], "city": r["city"], "bucket": r["bucket"],
+                     "price": a, "dollars": stake_of(r) if bought else None, "date": r["date"],
+                     "won": res.get((r["event_slug"], r["bucket"]))})
+    pos, grouped = {}, {}
+    for x in T.read_csv(FILLS_CSV):
+        t = home_time(x["logged_utc"])
+        k = (x["rule"], x["event_slug"], x["bucket"])
+        d, sh = float(x["dollars"]), float(x["shares"])
+        q = pos.setdefault(k, {"date": x["date"], "dollars": 0.0, "shares": 0.0, "fills": 0, "first": None, "last": None})
+        ts = t.strftime("%Y-%m-%d %H:%M") if t else ""
+        q["dollars"] += d
+        q["shares"] += sh
+        q["first"] = q["first"] or ts
+        q["last"] = ts
+        g = grouped.get((x["logged_utc"],) + k)
+        if g is None:
+            q["fills"] += 1
+            g = grouped[(x["logged_utc"],) + k] = {
+                "t": ts, "kind": "Added", "rule": x["rule"], "city": None, "bucket": x["bucket"], "price": 0.0,
+                "dollars": 0.0, "shares": 0.0, "date": x["date"], "won": res.get((x["event_slug"], x["bucket"])),
+                "slug": x["event_slug"]}
+            feed.append(g)
+        g["dollars"] = round(g["dollars"] + d, 2)
+        g["shares"] += sh
+        g["price"] = round(g["dollars"] / g["shares"], 3)
+    city_by_slug = {r["event_slug"]: r["city"] for r in entries}
+    for x in feed:
+        if x["city"] is None:
+            x["city"] = city_by_slug.get(x.pop("slug", ""), "")
+        x.pop("slug", None)
+        x.pop("shares", None)
+    feed.sort(key=lambda x: x["t"], reverse=True)
+    try:
+        marks = json.loads(MARKS_JSON.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        marks = {}
+    positions = []
+    for (rule, slug, bucket), q in pos.items():
+        won = res.get((slug, bucket))
+        mk = marks.get(f"{slug}|{bucket}") or {}
+        bid, ask = T.fnum(mk.get("bid")), T.fnum(mk.get("ask"))
+        mid = T.fnum(mk.get("fair"))
+        if mid is None and bid is not None and ask is not None:
+            mid = (bid + ask) / 2
+        sell_value = q["shares"] * bid if bid is not None else None
+        mt = home_time(mk["t"]) if mk.get("t") else None
+        positions.append({"value_now": round(q["shares"] * mid, 2) if (won is None and mid is not None) else None, "bid": bid, "mid": round(mid, 4) if mid is not None else None, "shares": round(q["shares"], 2),
+                          "open_pnl": round(sell_value - q["dollars"], 2) if (won is None and sell_value is not None) else None,
+                          "open_pnl_mid": round(q["shares"] * mid - q["dollars"], 2) if (won is None and mid is not None) else None,
+                          "marked": ampm(mt.strftime("%Y-%m-%d %H:%M"), False) if mt else None,"rule": rule, "city": city_by_slug.get(slug, ""), "bucket": bucket, "date": q["date"],
+                          "dollars": round(q["dollars"], 2), "avg_price": round(q["dollars"] / q["shares"], 3) if q["shares"] else None,
+                          "fills": q["fills"], "first": q["first"], "last": q["last"],
+                          "status": "open" if won is None else ("won" if won else "lost"),
+                          "pnl": None if won is None else round(q["shares"] * won - q["dollars"], 2)})
+    positions.sort(key=lambda x: (x["status"] != "open", x["last"] or ""), reverse=False)
+    record = {r: {"won": sum(1 for x in positions if x["rule"] == r and x["status"] == "won"),
+                  "lost": sum(1 for x in positions if x["rule"] == r and x["status"] == "lost"),
+                  "realized": round(sum(x["pnl"] or 0 for x in positions if x["rule"] == r and x["status"] != "open"), 2)}
+              for r in RULES}
+    positions = [x for x in positions if x["status"] == "open"] + \
+        sorted([x for x in positions if x["status"] != "open"], key=lambda x: x["last"] or "", reverse=True)[:20]
+    # open positions per rule over time: opened at the first bought entry, closed when the market settles
+    settled_at = {}
+    for x in T.read_csv(RESULTS_CSV):
+        try:
+            settled_at[(x["event_slug"], x["bucket"])] = dt.datetime.strptime(x["settled_utc"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
+        except Exception:  # noqa: BLE001
+            pass
+    opened = {}
+    for r in entries:
+        if r["rule"] not in RULES or not counts(r):
+            continue
+        a = T.fnum(r["ask"])
+        if a is None or a > RULES[r["rule"]]["max_ask"]:
+            continue
+        try:
+            t = dt.datetime.strptime(r["logged_utc"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
+        except Exception:  # noqa: BLE001
+            continue
+        k = (r["rule"], r["event_slug"], r["bucket"])
+        if k not in opened or t < opened[k]:
+            opened[k] = t
+    series = {"t": [], **{k: [] for k in RULES}}
+    if opened:
+        step = dt.timedelta(minutes=15)
+        t = min(opened.values()).replace(minute=(min(opened.values()).minute // 15) * 15, second=0)
+        start = max(t, now - dt.timedelta(days=7))
+        t = start
+        while t <= now + step:
+            tt = min(t, now)
+            series["t"].append(ampm(tt.astimezone(home).strftime("%Y-%m-%d %H:%M")).replace(",", ""))
+            for rule in RULES:
+                series[rule].append(sum(1 for (ru, s, b), o in opened.items() if ru == rule and o <= tt
+                                        and not (settled_at.get((s, b)) and settled_at[(s, b)] <= tt)))
+            t += step
+    open_now = {rule: (series[rule][-1] if series["t"] else 0) for rule in RULES}
+    op = [x for x in positions if x["status"] == "open"]
+    open_pnl = {"bid": round(sum(x["open_pnl"] or 0 for x in op), 2), "mid": round(sum(x["open_pnl_mid"] or 0 for x in op), 2),
+                "cost": round(sum(x["dollars"] for x in op), 2),
+                "by_rule": {r: round(sum(x["open_pnl_mid"] or 0 for x in op if x["rule"] == r), 2) for r in RULES},
+                "settled": round(sum(x["pnl"] or 0 for x in positions if x["status"] != "open"), 2)}
+    for x in feed:
+        x["t"] = ampm(x["t"])
+    for x in positions:
+        x["first"], x["last"] = ampm(x["first"] or ""), ampm(x["last"] or "")
+    return {"tz": HOME_TZ, "now": ampm(now.astimezone(home).strftime("%Y-%m-%d %H:%M")), "windows": windows,
+            "open_series": series, "open_now": open_now, "open_pnl": open_pnl, "record": record,
+            "active_now": {k: sorted(v) for k, v in act.items()}, "by_hour": by_hour,
+            "feed": feed[:60], "positions": positions}
+
+
+def scaled_stats(res):
+    """Results if every trade aimed for SCALE_TARGET dollars and only took offered liquidity."""
+    rows = T.read_csv(FILLS_CSV)
+    out = {"target": SCALE_TARGET, "rules": []}
+    for rule in RULES:
+        pos = {}
+        for x in rows:
+            if x["rule"] != rule:
+                continue
+            k = (x["event_slug"], x["bucket"])
+            q = pos.setdefault(k, {"dollars": 0.0, "first": 0.0, "shares": 0.0, "fee": 0.0})
+            d, sh, pr = float(x["dollars"]), float(x["shares"]), float(x["price"])
+            q["dollars"] += d
+            q["shares"] += sh
+            q["fee"] += FEE_RATE * sh * pr * (1 - pr)
+            if x.get("first") == "1":
+                q["first"] += d
+        n = len(pos)
+        settled = [(k, q) for k, q in pos.items() if k in res]
+        spent = sum(q["dollars"] + q["fee"] for _, q in settled)
+        pnl = sum(q["shares"] * res[k] - q["dollars"] - q["fee"] for k, q in settled)
+        tot = sum(q["dollars"] for q in pos.values())
+        first = sum(q["first"] for q in pos.values())
+        out["rules"].append({"rule": rule, "positions": n,
+                             "avg_dollars": round(tot / n, 2) if n else None,
+                             "avg_first": round(first / n, 2) if n else None,
+                             "avg_added": round((tot - first) / n, 2) if n else None,
+                             "settled": len(settled), "pnl": round(pnl, 2),
+                             "roi": round(pnl / spent, 4) if spent else None})
+    return out
+
+
+# -------------------------------------------------------------- observations
+def routine_readings(code, unit, since_utc):
+    """[(utc datetime, rounded value)] from routine METARs on aviationweather.gov."""
+    if code == "VHKO":
+        return None  # settles on the Hong Kong Observatory, not a METAR
+    j = T.get_json(AWC_METAR, {"ids": code, "format": "json", "hours": 36})
+    out = []
+    for r in j or []:
+        raw = r.get("rawOb") or ""
+        if (r.get("metarType") or "").upper() == "SPECI" or raw.startswith("SPECI"):
+            continue
+        tg = re.search(r"\bT([01])(\d{3})([01])(\d{3})\b", raw)
+        if tg:
+            c = (-1 if tg.group(1) == "1" else 1) * int(tg.group(2)) / 10
+        elif r.get("temp") is not None:
+            c = float(r["temp"])
+        else:
+            continue
+        if r.get("obsTime"):
+            t = dt.datetime.fromtimestamp(int(r["obsTime"]), dt.timezone.utc).replace(tzinfo=None)
+        else:
+            t = dt.datetime.fromisoformat(str(r.get("reportTime", "")).replace("Z", "")[:19])
+        if t < since_utc:
+            continue
+        v = c * 9 / 5 + 32 if unit == "F" else c
+        out.append((t, math.floor(v + 0.5 + 1e-9)))  # half-up, as the market rounds
+    out.sort()
+    return out
+
+
+# --------------------------------------------------------------------- record
+def already(entries, rule, slug, bucket, local_hour=None):
+    for r in entries:
+        if r["rule"] == rule and r["event_slug"] == slug and r["bucket"] == bucket:
+            if local_hour is None or r["local_time"][:13] == local_hour:
+                return True
+    return False
+
+
+def cmd_paper_snapshot():
+    DATA.mkdir(exist_ok=True)
+    tzc = load_tz_cache()
+    entries = T.read_csv(ENTRIES_CSV)
+    now = T.utcnow()
+    events = [x for x in (parse_market_event(e) for e in fetch_open_events()) if x and x["station"]]
+    T.log(f"Paper: {len(events)} open temperature markets")
+    new, readings_cache = [], {}
+    for e in events:
+        tzname = station_tz(e["station"], tzc)
+        if not tzname:
+            continue
+        ln = local_now(tzname, now)
+        if ln is None or ln.date() != e["date"]:
+            continue  # only trade the market for the station's current local day
+        e["_today"] = True
+        live = [b for b in e["buckets"] if not b["closed"]]
+        if not live:
+            continue
+        mids = [mid_of(b) for b in e["buckets"]]
+        sum_mid = sum(m for m in mids if m is not None)
+        lt = ln.strftime("%Y-%m-%d %H:%M")
+
+        def add(rule, b, extreme=None, latest=None):
+            new.append({"logged_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "rule": rule,
+                        "kind": e["kind"], "event_slug": e["slug"], "city": e["city"],
+                        "station": e["station"], "date": e["date"].isoformat(), "unit": e["unit"],
+                        "local_time": lt, "bucket": b["label"], "mid": round(mid_of(b), 4),
+                        "bid": b["bid"], "ask": b["ask"], "ask_size": ask_size(b["token"]),
+                        "last": b["last"], "sum_mid": round(sum_mid, 3),
+                        "extreme_so_far": extreme, "latest_reading": latest,
+                        "taker_fee_bps": b["fee"]})
+
+        if e["kind"] == "high":
+            if 12 <= ln.hour <= 16:
+                for b in live:
+                    m = mid_of(b)
+                    if m is not None and 0.65 <= m < 0.80 and not already(
+                            entries + new, "H1", e["slug"], b["label"], lt[:13]):
+                        add("H1", b)
+            continue
+
+        # lows
+        clean = 0.90 <= sum_mid <= 1.15
+        if clean:
+            for b in live:
+                m = mid_of(b)
+                if (m is not None and 0.50 <= m < 0.80 and e["station"] not in L1_SKIP_STATIONS
+                        and not already(entries + new, "L1", e["slug"], b["label"])):
+                    add("L1", b)
+        if ln.hour >= 9 and clean:
+            key = (e["station"], e["unit"])
+            if key not in readings_cache:
+                try:
+                    midnight = local_midnight_utc(tzname, e["date"])
+                    readings_cache[key] = routine_readings(e["station"], e["unit"], midnight)
+                except Exception as ex:  # noqa: BLE001
+                    T.log(f"  readings failed for {e['station']}: {ex}")
+                    readings_cache[key] = None
+            obs = readings_cache[key]
+            if obs:
+                low = min(v for _, v in obs)
+                latest = obs[-1][1]
+                if latest >= low + (3 if e["unit"] == "F" else 2):
+                    for b in live:
+                        m = mid_of(b)
+                        if (b["lo"] <= low <= b["hi"] and m is not None and 0.50 <= m < 0.90
+                                and not already(entries + new, "L2", e["slug"], b["label"])):
+                            add("L2", b, extreme=low, latest=latest)
+    TZ_JSON.write_text(json.dumps(tzc, indent=1), encoding="utf-8")
+    T.append_csv(ENTRIES_CSV, ENTRY_FIELDS, new)
+    try:
+        scale_in(events, entries + new, now)
+        save_marks(events, now)
+    except Exception as ex:  # noqa: BLE001
+        T.log(f"  scale-in failed: {ex}")
+    by = {}
+    for r in new:
+        by[r["rule"]] = by.get(r["rule"], 0) + 1
+    T.log(f"Paper: logged {len(new)} entries {by}")
+
+
+def cmd_paper_settle():
+    entries = T.read_csv(ENTRIES_CSV)
+    done = {r["event_slug"] for r in T.read_csv(RESULTS_CSV)}
+    today = T.utcnow().date()
+    pending = sorted({r["event_slug"] for r in entries if r["event_slug"] not in done
+                      and dt.date.fromisoformat(r["date"]) < today})
+    rows = []
+    for slug in pending:
+        try:
+            evs = T.get_json(f"{T.GAMMA}/events", {"slug": slug})
+        except Exception:  # noqa: BLE001
+            continue
+        e = parse_market_event(evs[0]) if evs else None
+        if not e or not all(b["closed"] and b["yes_price"] is not None for b in e["buckets"]):
+            continue
+        winners = [b for b in e["buckets"] if b["yes_price"] >= 0.99]
+        if len(winners) != 1:
+            continue
+        ts = T.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
+        for b in e["buckets"]:
+            rows.append({"event_slug": slug, "bucket": b["label"],
+                         "won": 1 if b is winners[0] else 0, "settled_utc": ts})
+    T.append_csv(RESULTS_CSV, RESULT_FIELDS, rows)
+    if rows:
+        T.log(f"Paper: settled {len({r['event_slug'] for r in rows})} markets")
+
+
+# --------------------------------------------------------------------- scoring
+def paper_stats():
+    entries = T.read_csv(ENTRIES_CSV)
+    res = {(r["event_slug"], r["bucket"]): int(r["won"]) for r in T.read_csv(RESULTS_CSV)}
+    out = {"rules": [], "daily": {}, "recent": [], "first": None, "updated": T.utcnow().strftime("%Y-%m-%d %H:%M UTC")}
+    if entries:
+        out["first"] = min(r["date"] for r in entries)
+    for rule, meta in RULES.items():
+        rs_all = [r for r in entries if r["rule"] == rule and counts(r)]
+        # Only count an entry as bought if the real ask was still inside the rule's price range.
+        rs = [r for r in rs_all if T.fnum(r["ask"]) is not None and T.fnum(r["ask"]) <= meta["max_ask"]]
+        skipped = len(rs_all) - len(rs)
+        settled = [r for r in rs if (r["event_slug"], r["bucket"]) in res]
+        pnl_ask = cost_ask = pnl_bt = cost_bt = wins = 0.0
+        daily = {}
+        for r in settled:
+            won = res[(r["event_slug"], r["bucket"])]
+            ask, mid = T.fnum(r["ask"]), T.fnum(r["mid"])
+            stake = stake_of(r)
+            wins += won
+            if ask is not None:
+                cost = ask + FEE_RATE * ask * (1 - ask)
+                p = stake * (won / cost - 1)  # dollars won or lost on `stake` dollars
+                pnl_ask += p
+                cost_ask += stake
+                daily[r["date"]] = daily.get(r["date"], 0) + p
+            if mid is not None:
+                cost = mid + meta["bt_cost"]
+                pnl_bt += stake * (won / cost - 1)
+                cost_bt += stake
+        gaps = [T.fnum(r["ask"]) - T.fnum(r["mid"]) for r in rs_all
+                if T.fnum(r["ask"]) is not None and T.fnum(r["mid"]) is not None]
+        sizes = sorted(T.fnum(r["ask_size"]) * T.fnum(r["ask"]) for r in rs
+                       if T.fnum(r["ask_size"]) is not None and T.fnum(r["ask"]) is not None)
+        out["rules"].append({
+            "rule": rule, "desc": meta["desc"], "signals": len(rs_all), "skipped_ask_too_high": skipped,
+            "max_ask": meta["max_ask"], "entries": len(rs), "settled": len(settled),
+            "win_rate": round(wins / len(settled), 3) if settled else None,
+            "pnl_at_ask": round(pnl_ask, 2), "roi_at_ask": round(pnl_ask / cost_ask, 4) if cost_ask else None,
+            "pnl_backtest_way": round(pnl_bt, 2), "roi_backtest_way": round(pnl_bt / cost_bt, 4) if cost_bt else None,
+            "avg_ask_above_mid": round(sum(gaps) / len(gaps), 4) if gaps else None,
+            "median_dollars_at_best_ask": round(sizes[len(sizes) // 2], 2) if sizes else None})
+        run, series = 0.0, []
+        for d in sorted(daily):
+            run += daily[d]
+            series.append([d, round(run, 3)])
+        out["daily"][rule] = series
+    out["scaled"] = scaled_stats(res)
+    try:
+        import us_paper
+        out["us"] = us_paper.us_stats()
+        for r in out["us"]["recent"]:
+            r["t"] = utc_to_home(r["t"])
+    except Exception as ex:  # noqa: BLE001
+        T.log(f"  US stats failed: {ex}")
+        out["us"] = None
+    try:
+        out["pnl_history"] = pnl_history()
+    except Exception:  # noqa: BLE001
+        out["pnl_history"] = None
+    try:
+        out["live"] = live_stats(entries, res)
+    except Exception as ex:  # noqa: BLE001
+        T.log(f"  live stats failed: {ex}")
+        out["live"] = None
+    size = {}
+    for x in T.read_csv(FILLS_CSV):
+        k = (x["rule"], x["event_slug"], x["bucket"])
+        size[k] = size.get(k, 0.0) + float(x["dollars"])
+    out["recent"] = [dict({k: r[k] for k in ("local_time", "rule", "city", "bucket", "mid", "ask", "ask_size")}, ct=utc_to_home(r["logged_utc"]),
+                          size=round(size.get((r["rule"], r["event_slug"], r["bucket"]), 0.0), 2),
+                          bought=(T.fnum(r["ask"]) is not None and T.fnum(r["ask"]) <= RULES[r["rule"]]["max_ask"]))
+                     for r in sorted((r for r in entries if counts(r)), key=lambda r: r["logged_utc"])[-40:]][::-1]
+    return out
+
+
+def text_lines(st):
+    L = ["", "===== LIVE PAPER RULES (real order-book prices) =====",
+         f"Since {st['first'] or '-'}; P&L in dollars per $1 stake ($2 for L2 below 70c), at the real ask plus fee."]
+    for r in st["rules"]:
+        L.append(f"  {r['rule']}  {r['desc']}")
+        L.append(f"      signals {r['signals']}, bought {r['entries']}, skipped {r['skipped_ask_too_high']} "
+                 f"(real ask above {round(100*r['max_ask'])}c)")
+        if not r["settled"]:
+            L.append("      none settled yet")
+            continue
+        L.append(f"      entries {r['entries']}, settled {r['settled']}, won {100*r['win_rate']:.0f}%, "
+                 f"P&L at ask {r['pnl_at_ask']:+.2f} (ROI {100*r['roi_at_ask']:+.1f}%), "
+                 f"backtest-way {r['pnl_backtest_way']:+.2f} (ROI {100*r['roi_backtest_way']:+.1f}%)")
+        if r["avg_ask_above_mid"] is not None:
+            L.append(f"      real ask was {100*r['avg_ask_above_mid']:.1f}c above the middle price on average; "
+                     f"median ${r['median_dollars_at_best_ask']} offered at the best ask")
+    sc = st.get("scaled")
+    if sc:
+        L.append(f"  Bigger trades (aim ${sc['target']:.0f} per trade, take only what is offered, add as more appears):")
+        for r in sc["rules"]:
+            if not r["positions"]:
+                continue
+            L.append(f"      {r['rule']}: {r['positions']} positions, avg ${r['avg_dollars']:.0f} filled "
+                     f"(${r['avg_first']:.0f} at first look, ${r['avg_added']:.0f} added later)"
+                     + (f", settled {r['settled']}, P&L {r['pnl']:+.2f} (ROI {100*r['roi']:+.1f}%)" if r["settled"] else ""))
+    return L
+
+
+def record_pnl(st):
+    """Append this check's realized and unrealized P&L per rule, for the live P&L chart."""
+    L = st.get("live")
+    if not L:
+        return
+    ts = T.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
+    rows = []
+    for rule in RULES:
+        rec = (L.get("record") or {}).get(rule, {})
+        rows.append({"logged_utc": ts, "rule": rule, "realized": rec.get("realized", 0),
+                     "unrealized": (L.get("open_pnl") or {}).get("by_rule", {}).get(rule, 0),
+                     "open": (L.get("open_now") or {}).get(rule, 0)})
+    T.append_csv(PNL_HISTORY_CSV, PNL_FIELDS, rows)
+
+
+def pnl_history():
+    """{t: [...], H1: [...], ...}: total P&L (realized + unrealized) per rule at each check, last 30 days."""
+    rows = T.read_csv(PNL_HISTORY_CSV)
+    if not rows:
+        return None
+    cutoff = (T.utcnow() - dt.timedelta(days=30)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    by_t = {}
+    for r in rows:
+        if r["logged_utc"] < cutoff or r["rule"] not in RULES:
+            continue
+        by_t.setdefault(r["logged_utc"], {})[r["rule"]] = (T.fnum(r["realized"]) or 0) + (T.fnum(r["unrealized"]) or 0)
+    ts = sorted(by_t)
+    out = {"t": [utc_to_home(t).replace(",", "") for t in ts]}
+    for rule in RULES:
+        last, ser = 0.0, []
+        for t in ts:
+            last = by_t[t].get(rule, last)
+            ser.append(round(last, 2))
+        out[rule] = ser
+    out["ALL"] = [round(sum(out[r][i] for r in RULES), 2) for i in range(len(ts))]
+    return out
+
+
+def main():
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:  # noqa: BLE001
+        pass
+    cmd_paper_snapshot()
+    cmd_paper_settle()
+    st = paper_stats()
+    try:
+        record_pnl(st)
+    except Exception as ex:  # noqa: BLE001
+        T.log(f"  P&L history failed: {ex}")
+    print("\n".join(text_lines(st)))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,20 @@
+{
+  "edge_thresholds": [
+    0.03,
+    0.05,
+    0.1
+  ],
+  "min_price": 0.02,
+  "max_price": 0.97,
+  "cost_per_contract": 0.01,
+  "days_ahead": 2,
+  "free_member_sigma_c": 1.0,
+  "wethr_min_sigma_c": 0.8,
+  "ensemble_models": "ecmwf_ifs025,gfs025,icon_seamless",
+  "wethr_pause_s": 1.1,
+  "backtest_days": 30,
+  "backtest_local_hour": 20,
+  "backtest_half_spread": 0.01,
+  "backtest_models": "ecmwf_ifs025,ecmwf_aifs025_single,gfs_seamless,icon_seamless,gem_seamless,jma_seamless,meteofrance_seamless,ukmo_seamless,cma_grapes_global,ncep_nbm_conus",
+  "backtest_free_sigma_c": 1.5
+}
