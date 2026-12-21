@@ -1,0 +1,31 @@
+name: l1-hour-backtest
+
+on:
+  workflow_dispatch:          # one-off research run: "Run workflow" button (never trades)
+
+permissions:
+  contents: write
+
+concurrency:
+  group: l1-hour-backtest
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Replay L1 with different earliest-entry hours (Oct 23 - Dec 19)
+        run: python bt_l1.py
+      - name: Save the result
+        run: |
+          git config user.name "paper-bot"
+          git config user.email "paper-bot@users.noreply.github.com"
+          git add -f data/l1_hour_backtest.json
+          git commit -m "L1 entry-hour backtest" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase -X ours origin main && git push && exit 0; sleep 15; done
+          exit 1
