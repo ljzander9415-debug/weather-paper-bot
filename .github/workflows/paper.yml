@@ -35,6 +35,7 @@ jobs:
           git config user.name "paper-bot"
           git config user.email "paper-bot@users.noreply.github.com"
           git add data docs
+          git rm --cached -q --ignore-unmatch data/paper_trades.csv data/report.txt
           git diff --cached --quiet && exit 0
           git commit -q -m "paper check $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 5; done
