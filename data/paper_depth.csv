@@ -27,3 +27,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-21T12:10:00Z,Polymarket.com,H1,highest-temperature-in-ankara-on-december-21-2026|9°C,Ankara,2026-12-21,yes,0.82,0.73,3.65,151.31,202.45,5,0.56,
 2026-12-21T12:25:00Z,Polymarket.com,L2,lowest-temperature-in-munich-on-december-21-2026|-2°C,Munich,2026-12-21,yes,0.93,0.99,4.95,0,0,0,0.18,
 2026-12-21T12:25:00Z,Polymarket.com,H1,highest-temperature-in-paris-on-december-21-2026|9°C,Paris,2026-12-21,yes,0.82,0.77,21.6,75.49,95.75,5,0.73,
+2026-12-21T12:30:00Z,Polymarket.com,L2,lowest-temperature-in-sao-paulo-on-december-21-2026|21°C,Sao Paulo,2026-12-21,yes,0.93,,0,0,0,0,0.73,
