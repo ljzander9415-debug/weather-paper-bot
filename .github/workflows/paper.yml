@@ -21,10 +21,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Paper check (never trades)
-        run: |
-          python paper.py
-          python us_paper.py
+      # Each exchange is its own step: if one fails (site down, bad data), the others
+      # still run and save. Paper only, never trades.
+      - name: Polymarket.com (H1, L1, L2)
+        continue-on-error: true
+        run: python paper.py
+      - name: Kalshi (KC, KM, KH)
+        continue-on-error: true
+        run: python us_paper.py kalshi
+      - name: Polymarket US (PH, PL)
+        continue-on-error: true
+        run: python us_paper.py pmus
       - name: Rebuild dashboard
         run: |
           python tracker.py report
