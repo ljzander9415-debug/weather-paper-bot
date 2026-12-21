@@ -49,17 +49,16 @@ RESULT_FIELDS = ["event_slug", "bucket", "won", "settled_utc"]
 RULES = {
     "H1": {"kind": "high", "desc": "Highs: any range 65-80c, hourly 12:00-16:59 local",
            "bt_cost": 0.02, "max_ask": 0.82, "mid": (0.65, 0.80)},
-    "L1": {"kind": "low", "desc": "Lows: any range 50-80c, first entry per day (not London/Paris/NYC)",
+    # Dec 21: L1 now waits until 8 AM local. Replaying Oct 23-Dec 19, buys from midnight-5 AM won 64%
+    # and lost money; starting at 8 AM raised the return from +23% to +33% with the most total profit.
+    "L1": {"kind": "low", "desc": "Lows: any range 50-80c from 8 AM local, first entry per day (not London/Paris/NYC)",
            "bt_cost": 0.06, "max_ask": 0.85, "mid": (0.50, 0.80)},
     "L2": {"kind": "low", "desc": "Lows: low looks set (low-so-far range, 9 AM+, reading 2C/3F above), 50-90c",
            "bt_cost": 0.06, "max_ask": 0.93, "mid": (0.50, 0.90)},
-    # Test variant, added Dec 21: L1 kept buying right after midnight, before the night's low.
-    # Same as L1 but only from 7 AM local. Tracked on its own, not in the portfolio totals.
-    "L1L": {"kind": "low", "desc": "Test: L1, but only from 7 AM local (after the usual overnight low)",
-            "bt_cost": 0.06, "max_ask": 0.85, "mid": (0.50, 0.80), "test": True},
 }
 PORTFOLIO = [r for r, m in RULES.items() if not m.get("test")]   # the rules that count toward totals
 L1_SKIP_STATIONS = {"EGLC", "LFPB", "KLGA"}
+L1_FROM_HOUR = 8   # local hour L1 starts buying
 FEE_RATE = 0.01  # Polymarket weather taker fee: 0.01 x price x (1 - price) per share
 
 # Scaling in: aim for this many dollars per trade ($2x for L2 under 70c). Each 5-minute
@@ -95,7 +94,7 @@ def counts(r):
     m = T.fnum(r.get("mid"))
     if m is None or not (meta["mid"][0] <= m < meta["mid"][1]):
         return False
-    return not (r["rule"] in ("L1", "L1L") and r.get("station") in L1_SKIP_STATIONS)
+    return not (r["rule"] == "L1" and r.get("station") in L1_SKIP_STATIONS)
 
 TITLE_RE = re.compile(r"^(Highest|Lowest) temperature in (.+?) on ([A-Za-z]+) (\d{1,2})\??$")
 
@@ -393,7 +392,7 @@ def live_stats(entries, res):
         t = base + dt.timedelta(hours=h)
         loc = [t.astimezone(z).hour for z in zones.values()]
         windows.append({"h": h, "H1": sum(12 <= x <= 16 for x in loc), "L2": sum(9 <= x <= 13 for x in loc),
-                        "L1": sum(0 <= x <= 9 for x in loc), "L1L": sum(7 <= x <= 12 for x in loc)})
+                        "L1": sum(8 <= x <= 12 for x in loc)})
     act = {"H1": [], "L2": []}
     for st, z in zones.items():
         hr = now.astimezone(z).hour
@@ -666,12 +665,10 @@ def cmd_paper_snapshot():
         if clean:
             for b in live:
                 m = mid_of(b)
-                if (m is not None and 0.50 <= m < 0.80 and e["station"] not in L1_SKIP_STATIONS
+                if (ln.hour >= L1_FROM_HOUR and m is not None and 0.50 <= m < 0.80
+                        and e["station"] not in L1_SKIP_STATIONS
                         and not already(entries + new, "L1", e["slug"], b["label"])):
                     add("L1", b)
-                if (ln.hour >= 7 and m is not None and 0.50 <= m < 0.80 and e["station"] not in L1_SKIP_STATIONS
-                        and not already(entries + new, "L1L", e["slug"], b["label"])):
-                    add("L1L", b)
         if ln.hour >= 9 and clean:
             key = (e["station"], e["unit"])
             if key not in readings_cache:
