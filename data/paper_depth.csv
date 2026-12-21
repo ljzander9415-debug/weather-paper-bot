@@ -122,3 +122,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-21T17:35:00Z,Polymarket.com,H1,highest-temperature-in-miami-on-december-21-2026|78°F to 79°F,Miami,2026-12-21,yes,0.82,0.69,5.84,217.78,277.19,11,0.63,
 2026-12-21T17:40:00Z,Polymarket.com,L2,lowest-temperature-in-sao-paulo-on-december-21-2026|21°C,Sao Paulo,2026-12-21,yes,0.93,,0,0,0,0,0.71,
 2026-12-21T17:40:00Z,Polymarket.com,H1,highest-temperature-in-nyc-on-december-21-2026|52°F to 53°F,NYC,2026-12-21,yes,0.82,0.83,16.6,0,0,0,0.65,
+2026-12-21T17:45:00Z,Polymarket.com,L2,lowest-temperature-in-sao-paulo-on-december-21-2026|21°C,Sao Paulo,2026-12-21,yes,0.93,,0,0,0,0,0.7,
