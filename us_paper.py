@@ -47,6 +47,9 @@ STATE_JSON = DATA / "us_book_state.json"     # per position: dollars so far, fir
 MARKS_JSON = DATA / "us_marks.json"          # latest bid/ask/fair price per market (in the position's own side)
 PNL_HIST_CSV = DATA / "us_pnl_history.csv"   # running realized/unrealized P&L per rule, every check
 PNL_FIELDS = ["logged_utc", "rule", "realized", "unrealized", "open"]
+DEPTH_CSV = DATA / "us_depth.csv"           # order book at each signal: how much could have been bought
+DEPTH_FIELDS = ["logged_utc", "exchange", "rule", "market", "station", "date", "side", "cap", "best_ask",
+                "ask_at_best_usd", "ask_to_cap_usd", "ask_to_cap_shares", "levels_to_cap", "best_bid", "bid_at_best_usd"]
 TARGET = 100.0        # dollars per position, same as Polymarket.com
 FAIR_MAX_SPREAD = 0.10
 
@@ -331,6 +334,46 @@ def quote_side(r):
     return {"bid": None if ya is None else round(1 - ya, 4), "ask": None if yb is None else round(1 - yb, 4), "ask_size": ns}
 
 
+def book_side(exchange, market, side):
+    """Full order book for the side we buy: (asks, bids) as [(price, shares)], cheapest ask first."""
+    if exchange == "Kalshi":
+        j = (T.get_json(f"{KALSHI}/markets/{market}/orderbook", retries=2) or {})
+        ob = j.get("orderbook_fp") or {}
+        yb = [(float(p), float(q)) for p, q in ob.get("yes_dollars") or []]
+        nb = [(float(p), float(q)) for p, q in ob.get("no_dollars") or []]
+        if not ob:  # older format, cents
+            o = j.get("orderbook") or {}
+            yb = [(p / 100, float(q)) for p, q in o.get("yes") or []]
+            nb = [(p / 100, float(q)) for p, q in o.get("no") or []]
+        mine, other = (yb, nb) if side == "yes" else (nb, yb)
+        asks = [(round(1 - p, 4), q) for p, q in other]
+        bids = mine
+    else:
+        md = ((T.get_json(f"{PMUS}/v1/markets/{market}/book", retries=2) or {}).get("marketData") or {})
+        px = lambda x: float((x.get("px") or {}).get("value"))  # noqa: E731
+        offers = [(px(x), float(x["qty"])) for x in md.get("offers") or []]
+        bids_y = [(px(x), float(x["qty"])) for x in md.get("bids") or []]
+        if side == "yes":
+            asks, bids = offers, bids_y
+        else:
+            asks, bids = [(round(1 - p, 4), q) for p, q in bids_y], [(round(1 - p, 4), q) for p, q in offers]
+    return sorted(asks), sorted(bids, reverse=True)
+
+
+def depth_row(r, ts):
+    """How many dollars were on offer at the signal, up to the rule's price cap."""
+    asks, bids = book_side(r["exchange"], r["market"], r["side"])
+    cap = RULES[r["rule"]]["max_price"]
+    upto = [(p, q) for p, q in asks if p <= cap + 1e-9]
+    best = asks[0] if asks else (None, 0)
+    bb = bids[0] if bids else (None, 0)
+    return {"logged_utc": ts, "exchange": r["exchange"], "rule": r["rule"], "market": r["market"], "station": r["station"],
+            "date": r["date"], "side": r["side"], "cap": cap, "best_ask": best[0],
+            "ask_at_best_usd": round(best[0] * best[1], 2) if best[0] is not None else 0,
+            "ask_to_cap_usd": round(sum(p * q for p, q in upto), 2), "ask_to_cap_shares": round(sum(q for _, q in upto), 2),
+            "levels_to_cap": len(upto), "best_bid": bb[0], "bid_at_best_usd": round(bb[0] * bb[1], 2) if bb[0] is not None else 0}
+
+
 def cmd_marks():
     """Every check: price each open position, and add to it while sellers offer more at or below the
     rule's cap (never averaging down), up to $100. Same method as Polymarket.com."""
@@ -572,6 +615,13 @@ def cmd_snapshot():
             T.log(f"  {name} check failed: {ex}")
     T.append_csv(ENTRIES_CSV, ENTRY_FIELDS, new)
     T.log(f"US exchanges: logged {len(new)} entries {[r['rule'] for r in new]}")
+    depth = []
+    for r in new:
+        try:
+            depth.append(depth_row(r, r["logged_utc"]))
+        except Exception as ex:  # noqa: BLE001
+            T.log(f"  order book for {r['market']} failed: {ex}")
+    T.append_csv(DEPTH_CSV, DEPTH_FIELDS, depth)
 
 
 def cmd_settle():
@@ -622,6 +672,29 @@ def cmd_settle():
 
 
 # ------------------------------------------------------------------ scoring
+def depth_stats(rows, rules, fmt_time):
+    """Summary of how much was on offer at each signal, per rule, plus the latest rows."""
+    def pct(xs, q):
+        xs = sorted(xs)
+        return round(xs[min(len(xs) - 1, int(q * (len(xs) - 1) + 0.5))], 0) if xs else None
+    per = {}
+    for rule in rules + ["ALL"]:
+        xs = [float(d["ask_to_cap_usd"]) for d in rows if rule == "ALL" or d["rule"] == rule]
+        per[rule] = {"n": len(xs), "p25": pct(xs, 0.25), "median": pct(xs, 0.5), "p75": pct(xs, 0.75),
+                     "max": round(max(xs), 0) if xs else None,
+                     "ge100": round(sum(x >= 100 for x in xs) / len(xs), 3) if xs else None,
+                     "ge500": round(sum(x >= 500 for x in xs) / len(xs), 3) if xs else None,
+                     "ge1000": round(sum(x >= 1000 for x in xs) / len(xs), 3) if xs else None}
+    recent = []
+    for d in sorted(rows, key=lambda d: d["logged_utc"], reverse=True)[:120]:
+        recent.append({"t": fmt_time(d["logged_utc"]), "rule": d["rule"], "city": CITY.get(d["station"], d["station"]),
+                       "side": d["side"].upper(), "market": d["market"], "cap": T.fnum(d["cap"]),
+                       "best_ask": T.fnum(d["best_ask"]), "ask_at_best": T.fnum(d["ask_at_best_usd"]),
+                       "to_cap": T.fnum(d["ask_to_cap_usd"]), "levels": int(d["levels_to_cap"] or 0),
+                       "best_bid": T.fnum(d["best_bid"]), "bid_at_best": T.fnum(d["bid_at_best_usd"])})
+    return {"per": per, "recent": recent}
+
+
 def us_stats():
     from zoneinfo import ZoneInfo
     from paper import ampm, utc_to_home, HOME_TZ
@@ -725,6 +798,7 @@ def us_stats():
                 PH[r].append(round(last[r], 2))
             PH["ALL"].append(round(sum(last.values()), 2))
         L["pnl_history"] = PH
+        L["depth"] = depth_stats([d for d in T.read_csv(DEPTH_CSV) if d["exchange"] == ex], rules, utc_to_home)
         out["live"][key] = L
     return out
 

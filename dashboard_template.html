@@ -119,6 +119,7 @@ footer li { margin: 3px 0; }
         <button role="tab" data-view="overview">Overview</button>
         <button role="tab" data-view="live">Live</button>
         <button role="tab" data-view="backtest">Backtest</button>
+        <button role="tab" data-view="liquidity">Liquidity</button>
       </div>
     </nav>
   </header>
@@ -238,12 +239,15 @@ footer li { margin: 3px 0; }
   </div>
   </section>
 
+  <section data-tab="pm-liq"><div id="liq-pm"></div></section>
   <section data-tab="kalshi"><div id="ex-kalshi"></div></section>
   <section data-tab="kalshi-live"><div id="ex-kalshi-live"></div></section>
   <section data-tab="kalshi-bt"><div id="ex-kalshi-bt"></div></section>
+  <section data-tab="kalshi-liq"><div id="liq-kalshi"></div></section>
   <section data-tab="pmus"><div id="ex-pmus"></div></section>
   <section data-tab="pmus-live"><div id="ex-pmus-live"></div></section>
   <section data-tab="pmus-bt"><div id="ex-pmus-bt"></div></section>
+  <section data-tab="pmus-liq"><div id="liq-pmus"></div></section>
 
   <section data-tab="forecast">
   <details class="card section" id="oldresearch">
@@ -449,6 +453,7 @@ function render() {
   renderExchanges();
   renderLive();
   renderUS();
+  renderLiq();
 
   // Live paper rules
   {
@@ -857,6 +862,54 @@ for (const k of Object.keys(EXCH)) {
   document.getElementById('ex-' + k + '-live').innerHTML = exLive(k);
   document.getElementById('ex-' + k + '-bt').innerHTML = exBacktest(k);
 }
+const LIQ = {
+  pm: { name: 'Polymarket.com', rules: ['H1', 'L1', 'L2'], get: () => DATA.paper && DATA.paper.depth,
+    when: 'the first time the bot looks at each new position', color: () => ({ H1: css('--series-free'), L1: css('--series-free_bc'), L2: css('--series-market') }) },
+  kalshi: { name: 'Kalshi', rules: ['KM', 'KC'], get: () => DATA.paper && DATA.paper.us && DATA.paper.us.live && DATA.paper.us.live.kalshi && DATA.paper.us.live.kalshi.depth,
+    when: 'the moment each signal fires', color: () => US_COLOR() },
+  pmus: { name: 'Polymarket US', rules: ['PL', 'PH'], get: () => DATA.paper && DATA.paper.us && DATA.paper.us.live && DATA.paper.us.live.pmus && DATA.paper.us.live.pmus.depth,
+    when: 'the moment each signal fires', color: () => US_COLOR() }
+};
+function liqShell(k) {
+  return `<div class="exname">${esc(LIQ[k].name)}</div><div class="kpis" id="${k}-liqkpis"></div>
+  <div class="card section">
+    <h2>How much could each signal have bought?</h2>
+    <div class="hint">The full order book is read at ${esc(LIQ[k].when)}: "Up to the cap" is every dollar offered at or below the rule's highest allowed price, which is the most a buy-now (taker) order could have taken without breaking the rule. Use it to decide position size: if the typical signal only offers $80, a $500 position would mostly not fill at these prices.</div>
+    <div class="tablewrap"><table id="${k}-liqtable"></table></div>
+  </div>
+  <div class="card section">
+    <h2>Order book log</h2>
+    <div class="hint">Newest first, in Central time. "At best ask" is the cheapest price level only; "Resting at best bid" is how much other buyers already have waiting, which a limit (maker) order would have to queue behind.</div>
+    <div class="tablewrap" style="max-height:480px"><table id="${k}-liqlog"></table></div>
+  </div>
+  <div class="card section">
+    <h2>Taking vs making</h2>
+    <div class="hint" style="margin:0">Taking = buying from the sellers already there, at the asking price: filled at once, and this is what the paper bot records. Making = posting a lower bid and waiting for a seller: cheaper (on Polymarket.com makers pay no fee) but not guaranteed. Our earlier Polymarket.com test found limit orders were filled mostly when the price was about to move against them, and these rules fire when the answer is nearly known, so waiting often means missing the trade. Making could still add size on top of what's offered: the bid queue in the log shows how crowded that is.</div>
+  </div>`;
+}
+for (const k of Object.keys(LIQ)) document.getElementById('liq-' + k).innerHTML = liqShell(k);
+function renderLiq() {
+  for (const [k, Q] of Object.entries(LIQ)) {
+    const D = Q.get(), C = Q.color();
+    const pill = r => ({ html: `<span class="pill"><span class="dot" style="background:${C[r] || css('--text-secondary')}"></span><b>${r}</b></span>`, v: r });
+    const usd0 = v => v == null || v === '' ? '—' : '$' + Math.round(+v).toLocaleString();
+    const cents = v => v == null || v === '' ? '—' : (100 * v).toFixed(0) + '¢';
+    const A = D && D.per && D.per.ALL;
+    document.getElementById(k + '-liqkpis').innerHTML =
+      kpi('Signals with a book read', A ? A.n : 0, A && A.n ? 'since the order book log started' : 'fills in as signals come in') +
+      kpi('Typical $ up to the cap', A && A.n ? usd0(A.median) : '—', A && A.n ? `middle half ${usd0(A.p25)}–${usd0(A.p75)}` : 'median per signal') +
+      kpi('Signals with $100+ on offer', A && A.n ? pct(A.ge100) : '—', 'enough for the current $100 size') +
+      kpi('Signals with $500+ / $1,000+', A && A.n ? `${pct(A.ge500)} / ${pct(A.ge1000)}` : '—', 'room for bigger positions');
+    table(k + '-liqtable', ['Rule', 'Signals', 'Lowest quarter', 'Typical', 'Top quarter', 'Most seen', '$100+', '$500+', '$1,000+'],
+      Q.rules.map(r => { const P = (D && D.per && D.per[r]) || { n: 0 };
+        return [pill(r), { n: P.n, t: P.n }, { n: P.p25 ?? 0, t: usd0(P.p25) }, { n: P.median ?? 0, t: usd0(P.median) }, { n: P.p75 ?? 0, t: usd0(P.p75) },
+          { n: P.max ?? 0, t: usd0(P.max) }, { n: P.ge100 ?? 0, t: pct(P.ge100) }, { n: P.ge500 ?? 0, t: pct(P.ge500) }, { n: P.ge1000 ?? 0, t: pct(P.ge1000) }]; }), 'No signals yet.');
+    table(k + '-liqlog', ['Time (Central)', 'Rule', 'City', 'Market', 'Buy', 'Cap', 'Best ask', 'At best ask', 'Up to the cap', 'Price levels', 'Best bid', 'Resting at best bid'],
+      ((D && D.recent) || []).map(x => [x.t, pill(x.rule), x.city, x.market, x.side, { n: x.cap ?? 0, t: cents(x.cap) }, { n: x.best_ask ?? 0, t: cents(x.best_ask) },
+        { n: x.ask_at_best ?? 0, t: usd0(x.ask_at_best) }, { n: x.to_cap ?? 0, html: `<b>${usd0(x.to_cap)}</b>` }, { n: x.levels, t: x.levels },
+        { n: x.best_bid ?? 0, t: cents(x.best_bid) }, { n: x.bid_at_best ?? 0, t: usd0(x.bid_at_best) }]), 'Nothing logged yet: the first rows appear with the next signal.');
+  }
+}
 function renderUS() {
   const C = US_COLOR(), U = DATA.paper && DATA.paper.us;
   const pctS = v => v == null ? '—' : (v >= 0 ? '+' : '−') + Math.abs(100 * v).toFixed(1) + '%';
@@ -1003,9 +1056,9 @@ function table(id, head, rows, emptyMsg, defaultSort) {
   });
 }
 
-const TABS = ['paper', 'live', 'research', 'kalshi', 'kalshi-live', 'kalshi-bt', 'pmus', 'pmus-live', 'pmus-bt', 'forecast'];
-const TAB_OF = { pm: { overview: 'paper', live: 'live', backtest: 'research' }, kalshi: { overview: 'kalshi', live: 'kalshi-live', backtest: 'kalshi-bt' },
-  pmus: { overview: 'pmus', live: 'pmus-live', backtest: 'pmus-bt' }, archive: { overview: 'forecast' } };
+const TABS = ['paper', 'live', 'research', 'pm-liq', 'kalshi', 'kalshi-live', 'kalshi-bt', 'kalshi-liq', 'pmus', 'pmus-live', 'pmus-bt', 'pmus-liq', 'forecast'];
+const TAB_OF = { pm: { overview: 'paper', live: 'live', backtest: 'research', liquidity: 'pm-liq' }, kalshi: { overview: 'kalshi', live: 'kalshi-live', backtest: 'kalshi-bt', liquidity: 'kalshi-liq' },
+  pmus: { overview: 'pmus', live: 'pmus-live', backtest: 'pmus-bt', liquidity: 'pmus-liq' }, archive: { overview: 'forecast' } };
 const WHERE = {};
 for (const [ex, v] of Object.entries(TAB_OF)) for (const [view, t] of Object.entries(v)) WHERE[t] = { ex, view };
 document.getElementById('oldresearch').addEventListener('toggle', () => render());

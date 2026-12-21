@@ -66,6 +66,9 @@ SCALE_MAX = 100.0  # no position grows past this, whatever the rule
 MIN_SHARES = 5  # Polymarket's minimum order
 FILLS_CSV = DATA / "paper_fills.csv"
 BOOK_STATE_JSON = DATA / "paper_book_state.json"
+DEPTH_CSV = DATA / "paper_depth.csv"   # order book at each new position's first look: how much was on offer
+DEPTH_FIELDS = ["logged_utc", "exchange", "rule", "market", "station", "date", "side", "cap", "best_ask",
+                "ask_at_best_usd", "ask_to_cap_usd", "ask_to_cap_shares", "levels_to_cap", "best_bid", "bid_at_best_usd"]
 MARKS_JSON = DATA / "paper_marks.json"  # latest bid/ask for every range we hold
 FAIR_MAX_SPREAD = 0.10  # value positions at the middle price only when bid and ask are this close
 PNL_HISTORY_CSV = DATA / "paper_pnl_history.csv"  # one row per rule per 5-minute check
@@ -262,7 +265,7 @@ def scale_in(events, entries, now):
             for b in e["buckets"]:
                 if not b["closed"]:
                     live[(e["slug"], b["label"])] = b
-    fills, done_keys = [], set()
+    fills, done_keys, depth = [], set(), []
     for r in entries:
         if r["rule"] not in RULES or not counts(r):
             continue
@@ -286,6 +289,15 @@ def scale_in(events, entries, now):
         cap = RULES[r["rule"]]["max_ask"]
         seen = {float(k): v for k, v in st["seen"].items()}
         first = not seen and st["dollars"] == 0
+        if first:
+            upto = [(pr, q) for pr, q in sorted(lv.items()) if pr <= cap + 1e-9]
+            best = min(lv) if lv else None
+            depth.append({"logged_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "exchange": "Polymarket.com", "rule": r["rule"],
+                          "market": f'{r["event_slug"]}|{r["bucket"]}', "station": r.get("city") or r["station"], "date": r["date"],
+                          "side": "yes", "cap": cap, "best_ask": best,
+                          "ask_at_best_usd": round(best * lv[best], 2) if best is not None else 0,
+                          "ask_to_cap_usd": round(sum(pr * q for pr, q in upto), 2), "ask_to_cap_shares": round(sum(q for _, q in upto), 2),
+                          "levels_to_cap": len(upto), "best_bid": b["bid"], "bid_at_best_usd": ""})
         left = target - st["dollars"]
         for pr in sorted(lv):
             if pr > cap or left < 1:
@@ -310,6 +322,7 @@ def scale_in(events, entries, now):
     state = {k: v for k, v in state.items() if v.get("date", "9999") >= cutoff}
     BOOK_STATE_JSON.write_text(json.dumps(state), encoding="utf-8")
     T.append_csv(FILLS_CSV, FILL_FIELDS, fills)
+    T.append_csv(DEPTH_CSV, DEPTH_FIELDS, depth)
     if fills:
         T.log(f"Paper: scaled in {len(fills)} fills, ${sum(x['dollars'] for x in fills):.0f}")
 
@@ -742,6 +755,13 @@ def paper_stats():
             series.append([d, round(run, 3)])
         out["daily"][rule] = series
     out["scaled"] = scaled_stats(res)
+    try:
+        import us_paper
+        out["depth"] = us_paper.depth_stats(T.read_csv(DEPTH_CSV), list(RULES), utc_to_home)
+        for x in out["depth"]["recent"]:
+            x["market"] = x["market"].split("|")[-1]
+    except Exception as ex:  # noqa: BLE001
+        T.log(f"Paper: depth stats failed: {ex}")
     try:
         import us_paper
         out["us"] = us_paper.us_stats()
