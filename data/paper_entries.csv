@@ -76,3 +76,5 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-21T11:10:00Z,L1,low,lowest-temperature-in-wellington-on-december-22-2026,Wellington,NZWN,2026-12-22,C,2026-12-22 00:10,13°C,0.515,0.49,0.54,20.0,,0.995,,,1000
 2026-12-21T11:40:00Z,H1,high,highest-temperature-in-madrid-on-december-21-2026,Madrid,LEMD,2026-12-21,C,2026-12-21 12:40,9°C,0.675,0.65,0.7,10.82,0.67,1.037,,,1000
 2026-12-21T12:00:00Z,H1,high,highest-temperature-in-london-on-december-21-2026,London,EGLC,2026-12-21,C,2026-12-21 12:00,9°C,0.685,0.66,0.71,25.0,0.68,0.982,,,1000
+2026-12-21T12:10:00Z,H1,high,highest-temperature-in-ankara-on-december-21-2026,Ankara,LTAC,2026-12-21,C,2026-12-21 15:10,9°C,0.65,0.56,0.74,10.0,0.57,0.968,,,1000
+2026-12-21T12:10:00Z,H1,high,highest-temperature-in-madrid-on-december-21-2026,Madrid,LEMD,2026-12-21,C,2026-12-21 13:10,9°C,0.67,0.64,0.7,20.0,0.66,1.001,,,1000
