@@ -5,3 +5,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-21T06:25:00Z,Polymarket.com,H1,highest-temperature-in-chongqing-on-december-21-2026|9°C,Chongqing,2026-12-21,yes,0.82,0.78,3.92,3.92,5.03,1,0.61,
 2026-12-21T06:55:00Z,Polymarket.com,H1,highest-temperature-in-kuala-lumpur-on-december-21-2026|34°C,Kuala Lumpur,2026-12-21,yes,0.82,0.85,17.0,0,0,0,0.7,
 2026-12-21T07:10:00Z,Polymarket.com,H1,highest-temperature-in-kuala-lumpur-on-december-21-2026|33°C,Kuala Lumpur,2026-12-21,yes,0.82,0.88,7.33,0,0,0,0.61,
+2026-12-21T07:25:00Z,Polymarket.com,H1,highest-temperature-in-guangzhou-on-december-21-2026|11°C,Guangzhou,2026-12-21,yes,0.82,0.769,15.38,38.56,50.0,3,0.626,

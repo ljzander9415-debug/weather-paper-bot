@@ -52,3 +52,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-21T07:00:00Z,H1,high,highest-temperature-in-chengdu-on-december-21-2026,Chengdu,ZUUU,2026-12-21,C,2026-12-21 15:00,9°C,0.775,0.62,0.93,10.0,0.91,0.986,,,1000
 2026-12-21T07:00:00Z,H1,high,highest-temperature-in-kuala-lumpur-on-december-21-2026,Kuala Lumpur,WMKK,2026-12-21,C,2026-12-21 15:00,34°C,0.785,0.7,0.87,20.0,0.69,1.02,,,1000
 2026-12-21T07:10:00Z,H1,high,highest-temperature-in-kuala-lumpur-on-december-21-2026,Kuala Lumpur,WMKK,2026-12-21,C,2026-12-21 15:10,33°C,0.775,0.61,0.94,8.33,0.85,1.003,,,1000
+2026-12-21T07:25:00Z,H1,high,highest-temperature-in-guangzhou-on-december-21-2026,Guangzhou,ZGGG,2026-12-21,C,2026-12-21 15:25,11°C,0.703,0.626,0.78,20.0,0.75,1.049,,,1000
