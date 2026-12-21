@@ -745,8 +745,6 @@ def paper_stats():
     try:
         import us_paper
         out["us"] = us_paper.us_stats()
-        for r in out["us"]["recent"]:
-            r["t"] = utc_to_home(r["t"])
     except Exception as ex:  # noqa: BLE001
         T.log(f"  US stats failed: {ex}")
         out["us"] = None

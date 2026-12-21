@@ -45,8 +45,10 @@ h1 { font-size: 22px; margin: 0; font-weight: 650; letter-spacing: -0.01em; }
 .seg button.on { background: var(--surface-1); color: var(--text-primary); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
 .seg button:disabled { opacity: .45; cursor: not-allowed; }
 .note { color: var(--text-secondary); font-size: 13px; margin: 4px 0 18px; }
-.tabs { margin-left: auto; }
+.tabs { margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
 .tabs button { padding: 8px 14px; }
+#viewnav[hidden] { display: none; }
+.exname { font-size: 12px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: .04em; margin: 0 0 8px; }
 section[data-tab] { display: none; }
 section[data-tab].on { display: block; }
 .forecast-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; }
@@ -106,17 +108,23 @@ footer li { margin: 3px 0; }
       <h1>Weather Market Paper Tracker</h1>
       <div class="sub" id="generated"></div>
     </div>
-    <nav class="seg tabs" role="tablist" aria-label="Sections">
-      <button role="tab" data-go="paper">Polymarket</button>
-      <button role="tab" data-go="live">Polymarket live</button>
-      <button role="tab" data-go="research">Polymarket backtest</button>
-      <button role="tab" data-go="kalshi">Kalshi</button>
-      <button role="tab" data-go="pmus">Polymarket US</button>
-      <button role="tab" data-go="forecast">Archive</button>
+    <nav class="tabs" aria-label="Sections">
+      <div class="seg" role="tablist" aria-label="Exchange" id="exnav">
+        <button role="tab" data-ex="pm">Polymarket</button>
+        <button role="tab" data-ex="kalshi">Kalshi</button>
+        <button role="tab" data-ex="pmus">Polymarket US</button>
+        <button role="tab" data-ex="archive">Archive</button>
+      </div>
+      <div class="seg" role="tablist" aria-label="View" id="viewnav">
+        <button role="tab" data-view="overview">Overview</button>
+        <button role="tab" data-view="live">Live</button>
+        <button role="tab" data-view="backtest">Backtest</button>
+      </div>
     </nav>
   </header>
 
   <section data-tab="paper">
+  <div class="exname">Polymarket.com</div>
   <div class="card section" id="plan">
     <h2>What the bot paper-trades</h2>
     <div class="hint">Polymarket.com daily highest- and lowest-temperature markets in about 45 cities. It checks every 5 minutes and only records what it would buy; it never places a real trade.</div>
@@ -148,6 +156,7 @@ footer li { margin: 3px 0; }
   </section>
 
   <section data-tab="live">
+  <div class="exname">Polymarket.com</div>
   <div class="kpis" id="livekpis"></div>
   <div class="card section" id="livestatus">
     <div class="forecast-head">
@@ -195,6 +204,7 @@ footer li { margin: 3px 0; }
   </section>
 
   <section data-tab="research">
+  <div class="exname">Polymarket.com</div>
   <div class="card section" id="btprofits">
     <div class="forecast-head">
       <div>
@@ -229,7 +239,11 @@ footer li { margin: 3px 0; }
   </section>
 
   <section data-tab="kalshi"><div id="ex-kalshi"></div></section>
+  <section data-tab="kalshi-live"><div id="ex-kalshi-live"></div></section>
+  <section data-tab="kalshi-bt"><div id="ex-kalshi-bt"></div></section>
   <section data-tab="pmus"><div id="ex-pmus"></div></section>
+  <section data-tab="pmus-live"><div id="ex-pmus-live"></div></section>
+  <section data-tab="pmus-bt"><div id="ex-pmus-bt"></div></section>
 
   <section data-tab="forecast">
   <details class="card section" id="oldresearch">
@@ -763,80 +777,181 @@ const USBT = {
 };
 const US_COLOR = () => ({ KC: css('--us-kc'), KM: css('--series-wethr'), KH: css('--us-kh'), PH: css('--us-ph'), PL: css('--us-pl') });
 const US_STAKE = 100;
-function exShell(key) {
-  const k = key;
-  return `<div class="kpis" id="${k}-kpis"></div>
+const HOURS_TXT = {
+  kalshi: 'Hours are each city\u2019s local standard time: KM 10 AM\u20132 PM, KC 10 AM to midnight, KH 1\u20135 PM.',
+  pmus: 'Hours are each city\u2019s local standard time: PL from 6 AM, PH from 11 AM, both until midnight.'
+};
+function exOverview(k) {
+  return `<div class="exname">${esc(EXCH[k].name)}</div><div class="kpis" id="${k}-kpis"></div>
   <div class="card section">
-    <h2>What the bot paper-trades on ${esc(EXCH[k].name)}</h2>
-    <div class="hint">${esc(EXCH[k].intro)}</div>
+    <h2>What the bot paper-trades</h2>
+    <div class="hint">${esc(EXCH[k].intro)} ${esc(HOURS_TXT[k])}</div>
     <div class="rulebox" id="${k}-rules" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr))"></div>
   </div>
   <div class="card section">
     <h2>Live paper results</h2>
-    <div class="hint">Since the bot started. Profit assumes $${US_STAKE} per signal at the real asking price plus fees; markets settle the day after.</div>
+    <div class="hint">Since the bot started. Each position aims for $${US_STAKE} (the maximum), bought at the real asking price plus fees and added to as sellers offer more. Markets settle the day after.</div>
     <div class="tablewrap"><table id="${k}-table"></table></div>
     <div class="chartbox" style="height:220px;margin-top:12px"><canvas id="${k}-chart"></canvas><div class="empty" id="${k}-chart-empty" hidden></div></div>
-  </div>
-  <div class="card section">
-    <h2>Latest signals</h2>
-    <div class="hint">Newest first, in Central time. Pending = the market hasn't settled yet.</div>
-    <div class="tablewrap" style="max-height:320px"><table id="${k}-recent"></table></div>
-  </div>
-  <div class="card section">
-    <h2>Backtest</h2>
-    <div class="hint">Oct 23 – Nov 19 was never used for tuning (untouched); Nov 20 – Dec 19 was. Profit per $1 spent, after fees.</div>
-    <div class="tablewrap"><table id="${k}-bt"></table></div>
-    <div class="chartbox" style="height:240px;margin-top:12px"><canvas id="${k}-btchart"></canvas><div class="empty" id="${k}-btchart-empty" hidden></div></div>
-    <div class="hint" style="margin-top:8px">${esc(EXCH[k].note)}</div>
+    <h2 style="margin-top:14px">Latest signals</h2>
+    <div class="tablewrap" style="max-height:260px"><table id="${k}-recent"></table></div>
   </div>`;
 }
-for (const k of Object.keys(EXCH)) document.getElementById('ex-' + k).innerHTML = exShell(k);
-function toCentral(iso) {
-  const d = new Date(iso);
-  return isNaN(d) ? iso : d.toLocaleString('en-US', { timeZone: 'America/Chicago', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+function exLive(k) {
+  return `<div class="exname">${esc(EXCH[k].name)}</div><div class="kpis" id="${k}-livekpis"></div>
+  <div class="card section">
+    <div class="forecast-head">
+      <div><h2>Live paper trading</h2><div class="hint" style="margin:0" id="${k}-livehint"></div></div>
+      <div class="livebadge" id="${k}-livebadge"></div>
+    </div>
+    <div class="activenow" id="${k}-activenow"></div>
+  </div>
+  <div class="card section">
+    <div class="forecast-head">
+      <div><h2>Live paper P&amp;L</h2>
+        <div class="hint" style="margin:0">Running profit or loss per rule, updated every 5 minutes: settled results plus open positions at a fair price (the middle price when the market is tight; thin, wide quotes are ignored). It grows into a line like the backtest chart as days pass.</div></div>
+      <div class="openchips" id="${k}-openchips"></div>
+    </div>
+    <div class="chartbox" style="height:240px;margin-top:10px"><canvas id="${k}-openchart"></canvas><div class="empty" id="${k}-openchart-empty" hidden></div></div>
+  </div>
+  <div class="card section">
+    <h2>Positions</h2>
+    <div class="hint">Every trade aims for $${US_STAKE} (the maximum per position) and adds as sellers offer more, at or below the rule's price cap and never below the first price. Prices refresh every 5 minutes. Open P&amp;L values the shares at a fair price: the middle of bid and ask when they are within 10¢, otherwise the last fair value. "If sold at bid" is what selling right now would give back. Open positions first, then the latest finished ones.</div>
+    <div class="openchips" id="${k}-pnlchips" style="margin-bottom:8px"></div>
+    <div class="tablewrap"><table id="${k}-livepos"></table></div>
+  </div>
+  <div class="card section">
+    <h2>Activity</h2>
+    <div class="hint">Newest first. Signal = a rule triggered and the asking price was acceptable; Added = more shares bought on paper.</div>
+    <div class="tablewrap"><table id="${k}-livefeed"></table></div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h2>Cities inside each rule's window (not trades)</h2>
+      <div class="hint">How many cities are in each rule's time window, by hour of your day (Central). Being in the window is not a trade: the weather and the price also have to line up.</div>
+      <div class="chartbox"><canvas id="${k}-winchart"></canvas><div class="empty" id="${k}-winchart-empty" hidden></div></div>
+    </div>
+    <div class="card">
+      <h2>When signals actually came (your time)</h2>
+      <div class="hint">Live paper signals so far, counted by the hour they were logged.</div>
+      <div class="chartbox"><canvas id="${k}-hourchart"></canvas><div class="empty" id="${k}-hourchart-empty" hidden></div></div>
+    </div>
+  </div>`;
+}
+function exBacktest(k) {
+  return `<div class="exname">${esc(EXCH[k].name)}</div><div class="card section">
+    <div class="forecast-head">
+      <div><h2>Backtest: what the current rules would have made</h2>
+        <div class="hint" style="margin:0">Real ${k === 'kalshi' ? 'hourly bid/ask' : 'price samples'} plus fees. Oct 23 – Nov 19 was never used for tuning (untouched); Nov 20 – Dec 19 was.</div></div>
+      <div class="controls"><span class="sub">Per trade:</span><div class="seg" role="group" aria-label="Trade size" id="${k}-stake"></div></div>
+    </div>
+    <div class="tablewrap" style="margin-top:12px"><table id="${k}-bt"></table></div>
+    <div class="chartbox" style="height:300px;margin-top:12px"><canvas id="${k}-btchart"></canvas><div class="empty" id="${k}-btchart-empty" hidden></div></div>
+    <div class="hint" style="margin-top:10px">${esc(EXCH[k].note)} Backtest only, not advice.</div>
+  </div>`;
+}
+for (const k of Object.keys(EXCH)) {
+  document.getElementById('ex-' + k).innerHTML = exOverview(k);
+  document.getElementById('ex-' + k + '-live').innerHTML = exLive(k);
+  document.getElementById('ex-' + k + '-bt').innerHTML = exBacktest(k);
 }
 function renderUS() {
   const C = US_COLOR(), U = DATA.paper && DATA.paper.us;
   const pctS = v => v == null ? '—' : (v >= 0 ? '+' : '−') + Math.abs(100 * v).toFixed(1) + '%';
   const pill = k => ({ html: `<span class="pill"><span class="dot" style="background:${C[k]}"></span><b>${k}</b></span>`, v: k });
+  const money = v => v == null ? '—' : '$' + v.toFixed(v < 10 ? 2 : 0);
+  const cents = v => v == null ? '—' : (100 * v).toFixed(0) + '¢';
+  const col = v => v > 0 ? 'up' : v < 0 ? 'down' : '';
+  const signed = v => v == null ? { n: 0, t: '—' } : { n: v, html: `<span class="${col(v)}">${fmt$(v)}</span>` };
+  const usd = v => (v >= 0 ? '+$' : '−$') + Math.abs(v).toLocaleString(undefined, { maximumFractionDigits: 0 });
   const live = U ? Object.fromEntries(U.rules.map(r => [r.rule, r])) : {};
+  const hrs = [...Array(24).keys()].map(h => (h % 12 || 12) + (h < 12 ? ' AM' : ' PM'));
   for (const [k, E] of Object.entries(EXCH)) {
-    const rs = E.rules.map(r => live[r] || { rule: r, signals: 0, settled: 0, wins: 0, losses: 0, pending: 0, pnl: 0, roi: null });
+    const L = U && U.live && U.live[k];
+    const rs = E.rules.map(r => live[r] || { rule: r, signals: 0, settled: 0, wins: 0, losses: 0, pending: 0, pnl: 0, invested: 0, roi: null });
     const sum = f => rs.reduce((a, r) => a + (r[f] || 0), 0);
-    const settled = sum('settled'), pnl = sum('pnl') * US_STAKE;
+    const settled = sum('settled'), pnl = sum('pnl'), wins = sum('wins');
+    const bts = E.rules.map(r => USBT.rules[r].roi[0]);
+    // ---------- Overview
     document.getElementById(k + '-kpis').innerHTML =
-      kpi('Record', settled ? `${sum('wins')}–${sum('losses')}` : '—', settled ? 'won–lost, settled signals' : 'waiting for the first markets to settle') +
-      kpi('Realized P&L', settled ? fmt$(pnl) : '—', `at $${US_STAKE} per signal`) +
-      kpi('Signals', sum('signals'), `${sum('pending')} still open`) +
-      kpi('Backtest return', pctS(Math.min(...E.rules.map(r => USBT.rules[r].roi[0]))) + ' to ' + pctS(Math.max(...E.rules.map(r => USBT.rules[r].roi[0]))), 'untouched month, by rule');
+      kpi('Live paper profit', settled ? `<span class="${col(pnl)}">${fmt$(pnl)}</span>` : '—', settled ? `${settled} settled positions, at the real asking price` : 'waiting for the first markets to settle') +
+      kpi('Live positions bought', sum('signals'), `$${Math.round(sum('invested'))} invested · ${sum('pending')} still open`) +
+      kpi('Live win rate', settled ? pct(wins / settled) : '—', settled ? `${wins} won, ${settled - wins} lost` : 'no results yet') +
+      kpi('Backtest return', pctS(Math.min(...bts)) + ' to ' + pctS(Math.max(...bts)), 'untouched month, by rule (Backtest tab)');
     document.getElementById(k + '-rules').innerHTML = E.rules.map(r =>
       `<div class="rule"><div class="rname"><span class="dot" style="background:${C[r]}"></span>${r} · ${esc(US_DESC[r][0])}</div><div>${esc(US_DESC[r][1])}</div></div>`).join('');
-    table(k + '-table', ['Rule', 'Signals', 'Open', 'Settled', 'Won', 'Lost', 'Win rate', 'Profit', 'Return'],
-      rs.map(r => [pill(r.rule), { n: r.signals, t: r.signals }, { n: r.pending || 0, t: r.pending || 0 }, { n: r.settled, t: r.settled },
+    table(k + '-table', ['Rule', 'Signals', 'Invested', 'Open', 'Settled', 'Won', 'Lost', 'Win rate', 'Profit', 'Return'],
+      rs.map(r => [pill(r.rule), { n: r.signals, t: r.signals }, { n: r.invested || 0, t: money(r.invested || 0) }, { n: r.pending || 0, t: r.pending || 0 }, { n: r.settled, t: r.settled },
         { n: r.wins || 0, t: r.wins || 0 }, { n: r.losses || 0, t: r.losses || 0 }, { n: r.win_rate ?? 0, t: pct(r.win_rate) },
-        { n: r.pnl || 0, t: r.settled ? fmt$(r.pnl * US_STAKE) : '—' }, { n: r.roi ?? 0, t: pctS(r.roi) }]), 'No data yet.');
-    // live P&L line per rule, $ at the standard stake
-    const days = [...new Set(E.rules.flatMap(r => ((U && U.daily[r]) || []).map(x => x[0])))].sort();
-    const series = E.rules.filter(r => U && U.daily[r] && U.daily[r].length).map(r => {
+        r.settled ? signed(r.pnl) : { n: 0, t: '—' }, { n: r.roi ?? 0, t: pctS(r.roi) }]), 'No data yet.');
+    const days = [...new Set(E.rules.flatMap(r => ((U && U.daily && U.daily[r]) || []).map(x => x[0])))].sort();
+    const series = E.rules.filter(r => U && U.daily && U.daily[r] && U.daily[r].length).map(r => {
       const m = Object.fromEntries(U.daily[r]); let last = 0;
-      return { label: r, data: days.map(d => (last = m[d] != null ? m[d] * US_STAKE : last)), borderColor: C[r], backgroundColor: C[r], borderWidth: 2, pointRadius: 3, pointHoverRadius: 5, tension: 0 };
+      return { label: r, data: days.map(d => (last = m[d] != null ? m[d] : last)), borderColor: C[r], backgroundColor: C[r], borderWidth: 2, pointRadius: 3, pointHoverRadius: 5, tension: 0 };
     });
     drawChart(k + '-chart', series.length ? { type: 'line', data: { labels: days, datasets: series },
-      options: baseOpts({ y: { title: `Running profit ($${US_STAKE} per signal)`, money: true }, x: {} }, true) } : null,
-      'The chart starts once the first markets settle.');
-    const rec = (U ? U.recent : []).filter(x => x.exchange === E.name);
-    table(k + '-recent', ['Time (Central)', 'Rule', 'City', 'Market', 'Range', 'Buy', 'Price', 'So far', 'Result'],
-      rec.map(x => [{ t: toCentral(x.t), n: x.t }, pill(x.rule), x.city, x.kind, x.range, x.side, { n: x.price ?? 0, t: x.price == null ? '—' : (100 * x.price).toFixed(0) + '¢' },
-        x.so_far ? x.so_far + '°F' : '—', x.result || 'pending']),
-      k === 'kalshi' ? 'No Kalshi signals yet: KC and KM fire from 10 AM local, KH after 1 PM.' : 'No Polymarket US signals yet: PL fires after 6 AM local, PH after 11 AM.');
-    table(k + '-bt', ['Rule', 'Untouched: trades', 'Return', 'Tuning: trades', 'Return'],
-      E.rules.map(r => { const b = USBT.rules[r]; return [pill(r), { n: typeof b.trades[0] === 'number' ? b.trades[0] : 155, t: b.trades[0] }, { n: b.roi[0], t: pctS(b.roi[0]) },
-        { n: typeof b.trades[1] === 'number' ? b.trades[1] : 155, t: b.trades[1] }, { n: b.roi[1], t: pctS(b.roi[1]) }]; }), 'No data.');
+      options: baseOpts({ y: { title: 'Settled profit ($)', money: true }, x: {} }, true) } : null, 'The chart starts the day after the first positions settle.');
+    const sig = ((L && L.feed) || []).filter(x => x.kind === 'Signal');
+    table(k + '-recent', ['Time (Central)', 'Rule', 'City', 'Market', 'Range', 'Price', 'Position size', 'Result'],
+      sig.map(x => [x.t, pill(x.rule), x.city, x.market, x.bucket, { n: x.price ?? 0, t: cents(x.price) }, { n: x.dollars ?? 0, t: money(x.dollars) },
+        x.won == null ? 'pending' : x.won ? 'won' : 'lost']),
+      k === 'kalshi' ? 'No Kalshi signals yet: KC and KM fire from 10 AM local, KH from 1 PM.' : 'No Polymarket US signals yet: PL fires from 6 AM local, PH from 11 AM.');
+    // ---------- Live
+    if (L) {
+      const ageMin = DATA.paper.updated ? Math.round((Date.now() - Date.parse(DATA.paper.updated.replace(' UTC', 'Z').replace(' ', 'T'))) / 60000) : null;
+      const ok = ageMin != null && ageMin <= 12;
+      document.getElementById(k + '-livebadge').innerHTML = `<span class="dot" style="background:${ok ? css('--series-market') : css('--series-free_bc')}"></span>${ok ? 'Running' : 'Not updated recently'} · last check ${esc(L.now)} Central`;
+      document.getElementById(k + '-livehint').textContent = `The bot checks every 5 minutes; this page reloads itself every minute on this tab. ${HOURS_TXT[k]} Paper only, no real trades.`;
+      document.getElementById(k + '-activenow').innerHTML = E.rules.map(r =>
+        `<div class="rule"><div class="rname"><span class="dot" style="background:${C[r]}"></span>Inside the ${r} window now: ${L.active_now[r].length} cities</div><div>${esc(L.active_now[r].join(', ') || 'none right now')}</div></div>`).join('');
+      const R = L.record, OP = L.open_pnl;
+      const won = E.rules.reduce((a, r) => a + R[r].won, 0), lost = E.rules.reduce((a, r) => a + R[r].lost, 0);
+      const realized = E.rules.reduce((a, r) => a + R[r].realized, 0);
+      const per = E.rules.map(r => `${r} ${R[r].won}–${R[r].lost}`).join(' · ');
+      const openN = E.rules.reduce((a, r) => a + (L.open_now[r] || 0), 0);
+      document.getElementById(k + '-livekpis').innerHTML =
+        kpi('Record (won–lost)', `${won}–${lost}`, won + lost ? `${per} · ${Math.round(100 * won / (won + lost))}% won` : per + ' · no results yet') +
+        kpi('Realized P&L', `<span class="${col(realized)}">${fmt$(realized)}</span>`, 'settled positions') +
+        kpi('Unrealized P&L', `<span class="${col(OP.mid)}">${fmt$(OP.mid)}</span>`, `open positions at a fair price · ${fmt$(OP.bid)} if sold at the bid`) +
+        kpi('Open positions', openN, `$${Math.round(OP.cost)} invested · ${E.rules.map(r => r + ' ' + (L.open_now[r] || 0)).join(' · ')}`);
+      document.getElementById(k + '-openchips').innerHTML = E.rules.map(r => `<div class="c"><span class="dot" style="background:${C[r]}"></span>${r} open <b>${L.open_now[r] || 0}</b></div>`).join('');
+      const PH = L.pnl_history;
+      drawChart(k + '-openchart', PH && PH.t.length ? { type: 'line', data: { labels: PH.t, datasets: [
+          { label: 'All ' + E.name, data: PH.ALL, borderColor: css('--series-free'), backgroundColor: css('--series-free'), borderWidth: 2, pointRadius: 0, pointHoverRadius: 5, tension: 0 },
+          ...E.rules.map(r => ({ label: r, data: PH[r], borderColor: C[r], backgroundColor: C[r], borderWidth: 2, pointRadius: 0, pointHoverRadius: 5, tension: 0 }))] },
+        options: baseOpts({ y: { title: 'Live paper P&L ($)', money: true }, x: {} }, true) } : null, 'The line starts with the next 5-minute check.');
+      document.getElementById(k + '-pnlchips').innerHTML = `<div class="c">Open positions now worth <b class="${OP.mid >= 0 ? 'up' : 'down'}">${fmt$(OP.mid)}</b> vs cost (fair price)</div>`
+        + `<div class="c">If sold now at the bid <b class="${OP.bid >= 0 ? 'up' : 'down'}">${fmt$(OP.bid)}</b></div>`
+        + `<div class="c">Settled so far <b class="${OP.settled >= 0 ? 'up' : 'down'}">${fmt$(OP.settled)}</b></div>`;
+      table(k + '-livepos', ['Rule', 'City', 'Market', 'Range', 'Market day', 'Position size', 'Bought at', 'Price now', 'Value now', 'Open P&L', 'If sold at bid', 'Buys', 'Latest buy (Central)', 'Status', 'Final profit'],
+        L.positions.map(x => [pill(x.rule), x.city, x.market, x.bucket, x.date, { n: x.dollars, t: money(x.dollars) }, { n: x.avg_price ?? 0, t: cents(x.avg_price) },
+          { n: x.mid ?? 0, t: x.status === 'open' ? cents(x.mid) + (x.marked ? ' · ' + x.marked : '') : '—' },
+          { n: x.value_now ?? 0, t: x.value_now == null ? '—' : money(x.value_now) },
+          x.status === 'open' ? signed(x.open_pnl_mid) : { n: 0, t: '—' }, x.status === 'open' ? signed(x.open_pnl) : { n: 0, t: '—' },
+          { n: x.fills, t: x.fills }, x.last || '', x.status, x.pnl == null ? { n: 0, t: '—' } : signed(x.pnl)]), 'No positions yet.');
+      table(k + '-livefeed', ['Time (Central)', 'What', 'Rule', 'City', 'Market', 'Range', 'Price', 'Amount', 'Result'],
+        L.feed.map(x => [x.t, x.kind, pill(x.rule), x.city, x.market, x.bucket, { n: x.price ?? 0, t: cents(x.price) }, { n: x.dollars ?? 0, t: money(x.dollars) },
+          x.won == null ? 'pending' : x.won ? 'won' : 'lost']), 'Nothing yet.');
+      drawChart(k + '-winchart', { type: 'bar', data: { labels: hrs, datasets: E.rules.map(r => ({ label: r, data: L.windows.map(w => w[r]), backgroundColor: C[r], borderRadius: 4, borderSkipped: 'bottom' })) },
+        options: baseOpts({ y: { title: 'Cities' }, x: {} }, false) }, '');
+      const any = E.rules.some(r => L.by_hour[r].some(v => v));
+      drawChart(k + '-hourchart', any ? { type: 'bar', data: { labels: hrs, datasets: E.rules.map(r => ({ label: r, data: L.by_hour[r], backgroundColor: C[r], borderRadius: 4, borderSkipped: 'bottom' })) },
+        options: { ...baseOpts({ y: { title: 'Signals' }, x: {} }, false), scales: { x: { stacked: true, ...baseOpts({ x: {} }, false).scales.x }, y: { stacked: true, ...baseOpts({ y: { title: 'Signals' } }, false).scales.y } } } } : null,
+        'Fills in as signals come in.');
+    } else {
+      document.getElementById(k + '-livehint').textContent = 'No live data yet: the 5-minute checks fill this in.';
+    }
+    // ---------- Backtest
+    stakeButtons(k + '-stake', () => btStake, v => btStake = v);
+    table(k + '-bt', ['Rule', 'Untouched: trades', 'Return', `Profit at $${btStake}`, 'Tuning: trades', 'Return', `Profit at $${btStake}`],
+      E.rules.map(r => { const b = USBT.rules[r]; const n = i => typeof b.trades[i] === 'number' ? b.trades[i] : null;
+        const prof = i => n(i) == null ? { n: 0, t: '—' } : { n: b.roi[i] * n(i), t: usd(b.roi[i] * n(i) * btStake) };
+        return [pill(r), { n: n(0) ?? 155, t: b.trades[0] }, { n: b.roi[0], t: pctS(b.roi[0]) }, prof(0), { n: n(1) ?? 155, t: b.trades[1] }, { n: b.roi[1], t: pctS(b.roi[1]) }, prof(1)]; }), 'No data.');
     const n = USBT.daily[E.bt[0]].length, labels = [];
     for (let i = 0; i < n; i++) labels.push(new Date(Date.parse(USBT.start + 'T00:00:00Z') + i * 86400000).toISOString().slice(0, 10));
-    const cum = a => { let s = 0; return a.map(v => Math.round((s += v * US_STAKE) * 100) / 100); };
+    const cum = a => { let s = 0; return a.map(v => Math.round((s += v * btStake) * 100) / 100); };
     drawChart(k + '-btchart', { type: 'line', data: { labels, datasets: E.bt.map(r => ({ label: r, data: cum(USBT.daily[r]), borderColor: C[r], backgroundColor: C[r], borderWidth: 2, pointRadius: 0, pointHoverRadius: 5, tension: 0 })) },
-      options: baseOpts({ y: { title: `Running backtest profit ($${US_STAKE} per trade)`, money: true }, x: {} }, true), plugins: [tuneLine] }, '');
+      options: baseOpts({ y: { title: `Running backtest profit ($${btStake} per trade)`, money: true }, x: {} }, true), plugins: [tuneLine] }, '');
   }
 }
 
@@ -886,15 +1001,30 @@ function table(id, head, rows, emptyMsg, defaultSort) {
   });
 }
 
-const TABS = ['paper', 'live', 'research', 'kalshi', 'pmus', 'forecast'];
+const TABS = ['paper', 'live', 'research', 'kalshi', 'kalshi-live', 'kalshi-bt', 'pmus', 'pmus-live', 'pmus-bt', 'forecast'];
+const TAB_OF = { pm: { overview: 'paper', live: 'live', backtest: 'research' }, kalshi: { overview: 'kalshi', live: 'kalshi-live', backtest: 'kalshi-bt' },
+  pmus: { overview: 'pmus', live: 'pmus-live', backtest: 'pmus-bt' }, archive: { overview: 'forecast' } };
+const WHERE = {};
+for (const [ex, v] of Object.entries(TAB_OF)) for (const [view, t] of Object.entries(v)) WHERE[t] = { ex, view };
 document.getElementById('oldresearch').addEventListener('toggle', () => render());
 function showTab(name) {
   if (!TABS.includes(name)) name = 'paper';
+  const W = WHERE[name];
   document.querySelectorAll('section[data-tab]').forEach(el => el.classList.toggle('on', el.dataset.tab === name));
-  document.querySelectorAll('.tabs button').forEach(b => { const on = b.dataset.go === name; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+  document.querySelectorAll('#exnav button').forEach(b => { const on = b.dataset.ex === W.ex; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+  document.getElementById('viewnav').hidden = W.ex === 'archive';
+  document.querySelectorAll('#viewnav button').forEach(b => { const on = b.dataset.view === W.view; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
   render();  // charts need a visible container to size themselves
 }
-document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { if (location.hash !== '#' + b.dataset.go) location.hash = b.dataset.go; else showTab(b.dataset.go); });
+const go = t => { if (location.hash !== '#' + t) location.hash = t; else showTab(t); };
+document.querySelectorAll('#exnav button').forEach(b => b.onclick = () => {
+  const cur = WHERE[location.hash.slice(1)] || { view: 'overview' };
+  const T2 = TAB_OF[b.dataset.ex]; go(T2[cur.view] || T2.overview);
+});
+document.querySelectorAll('#viewnav button').forEach(b => b.onclick = () => {
+  const cur = WHERE[location.hash.slice(1)] || { ex: 'pm' };
+  go(TAB_OF[cur.ex][b.dataset.view] || TAB_OF[cur.ex].overview);
+});
 addEventListener('hashchange', () => showTab(location.hash.slice(1)));
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', render);
 new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
@@ -905,7 +1035,7 @@ if (location.protocol === 'file:' || location.hostname.endsWith('github.io')) {
   try { const y = +sessionStorage.getItem('wt-scroll-' + location.hash); if (y) setTimeout(() => scrollTo(0, y), 50); } catch (e) {}
   const started = Date.now();
   setInterval(() => {
-    const due = ['#live', '#kalshi', '#pmus'].includes(location.hash) ? 60000 : 300000;
+    const due = ['#live', '#kalshi-live', '#pmus-live'].includes(location.hash) ? 60000 : 300000;
     if (Date.now() - started >= due && !document.querySelector('details[open]:hover')) {
       try { sessionStorage.setItem('wt-scroll-' + location.hash, String(scrollY)); } catch (e) {}
       location.reload();
