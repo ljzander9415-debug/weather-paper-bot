@@ -48,54 +48,63 @@ H2_DROPS = {"C": [1, 2, 3], "F": [2, 3, 4, 5]}   # degrees below the high so far
 H2_BANDS = [(0.30, 0.90), (0.50, 0.90), (0.50, 0.95), (0.70, 0.97)]
 
 
-def readings(station, unit):
-    """{utc datetime: rounded temperature} of routine METARs for the whole period."""
-    if station == "VHKO":
-        return None
-    ids = [station[1:], station] if (len(station) == 4 and station.startswith("K")) else [station]
-    s = START - dt.timedelta(days=2)
-    e = END + dt.timedelta(days=2)
-    for sid in ids:
-        params = {"station": sid, "data": ["tmpf", "metar"], "year1": s.year, "month1": s.month, "day1": s.day,
-                  "year2": e.year, "month2": e.month, "day2": e.day, "tz": "Etc/UTC", "format": "onlycomma",
-                  "latlon": "no", "missing": "M", "trace": "T", "direct": "no", "report_type": 3}
-        url = IEM + "?" + urllib.parse.urlencode(params, doseq=True)
-        for attempt in range(3):
+MS_STATIONS = None
+
+
+def meteostat_id(icao):
+    """Meteostat station id for an ICAO code (from Meteostat's free bulk station list)."""
+    global MS_STATIONS
+    if MS_STATIONS is None:
+        import gzip
+        MS_STATIONS = {}
+        for name in ("lite", "full"):
             try:
-                with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "weather-paper-research"}), timeout=120) as r:
-                    text = r.read().decode("utf-8", "replace")
+                with urllib.request.urlopen("https://bulk.meteostat.net/v2/stations/%s.json.gz" % name, timeout=120) as r:
+                    rows = json.loads(gzip.decompress(r.read()))
+                for st in rows:
+                    ic = ((st.get("identifiers") or {}).get("icao") or "").upper()
+                    if ic and ic not in MS_STATIONS:
+                        MS_STATIONS[ic] = st["id"]
+                print(f"  Meteostat station list ({name}): {len(MS_STATIONS)} with ICAO codes", flush=True)
                 break
             except Exception as ex:  # noqa: BLE001
-                text = None
-                print(f"  IEM {sid} attempt {attempt + 1}: {ex}", flush=True)
-                time.sleep(3 * (attempt + 1))
-        if not text:
+                print(f"  Meteostat station list {name}: {ex}", flush=True)
+    return MS_STATIONS.get(icao)
+
+
+def readings(station, unit):
+    """[(utc datetime, rounded temperature)] hourly, from Meteostat's free bulk archive
+    (built from METAR/SYNOP reports). Hourly only, so a little coarser than live METARs."""
+    if station == "VHKO":
+        return None
+    sid = meteostat_id(station)
+    if not sid:
+        return None
+    import gzip
+    try:
+        with urllib.request.urlopen(f"https://bulk.meteostat.net/v2/hourly/{sid}.csv.gz", timeout=120) as r:
+            text = gzip.decompress(r.read()).decode("utf-8", "replace")
+    except Exception as ex:  # noqa: BLE001
+        print(f"  Meteostat {station}/{sid}: {ex}", flush=True)
+        return None
+    s0 = dt.datetime.combine(START - dt.timedelta(days=2), dt.time())
+    s1 = dt.datetime.combine(END + dt.timedelta(days=2), dt.time())
+    out = []
+    for line in text.splitlines():
+        parts = line.split(",")
+        if len(parts) < 3 or not parts[2]:
             continue
-        out = []
-        for line in text.splitlines()[1:]:
-            parts = line.split(",", 3)
-            if len(parts) < 4:
-                continue
-            _, valid, tmpf, metar = parts
-            if metar.startswith("SPECI"):
-                continue
-            tg = re.search(r"\bT([01])(\d{3})([01])(\d{3})\b", metar)
-            if tg:
-                c = (-1 if tg.group(1) == "1" else 1) * int(tg.group(2)) / 10
-            elif tmpf not in ("M", ""):
-                c = (float(tmpf) - 32) * 5 / 9
-            else:
-                continue
-            try:
-                t = dt.datetime.strptime(valid, "%Y-%m-%d %H:%M")
-            except ValueError:
-                continue
-            v = c * 9 / 5 + 32 if unit == "F" else c
-            out.append((t, math.floor(v + 0.5 + 1e-9)))
-        if len(out) > 100:
-            out.sort()
-            return out
-    return None
+        try:
+            t = dt.datetime.fromisoformat(parts[0]) + dt.timedelta(hours=int(parts[1]))
+            c = float(parts[2])
+        except ValueError:
+            continue
+        if not (s0 <= t <= s1):
+            continue
+        v = c * 9 / 5 + 32 if unit == "F" else c
+        out.append((t, math.floor(v + 0.5 + 1e-9)))
+    out.sort()
+    return out if len(out) > 100 else None
 
 
 def grid(e, tz):
@@ -157,7 +166,7 @@ def run_event(e, tz, obs):
         if obs:
             t0 = dt.datetime.utcfromtimestamp(ts[0])
             day_obs = [(t, v) for t, v in obs if t0 <= t < t0 + dt.timedelta(days=1)]
-            if len(day_obs) >= 12:
+            if len(day_obs) >= 8:
                 done = set()
                 j = 0
                 hi_so_far, latest = None, None
@@ -202,7 +211,7 @@ def run_event(e, tz, obs):
         if obs:
             t0 = dt.datetime.utcfromtimestamp(ts[0])
             day_obs = [(t, v) for t, v in obs if t0 <= t < t0 + dt.timedelta(days=1)]
-            if len(day_obs) >= 12:
+            if len(day_obs) >= 8:
                 need = 3 if e["unit"] == "F" else 2
                 seen, res, j = set(), [], 0
                 lo_so_far, latest = None, None
