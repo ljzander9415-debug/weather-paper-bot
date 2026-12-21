@@ -24,19 +24,29 @@ OUT = Path("data/l1_hour_backtest.json")
 
 
 def closed_events():
-    out, offset = [], 0
-    since = (START - dt.timedelta(days=2)).isoformat() + "T00:00:00Z"
-    until = (END + dt.timedelta(days=3)).isoformat() + "T00:00:00Z"
-    while offset < 40000:
-        batch = T.get_json(f"{T.GAMMA}/events", {
-            "tag_slug": "daily-temperature", "closed": "true", "limit": 100, "offset": offset,
-            "end_date_min": since, "end_date_max": until, "order": "endDate", "ascending": "true"})
-        if not batch:
-            break
-        out.extend(batch)
-        offset += len(batch)
-        if len(batch) < 100:
-            break
+    """Closed temperature events, fetched one end-date day at a time (Gamma rejects deep offsets)."""
+    out, seen = [], set()
+    day = START - dt.timedelta(days=1)
+    while day <= END + dt.timedelta(days=2):
+        lo, hi = day.isoformat() + "T00:00:00Z", (day + dt.timedelta(days=1)).isoformat() + "T00:00:00Z"
+        offset = 0
+        while offset <= 500:
+            try:
+                batch = T.get_json(f"{T.GAMMA}/events", {
+                    "tag_slug": "daily-temperature", "closed": "true", "limit": 100, "offset": offset,
+                    "end_date_min": lo, "end_date_max": hi})
+            except Exception as ex:  # noqa: BLE001
+                print(f"  events {day}: {ex}", flush=True)
+                break
+            for e in batch or []:
+                if e.get("id") not in seen:
+                    seen.add(e.get("id"))
+                    out.append(e)
+            if not batch or len(batch) < 100:
+                break
+            offset += len(batch)
+        day += dt.timedelta(days=1)
+    print(f"{len(out)} closed temperature events", flush=True)
     return out
 
 
