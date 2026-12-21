@@ -32,3 +32,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-21T12:40:00Z,Polymarket.com,L2,lowest-temperature-in-sao-paulo-on-december-21-2026|21°C,Sao Paulo,2026-12-21,yes,0.93,,0,0,0,0,0.73,
 2026-12-21T12:45:00Z,Polymarket.com,L2,lowest-temperature-in-sao-paulo-on-december-21-2026|21°C,Sao Paulo,2026-12-21,yes,0.93,,0,0,0,0,0.73,
 2026-12-21T12:45:00Z,Polymarket.com,H1,highest-temperature-in-munich-on-december-21-2026|6°C,Munich,2026-12-21,yes,0.82,0.7,3.5,104.56,140.76,9,0.64,
+2026-12-21T12:50:00Z,Polymarket.com,L2,lowest-temperature-in-sao-paulo-on-december-21-2026|21°C,Sao Paulo,2026-12-21,yes,0.93,,0,0,0,0,0.73,
