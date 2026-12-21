@@ -23,3 +23,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-21T04:18:02Z,L1,low,lowest-temperature-in-amsterdam-on-december-21-2026,Amsterdam,EHAM,2026-12-21,C,2026-12-21 05:18,6°C,0.505,0.1,0.91,5.0,0.7,1.146,,,1000
 2026-12-21T04:23:02Z,H1,high,highest-temperature-in-manila-on-december-21-2026,Manila,RPLL,2026-12-21,C,2026-12-21 12:23,32°C,0.78,0.63,0.93,5.0,0.89,1.039,,,1000
 2026-12-21T04:28:02Z,H1,high,highest-temperature-in-tokyo-on-december-21-2026,Tokyo,RJTT,2026-12-21,C,2026-12-21 13:28,5°C,0.66,0.62,0.7,15.74,0.65,1.037,,,1000
+2026-12-21T04:54:29Z,H1,high,highest-temperature-in-taipei-on-december-21-2026,Taipei,RCSS,2026-12-21,C,2026-12-21 12:54,17°C,0.76,0.66,0.86,5.0,0.65,0.972,,,1000
