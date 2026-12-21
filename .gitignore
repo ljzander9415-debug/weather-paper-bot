@@ -1,0 +1,5 @@
+data/paper_trades.csv
+data/report.txt
+dashboard.html
+__pycache__/
+wethr_key.txt
