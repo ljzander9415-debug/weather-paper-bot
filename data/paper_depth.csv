@@ -177,3 +177,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-21T20:10:00Z,Polymarket.com,L1,lowest-temperature-in-tokyo-on-december-22-2026|2°C,Tokyo,2026-12-22,yes,0.85,0.96,29.71,0,0,0,0.56,
 2026-12-21T20:15:00Z,Polymarket.com,L2,lowest-temperature-in-sao-paulo-on-december-21-2026|21°C,Sao Paulo,2026-12-21,yes,0.93,,0,0,0,0,0.73,
 2026-12-21T20:20:00Z,Polymarket.com,L2,lowest-temperature-in-sao-paulo-on-december-21-2026|21°C,Sao Paulo,2026-12-21,yes,0.93,,0,0,0,0,0.73,
+2026-12-21T20:25:00Z,Polymarket.com,L2,lowest-temperature-in-sao-paulo-on-december-21-2026|21°C,Sao Paulo,2026-12-21,yes,0.93,,0,0,0,0,0.73,
