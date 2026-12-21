@@ -10,7 +10,7 @@ import subprocess
 import sys
 import time
 
-RUN_FOR = 5.5 * 3600      # seconds before handing over to the next run
+RUN_FOR = float(os.environ.get("RUN_MINUTES") or 330) * 60   # seconds before handing over to the next run
 EVERY = 300               # one check every 5 minutes
 PUSH_EVERY = 2            # push every 2nd check (GitHub Pages allows about 10 rebuilds an hour)
 START = time.time()
@@ -54,7 +54,7 @@ def main():
         # sleep to the next 5-minute mark
         time.sleep(max(30, EVERY - (time.time() % EVERY)))
     # hand over, unless this run ended early (then the hourly backup restarts it, avoiding a fast loop)
-    if time.time() - START > 1800 and os.environ.get("GH_TOKEN"):
+    if time.time() - START > min(1800, 0.8 * RUN_FOR) and os.environ.get("GH_TOKEN"):
         sh("gh workflow run paper.yml --ref main")
 
 
