@@ -1,0 +1,811 @@
+{
+ "snapshot_utc": "2026-12-21T02:07:01Z",
+ "wethr_key": false,
+ "events": [
+  {
+   "city": "Toronto",
+   "station": "CYYZ",
+   "date": "2026-12-20",
+   "unit": "C",
+   "status": "skipped: same day or past (by design)"
+  },
+  {
+   "city": "Toronto",
+   "station": "CYYZ",
+   "date": "2026-12-21",
+   "unit": "C",
+   "status": "recorded: free"
+  },
+  {
+   "city": "Toronto",
+   "station": "CYYZ",
+   "date": "2026-12-22",
+   "unit": "C",
+   "status": "recorded: free"
+  },
+  {
+   "city": "Munich",
+   "station": "EDDM",
+   "date": "2026-12-21",
+   "unit": "C",
+   "status": "skipped: same day or past (by design)"
+  },
+  {
+   "city": "Munich",
+   "station": "EDDM",
+   "date": "2026-12-22",
+   "unit": "C",
+   "status": "recorded: free"
+  },
+  {
+   "city": "Helsinki",
+   "station": "EFHK",
+   "date": "2026-12-21",
+   "unit": "C",
+   "status": "skipped: same day or past (by design)"
+  },
+  {
+   "city": "Helsinki",
+   "station": "EFHK",
+   "date": "2026-12-22",
+   "unit": "C",
+   "status": "recorded: free"
+  },
+  {
+   "city": "London",
+   "station": "EGLC",
+   "date": "2026-12-21",
+   "unit": "C",
+   "status": "skipped: same day or past (by design)"
+  },
+  {
+   "city": "London",
+   "station": "EGLC",
+   "date": "2026-12-22",
+   "unit": "C",
+   "status": "recorded: free"
+  },
+  {
+   "city": "Amsterdam",
+   "station": "EHAM",
+   "date": "2026-12-21",
+   "unit": "C",
+   "status": "skipped: same day or past (by design)"
+  },
+  {
+   "city": "Amsterdam",
+   "station": "EHAM",
+   "date": "2026-12-22",
+   "unit": "C",
+   "status": "recorded: free"
+  },
+  {
+   "city": "Warsaw",
+   "station": "EPWA",
+   "date": "2026-12-21",
+   "unit": "C",
+   "status": "skipped: same day or past (by design)"
+  },
+  {
+   "city": "Warsaw",
+   "station": "EPWA",
+   "date": "2026-12-22",
+   "unit": "C",
+   "status": "recorded: free"
+  },
+  {
+   "city": "Cape Town",
+   "station": "FACT",
+   "date": "2026-12-21",
+   "unit": "C",
+   "status": "skipped: same day or past (by design)"
+  },
+  {
+   "city": "Cape Town",
+   "station": "FACT",
+   "date": "2026-12-22",
+   "unit": "C",
+   "status": "recorded: free"
+  },
+  {
+   "city": "Atlanta",
+   "station": "KATL",
+   "date": "2026-12-20",
+   "unit": "F",
+   "status": "skipped: same day or past (by design)"
+  },
+  {
+   "city": "Atlanta",
+   "station": "KATL",
+   "date": "2026-12-21",
+   "unit": "F",
+   "status": "recorded: free"
+  },
+  {
+   "city": "Atlanta",
+   "station": "KATL",
+   "date": "2026-12-22",
+   "unit": "F",
+   "status": "recorded: free"
+  },
+  {
+   "city": "Austin",
+   "station": "KAUS",
+   "date": "2026-12-20",
+   "unit": "F",
+   "status": "skipped: same day or past (by design)"
+  },
+  {
+   "city": "Austin",
+   "station": "KAUS",
+   "date": "2026-12-21",
+   "unit": "F",
+   "status": "recorded: free"
+  },
+  {
+   "city": "Austin",
+   "station": "KAUS",
+   "date": "2026-12-22",
+   "unit": "F",
+   "status": "recorded: free"
+  },
+  {
+   "city": "Dallas",
+   "station": "KDAL",
+   "date": "2026-12-20",
+   "unit": "F",
+   "status": "skipped: same day or past (by design)"
+  },
+  {
+   "city": "Dallas",
+   "station": "KDAL",
+   "date": "2026-12-21",
+   "unit": "F",
+   "status": "recorded: free"
+  },
+  {
+   "city": "Dallas",
+   "station": "KDAL",
+   "date": "2026-12-22",
+   "unit": "F",
+   "status": "recorded: free"
+  },
+  {
+   "city": "Denver",
+   "station": "KDEN",
+   "date": "2026-12-20",
+   "unit": "F",
+   "status": "skipped: same day or past (by design)"
+  },
+  {
+   "city": "Denver",
+   "station": "KDEN",
+   "date": "2026-12-21",
+   "unit": "F",
+   "status": "recorded: free"
+  },
+  {
+   "city": "Denver",
+   "station": "KDEN",
+   "date": "2026-12-22",
+   "unit": "F",
+   "status": "recorded: free"
+  },
+  {
+   "city": "Houston",
+   "station": "KHOU",
+   "date": "2026-12-20",
+   "unit": "F",
+   "status": "skipped: same day or past (by design)"
+  },
+  {
+   "city": "Houston",
+   "station": "KHOU",
+   "date": "2026-12-21",
+   "unit": "F",
+   "status": "recorded: free"
+  },
+  {
+   "city": "Houston",
+   "station": "KHOU",
+   "date": "2026-12-22",
+   "unit": "F",
+   "status": "recorded: free"
+  },
+  {
+   "city": "Los Angeles",
+   "station": "KLAX",
+   "date": "2026-12-20",
+   "unit": "F",
+   "status": "skipped: same day or past (by design)"
+  },
+  {
+   "city": "Los Angeles",
+   "station": "KLAX",
+   "date": "2026-12-21",
+   "unit": "F",
+   "status": "recorded: free"
+  },
+  {
+   "city": "Los Angeles",
+   "station": "KLAX",
+   "date": "2026-12-22",
+   "unit": "F",
+   "status": "recorded: free"
+  },
+  {
+   "city": "NYC",
+   "station": "KLGA",
+   "date": "2026-12-20",
+   "unit": "F",
+   "status": "skipped: same day or past (by design)"
+  },
+  {
+   "city": "NYC",
+   "station": "KLGA",
+   "date": "2026-12-21",
+   "unit": "F",
+   "status": "recorded: free"
+  },
+  {
+   "city": "NYC",
+   "station": "KLGA",
+   "date": "2026-12-22",
+   "unit": "F",
+   "status": "recorded: free"
+  },
+  {
+   "city": "Miami",
+   "station": "KMIA",
+   "date": "2026-12-20",
+   "unit": "F",
+   "status": "skipped: same day or past (by design)"
+  },
+  {
+   "city": "Miami",
+   "station": "KMIA",
+   "date": "2026-12-21",
+   "unit": "F",
+   "status": "recorded: free"
+  },
+  {
+   "city": "Miami",
+   "station": "KMIA",
+   "date": "2026-12-22",
+   "unit": "F",
+   "status": "recorded: free"
+  },
+  {
+   "city": "Chicago",
+   "station": "KORD",
+   "date": "2026-12-20",
+   "unit": "F",
+   "status": "skipped: same day or past (by design)"
+  },
+  {
+   "city": "Chicago",
+   "station": "KORD",
+   "date": "2026-12-21",
+   "unit": "F",
+   "status": "recorded: free"
+  },
+  {
+   "city": "Chicago",
+   "station": "KORD",
+   "date": "2026-12-22",
+   "unit": "F",
+   "status": "recorded: free"
+  },
+  {
+   "city": "Seattle",
+   "station": "KSEA",
+   "date": "2026-12-20",
+   "unit": "F",
+   "status": "skipped: same day or past (by design)"
+  },
+  {
+   "city": "Seattle",
+   "station": "KSEA",
+   "date": "2026-12-21",
+   "unit": "F",
+   "status": "recorded: free"
+  },
+  {
+   "city": "Seattle",
+   "station": "KSEA",
+   "date": "2026-12-22",
+   "unit": "F",
+   "status": "recorded: free"
+  },
+  {
+   "city": "San Francisco",
+   "station": "KSFO",
+   "date": "2026-12-20",
+   "unit": "F",
+   "status": "skipped: same day or past (by design)"
+  },
+  {
+   "city": "San Francisco",
+   "station": "KSFO",
+   "date": "2026-12-21",
+   "unit": "F",
+   "status": "recorded: free"
+  },
+  {
+   "city": "San Francisco",
+   "station": "KSFO",
+   "date": "2026-12-22",
+   "unit": "F",
+   "status": "recorded: free"
+  },
+  {
+   "city": "Madrid",
+   "station": "LEMD",
+   "date": "2026-12-21",
+   "unit": "C",
+   "status": "skipped: same day or past (by design)"
+  },
+  {
+   "city": "Madrid",
+   "station": "LEMD",
+   "date": "2026-12-22",
+   "unit": "C",
+   "status": "recorded: free"
+  },
+  {
+   "city": "Paris",
+   "station": "LFPB",
+   "date": "2026-12-21",
+   "unit": "C",
+   "status": "skipped: same day or past (by design)"
+  },
+  {
+   "city": "Paris",
+   "station": "LFPB",
+   "date": "2026-12-22",
+   "unit": "C",
+   "status": "recorded: free"
+  },
+  {
+   "city": "Milan",
+   "station": "LIMC",
+   "date": "2026-12-21",
+   "unit": "C",
+   "status": "skipped: same day or past (by design)"
+  },
+  {
+   "city": "Milan",
+   "station": "LIMC",
+   "date": "2026-12-22",
+   "unit": "C",
+   "status": "recorded: free"
+  },
+  {
+   "city": "Tel Aviv",
+   "station": "LLBG",
+   "date": "2026-12-21",
+   "unit": "C",
+   "status": "skipped: same day or past (by design)"
+  },
+  {
+   "city": "Tel Aviv",
+   "station": "LLBG",
+   "date": "2026-12-22",
+   "unit": "C",
+   "status": "recorded: free"
+  },
+  {
+   "city": "Ankara",
+   "station": "LTAC",
+   "date": "2026-12-21",
+   "unit": "C",
+   "status": "skipped: same day or past (by design)"
+  },
+  {
+   "city": "Ankara",
+   "station": "LTAC",
+   "date": "2026-12-22",
+   "unit": "C",
+   "status": "recorded: free"
+  },
+  {
+   "city": "Istanbul",
+   "station": "LTFM",
+   "date": "2026-12-21",
+   "unit": "C",
+   "status": "skipped: same day or past (by design)"
+  },
+  {
+   "city": "Istanbul",
+   "station": "LTFM",
+   "date": "2026-12-22",
+   "unit": "C",
+   "status": "recorded: free"
+  },
+  {
+   "city": "Mexico City",
+   "station": "MMMX",
+   "date": "2026-12-20",
+   "unit": "C",
+   "status": "skipped: same day or past (by design)"
+  },
+  {
+   "city": "Mexico City",
+   "station": "MMMX",
+   "date": "2026-12-21",
+   "unit": "C",
+   "status": "recorded: free"
+  },
+  {
+   "city": "Mexico City",
+   "station": "MMMX",
+   "date": "2026-12-22",
+   "unit": "C",
+   "status": "recorded: free"
+  },
+  {
+   "city": "Panama City",
+   "station": "MPMG",
+   "date": "2026-12-20",
+   "unit": "C",
+   "status": "skipped: same day or past (by design)"
+  },
+  {
+   "city": "Panama City",
+   "station": "MPMG",
+   "date": "2026-12-21",
+   "unit": "C",
+   "status": "recorded: free"
+  },
+  {
+   "city": "Panama City",
+   "station": "MPMG",
+   "date": "2026-12-22",
+   "unit": "C",
+   "status": "recorded: free"
+  },
+  {
+   "city": "Wellington",
+   "station": "NZWN",
+   "date": "2026-12-21",
+   "unit": "C",
+   "status": "skipped: same day or past (by design)"
+  },
+  {
+   "city": "Wellington",
+   "station": "NZWN",
+   "date": "2026-12-22",
+   "unit": "C",
+   "status": "recorded: free"
+  },
+  {
+   "city": "Jeddah",
+   "station": "OEJN",
+   "date": "2026-12-21",
+   "unit": "C",
+   "status": "skipped: same day or past (by design)"
+  },
+  {
+   "city": "Jeddah",
+   "station": "OEJN",
+   "date": "2026-12-22",
+   "unit": "C",
+   "status": "recorded: free"
+  },
+  {
+   "city": "Karachi",
+   "station": "OPKC",
+   "date": "2026-12-21",
+   "unit": "C",
+   "status": "skipped: same day or past (by design)"
+  },
+  {
+   "city": "Karachi",
+   "station": "OPKC",
+   "date": "2026-12-22",
+   "unit": "C",
+   "status": "recorded: free"
+  },
+  {
+   "city": "Taipei",
+   "station": "RCSS",
+   "date": "2026-12-21",
+   "unit": "C",
+   "status": "skipped: same day or past (by design)"
+  },
+  {
+   "city": "Taipei",
+   "station": "RCSS",
+   "date": "2026-12-22",
+   "unit": "C",
+   "status": "recorded: free"
+  },
+  {
+   "city": "Tokyo",
+   "station": "RJTT",
+   "date": "2026-12-21",
+   "unit": "C",
+   "status": "skipped: same day or past (by design)"
+  },
+  {
+   "city": "Tokyo",
+   "station": "RJTT",
+   "date": "2026-12-22",
+   "unit": "C",
+   "status": "recorded: free"
+  },
+  {
+   "city": "Busan",
+   "station": "RKPK",
+   "date": "2026-12-21",
+   "unit": "C",
+   "status": "skipped: same day or past (by design)"
+  },
+  {
+   "city": "Busan",
+   "station": "RKPK",
+   "date": "2026-12-22",
+   "unit": "C",
+   "status": "recorded: free"
+  },
+  {
+   "city": "Seoul (Incheon)",
+   "station": "RKSI",
+   "date": "2026-12-21",
+   "unit": "C",
+   "status": "skipped: same day or past (by design)"
+  },
+  {
+   "city": "Seoul (Incheon)",
+   "station": "RKSI",
+   "date": "2026-12-22",
+   "unit": "C",
+   "status": "recorded: free"
+  },
+  {
+   "city": "Manila",
+   "station": "RPLL",
+   "date": "2026-12-21",
+   "unit": "C",
+   "status": "skipped: same day or past (by design)"
+  },
+  {
+   "city": "Manila",
+   "station": "RPLL",
+   "date": "2026-12-22",
+   "unit": "C",
+   "status": "recorded: free"
+  },
+  {
+   "city": "Buenos Aires",
+   "station": "SAEZ",
+   "date": "2026-12-20",
+   "unit": "C",
+   "status": "skipped: same day or past (by design)"
+  },
+  {
+   "city": "Buenos Aires",
+   "station": "SAEZ",
+   "date": "2026-12-21",
+   "unit": "C",
+   "status": "recorded: free"
+  },
+  {
+   "city": "Buenos Aires",
+   "station": "SAEZ",
+   "date": "2026-12-22",
+   "unit": "C",
+   "status": "recorded: free"
+  },
+  {
+   "city": "Sao Paulo",
+   "station": "SBGR",
+   "date": "2026-12-20",
+   "unit": "C",
+   "status": "skipped: same day or past (by design)"
+  },
+  {
+   "city": "Sao Paulo",
+   "station": "SBGR",
+   "date": "2026-12-21",
+   "unit": "C",
+   "status": "recorded: free"
+  },
+  {
+   "city": "Sao Paulo",
+   "station": "SBGR",
+   "date": "2026-12-22",
+   "unit": "C",
+   "status": "recorded: free"
+  },
+  {
+   "city": "Moscow",
+   "station": "UUWW",
+   "date": "2026-12-21",
+   "unit": "C",
+   "status": "skipped: same day or past (by design)"
+  },
+  {
+   "city": "Moscow",
+   "station": "UUWW",
+   "date": "2026-12-22",
+   "unit": "C",
+   "status": "recorded: free"
+  },
+  {
+   "city": "Hong Kong",
+   "station": "VHKO",
+   "date": "2026-12-20",
+   "unit": "C",
+   "status": "skipped: same day or past (by design)"
+  },
+  {
+   "city": "Hong Kong",
+   "station": "VHKO",
+   "date": "2026-12-21",
+   "unit": "C",
+   "status": "skipped: same day or past (by design)"
+  },
+  {
+   "city": "Hong Kong",
+   "station": "VHKO",
+   "date": "2026-12-22",
+   "unit": "C",
+   "status": "recorded: free"
+  },
+  {
+   "city": "Lucknow",
+   "station": "VILK",
+   "date": "2026-12-21",
+   "unit": "C",
+   "status": "skipped: same day or past (by design)"
+  },
+  {
+   "city": "Lucknow",
+   "station": "VILK",
+   "date": "2026-12-22",
+   "unit": "C",
+   "status": "recorded: free"
+  },
+  {
+   "city": "Kuala Lumpur",
+   "station": "WMKK",
+   "date": "2026-12-21",
+   "unit": "C",
+   "status": "skipped: same day or past (by design)"
+  },
+  {
+   "city": "Kuala Lumpur",
+   "station": "WMKK",
+   "date": "2026-12-22",
+   "unit": "C",
+   "status": "recorded: free"
+  },
+  {
+   "city": "Singapore",
+   "station": "WSSS",
+   "date": "2026-12-21",
+   "unit": "C",
+   "status": "skipped: same day or past (by design)"
+  },
+  {
+   "city": "Singapore",
+   "station": "WSSS",
+   "date": "2026-12-22",
+   "unit": "C",
+   "status": "recorded: free"
+  },
+  {
+   "city": "Beijing",
+   "station": "ZBAA",
+   "date": "2026-12-21",
+   "unit": "C",
+   "status": "skipped: same day or past (by design)"
+  },
+  {
+   "city": "Beijing",
+   "station": "ZBAA",
+   "date": "2026-12-22",
+   "unit": "C",
+   "status": "recorded: free"
+  },
+  {
+   "city": "Guangzhou",
+   "station": "ZGGG",
+   "date": "2026-12-21",
+   "unit": "C",
+   "status": "skipped: same day or past (by design)"
+  },
+  {
+   "city": "Guangzhou",
+   "station": "ZGGG",
+   "date": "2026-12-22",
+   "unit": "C",
+   "status": "recorded: free"
+  },
+  {
+   "city": "Shenzhen",
+   "station": "ZGSZ",
+   "date": "2026-12-21",
+   "unit": "C",
+   "status": "skipped: same day or past (by design)"
+  },
+  {
+   "city": "Shenzhen",
+   "station": "ZGSZ",
+   "date": "2026-12-22",
+   "unit": "C",
+   "status": "recorded: free"
+  },
+  {
+   "city": "Wuhan",
+   "station": "ZHHH",
+   "date": "2026-12-21",
+   "unit": "C",
+   "status": "skipped: same day or past (by design)"
+  },
+  {
+   "city": "Wuhan",
+   "station": "ZHHH",
+   "date": "2026-12-22",
+   "unit": "C",
+   "status": "recorded: free"
+  },
+  {
+   "city": "Shanghai",
+   "station": "ZSPD",
+   "date": "2026-12-21",
+   "unit": "C",
+   "status": "skipped: same day or past (by design)"
+  },
+  {
+   "city": "Shanghai",
+   "station": "ZSPD",
+   "date": "2026-12-22",
+   "unit": "C",
+   "status": "recorded: free"
+  },
+  {
+   "city": "Qingdao",
+   "station": "ZSQD",
+   "date": "2026-12-21",
+   "unit": "C",
+   "status": "skipped: same day or past (by design)"
+  },
+  {
+   "city": "Qingdao",
+   "station": "ZSQD",
+   "date": "2026-12-22",
+   "unit": "C",
+   "status": "recorded: free"
+  },
+  {
+   "city": "Chongqing",
+   "station": "ZUCK",
+   "date": "2026-12-21",
+   "unit": "C",
+   "status": "skipped: same day or past (by design)"
+  },
+  {
+   "city": "Chongqing",
+   "station": "ZUCK",
+   "date": "2026-12-22",
+   "unit": "C",
+   "status": "recorded: free"
+  },
+  {
+   "city": "Chengdu",
+   "station": "ZUUU",
+   "date": "2026-12-21",
+   "unit": "C",
+   "status": "skipped: same day or past (by design)"
+  },
+  {
+   "city": "Chengdu",
+   "station": "ZUUU",
+   "date": "2026-12-22",
+   "unit": "C",
+   "status": "recorded: free"
+  }
+ ]
+}

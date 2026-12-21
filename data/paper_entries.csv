@@ -1,0 +1,25 @@
+logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid,ask,ask_size,last,sum_mid,extreme_so_far,latest_reading,taker_fee_bps
+2026-12-21T00:00:12Z,L2,low,lowest-temperature-in-sao-paulo-on-december-20-2026,Sao Paulo,SBGR,2026-12-20,C,2026-12-20 21:00,20°C,0.92,0.84,1.0,,0.99,0.923,20,25,1000
+2026-12-21T00:00:12Z,H1,high,highest-temperature-in-seattle-on-december-20-2026,Seattle,KSEA,2026-12-20,F,2026-12-20 16:00,38°F to 39°F,0.958,0.919,0.997,152.4,0.99,0.968,,,1000
+2026-12-21T00:00:12Z,H1,high,highest-temperature-in-wellington-on-december-21-2026,Wellington,NZWN,2026-12-21,C,2026-12-21 13:00,21°C,0.95,0.94,0.96,35.0,0.95,1.0,,,1000
+2026-12-21T00:00:12Z,L1,low,lowest-temperature-in-warsaw-on-december-21-2026,Warsaw,EPWA,2026-12-21,C,2026-12-21 01:00,6°C,0.515,0.51,0.52,5.0,0.51,0.997,,,1000
+2026-12-21T00:00:12Z,L1,low,lowest-temperature-in-shenzhen-on-december-21-2026,Shenzhen,ZGSZ,2026-12-21,C,2026-12-21 08:00,7°C,0.8,0.63,0.97,6.0,0.7,1.133,,,1000
+2026-12-21T00:07:02Z,L1,low,lowest-temperature-in-los-angeles-on-december-20-2026,Los Angeles,KLAX,2026-12-20,F,2026-12-20 16:07,54°F to 55°F,0.835,0.67,1.0,,0.99,0.999,,,1000
+2026-12-21T00:07:02Z,L2,low,lowest-temperature-in-los-angeles-on-december-20-2026,Los Angeles,KLAX,2026-12-20,F,2026-12-20 16:07,54°F to 55°F,0.835,0.67,1.0,,0.99,0.999,55,68,1000
+2026-12-21T00:07:02Z,L1,low,lowest-temperature-in-paris-on-december-21-2026,Paris,LFPB,2026-12-21,C,2026-12-21 01:07,7°C,0.53,0.36,0.7,20.0,0.64,1.087,,,1000
+2026-12-21T01:07:02Z,H1,high,highest-temperature-in-wellington-on-december-21-2026,Wellington,NZWN,2026-12-21,C,2026-12-21 14:07,21°C,0.94,0.91,0.97,218.53,0.97,1.009,,,1000
+2026-12-21T01:07:02Z,L1,low,lowest-temperature-in-london-on-december-21-2026,London,EGLC,2026-12-21,C,2026-12-21 01:07,6°C,0.56,0.55,0.57,40.0,0.54,1.092,,,1000
+2026-12-21T01:07:02Z,L1,low,lowest-temperature-in-wellington-on-december-21-2026,Wellington,NZWN,2026-12-21,C,2026-12-21 14:07,15°C,0.735,0.72,0.75,20.0,0.81,1.12,,,1000
+2026-12-21T01:07:02Z,L2,low,lowest-temperature-in-wellington-on-december-21-2026,Wellington,NZWN,2026-12-21,C,2026-12-21 14:07,15°C,0.735,0.72,0.75,20.0,0.81,1.12,15,17,1000
+2026-12-21T01:43:04Z,L1,low,lowest-temperature-in-munich-on-december-21-2026,Munich,EDDM,2026-12-21,C,2026-12-21 02:43,-1°C,0.62,0.48,0.76,20.0,0.7,1.091,,,1000
+2026-12-21T01:43:04Z,L2,low,lowest-temperature-in-shenzhen-on-december-21-2026,Shenzhen,ZGSZ,2026-12-21,C,2026-12-21 09:43,7°C,0.87,0.75,0.99,18.18,0.97,1.091,7,9,1000
+2026-12-21T02:13:02Z,L1,low,lowest-temperature-in-jeddah-on-december-21-2026,Jeddah,OEJN,2026-12-21,C,2026-12-21 05:13,25°C,0.615,0.33,0.9,10.0,0.7,0.925,,,1000
+2026-12-21T03:28:02Z,L1,low,lowest-temperature-in-ankara-on-december-21-2026,Ankara,LTAC,2026-12-21,C,2026-12-21 06:28,-4°C,0.66,0.38,0.94,10.0,0.7,0.97,,,1000
+2026-12-21T03:33:02Z,H1,high,highest-temperature-in-busan-on-december-21-2026,Busan,RKPK,2026-12-21,C,2026-12-21 12:33,8°C,0.66,0.64,0.68,11.7,0.6,1.012,,,1000
+2026-12-21T03:58:04Z,L1,low,lowest-temperature-in-munich-on-december-21-2026,Munich,EDDM,2026-12-21,C,2026-12-21 04:58,-2°C,0.52,0.12,0.92,5.0,0.37,1.069,,,1000
+2026-12-21T04:03:02Z,H1,high,highest-temperature-in-busan-on-december-21-2026,Busan,RKPK,2026-12-21,C,2026-12-21 13:03,8°C,0.675,0.65,0.7,13.38,0.69,0.983,,,1000
+2026-12-21T04:08:02Z,H1,high,highest-temperature-in-shanghai-on-december-21-2026,Shanghai,ZSPD,2026-12-21,C,2026-12-21 12:08,7°C,0.78,0.72,0.84,66.9,0.85,1.004,,,1000
+2026-12-21T04:08:02Z,H1,high,highest-temperature-in-qingdao-on-december-21-2026,Qingdao,ZSQD,2026-12-21,C,2026-12-21 12:08,6°C,0.66,0.62,0.7,10.0,0.55,1.016,,,1000
+2026-12-21T04:18:02Z,L1,low,lowest-temperature-in-amsterdam-on-december-21-2026,Amsterdam,EHAM,2026-12-21,C,2026-12-21 05:18,6°C,0.505,0.1,0.91,5.0,0.7,1.146,,,1000
+2026-12-21T04:23:02Z,H1,high,highest-temperature-in-manila-on-december-21-2026,Manila,RPLL,2026-12-21,C,2026-12-21 12:23,32°C,0.78,0.63,0.93,5.0,0.89,1.039,,,1000
+2026-12-21T04:28:02Z,H1,high,highest-temperature-in-tokyo-on-december-21-2026,Tokyo,RJTT,2026-12-21,C,2026-12-21 13:28,5°C,0.66,0.62,0.7,15.74,0.65,1.037,,,1000
