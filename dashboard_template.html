@@ -141,6 +141,8 @@ footer li { margin: 3px 0; }
         <div>Buy the range priced <b>50–80¢</b>, once per range per day, when the market's prices look real (all ranges add up to 90–115¢). Skips London, Paris and New York.</div></div>
       <div class="rule"><div class="rname"><span class="dot" style="background:var(--series-market)"></span>L2 · Low already set</div>
         <div>After 9 AM local, buy the range holding the day's low so far once the temperature is 2°C / 3°F above it, priced <b>50–90¢</b>. <b>$2</b> instead of $1 when under 70¢.</div></div>
+      <div class="rule"><div class="rname"><span class="dot" style="background:var(--us-kh)"></span>L1L · Test: L1 after 7 AM</div>
+        <div>Added Dec 21. Exactly L1, but only from <b>7 AM local</b>, after the usual overnight low, because L1's after-midnight buys were losing. Runs side by side with L1 on the same markets and is <b>not counted</b> in the portfolio totals, so the two can be compared fairly.</div></div>
     </div>
   </div>
   <div class="kpis" id="paperkpis"></div>
@@ -475,10 +477,11 @@ function render() {
     const anyEntries = rules.some(r => r.signals);
     card.hidden = !anyEntries;
     document.getElementById('paper-empty').hidden = !!anyEntries;
-    const PC = { H1: css('--series-free'), L1: css('--series-free_bc'), L2: css('--series-market') };
-    const sum = k => rules.reduce((s, r) => s + (r[k] || 0), 0);
+    const PC = { H1: css('--series-free'), L1: css('--series-free_bc'), L2: css('--series-market'), L1L: css('--us-kh') };
+    const main = rules.filter(r => r.rule !== 'L1L');
+    const sum = k => main.reduce((s, r) => s + (r[k] || 0), 0);
     const settled = sum('settled'), pnl = sum('pnl_at_ask');
-    const wins = rules.reduce((s, r) => s + (r.win_rate || 0) * (r.settled || 0), 0);
+    const wins = main.reduce((s, r) => s + (r.win_rate || 0) * (r.settled || 0), 0);
     const btSp = BT.rules.reduce((s, r) => s + r.spend[0], 0), btUsd = BT.rules.reduce((s, r) => s + r.usd[0], 0);
     document.getElementById('paperkpis').innerHTML =
       kpi('Live paper profit', settled ? fmt$(pnl) : '—', settled ? `${settled} settled trades, at the real asking price` : 'waiting for the first markets to settle') +
@@ -705,8 +708,8 @@ function renderExchanges() {
 
 function renderLive() {
   const L = DATA.paper && DATA.paper.live;
-  const PC = { H1: css('--series-free'), L1: css('--series-free_bc'), L2: css('--series-market') };
-  const C3 = { H1: PC.H1, L1: PC.L1, L2: PC.L2 };
+  const PC = { H1: css('--series-free'), L1: css('--series-free_bc'), L2: css('--series-market'), L1L: css('--us-kh') };
+  const C3 = PC, MAIN = ['H1', 'L1', 'L2'];
   if (!L) { document.getElementById('livehint').textContent = 'No live data yet: the 5-minute checks fill this in.'; return; }
   const ageMin = DATA.paper.updated ? Math.round((Date.now() - Date.parse(DATA.paper.updated.replace(' UTC', 'Z').replace(' ', 'T'))) / 60000) : null;
   const ok = ageMin != null && ageMin <= 12;
@@ -718,23 +721,23 @@ function renderLive() {
   document.getElementById('activenow').innerHTML = chips('L2', 'Inside the L2 window now (after 9 AM local)') + chips('H1', 'Inside the H1 window now (noon–5 PM local)');
   {
     const R = L.record || {}, OPn = L.open_pnl || {};
-    const won = Object.values(R).reduce((s, r) => s + r.won, 0), lost = Object.values(R).reduce((s, r) => s + r.lost, 0);
-    const realized = Object.values(R).reduce((s, r) => s + r.realized, 0);
-    const per = ['H1', 'L1', 'L2'].map(k => `${k} ${(R[k] || {}).won || 0}–${(R[k] || {}).lost || 0}`).join(' · ');
+    const won = MAIN.reduce((s, k) => s + ((R[k] || {}).won || 0), 0), lost = MAIN.reduce((s, k) => s + ((R[k] || {}).lost || 0), 0);
+    const realized = MAIN.reduce((s, k) => s + ((R[k] || {}).realized || 0), 0);
+    const per = MAIN.map(k => `${k} ${(R[k] || {}).won || 0}–${(R[k] || {}).lost || 0}`).join(' · ') + ` · test L1L ${(R.L1L || {}).won || 0}–${(R.L1L || {}).lost || 0}`;
     const col = v => v > 0 ? 'up' : v < 0 ? 'down' : '';
-    const openN = Object.values(L.open_now || {}).reduce((s, v) => s + v, 0);
+    const openN = MAIN.reduce((s, k) => s + ((L.open_now || {})[k] || 0), 0);
     document.getElementById('livekpis').innerHTML =
       kpi('Record (won–lost)', `${won}–${lost}`, won + lost ? `${per} · ${Math.round(100 * won / (won + lost))}% won` : per + ' · no results yet') +
       kpi('Realized P&L', `<span class="${col(realized)}">${fmt$(realized)}</span>`, 'settled positions') +
       kpi('Unrealized P&L', `<span class="${col(OPn.mid || 0)}">${fmt$(OPn.mid || 0)}</span>`, `open positions at a fair price · ${fmt$(OPn.bid || 0)} if sold at the bid`) +
-      kpi('Open positions', openN, `$${Math.round(OPn.cost || 0)} invested · ${['H1', 'L1', 'L2'].map(k => k + ' ' + ((L.open_now || {})[k] || 0)).join(' · ')}`);
+      kpi('Open positions', openN, `$${Math.round(OPn.cost || 0)} invested · ${MAIN.map(k => k + ' ' + ((L.open_now || {})[k] || 0)).join(' · ')} · test L1L ${(L.open_now || {}).L1L || 0}`);
   }
   const OS = L.open_series || { t: [] };
-  document.getElementById('openchips').innerHTML = ['H1', 'L1', 'L2'].map(k => `<div class="c"><span class="dot" style="background:${PC[k]}"></span>${k} open <b>${(L.open_now || {})[k] ?? 0}</b></div>`).join('');
+  document.getElementById('openchips').innerHTML = ['H1', 'L1', 'L2', 'L1L'].map(k => `<div class="c"><span class="dot" style="background:${PC[k]}"></span>${k} open <b>${(L.open_now || {})[k] ?? 0}</b></div>`).join('');
   const PH = DATA.paper.pnl_history;
   drawChart('openchart', PH && PH.t.length ? { type: 'line', data: { labels: PH.t, datasets: [
-      { label: 'All three', data: PH.ALL, borderColor: css('--series-wethr'), backgroundColor: css('--series-wethr'), borderWidth: 2, pointRadius: 0, pointHoverRadius: 5, tension: 0 },
-      ...['H1', 'L1', 'L2'].map(k => ({ label: k, data: PH[k], borderColor: PC[k], backgroundColor: PC[k], borderWidth: 2, pointRadius: 0, pointHoverRadius: 5, tension: 0 }))] },
+      { label: 'All three (H1+L1+L2)', data: PH.ALL, borderColor: css('--series-wethr'), backgroundColor: css('--series-wethr'), borderWidth: 2, pointRadius: 0, pointHoverRadius: 5, tension: 0 },
+      ...['H1', 'L1', 'L2', 'L1L'].filter(k => PH[k]).map(k => ({ label: k, data: PH[k], borderColor: PC[k], backgroundColor: PC[k], borderWidth: 2, pointRadius: 0, pointHoverRadius: 5, tension: 0 }))] },
     options: baseOpts({ y: { title: 'Live paper P&L ($)', money: true }, x: {} }, true) } : null, 'The line starts with the next 5-minute check.');
   const money = v => v == null ? '—' : '$' + v.toFixed(v < 10 ? 2 : 0);
   const pill = k => ({ html: `<span class="pill"><span class="dot" style="background:${PC[k]}"></span><b>${k}</b></span>`, v: k });
@@ -744,7 +747,7 @@ function renderLive() {
   document.getElementById('pnlchips').innerHTML = `<div class="c">Open positions now worth <b class="${(OP.mid || 0) >= 0 ? 'up' : 'down'}">${fmt$(OP.mid || 0)}</b> vs cost (fair price)</div>`
     + `<div class="c">If sold now at the bid <b class="${(OP.bid || 0) >= 0 ? 'up' : 'down'}">${fmt$(OP.bid || 0)}</b></div>`
     + `<div class="c">Settled so far <b class="${(OP.settled || 0) >= 0 ? 'up' : 'down'}">${fmt$(OP.settled || 0)}</b></div>`;
-  locTable('liveloc', L.positions, money, { H1: css('--series-free'), L1: css('--series-free_bc'), L2: css('--series-market') });
+  locTable('liveloc', L.positions, money, PC);
   table('livepos', ['Rule', 'City', 'Range', 'Market day', 'Time left', 'Position size', 'Bought at', 'Price now', 'Value now', 'Open P&L', 'If sold at bid', 'Buys', 'Latest buy (Central)', 'Status', 'Final profit'],
     byDecides(L.positions).map(x => [pill(x.rule), x.city, x.bucket, x.date, x.status === 'open' ? { n: Date.parse(x.decides) || 0, html: leftHtml(x.decides) } : { n: 0, t: '—' }, { n: x.dollars, t: money(x.dollars) }, { n: x.avg_price ?? 0, t: cents(x.avg_price) },
       { n: x.mid ?? 0, t: x.status === 'open' ? cents(x.mid) + (x.marked ? ' · ' + x.marked : '') : '—' },
@@ -759,7 +762,7 @@ function renderLive() {
     'Nothing yet.');
   const hrs = [...Array(24).keys()].map(h => (h % 12 || 12) + (h < 12 ? ' AM' : ' PM'));
   document.getElementById('winhint').textContent = `How many cities are in each rule's time window, by hour of your day. Being in the window is not a trade: the price and the weather also have to line up, so only a few cities fire. In the backtests that meant about 7 L1 and 5 L2 positions a day, plus about 33 hourly H1 buys.`;
-  drawChart('winchart', { type: 'bar', data: { labels: hrs, datasets: ['L1', 'L2', 'H1'].map(k => ({ label: k, data: L.windows.map(w => w[k]), backgroundColor: C3[k], borderRadius: 4, borderSkipped: 'bottom' })) },
+  drawChart('winchart', { type: 'bar', data: { labels: hrs, datasets: ['L1', 'L1L', 'L2', 'H1'].filter(k => L.windows[0] && k in L.windows[0]).map(k => ({ label: k, data: L.windows.map(w => w[k]), backgroundColor: C3[k], borderRadius: 4, borderSkipped: 'bottom' })) },
     options: baseOpts({ y: { title: 'Cities' }, x: {} }, false) }, '');
   const any = Object.values(L.by_hour).some(a => a.some(v => v));
   drawChart('hourchart', any ? { type: 'bar', data: { labels: hrs, datasets: Object.keys(L.by_hour).map(k => ({ label: k, data: L.by_hour[k], backgroundColor: C3[k], borderRadius: 4, borderSkipped: 'bottom' })) },
@@ -945,8 +948,8 @@ for (const k of Object.keys(EXCH)) {
   document.getElementById('ex-' + k + '-bt').innerHTML = exBacktest(k);
 }
 const LIQ = {
-  pm: { name: 'Polymarket.com', rules: ['H1', 'L1', 'L2'], get: () => DATA.paper && DATA.paper.depth,
-    when: 'the first time the bot looks at each new position', color: () => ({ H1: css('--series-free'), L1: css('--series-free_bc'), L2: css('--series-market') }) },
+  pm: { name: 'Polymarket.com', rules: ['H1', 'L1', 'L2', 'L1L'], get: () => DATA.paper && DATA.paper.depth,
+    when: 'the first time the bot looks at each new position', color: () => ({ H1: css('--series-free'), L1: css('--series-free_bc'), L2: css('--series-market'), L1L: css('--us-kh') }) },
   kalshi: { name: 'Kalshi', rules: ['KM', 'KC'], get: () => DATA.paper && DATA.paper.us && DATA.paper.us.live && DATA.paper.us.live.kalshi && DATA.paper.us.live.kalshi.depth,
     when: 'the moment each signal fires', color: () => US_COLOR() },
   pmus: { name: 'Polymarket US', rules: ['PL', 'PH'], get: () => DATA.paper && DATA.paper.us && DATA.paper.us.live && DATA.paper.us.live.pmus && DATA.paper.us.live.pmus.depth,

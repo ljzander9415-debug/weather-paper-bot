@@ -53,7 +53,12 @@ RULES = {
            "bt_cost": 0.06, "max_ask": 0.85, "mid": (0.50, 0.80)},
     "L2": {"kind": "low", "desc": "Lows: low looks set (low-so-far range, 9 AM+, reading 2C/3F above), 50-90c",
            "bt_cost": 0.06, "max_ask": 0.93, "mid": (0.50, 0.90)},
+    # Test variant, added Dec 21: L1 kept buying right after midnight, before the night's low.
+    # Same as L1 but only from 7 AM local. Tracked on its own, not in the portfolio totals.
+    "L1L": {"kind": "low", "desc": "Test: L1, but only from 7 AM local (after the usual overnight low)",
+            "bt_cost": 0.06, "max_ask": 0.85, "mid": (0.50, 0.80), "test": True},
 }
+PORTFOLIO = [r for r, m in RULES.items() if not m.get("test")]   # the rules that count toward totals
 L1_SKIP_STATIONS = {"EGLC", "LFPB", "KLGA"}
 FEE_RATE = 0.01  # Polymarket weather taker fee: 0.01 x price x (1 - price) per share
 
@@ -90,7 +95,7 @@ def counts(r):
     m = T.fnum(r.get("mid"))
     if m is None or not (meta["mid"][0] <= m < meta["mid"][1]):
         return False
-    return not (r["rule"] == "L1" and r.get("station") in L1_SKIP_STATIONS)
+    return not (r["rule"] in ("L1", "L1L") and r.get("station") in L1_SKIP_STATIONS)
 
 TITLE_RE = re.compile(r"^(Highest|Lowest) temperature in (.+?) on ([A-Za-z]+) (\d{1,2})\??$")
 
@@ -388,7 +393,7 @@ def live_stats(entries, res):
         t = base + dt.timedelta(hours=h)
         loc = [t.astimezone(z).hour for z in zones.values()]
         windows.append({"h": h, "H1": sum(12 <= x <= 16 for x in loc), "L2": sum(9 <= x <= 13 for x in loc),
-                        "L1": sum(0 <= x <= 9 for x in loc)})
+                        "L1": sum(0 <= x <= 9 for x in loc), "L1L": sum(7 <= x <= 12 for x in loc)})
     act = {"H1": [], "L2": []}
     for st, z in zones.items():
         hr = now.astimezone(z).hour
@@ -526,11 +531,11 @@ def live_stats(entries, res):
                                         and not (settled_at.get((s, b)) and settled_at[(s, b)] <= tt)))
             t += step
     open_now = {rule: (series[rule][-1] if series["t"] else 0) for rule in RULES}
-    op = [x for x in positions if x["status"] == "open"]
+    op = [x for x in positions if x["status"] == "open" and x["rule"] in PORTFOLIO]
     open_pnl = {"bid": round(sum(x["open_pnl"] or 0 for x in op), 2), "mid": round(sum(x["open_pnl_mid"] or 0 for x in op), 2),
                 "cost": round(sum(x["dollars"] for x in op), 2),
                 "by_rule": {r: round(sum(x["open_pnl_mid"] or 0 for x in op if x["rule"] == r), 2) for r in RULES},
-                "settled": round(sum(x["pnl"] or 0 for x in positions if x["status"] != "open"), 2)}
+                "settled": round(sum(x["pnl"] or 0 for x in positions if x["status"] != "open" and x["rule"] in PORTFOLIO), 2)}
     for x in feed:
         x["t"] = ampm(x["t"])
     for x in positions:
@@ -662,6 +667,9 @@ def cmd_paper_snapshot():
                 if (m is not None and 0.50 <= m < 0.80 and e["station"] not in L1_SKIP_STATIONS
                         and not already(entries + new, "L1", e["slug"], b["label"])):
                     add("L1", b)
+                if (ln.hour >= 7 and m is not None and 0.50 <= m < 0.80 and e["station"] not in L1_SKIP_STATIONS
+                        and not already(entries + new, "L1L", e["slug"], b["label"])):
+                    add("L1L", b)
         if ln.hour >= 9 and clean:
             key = (e["station"], e["unit"])
             if key not in readings_cache:
@@ -864,7 +872,7 @@ def pnl_history():
             last = by_t[t].get(rule, last)
             ser.append(round(last, 2))
         out[rule] = ser
-    out["ALL"] = [round(sum(out[r][i] for r in RULES), 2) for i in range(len(ts))]
+    out["ALL"] = [round(sum(out[r][i] for r in PORTFOLIO), 2) for i in range(len(ts))]
     return out
 
 
