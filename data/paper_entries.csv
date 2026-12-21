@@ -80,3 +80,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-21T12:10:00Z,H1,high,highest-temperature-in-madrid-on-december-21-2026,Madrid,LEMD,2026-12-21,C,2026-12-21 13:10,9°C,0.67,0.64,0.7,20.0,0.66,1.001,,,1000
 2026-12-21T12:25:00Z,H1,high,highest-temperature-in-paris-on-december-21-2026,Paris,LFPB,2026-12-21,C,2026-12-21 13:25,9°C,0.75,0.73,0.77,34.01,0.71,1.011,,,1000
 2026-12-21T12:30:00Z,L2,low,lowest-temperature-in-sao-paulo-on-december-21-2026,Sao Paulo,SBGR,2026-12-21,C,2026-12-21 09:30,21°C,0.865,0.73,1.0,,0.99,0.906,21,29,1000
+2026-12-21T12:45:00Z,H1,high,highest-temperature-in-munich-on-december-21-2026,Munich,EDDM,2026-12-21,C,2026-12-21 13:45,6°C,0.66,0.64,0.68,25.98,0.64,1.016,,,1000

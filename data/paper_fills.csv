@@ -169,3 +169,12 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-21T12:25:00Z,H1,highest-temperature-in-paris-on-december-21-2026,9°C,2026-12-21,0.79,35.03,27.67,1
 2026-12-21T12:25:00Z,H1,highest-temperature-in-paris-on-december-21-2026,9°C,2026-12-21,0.8,6.55,5.24,1
 2026-12-21T12:25:00Z,H1,highest-temperature-in-paris-on-december-21-2026,9°C,2026-12-21,0.81,20.0,16.2,1
+2026-12-21T12:45:00Z,H1,highest-temperature-in-munich-on-december-21-2026,6°C,2026-12-21,0.7,5.0,3.5,1
+2026-12-21T12:45:00Z,H1,highest-temperature-in-munich-on-december-21-2026,6°C,2026-12-21,0.71,26.34,18.7,1
+2026-12-21T12:45:00Z,H1,highest-temperature-in-munich-on-december-21-2026,6°C,2026-12-21,0.72,8.19,5.9,1
+2026-12-21T12:45:00Z,H1,highest-temperature-in-munich-on-december-21-2026,6°C,2026-12-21,0.73,15.03,10.97,1
+2026-12-21T12:45:00Z,H1,highest-temperature-in-munich-on-december-21-2026,6°C,2026-12-21,0.74,30.48,22.56,1
+2026-12-21T12:45:00Z,H1,highest-temperature-in-munich-on-december-21-2026,6°C,2026-12-21,0.75,15.0,11.25,1
+2026-12-21T12:45:00Z,H1,highest-temperature-in-munich-on-december-21-2026,6°C,2026-12-21,0.77,19.0,14.63,1
+2026-12-21T12:45:00Z,H1,highest-temperature-in-munich-on-december-21-2026,6°C,2026-12-21,0.78,10.86,8.47,1
+2026-12-21T12:45:00Z,H1,highest-temperature-in-munich-on-december-21-2026,6°C,2026-12-21,0.79,5.09,4.02,1
