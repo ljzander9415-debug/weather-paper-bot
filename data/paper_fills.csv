@@ -89,3 +89,5 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-21T06:25:00Z,H1,highest-temperature-in-chongqing-on-december-21-2026,9°C,2026-12-21,0.78,5.03,3.92,1
 2026-12-21T07:00:00Z,H1,highest-temperature-in-kuala-lumpur-on-december-21-2026,34°C,2026-12-21,0.81,20.0,16.2,0
 2026-12-21T07:00:00Z,H1,highest-temperature-in-kuala-lumpur-on-december-21-2026,34°C,2026-12-21,0.82,19.03,15.6,0
+2026-12-21T07:20:00Z,L1,lowest-temperature-in-amsterdam-on-december-21-2026,6°C,2026-12-21,0.77,10.0,7.7,0
+2026-12-21T07:20:00Z,L1,lowest-temperature-in-amsterdam-on-december-21-2026,6°C,2026-12-21,0.78,20.0,15.6,0
