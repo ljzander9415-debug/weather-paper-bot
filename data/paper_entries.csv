@@ -42,3 +42,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-21T06:00:00Z,H1,high,highest-temperature-in-shenzhen-on-december-21-2026,Shenzhen,ZGSZ,2026-12-21,C,2026-12-21 14:00,14°C,0.705,0.62,0.79,9.97,0.79,1.063,,,1000
 2026-12-21T06:15:00Z,H1,high,highest-temperature-in-singapore-on-december-21-2026,Singapore,WSSS,2026-12-21,C,2026-12-21 14:15,31°C,0.72,0.68,0.76,5.0,0.72,0.988,,,1000
 2026-12-21T06:15:00Z,H1,high,highest-temperature-in-chengdu-on-december-21-2026,Chengdu,ZUUU,2026-12-21,C,2026-12-21 14:15,9°C,0.71,0.66,0.76,8.68,0.76,0.926,,,1000
+2026-12-21T06:25:00Z,H1,high,highest-temperature-in-chongqing-on-december-21-2026,Chongqing,ZUCK,2026-12-21,C,2026-12-21 14:25,9°C,0.7,0.61,0.79,5.03,0.71,1.035,,,1000
