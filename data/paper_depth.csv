@@ -16,3 +16,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-21T09:00:00Z,Polymarket.com,H1,highest-temperature-in-istanbul-on-december-21-2026|17°C,Istanbul,2026-12-21,yes,0.82,0.81,8.91,23.82,29.18,2,0.65,
 2026-12-21T09:55:00Z,Polymarket.com,H1,highest-temperature-in-jeddah-on-december-21-2026|34°C,Jeddah,2026-12-21,yes,0.82,0.92,4.6,0,0,0,0.61,
 2026-12-21T10:30:00Z,Polymarket.com,H1,highest-temperature-in-tel-aviv-on-december-21-2026|22°C,Tel Aviv,2026-12-21,yes,0.82,0.67,14.65,70.5,98.83,5,0.61,
+2026-12-21T10:35:00Z,Polymarket.com,L2,lowest-temperature-in-paris-on-december-21-2026|7°C,Paris,2026-12-21,yes,0.93,0.82,4.1,24.26,29.0,2,0.63,

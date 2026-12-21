@@ -130,3 +130,5 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-21T10:30:00Z,H1,highest-temperature-in-tel-aviv-on-december-21-2026,22°C,2026-12-21,0.72,25.0,18.0,1
 2026-12-21T10:30:00Z,H1,highest-temperature-in-tel-aviv-on-december-21-2026,22°C,2026-12-21,0.74,11.97,8.86,1
 2026-12-21T10:30:00Z,H1,highest-temperature-in-tel-aviv-on-december-21-2026,22°C,2026-12-21,0.77,20.0,15.4,1
+2026-12-21T10:35:00Z,L2,lowest-temperature-in-paris-on-december-21-2026,7°C,2026-12-21,0.82,5.0,4.1,1
+2026-12-21T10:35:00Z,L2,lowest-temperature-in-paris-on-december-21-2026,7°C,2026-12-21,0.84,24.0,20.16,1
