@@ -252,3 +252,7 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-21T18:50:00Z,H1,highest-temperature-in-houston-on-december-21-2026,68°F to 69°F,2026-12-21,0.74,39.93,29.55,1
 2026-12-21T18:50:00Z,H1,highest-temperature-in-houston-on-december-21-2026,68°F to 69°F,2026-12-21,0.75,5.0,3.75,1
 2026-12-21T18:50:00Z,H1,highest-temperature-in-houston-on-december-21-2026,68°F to 69°F,2026-12-21,0.76,31.0,23.56,1
+2026-12-21T19:10:00Z,H1,highest-temperature-in-houston-on-december-21-2026,68°F to 69°F,2026-12-21,0.67,19.22,12.88,0
+2026-12-21T19:10:00Z,L1,lowest-temperature-in-shanghai-on-december-22-2026,-1°C,2026-12-22,0.827,5.78,4.78,1
+2026-12-21T19:10:00Z,L1,lowest-temperature-in-shanghai-on-december-22-2026,-1°C,2026-12-22,0.828,5.0,4.14,1
+2026-12-21T19:10:00Z,L1,lowest-temperature-in-shanghai-on-december-22-2026,-1°C,2026-12-22,0.836,20.0,16.72,1
