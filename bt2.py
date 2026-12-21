@@ -18,6 +18,7 @@ import re
 import sys
 import time
 import urllib.parse
+import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -56,7 +57,6 @@ def readings(station, unit):
         url = IEM + "?" + urllib.parse.urlencode(params, doseq=True)
         for attempt in range(4):
             try:
-                import urllib.request
                 with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "weather-paper-research"}), timeout=120) as r:
                     text = r.read().decode("utf-8", "replace")
                 break
@@ -268,7 +268,11 @@ def main():
         units.setdefault(e["station"], e["unit"])
     t_obs = time.time()
     for st, u in sorted(units.items()):
-        r = readings(st, u)
+        try:
+            r = readings(st, u)
+        except Exception as ex:  # noqa: BLE001
+            print(f"  readings {st} failed: {ex}", flush=True)
+            r = None
         OBS[st] = r
         print(f"  readings {st}: {len(r) if r else 0}", flush=True)
     print(f"readings for {sum(1 for v in OBS.values() if v)}/{len(OBS)} stations in {time.time() - t_obs:.0f}s", flush=True)
