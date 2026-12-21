@@ -178,3 +178,6 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-21T12:45:00Z,H1,highest-temperature-in-munich-on-december-21-2026,6°C,2026-12-21,0.77,19.0,14.63,1
 2026-12-21T12:45:00Z,H1,highest-temperature-in-munich-on-december-21-2026,6°C,2026-12-21,0.78,10.86,8.47,1
 2026-12-21T12:45:00Z,H1,highest-temperature-in-munich-on-december-21-2026,6°C,2026-12-21,0.79,5.09,4.02,1
+2026-12-21T12:55:00Z,H1,highest-temperature-in-milan-on-december-21-2026,10°C,2026-12-21,0.77,10.12,7.79,1
+2026-12-21T12:55:00Z,H1,highest-temperature-in-milan-on-december-21-2026,10°C,2026-12-21,0.78,5.0,3.9,1
+2026-12-21T12:55:00Z,H1,highest-temperature-in-milan-on-december-21-2026,10°C,2026-12-21,0.79,21.03,16.61,1
