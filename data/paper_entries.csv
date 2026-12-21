@@ -35,3 +35,8 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-21T05:47:32Z,H1,high,highest-temperature-in-taipei-on-december-21-2026,Taipei,RCSS,2026-12-21,C,2026-12-21 13:47,17°C,0.77,0.66,0.88,9.97,0.88,0.941,,,1000
 2026-12-21T05:59:16Z,H1,high,highest-temperature-in-beijing-on-december-21-2026,Beijing,ZBAA,2026-12-21,C,2026-12-21 13:59,4°C,0.755,0.66,0.85,11.11,0.78,0.993,,,1000
 2026-12-21T05:59:16Z,H1,high,highest-temperature-in-shenzhen-on-december-21-2026,Shenzhen,ZGSZ,2026-12-21,C,2026-12-21 13:59,14°C,0.705,0.62,0.79,9.97,0.79,1.063,,,1000
+2026-12-21T06:00:00Z,H1,high,highest-temperature-in-tokyo-on-december-21-2026,Tokyo,RJTT,2026-12-21,C,2026-12-21 15:00,5°C,0.7,0.64,0.76,12.28,0.68,1.035,,,1000
+2026-12-21T06:00:00Z,H1,high,highest-temperature-in-hong-kong-on-december-21-2026,Hong Kong,VHKO,2026-12-21,C,2026-12-21 14:00,15°C,0.705,0.69,0.72,7.7,0.71,0.991,,,1000
+2026-12-21T06:00:00Z,H1,high,highest-temperature-in-beijing-on-december-21-2026,Beijing,ZBAA,2026-12-21,C,2026-12-21 14:00,4°C,0.755,0.66,0.85,79.93,0.78,0.993,,,1000
+2026-12-21T06:00:00Z,H1,high,highest-temperature-in-wuhan-on-december-21-2026,Wuhan,ZHHH,2026-12-21,C,2026-12-21 14:00,7°C,0.78,0.75,0.81,103.96,0.72,1.024,,,1000
+2026-12-21T06:00:00Z,H1,high,highest-temperature-in-shenzhen-on-december-21-2026,Shenzhen,ZGSZ,2026-12-21,C,2026-12-21 14:00,14°C,0.705,0.62,0.79,9.97,0.79,1.063,,,1000
