@@ -21,6 +21,7 @@ SPLIT = dt.date(2026, 11, 20)       # month 1 = Oct 23 - Nov 19, month 2 = Nov 2
 HOURS = list(range(0, 13))          # earliest local entry hour to test
 COST = 0.06
 OUT = Path("data/l1_hour_backtest.json")
+STATS = {"ok": 0, "fail": 0}
 
 
 def closed_events():
@@ -54,10 +55,17 @@ def history(token, t0, t1):
     """[(unix t, price)] from Polymarket's price history, 10-minute points."""
     for params in ({"market": token, "startTs": t0, "endTs": t1, "fidelity": 10},
                    {"market": token, "interval": "max", "fidelity": 10}):
+        t_req = time.time()
         try:
-            j = T.get_json(f"{P.CLOB}/prices-history", params, retries=4)
-        except Exception:  # noqa: BLE001
+            j = T.get_json(f"{P.CLOB}/prices-history", params, retries=2, timeout=20)
+        except Exception as ex:  # noqa: BLE001
+            STATS["fail"] += 1
+            if STATS["fail"] <= 10:
+                print(f"  history failed ({time.time() - t_req:.1f}s) {list(params)}: {ex}", flush=True)
             continue
+        STATS["ok"] += 1
+        if STATS["ok"] <= 5:
+            print(f"  history ok ({time.time() - t_req:.1f}s) {list(params)}: {len(j.get('history') or [])} points", flush=True)
         pts = [(int(h["t"]), float(h["p"])) for h in j.get("history") or []]
         pts = [x for x in pts if t0 - 6 * 3600 <= x[0] <= t1]
         if pts:
@@ -122,8 +130,10 @@ def main():
            and x["station"] not in P.L1_SKIP_STATIONS and all(b["token"] for b in x["buckets"])]
     print(f"{len(evs)} low-temperature events to replay", flush=True)
     tzc = TZC
+    t_tz = time.time()
     for e in evs:
         P.station_tz(e["station"], tzc)
+    print(f"time zones for {len(tzc)} stations ({sum(1 for v in tzc.values() if v)} found) in {time.time() - t_tz:.0f}s", flush=True)
     jobs = [e for e in evs if tzc.get(e["station"])]
     res, done = [], 0
     t_start = time.time()
@@ -132,8 +142,8 @@ def main():
             done += 1
             if r:
                 res.append((e, r))
-            if done % 100 == 0:
-                print(f"  {done}/{len(jobs)} events, {time.time() - t_start:.0f}s", flush=True)
+            if done % 25 == 0:
+                print(f"  {done}/{len(jobs)} events, {time.time() - t_start:.0f}s, {len(res)} usable, requests ok {STATS['ok']} failed {STATS['fail']}", flush=True)
     out = {"events": len(res), "cost": COST, "by_start_hour": {}, "by_entry_hour_L1": {}}
     for h in HOURS:
         row = {}
