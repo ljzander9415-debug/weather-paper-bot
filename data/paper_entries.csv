@@ -114,3 +114,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-21T19:10:00Z,H1,high,highest-temperature-in-buenos-aires-on-december-21-2026,Buenos Aires,SAEZ,2026-12-21,C,2026-12-21 16:10,33°C,0.75,0.611,0.889,26.13,0.9,1.058,,,1000
 2026-12-21T19:10:00Z,L1,low,lowest-temperature-in-shanghai-on-december-22-2026,Shanghai,ZSPD,2026-12-22,C,2026-12-22 03:10,-1°C,0.5265,0.173,0.88,6.06,0.167,1.036,,,1000
 2026-12-21T19:15:00Z,H1,high,highest-temperature-in-panama-city-on-december-21-2026,Panama City,MPMG,2026-12-21,C,2026-12-21 14:15,31°C,0.753,0.565,0.941,10.0,0.641,0.753,,,1000
+2026-12-21T19:20:00Z,L1,low,lowest-temperature-in-karachi-on-december-22-2026,Karachi,OPKC,2026-12-22,C,2026-12-22 00:20,12°C or below,0.56,0.17,0.95,10.0,0.58,1.012,,,1000
