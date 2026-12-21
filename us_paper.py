@@ -454,9 +454,15 @@ def us_stats():
             ser.append([d, round(run, 3)])
         out["daily"][rule] = ser
         out["rules"].append({"rule": rule, "exchange": R["exchange"], "desc": R["desc"], "signals": len(rs),
-                             "settled": len(settled), "win_rate": round(wins / len(settled), 3) if settled else None,
+                             "settled": len(settled), "wins": int(wins), "losses": len(settled) - int(wins),
+                             "pending": len(rs) - len(settled), "win_rate": round(wins / len(settled), 3) if settled else None,
                              "pnl": round(pnl, 2), "roi": round(pnl / len(settled), 4) if settled else None})
-    for r in sorted(entries, key=lambda r: r["logged_utc"])[-30:][::-1]:
+    # newest 40 per exchange, so a busy exchange can't push the other off the list
+    by_ex = {}
+    for r in sorted(entries, key=lambda r: r["logged_utc"])[::-1]:
+        by_ex.setdefault(r["exchange"], []).append(r)
+    newest = [r for ex in by_ex.values() for r in ex[:40]]
+    for r in sorted(newest, key=lambda r: r["logged_utc"])[::-1]:
         won = res.get(r["market"])
         if won is not None and r["side"] == "no":
             won = 1 - won

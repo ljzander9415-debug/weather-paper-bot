@@ -107,9 +107,11 @@ footer li { margin: 3px 0; }
       <div class="sub" id="generated"></div>
     </div>
     <nav class="seg tabs" role="tablist" aria-label="Sections">
-      <button role="tab" data-go="paper">Overview</button>
-      <button role="tab" data-go="live">Live</button>
-      <button role="tab" data-go="research">Backtest</button>
+      <button role="tab" data-go="paper">Polymarket</button>
+      <button role="tab" data-go="live">Polymarket live</button>
+      <button role="tab" data-go="research">Polymarket backtest</button>
+      <button role="tab" data-go="kalshi">Kalshi</button>
+      <button role="tab" data-go="pmus">Polymarket US</button>
       <button role="tab" data-go="forecast">Archive</button>
     </nav>
   </header>
@@ -142,14 +144,6 @@ footer li { margin: 3px 0; }
     <div class="tablewrap"><table id="scaletable"></table></div>
     <h2 style="margin-top:14px">Latest signals</h2>
     <div class="tablewrap" style="max-height:260px"><table id="paperrecent"></table></div>
-  </div>
-  <div class="card section" id="uscard">
-    <h2>US-legal exchanges: Kalshi and Polymarket US</h2>
-    <div class="hint">These settle on the National Weather Service daily climate report. The rules use the airports' 6-hourly max/min reports as well as the hourly ones, which brought our readings from about 50% to about 92–96% agreement with that report. The Kalshi rules also check the free HRRR short-range forecast to make sure the day's high isn't still to come. Paper only, $1 per signal, at the real asking price plus each exchange's fee.</div>
-    <div class="rulebox" id="usrules" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr))"></div>
-    <div class="tablewrap" style="margin-top:12px"><table id="ustable"></table></div>
-    <h2 style="margin-top:14px">Latest US signals</h2>
-    <div class="tablewrap" style="max-height:240px"><table id="usrecent"></table></div>
   </div>
   </section>
 
@@ -214,14 +208,6 @@ footer li { margin: 3px 0; }
     <div class="hint" style="margin-top:10px"><b>Read with care:</b> lows markets are thin (about $57 offered per range), so at $50–$200 per trade most orders would only partly fill, or push the price up; the profits at those sizes assume every trade fills in full, which it won't. The real asking price is also often further from the middle than 6¢. The live paper test on the Overview tab records the real asking price and is the real check. Backtest only, not advice.</div>
   </div>
 
-  <div class="card section" id="usbt">
-    <h2>Backtest: Kalshi and Polymarket US rules</h2>
-    <div class="hint">Same months, real hourly bid/ask (Kalshi) or price samples (Polymarket US), plus fees. Far fewer trades than on Polymarket.com: these markets are priced more tightly, so only the clearest moments qualify.</div>
-    <div class="tablewrap"><table id="usbttable"></table></div>
-    <div class="chartbox" style="height:240px;margin-top:12px"><canvas id="usbtchart"></canvas><div class="empty" id="usbtchart-empty" hidden></div></div>
-    <div class="hint" style="margin-top:8px">Small samples (34–42 trades per rule) except KC, which comes from the separate cbbot build: 155 trades over 120 days in 15 cities, 9 losses, +4.3% on its unseen half and +1.8% on its tuning half (307 of 378 nearby settings were profitable). Kalshi lows were tested in both builds and lose money, so no Kalshi lows rule is traded. KC has no daily line in the chart because only its totals were available. Polymarket US's price history records trade samples rather than real asking prices, so the PL result in particular needs the live test.</div>
-  </div>
-
   <div class="card section" id="tried">
     <h2>Everything we tried to improve the numbers</h2>
     <div class="hint">Each idea was tested on its own. Return = profit per dollar spent, untouched month / tuning month. Kept only if it helped in <i>both</i> months.</div>
@@ -241,6 +227,9 @@ footer li { margin: 3px 0; }
       </tbody></table></div>
   </div>
   </section>
+
+  <section data-tab="kalshi"><div id="ex-kalshi"></div></section>
+  <section data-tab="pmus"><div id="ex-pmus"></div></section>
 
   <section data-tab="forecast">
   <details class="card section" id="oldresearch">
@@ -746,47 +735,109 @@ function renderLive() {
 }
 
 
+const EXCH = {
+  kalshi: { name: 'Kalshi', rules: ['KC', 'KM', 'KH'], bt: ['KM', 'KH'],
+    intro: 'Kalshi daily high-temperature markets in about 24 US cities. Settles on the National Weather Service daily climate report, so the bot reads the airports\u2019 6-hourly max/min reports as well as the hourly ones (97% agreement with Kalshi\u2019s settlement) and checks the free HRRR short-range forecast so the day\u2019s high isn\u2019t still to come. Paper only, at the real asking price plus Kalshi\u2019s fee.',
+    note: 'KC comes from the separate cbbot build: 155 trades over 120 days in 15 cities, 9 losses, +4.3% on its unseen half and +1.8% on its tuning half (307 of 378 nearby settings were profitable); it has no daily line because only its totals were available. KM and KH are small samples (42 trades each). Kalshi lows were tested in both builds and lose money (\u221213 to \u221220%), so no Kalshi lows rule is traded.' },
+  pmus: { name: 'Polymarket US', rules: ['PH', 'PL'], bt: ['PH', 'PL'],
+    intro: 'Polymarket US (the CFTC-regulated US exchange, separate from Polymarket.com) daily high and low markets in about 10 cities. Settles on the National Weather Service daily climate report, read the same way as for Kalshi. Paper only, at the real asking price plus fees.',
+    note: 'Small samples (39 and 63 trades). Polymarket US\u2019s price history records trade samples rather than real asking prices, so these backtests may be optimistic; the live test here records the real asking price and is the real check.' }
+};
+const US_DESC = {
+  KC: ['Highs, all day', 'From 10 AM local: the range holding the high so far once it is 2°F cooler, with the forecast keeping the rest of the day 4°F+ below it, priced 70–97¢.'],
+  KM: ['Highs, morning', '10 AM–2 PM local: the range holding the high so far when it is 1°F cooler now and the HRRR forecast keeps the rest of the day 2°F+ below it, priced 80–95¢.'],
+  KH: ['Highs, afternoon', '1–5 PM local: same range, 2°F cooler now, forecast keeps the rest of the day 2°F+ below the high, priced 70–90¢.'],
+  PH: ['Highs, high already set', 'From 11 AM local: the range holding the high so far once it is 3°F cooler, priced 50–90¢.'],
+  PL: ['Lows, ranges that can no longer win', 'From 6 AM local, buy NO on any range sitting entirely above the low so far, NO priced 30–97¢.']
+};
 const USBT = {
   start: '2026-10-23',
   daily: { KM: [0,0,0,0.05,0.1,0,0,0,0.07,0.04,0,0.09,0,0.16,0.14,0,0.22,0.1,0,0,0,0.29,0,0.04,0,0,0.06,0.17,0,0,0,0.12,0.15,0.17,0,0.14,0,0.24,0.3,0,0,0.2,0,0,0.32,0,0,0,0,0,0.05,0.4,0.11,0.32,0.12,0,0.09,0.14], KH: [0,0,0.12,0,0,0,0.29,0,0.23,0.08,0.2,0.15,0,0.33,0.25,0,0,0,0.23,0,0.22,0.23,0.2,0,0,0,0,0.27,0,0,0,0.37,0.4,0,0,0.2,0,0.53,0.23,0.1,0,0.29,-2,0.15,0,0,0,0,0,0,0,0.56,0,0.12,0.14,0,0,0.15], PH: [0,0,0.11,0,0,0,0,0,0.2,0,0,0,0,-0.69,0.28,0.17,0.53,0,0,0,0,1.77,0.15,0,0,0.16,0.36,0,0,0.62,0,0,1.29,0,0,0,0.24,0.9,0,0,0,-1,0,0,0.05,0,0,0,0.38,0.05,0,0.45,0.05,1.13,0.19,0.97,0.68,0.6], PL: [0,0,0,0.05,0,0.21,0.2,0,0,0.03,0,0.04,0.9,0.41,0,0.06,0,1.24,0.06,0,0.13,0.38,0.74,0.76,0,0,0,0,0.21,0,0.04,0,0.31,0,0.81,0,0,0.04,0,0,0,0,0.35,0,0.05,0,0,0.18,0.55,0.2,3.35,0,0.07,2.71,3.17,0.07,2.28,0.05] },
-  rules: [
-    { id: 'KC', name: 'KC · Kalshi highs, all day (cbbot, 120 days, 15 cities)', trades: ['155 in all', 'same run'], roi: [0.043, 0.018], note: 'unseen / tuning halves' },
-    { id: 'KM', name: 'KM · Kalshi highs, morning, forecast agrees', trades: [18, 24], roi: [0.085, 0.119] },
-    { id: 'KH', name: 'KH · Kalshi highs, afternoon, forecast agrees', trades: [18, 24], roi: [0.156, 0.052] },
-    { id: 'PH', name: 'PH · Polymarket US highs, high already set', trades: [17, 22], roi: [0.178, 0.300] },
-    { id: 'PL', name: 'PL · Polymarket US lows, NO on ranges that can no longer win', trades: [22, 41], roi: [0.237, 0.352] }
-  ]
+  rules: {
+    KC: { trades: ['155 in all', 'same run'], roi: [0.043, 0.018] },
+    KM: { trades: [18, 24], roi: [0.085, 0.119] },
+    KH: { trades: [18, 24], roi: [0.156, 0.052] },
+    PH: { trades: [17, 22], roi: [0.178, 0.300] },
+    PL: { trades: [22, 41], roi: [0.237, 0.352] }
+  }
 };
 const US_COLOR = () => ({ KC: css('--us-kc'), KM: css('--series-wethr'), KH: css('--us-kh'), PH: css('--us-ph'), PL: css('--us-pl') });
+const US_STAKE = 100;
+function exShell(key) {
+  const k = key;
+  return `<div class="kpis" id="${k}-kpis"></div>
+  <div class="card section">
+    <h2>What the bot paper-trades on ${esc(EXCH[k].name)}</h2>
+    <div class="hint">${esc(EXCH[k].intro)}</div>
+    <div class="rulebox" id="${k}-rules" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr))"></div>
+  </div>
+  <div class="card section">
+    <h2>Live paper results</h2>
+    <div class="hint">Since the bot started. Profit assumes $${US_STAKE} per signal at the real asking price plus fees; markets settle the day after.</div>
+    <div class="tablewrap"><table id="${k}-table"></table></div>
+    <div class="chartbox" style="height:220px;margin-top:12px"><canvas id="${k}-chart"></canvas><div class="empty" id="${k}-chart-empty" hidden></div></div>
+  </div>
+  <div class="card section">
+    <h2>Latest signals</h2>
+    <div class="hint">Newest first, in Central time. Pending = the market hasn't settled yet.</div>
+    <div class="tablewrap" style="max-height:320px"><table id="${k}-recent"></table></div>
+  </div>
+  <div class="card section">
+    <h2>Backtest</h2>
+    <div class="hint">Oct 23 – Nov 19 was never used for tuning (untouched); Nov 20 – Dec 19 was. Profit per $1 spent, after fees.</div>
+    <div class="tablewrap"><table id="${k}-bt"></table></div>
+    <div class="chartbox" style="height:240px;margin-top:12px"><canvas id="${k}-btchart"></canvas><div class="empty" id="${k}-btchart-empty" hidden></div></div>
+    <div class="hint" style="margin-top:8px">${esc(EXCH[k].note)}</div>
+  </div>`;
+}
+for (const k of Object.keys(EXCH)) document.getElementById('ex-' + k).innerHTML = exShell(k);
+function toCentral(iso) {
+  const d = new Date(iso);
+  return isNaN(d) ? iso : d.toLocaleString('en-US', { timeZone: 'America/Chicago', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+}
 function renderUS() {
   const C = US_COLOR(), U = DATA.paper && DATA.paper.us;
-  const pill = k => ({ html: `<span class="pill"><span class="dot" style="background:${C[k]}"></span><b>${k}</b></span>`, v: k });
   const pctS = v => v == null ? '—' : (v >= 0 ? '+' : '−') + Math.abs(100 * v).toFixed(1) + '%';
-  document.getElementById('usrules').innerHTML = [
-    ['KC', 'Kalshi · highs, all day', 'From 10 AM local: the range holding the high so far once it is 2°F cooler, with the forecast keeping the rest of the day 4°F+ below it, priced 70–97¢. From the separate cbbot build (120 days, 15 cities).'],
-    ['KM', 'Kalshi · highs, morning', '10 AM–2 PM local: buy the range holding the high so far when it is 1°F cooler now and the HRRR forecast keeps the rest of the day 2°F+ below it, priced 80–95¢.'],
-    ['KH', 'Kalshi · highs, afternoon', '1–5 PM local: same range, 2°F cooler now, forecast keeps the rest of the day 2°F+ below the high, priced 70–90¢.'],
-    ['PH', 'Polymarket US · highs', 'From 11 AM local: the range holding the high so far once it is 3°F cooler, priced 50–90¢.'],
-    ['PL', 'Polymarket US · lows', 'From 6 AM local, buy NO on any range sitting entirely above the low so far (it can no longer win), NO priced 30–97¢.']
-  ].map(([k, t, d]) => `<div class="rule"><div class="rname"><span class="dot" style="background:${C[k]}"></span>${k} · ${t}</div><div>${d}</div></div>`).join('');
+  const pill = k => ({ html: `<span class="pill"><span class="dot" style="background:${C[k]}"></span><b>${k}</b></span>`, v: k });
   const live = U ? Object.fromEntries(U.rules.map(r => [r.rule, r])) : {};
-  table('ustable', ['Rule', 'Backtest untouched', 'Backtest tuning', 'Live signals', 'Settled', 'Won', 'Live profit', 'Live return'],
-    USBT.rules.map(r => { const L = live[r.id] || {}; return [pill(r.id), pctS(r.roi[0]) + ' (' + r.trades[0] + ')', pctS(r.roi[1]) + ' (' + r.trades[1] + ')',
-      { n: L.signals || 0, t: L.signals || 0 }, { n: L.settled || 0, t: L.settled || 0 }, { n: L.win_rate ?? 0, t: pct(L.win_rate) },
-      { n: L.pnl || 0, t: L.settled ? fmt$(L.pnl) : '—' }, { n: L.roi ?? 0, t: pctS(L.roi) }]; }), 'No data.');
-  table('usrecent', ['Time (Central)', 'Rule', 'City', 'Market', 'Range', 'Buy', 'Price', 'So far', 'Result'],
-    (U ? U.recent : []).map(x => [x.t, pill(x.rule), x.city, x.kind, x.range, x.side, { n: x.price ?? 0, t: x.price == null ? '—' : (100 * x.price).toFixed(0) + '¢' },
-      x.so_far ? x.so_far + '°F' : '—', x.result || 'pending']), 'No US signals yet: KC and KM fire from 10 AM local, PH after 11 AM, KH after 1 PM, PL after 6 AM.');
-  // backtest card
-  table('usbttable', ['Rule', 'Untouched month: trades', 'Return', 'Tuning month: trades', 'Return'],
-    USBT.rules.map(r => [{ html: `<span class="pill"><span class="dot" style="background:${C[r.id]}"></span>${esc(r.name)}</span>`, v: r.id },
-      { n: r.trades[0], t: r.trades[0] }, { n: r.roi[0], t: pctS(r.roi[0]) }, { n: r.trades[1], t: r.trades[1] }, { n: r.roi[1], t: pctS(r.roi[1]) }]), 'No data.');
-  const n = USBT.daily.KH.length, labels = [];
-  for (let i = 0; i < n; i++) labels.push(new Date(Date.parse(USBT.start + 'T00:00:00Z') + i * 86400000).toISOString().slice(0, 10));
-  const st = typeof btStake === 'number' ? btStake : 10;
-  const cum = a => { let s = 0; return a.map(v => Math.round((s += v * st) * 100) / 100); };
-  drawChart('usbtchart', { type: 'line', data: { labels, datasets: ['KM', 'KH', 'PH', 'PL'].filter(k => USBT.daily[k]).map(k => ({ label: k, data: cum(USBT.daily[k]), borderColor: C[k], backgroundColor: C[k], borderWidth: 2, pointRadius: 0, pointHoverRadius: 5, tension: 0 })) },
-    options: baseOpts({ y: { title: `Running backtest profit ($${st} per trade)`, money: true }, x: {} }, true), plugins: [tuneLine] }, '');
+  for (const [k, E] of Object.entries(EXCH)) {
+    const rs = E.rules.map(r => live[r] || { rule: r, signals: 0, settled: 0, wins: 0, losses: 0, pending: 0, pnl: 0, roi: null });
+    const sum = f => rs.reduce((a, r) => a + (r[f] || 0), 0);
+    const settled = sum('settled'), pnl = sum('pnl') * US_STAKE;
+    document.getElementById(k + '-kpis').innerHTML =
+      kpi('Record', settled ? `${sum('wins')}–${sum('losses')}` : '—', settled ? 'won–lost, settled signals' : 'waiting for the first markets to settle') +
+      kpi('Realized P&L', settled ? fmt$(pnl) : '—', `at $${US_STAKE} per signal`) +
+      kpi('Signals', sum('signals'), `${sum('pending')} still open`) +
+      kpi('Backtest return', pctS(Math.min(...E.rules.map(r => USBT.rules[r].roi[0]))) + ' to ' + pctS(Math.max(...E.rules.map(r => USBT.rules[r].roi[0]))), 'untouched month, by rule');
+    document.getElementById(k + '-rules').innerHTML = E.rules.map(r =>
+      `<div class="rule"><div class="rname"><span class="dot" style="background:${C[r]}"></span>${r} · ${esc(US_DESC[r][0])}</div><div>${esc(US_DESC[r][1])}</div></div>`).join('');
+    table(k + '-table', ['Rule', 'Signals', 'Open', 'Settled', 'Won', 'Lost', 'Win rate', 'Profit', 'Return'],
+      rs.map(r => [pill(r.rule), { n: r.signals, t: r.signals }, { n: r.pending || 0, t: r.pending || 0 }, { n: r.settled, t: r.settled },
+        { n: r.wins || 0, t: r.wins || 0 }, { n: r.losses || 0, t: r.losses || 0 }, { n: r.win_rate ?? 0, t: pct(r.win_rate) },
+        { n: r.pnl || 0, t: r.settled ? fmt$(r.pnl * US_STAKE) : '—' }, { n: r.roi ?? 0, t: pctS(r.roi) }]), 'No data yet.');
+    // live P&L line per rule, $ at the standard stake
+    const days = [...new Set(E.rules.flatMap(r => ((U && U.daily[r]) || []).map(x => x[0])))].sort();
+    const series = E.rules.filter(r => U && U.daily[r] && U.daily[r].length).map(r => {
+      const m = Object.fromEntries(U.daily[r]); let last = 0;
+      return { label: r, data: days.map(d => (last = m[d] != null ? m[d] * US_STAKE : last)), borderColor: C[r], backgroundColor: C[r], borderWidth: 2, pointRadius: 3, pointHoverRadius: 5, tension: 0 };
+    });
+    drawChart(k + '-chart', series.length ? { type: 'line', data: { labels: days, datasets: series },
+      options: baseOpts({ y: { title: `Running profit ($${US_STAKE} per signal)`, money: true }, x: {} }, true) } : null,
+      'The chart starts once the first markets settle.');
+    const rec = (U ? U.recent : []).filter(x => x.exchange === E.name);
+    table(k + '-recent', ['Time (Central)', 'Rule', 'City', 'Market', 'Range', 'Buy', 'Price', 'So far', 'Result'],
+      rec.map(x => [{ t: toCentral(x.t), n: x.t }, pill(x.rule), x.city, x.kind, x.range, x.side, { n: x.price ?? 0, t: x.price == null ? '—' : (100 * x.price).toFixed(0) + '¢' },
+        x.so_far ? x.so_far + '°F' : '—', x.result || 'pending']),
+      k === 'kalshi' ? 'No Kalshi signals yet: KC and KM fire from 10 AM local, KH after 1 PM.' : 'No Polymarket US signals yet: PL fires after 6 AM local, PH after 11 AM.');
+    table(k + '-bt', ['Rule', 'Untouched: trades', 'Return', 'Tuning: trades', 'Return'],
+      E.rules.map(r => { const b = USBT.rules[r]; return [pill(r), { n: typeof b.trades[0] === 'number' ? b.trades[0] : 155, t: b.trades[0] }, { n: b.roi[0], t: pctS(b.roi[0]) },
+        { n: typeof b.trades[1] === 'number' ? b.trades[1] : 155, t: b.trades[1] }, { n: b.roi[1], t: pctS(b.roi[1]) }]; }), 'No data.');
+    const n = USBT.daily[E.bt[0]].length, labels = [];
+    for (let i = 0; i < n; i++) labels.push(new Date(Date.parse(USBT.start + 'T00:00:00Z') + i * 86400000).toISOString().slice(0, 10));
+    const cum = a => { let s = 0; return a.map(v => Math.round((s += v * US_STAKE) * 100) / 100); };
+    drawChart(k + '-btchart', { type: 'line', data: { labels, datasets: E.bt.map(r => ({ label: r, data: cum(USBT.daily[r]), borderColor: C[r], backgroundColor: C[r], borderWidth: 2, pointRadius: 0, pointHoverRadius: 5, tension: 0 })) },
+      options: baseOpts({ y: { title: `Running backtest profit ($${US_STAKE} per trade)`, money: true }, x: {} }, true), plugins: [tuneLine] }, '');
+  }
 }
 
 function baseOpts(axes, money, labelFn) {
@@ -835,7 +886,7 @@ function table(id, head, rows, emptyMsg, defaultSort) {
   });
 }
 
-const TABS = ['paper', 'live', 'research', 'forecast'];
+const TABS = ['paper', 'live', 'research', 'kalshi', 'pmus', 'forecast'];
 document.getElementById('oldresearch').addEventListener('toggle', () => render());
 function showTab(name) {
   if (!TABS.includes(name)) name = 'paper';
@@ -854,7 +905,7 @@ if (location.protocol === 'file:' || location.hostname.endsWith('github.io')) {
   try { const y = +sessionStorage.getItem('wt-scroll-' + location.hash); if (y) setTimeout(() => scrollTo(0, y), 50); } catch (e) {}
   const started = Date.now();
   setInterval(() => {
-    const due = location.hash === '#live' ? 60000 : 300000;
+    const due = ['#live', '#kalshi', '#pmus'].includes(location.hash) ? 60000 : 300000;
     if (Date.now() - started >= due && !document.querySelector('details[open]:hover')) {
       try { sessionStorage.setItem('wt-scroll-' + location.hash, String(scrollY)); } catch (e) {}
       location.reload();
