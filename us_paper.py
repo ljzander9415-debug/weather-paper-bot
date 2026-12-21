@@ -12,11 +12,15 @@ Rules (tuned Nov 20 - Dec 19, 2026, checked on Oct 23 - Nov 19; real bid/ask + f
       the range holding the high so far when it is 1F+ cooler now AND the HRRR short-range
       forecast (corrected to the current reading) keeps the rest of the day 2F+ below that high,
       priced 80-95c. Backtest +8.5% / +11.9% (42 trades, all won).
-  KC  Kalshi highs, all day (from the separate cbbot build, 120 days, 13 cities): from 10 AM
+  KC  Kalshi highs, all day (from the separate cbbot build, 120 days, 15 cities): from 10 AM
       local standard time, the range holding the high so far once it is 2F cooler and the
-      forecast keeps the rest of the day 4F+ below it, priced 70-97c. 141 trades, 6 losses,
-      +6.8% on unseen days, +2.7% on the tuning days. (cbbot used day-before forecasts; this
-      paper version uses the HRRR, which is newer and more accurate.)
+      forecast keeps the rest of the day 4F+ below it, priced 70-97c. 155 trades, 9 losses,
+      +4.3% on unseen days, +1.8% on the tuning days (the earlier 13-city run: 141 trades,
+      +6.8% / +2.7%). 307 of 378 nearby settings were profitable on the unseen half.
+      (cbbot used day-before forecasts; this paper version uses the same-day HRRR.)
+  Kalshi LOWS: tested in both builds and rejected. "Low already set" lost 13-20% at 50-95c
+      even with climate-report-accurate readings (88% settlement match); 85-97c from 6 AM was
+      about +2% on 45 trades, not significant. No Kalshi lows rule is paper-traded.
   KH  Kalshi highs, afternoon: 1 PM - 5 PM local standard time, same range, 2F+ cooler now,
       HRRR rest of day 2F+ below the high, priced 70-90c. Untouched month +15.6% (18 trades,
       all won); with the looser 1F forecast margin it was +16.5% / +5.2% (41 trades).
@@ -82,7 +86,7 @@ RULES = {
     "PL": {"exchange": "Polymarket US", "desc": "Polymarket US lows: NO on ranges above the low so far (6 AM+), 30-97c",
            "kind": "L", "side": "no", "hour": 6, "band": (0.30, 0.97), "max_price": 0.97},
 }
-BACKTEST = {"KC": {"U": [70, 0.068], "T": [71, 0.027]}, "KM": {"U": [18, 0.085], "T": [24, 0.119]}, "KH": {"U": [18, 0.156], "T": [24, 0.052]}, "PH": {"U": [17, 0.178], "T": [22, 0.300]},
+BACKTEST = {"KC": {"U": [155, 0.043], "T": [155, 0.018]}, "KM": {"U": [18, 0.085], "T": [24, 0.119]}, "KH": {"U": [18, 0.156], "T": [24, 0.052]}, "PH": {"U": [17, 0.178], "T": [22, 0.300]},
             "PL": {"U": [22, 0.237], "T": [41, 0.352]}}
 COORDS = {"KNYC": (40.7789, -73.9692), "KLAX": (33.9425, -118.409), "KMSY": (29.9872, -90.2565),
           "KDCA": (38.8523, -77.0372), "KMSP": (44.8822, -93.2083), "KOKC": (35.3931, -97.6009),

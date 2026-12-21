@@ -219,7 +219,7 @@ footer li { margin: 3px 0; }
     <div class="hint">Same months, real hourly bid/ask (Kalshi) or price samples (Polymarket US), plus fees. Far fewer trades than on Polymarket.com: these markets are priced more tightly, so only the clearest moments qualify.</div>
     <div class="tablewrap"><table id="usbttable"></table></div>
     <div class="chartbox" style="height:240px;margin-top:12px"><canvas id="usbtchart"></canvas><div class="empty" id="usbtchart-empty" hidden></div></div>
-    <div class="hint" style="margin-top:8px">Small samples (34–42 trades per rule) except KC, which comes from the separate cbbot build: 141 trades over 120 days in 13 cities, 6 losses, with a strong statistical result on its unseen half. KC has no daily line in the chart because only its totals were available. Polymarket US's price history records trade samples rather than real asking prices, so the PL result in particular needs the live test.</div>
+    <div class="hint" style="margin-top:8px">Small samples (34–42 trades per rule) except KC, which comes from the separate cbbot build: 155 trades over 120 days in 15 cities, 9 losses, +4.3% on its unseen half and +1.8% on its tuning half (307 of 378 nearby settings were profitable). Kalshi lows were tested in both builds and lose money, so no Kalshi lows rule is traded. KC has no daily line in the chart because only its totals were available. Polymarket US's price history records trade samples rather than real asking prices, so the PL result in particular needs the live test.</div>
   </div>
 
   <div class="card section" id="tried">
@@ -750,7 +750,7 @@ const USBT = {
   start: '2026-10-23',
   daily: { KM: [0,0,0,0.05,0.1,0,0,0,0.07,0.04,0,0.09,0,0.16,0.14,0,0.22,0.1,0,0,0,0.29,0,0.04,0,0,0.06,0.17,0,0,0,0.12,0.15,0.17,0,0.14,0,0.24,0.3,0,0,0.2,0,0,0.32,0,0,0,0,0,0.05,0.4,0.11,0.32,0.12,0,0.09,0.14], KH: [0,0,0.12,0,0,0,0.29,0,0.23,0.08,0.2,0.15,0,0.33,0.25,0,0,0,0.23,0,0.22,0.23,0.2,0,0,0,0,0.27,0,0,0,0.37,0.4,0,0,0.2,0,0.53,0.23,0.1,0,0.29,-2,0.15,0,0,0,0,0,0,0,0.56,0,0.12,0.14,0,0,0.15], PH: [0,0,0.11,0,0,0,0,0,0.2,0,0,0,0,-0.69,0.28,0.17,0.53,0,0,0,0,1.77,0.15,0,0,0.16,0.36,0,0,0.62,0,0,1.29,0,0,0,0.24,0.9,0,0,0,-1,0,0,0.05,0,0,0,0.38,0.05,0,0.45,0.05,1.13,0.19,0.97,0.68,0.6], PL: [0,0,0,0.05,0,0.21,0.2,0,0,0.03,0,0.04,0.9,0.41,0,0.06,0,1.24,0.06,0,0.13,0.38,0.74,0.76,0,0,0,0,0.21,0,0.04,0,0.31,0,0.81,0,0,0.04,0,0,0,0,0.35,0,0.05,0,0,0.18,0.55,0.2,3.35,0,0.07,2.71,3.17,0.07,2.28,0.05] },
   rules: [
-    { id: 'KC', name: 'KC · Kalshi highs, all day (cbbot, 120 days)', trades: [70, 71], roi: [0.068, 0.027], note: 'unseen / tuning halves' },
+    { id: 'KC', name: 'KC · Kalshi highs, all day (cbbot, 120 days, 15 cities)', trades: ['155 in all', 'same run'], roi: [0.043, 0.018], note: 'unseen / tuning halves' },
     { id: 'KM', name: 'KM · Kalshi highs, morning, forecast agrees', trades: [18, 24], roi: [0.085, 0.119] },
     { id: 'KH', name: 'KH · Kalshi highs, afternoon, forecast agrees', trades: [18, 24], roi: [0.156, 0.052] },
     { id: 'PH', name: 'PH · Polymarket US highs, high already set', trades: [17, 22], roi: [0.178, 0.300] },
@@ -763,7 +763,7 @@ function renderUS() {
   const pill = k => ({ html: `<span class="pill"><span class="dot" style="background:${C[k]}"></span><b>${k}</b></span>`, v: k });
   const pctS = v => v == null ? '—' : (v >= 0 ? '+' : '−') + Math.abs(100 * v).toFixed(1) + '%';
   document.getElementById('usrules').innerHTML = [
-    ['KC', 'Kalshi · highs, all day', 'From 10 AM local: the range holding the high so far once it is 2°F cooler, with the forecast keeping the rest of the day 4°F+ below it, priced 70–97¢. From the separate cbbot build (120 days, 13 cities).'],
+    ['KC', 'Kalshi · highs, all day', 'From 10 AM local: the range holding the high so far once it is 2°F cooler, with the forecast keeping the rest of the day 4°F+ below it, priced 70–97¢. From the separate cbbot build (120 days, 15 cities).'],
     ['KM', 'Kalshi · highs, morning', '10 AM–2 PM local: buy the range holding the high so far when it is 1°F cooler now and the HRRR forecast keeps the rest of the day 2°F+ below it, priced 80–95¢.'],
     ['KH', 'Kalshi · highs, afternoon', '1–5 PM local: same range, 2°F cooler now, forecast keeps the rest of the day 2°F+ below the high, priced 70–90¢.'],
     ['PH', 'Polymarket US · highs', 'From 11 AM local: the range holding the high so far once it is 3°F cooler, priced 50–90¢.'],
