@@ -67,3 +67,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-21T09:00:00Z,H1,high,highest-temperature-in-istanbul-on-december-21-2026,Istanbul,LTFM,2026-12-21,C,2026-12-21 12:00,17°C,0.72,0.65,0.79,5.0,0.74,1.014,,,1000
 2026-12-21T09:15:00Z,H1,high,highest-temperature-in-karachi-on-december-21-2026,Karachi,OPKC,2026-12-21,C,2026-12-21 14:15,27°C,0.775,0.71,0.84,5.0,0.7,1.013,,,1000
 2026-12-21T09:55:00Z,H1,high,highest-temperature-in-jeddah-on-december-21-2026,Jeddah,OEJN,2026-12-21,C,2026-12-21 12:55,34°C,0.725,0.61,0.84,5.0,0.92,0.971,,,1000
+2026-12-21T10:00:00Z,H1,high,highest-temperature-in-karachi-on-december-21-2026,Karachi,OPKC,2026-12-21,C,2026-12-21 15:00,27°C,0.7,0.46,0.94,7.0,0.72,0.904,,,1000
