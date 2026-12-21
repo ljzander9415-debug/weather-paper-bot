@@ -82,3 +82,7 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-21T12:30:00Z,L2,low,lowest-temperature-in-sao-paulo-on-december-21-2026,Sao Paulo,SBGR,2026-12-21,C,2026-12-21 09:30,21°C,0.865,0.73,1.0,,0.99,0.906,21,29,1000
 2026-12-21T12:45:00Z,H1,high,highest-temperature-in-munich-on-december-21-2026,Munich,EDDM,2026-12-21,C,2026-12-21 13:45,6°C,0.66,0.64,0.68,25.98,0.64,1.016,,,1000
 2026-12-21T12:55:00Z,H1,high,highest-temperature-in-milan-on-december-21-2026,Milan,LIMC,2026-12-21,C,2026-12-21 13:55,10°C,0.705,0.69,0.72,5.0,0.7,1.051,,,1000
+2026-12-21T13:00:00Z,H1,high,highest-temperature-in-london-on-december-21-2026,London,EGLC,2026-12-21,C,2026-12-21 13:00,9°C,0.74,0.69,0.79,46.19,0.78,1.057,,,1000
+2026-12-21T13:00:00Z,H1,high,highest-temperature-in-munich-on-december-21-2026,Munich,EDDM,2026-12-21,C,2026-12-21 14:00,6°C,0.74,0.72,0.76,35.56,0.88,0.995,,,1000
+2026-12-21T13:00:00Z,H1,high,highest-temperature-in-milan-on-december-21-2026,Milan,LIMC,2026-12-21,C,2026-12-21 14:00,10°C,0.705,0.69,0.72,5.0,0.7,1.051,,,1000
+2026-12-21T13:00:00Z,H1,high,highest-temperature-in-madrid-on-december-21-2026,Madrid,LEMD,2026-12-21,C,2026-12-21 14:00,9°C,0.66,0.63,0.69,5.0,0.65,1.006,,,1000
