@@ -5,3 +5,4 @@ logged_utc,exchange,rule,market,event,station,date,kind,lo,hi,side,price,mid,siz
 2026-12-21T23:05:09Z,Kalshi,KC,KXHIGHTLV-26DEC21-B59.5,KXHIGHTLV-26DEC21,KLAS,2026-12-21,H,59,60,yes,0.88,0.85,471.58,0.07,59,58,100.0
 2026-12-21T23:05:18Z,Polymarket US,PH,tc-temp-atlhigh-2026-12-21-gte61lt62f,tc-temp-atlhigh-2026-12-21,KATL,2026-12-21,H,61,62,yes,0.6,0.305,120.0,0.11,62,56,72.0
 2026-12-22T00:20:17Z,Polymarket US,PH,tc-temp-sfohigh-2026-12-21-gte54lt55f,tc-temp-sfohigh-2026-12-21,KSFO,2026-12-21,H,54,55,yes,0.96,0.715,1.0,0.11,55,52,0.96
+2026-12-22T17:46:10Z,Kalshi,KM,KXHIGHTMIN-26DEC22-B41.5,KXHIGHTMIN-26DEC22,KMSP,2026-12-22,H,41,42,yes,0.95,0.945,16.0,0.07,41,39,15.2
