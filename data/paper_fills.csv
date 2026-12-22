@@ -607,3 +607,5 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-22T17:40:00Z,H1,highest-temperature-in-toronto-on-december-22-2026,6°C,2026-12-22,0.71,24.81,17.62,1
 2026-12-22T17:45:00Z,LM,lowest-temperature-in-tokyo-on-december-23-2026,5°C,2026-12-23,0.52,5.0,2.6,0
 2026-12-22T17:45:00Z,LM,lowest-temperature-in-tokyo-on-december-23-2026,5°C,2026-12-23,0.53,20.0,10.6,0
+2026-12-22T18:00:00Z,L2,lowest-temperature-in-los-angeles-on-december-22-2026,50°F to 51°F,2026-12-22,0.92,5.0,4.6,0
+2026-12-22T18:00:00Z,L2,lowest-temperature-in-los-angeles-on-december-22-2026,50°F to 51°F,2026-12-22,0.93,20.0,18.6,0
