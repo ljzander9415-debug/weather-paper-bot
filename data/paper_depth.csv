@@ -504,3 +504,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-22T17:05:00Z,Polymarket.com,L1,lowest-temperature-in-helsinki-on-december-22-2026|2°C,Helsinki,2026-12-22,yes,0.6,0.69,3.45,0,0,0,0.41,
 2026-12-22T17:05:00Z,Polymarket.com,LM,lowest-temperature-in-helsinki-on-december-22-2026|2°C,Helsinki,2026-12-22,yes,0.6,0.69,3.45,0,0,0,0.41,
 2026-12-22T17:10:00Z,Polymarket.com,LM,lowest-temperature-in-mexico-city-on-december-22-2026|13°C,Mexico City,2026-12-22,yes,0.565,,0,0,0,0,0.19,
+2026-12-22T17:15:00Z,Polymarket.com,LM,lowest-temperature-in-mexico-city-on-december-22-2026|13°C,Mexico City,2026-12-22,yes,0.565,,0,0,0,0,0.11,
