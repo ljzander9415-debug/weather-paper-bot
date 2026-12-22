@@ -151,3 +151,6 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-22T03:45:00Z,LM,low,lowest-temperature-in-wellington-on-december-22-2026,Wellington,NZWN,2026-12-22,C,2026-12-22 16:45,13°C,0.835,0.73,0.94,5.0,0.68,1.179,,,1000
 2026-12-22T03:50:00Z,H1,high,highest-temperature-in-seoul-on-december-22-2026,Seoul (Incheon),RKSI,2026-12-22,C,2026-12-22 12:50,7°C,0.665,0.64,0.69,5.0,0.65,0.989,,,1000
 2026-12-22T03:55:00Z,LM,low,lowest-temperature-in-amsterdam-on-december-22-2026,Amsterdam,EHAM,2026-12-22,C,2026-12-22 04:55,6°C,0.82,0.71,0.93,14.28,0.7,0.831,,,1000
+2026-12-22T04:00:00Z,H1,high,highest-temperature-in-chongqing-on-december-22-2026,Chongqing,ZUCK,2026-12-22,C,2026-12-22 12:00,9°C,0.73,0.67,0.79,5.88,0.74,1.009,,,1000
+2026-12-22T04:00:00Z,H1,high,highest-temperature-in-busan-on-december-22-2026,Busan,RKPK,2026-12-22,C,2026-12-22 13:00,8°C,0.68,0.66,0.7,5.0,0.66,1.011,,,1000
+2026-12-22T04:00:00Z,H1,high,highest-temperature-in-qingdao-on-december-22-2026,Qingdao,ZSQD,2026-12-22,C,2026-12-22 12:00,8°C,0.795,0.73,0.86,65.03,0.78,0.988,,,1000
