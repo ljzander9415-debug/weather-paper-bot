@@ -422,3 +422,10 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-22T06:15:00Z,LM,lowest-temperature-in-los-angeles-on-december-21-2026,54°F to 55°F,2026-12-21,0.64,20.0,12.8,1
 2026-12-22T06:15:00Z,LM,lowest-temperature-in-los-angeles-on-december-21-2026,54°F to 55°F,2026-12-21,0.66,5.0,3.3,1
 2026-12-22T06:15:00Z,LM,lowest-temperature-in-los-angeles-on-december-21-2026,54°F to 55°F,2026-12-21,0.7,5.0,3.5,1
+2026-12-22T06:20:00Z,H1,highest-temperature-in-shanghai-on-december-22-2026,12°C,2026-12-22,0.71,5.0,3.55,0
+2026-12-22T06:20:00Z,H1,highest-temperature-in-shanghai-on-december-22-2026,12°C,2026-12-22,0.72,14.03,10.1,0
+2026-12-22T06:20:00Z,H1,highest-temperature-in-shanghai-on-december-22-2026,12°C,2026-12-22,0.73,47.38,34.59,0
+2026-12-22T06:20:00Z,H1,highest-temperature-in-shanghai-on-december-22-2026,12°C,2026-12-22,0.8,13.95,11.16,0
+2026-12-22T06:20:00Z,H1,highest-temperature-in-shanghai-on-december-22-2026,12°C,2026-12-22,0.81,20.0,16.2,0
+2026-12-22T06:20:00Z,H1,highest-temperature-in-wuhan-on-december-22-2026,7°C,2026-12-22,0.7,5.0,3.5,1
+2026-12-22T06:20:00Z,H1,highest-temperature-in-wuhan-on-december-22-2026,7°C,2026-12-22,0.789,15.0,11.84,1
