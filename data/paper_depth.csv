@@ -558,3 +558,8 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-22T18:45:00Z,Polymarket.com,LM,lowest-temperature-in-mexico-city-on-december-22-2026|13°C,Mexico City,2026-12-22,yes,0.565,,0,0,0,0,0.07,
 2026-12-22T18:45:00Z,Polymarket.com,L1,lowest-temperature-in-sao-paulo-on-december-22-2026|22°C,Sao Paulo,2026-12-22,yes,0.65,,0,0,0,0,0.21,
 2026-12-22T18:45:00Z,Polymarket.com,L2,lowest-temperature-in-sao-paulo-on-december-22-2026|22°C,Sao Paulo,2026-12-22,yes,0.65,,0,0,0,0,0.21,
+2026-12-22T18:50:00Z,Polymarket.com,LM,lowest-temperature-in-sao-paulo-on-december-22-2026|22°C,Sao Paulo,2026-12-22,yes,0.895,,0,0,0,0,0.29,
+2026-12-22T18:50:00Z,Polymarket.com,LM,lowest-temperature-in-mexico-city-on-december-22-2026|13°C,Mexico City,2026-12-22,yes,0.565,,0,0,0,0,0.06,
+2026-12-22T18:50:00Z,Polymarket.com,L1,lowest-temperature-in-sao-paulo-on-december-22-2026|22°C,Sao Paulo,2026-12-22,yes,0.65,,0,0,0,0,0.29,
+2026-12-22T18:50:00Z,Polymarket.com,L2,lowest-temperature-in-sao-paulo-on-december-22-2026|22°C,Sao Paulo,2026-12-22,yes,0.65,,0,0,0,0,0.29,
+2026-12-22T18:50:00Z,Polymarket.com,H1,highest-temperature-in-chicago-on-december-22-2026|58°F to 59°F,Chicago,2026-12-22,yes,0.715,0.7,3.5,3.5,5.0,1,0.61,
