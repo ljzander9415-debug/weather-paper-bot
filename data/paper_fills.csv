@@ -680,3 +680,5 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-22T20:35:00Z,H1,highest-temperature-in-austin-on-december-22-2026,72°F to 73°F,2026-12-22,0.74,12.49,9.24,0
 2026-12-22T20:35:00Z,LM,lowest-temperature-in-chengdu-on-december-23-2026,2°C,2026-12-23,0.48,16.0,7.68,1
 2026-12-22T20:35:00Z,LM,lowest-temperature-in-chengdu-on-december-23-2026,2°C,2026-12-23,0.54,20.0,10.8,1
+2026-12-22T20:40:00Z,LM,lowest-temperature-in-shanghai-on-december-23-2026,8°C,2026-12-23,0.72,5.0,3.6,0
+2026-12-22T20:40:00Z,LM,lowest-temperature-in-shanghai-on-december-23-2026,8°C,2026-12-23,0.73,20.0,14.6,0

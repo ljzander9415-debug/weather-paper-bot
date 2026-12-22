@@ -611,3 +611,5 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-22T20:35:00Z,Polymarket.com,H1,highest-temperature-in-denver-on-december-22-2026|28°F to 29°F,Denver,2026-12-22,yes,0.745,0.81,4.26,0,0,0,0.54,
 2026-12-22T20:35:00Z,Polymarket.com,H1,highest-temperature-in-panama-city-on-december-22-2026|33°C,Panama City,2026-12-22,yes,0.795,0.992,4.96,0,0,0,0.484,
 2026-12-22T20:35:00Z,Polymarket.com,LM,lowest-temperature-in-chengdu-on-december-23-2026|2°C,Chengdu,2026-12-23,yes,0.565,0.48,7.68,18.48,36.0,2,0.49,
+2026-12-22T20:40:00Z,Polymarket.com,LM,lowest-temperature-in-mexico-city-on-december-22-2026|13°C,Mexico City,2026-12-22,yes,0.565,,0,0,0,0,0.07,
+2026-12-22T20:40:00Z,Polymarket.com,LN,lowest-temperature-in-sao-paulo-on-december-22-2026|NO: 21°C,Sao Paulo,2026-12-22,no,0.76,0.99,24.75,0,0,0,0.71,
