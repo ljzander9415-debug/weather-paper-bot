@@ -14,6 +14,7 @@ Writes data/bt3_results.json.
 import csv
 import datetime as dt
 import gzip
+import io
 import json
 import math
 import sys
@@ -36,9 +37,75 @@ K_BANDS = [(0.50, 0.90), (0.50, 0.95), (0.70, 0.97), (0.80, 0.97)]
 PM_COST = 0.04
 
 
+STATIONS = sorted(set(json.loads(P.TZ_JSON.read_text(encoding="utf-8")) if P.TZ_JSON.exists() else []) | set(U.KALSHI_SERIES))
+ISD = "https://www.ncei.noaa.gov/data/global-hourly/access/2026/"
+ISD_HISTORY = "https://www.ncei.noaa.gov/pub/data/noaa/isd-history.csv"
+
+
+def _download(url, timeout=300):
+    import urllib.request
+    req = urllib.request.Request(url, headers={"User-Agent": "weather-paper-research"})
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read()
+        except Exception as ex:  # noqa: BLE001
+            print(f"  {url.rsplit('/', 1)[-1]}: {ex}", flush=True)
+            time.sleep(5 * (attempt + 1))
+    return None
+
+
+def build_isd():
+    """Write data/temps.csv.gz from NOAA's Integrated Surface Database (global hourly METAR/SYNOP)."""
+    hist = _download(ISD_HISTORY)
+    if not hist:
+        return False
+    ids = {}
+    for r in csv.DictReader(io.StringIO(hist.decode("utf-8", "replace"))):
+        icao = (r.get("ICAO") or "").strip().upper()
+        if icao in STATIONS and (r.get("END") or "") >= "20261001":
+            ids.setdefault(icao, []).append(r["USAF"] + r["WBAN"])
+    print(f"ISD ids for {len(ids)}/{len(STATIONS)} stations", flush=True)
+    lo, hi = (START - dt.timedelta(days=3)).isoformat(), (END + dt.timedelta(days=3)).isoformat()
+    rows = []
+    for st in STATIONS:
+        n = 0
+        for sid in ids.get(st, []):
+            data = _download(ISD + sid + ".csv")
+            if not data:
+                continue
+            for r in csv.DictReader(io.StringIO(data.decode("utf-8", "replace"))):
+                d = r.get("DATE") or ""
+                if not (lo <= d[:10] <= hi):
+                    continue
+                if (r.get("REPORT_TYPE") or "").strip() not in ("FM-15", "FM-16", "FM-12", "SY-MT", "SAO"):
+                    continue
+                tmp = (r.get("TMP") or "").split(",")
+                if not tmp or tmp[0] in ("", "+9999"):
+                    continue
+                mx = ""
+                for k in ("KA1", "KA2"):
+                    v = (r.get(k) or "").split(",")
+                    if len(v) >= 3 and v[0] == "006" and v[1] == "M" and v[2] not in ("+9999", ""):
+                        mx = int(v[2])
+                rows.append((st, d[:16].replace("T", " "), int(tmp[0]), mx))
+                n += 1
+            if n > 100:
+                break
+        print(f"  ISD {st}: {n} reports", flush=True)
+    with gzip.open("data/temps.csv.gz", "wt", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["station", "utc", "t10", "max6", "min6"])
+        for r in rows:
+            w.writerow(list(r) + [""])
+    return True
+
+
 def load_temps():
     """{station: [(utc datetime, temp C, max6 C or None)]}"""
     out = {}
+    if not Path("data/temps.csv.gz").exists():
+        build_isd()
     with gzip.open("data/temps.csv.gz", "rt", encoding="utf-8") as f:
         for r in csv.DictReader(f):
             try:
