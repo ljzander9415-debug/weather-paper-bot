@@ -626,3 +626,7 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-22T18:35:00Z,LM,lowest-temperature-in-beijing-on-december-23-2026,-10°C,2026-12-23,0.5,13.03,6.51,0
 2026-12-22T18:40:00Z,LM,lowest-temperature-in-shanghai-on-december-23-2026,8°C,2026-12-23,0.7,5.0,3.5,1
 2026-12-22T18:50:00Z,H1,highest-temperature-in-chicago-on-december-22-2026,58°F to 59°F,2026-12-22,0.7,5.0,3.5,1
+2026-12-22T19:40:00Z,H1,highest-temperature-in-dallas-on-december-22-2026,72°F to 73°F,2026-12-22,0.68,21.45,14.59,1
+2026-12-22T19:40:00Z,H1,highest-temperature-in-dallas-on-december-22-2026,72°F to 73°F,2026-12-22,0.69,8.09,5.58,1
+2026-12-22T19:40:00Z,H1,highest-temperature-in-dallas-on-december-22-2026,72°F to 73°F,2026-12-22,0.7,13.23,9.26,1
+2026-12-22T19:40:00Z,H1,highest-temperature-in-dallas-on-december-22-2026,72°F to 73°F,2026-12-22,0.71,38.36,27.24,1
