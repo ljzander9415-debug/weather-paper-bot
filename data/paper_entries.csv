@@ -261,3 +261,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-22T15:15:00Z,H1,high,highest-temperature-in-buenos-aires-on-december-22-2026,Buenos Aires,SAEZ,2026-12-22,C,2026-12-22 12:15,35°C or higher,0.685,0.66,0.71,16.02,0.7,0.98,,,1000
 2026-12-22T16:05:00Z,H1,high,highest-temperature-in-buenos-aires-on-december-22-2026,Buenos Aires,SAEZ,2026-12-22,C,2026-12-22 13:05,35°C or higher,0.77,0.57,0.97,,0.69,1.04,,,1000
 2026-12-22T16:10:00Z,LM,low,lowest-temperature-in-seoul-on-december-23-2026,Seoul (Incheon),RKSI,2026-12-23,C,2026-12-23 01:10,4°C,0.545,0.54,0.55,10.0,0.46,0.981,,,1000
+2026-12-22T16:35:00Z,H1,high,highest-temperature-in-sao-paulo-on-december-22-2026,Sao Paulo,SBGR,2026-12-22,C,2026-12-22 13:35,34°C,0.785,0.72,0.85,5.0,0.79,1.005,,,1000
