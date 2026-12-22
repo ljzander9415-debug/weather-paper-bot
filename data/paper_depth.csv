@@ -587,3 +587,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-22T19:35:00Z,Polymarket.com,LM,lowest-temperature-in-mexico-city-on-december-22-2026|13°C,Mexico City,2026-12-22,yes,0.565,,0,0,0,0,0.07,
 2026-12-22T19:40:00Z,Polymarket.com,LM,lowest-temperature-in-mexico-city-on-december-22-2026|13°C,Mexico City,2026-12-22,yes,0.565,,0,0,0,0,0.07,
 2026-12-22T19:40:00Z,Polymarket.com,H1,highest-temperature-in-dallas-on-december-22-2026|72°F to 73°F,Dallas,2026-12-22,yes,0.715,0.68,14.59,56.66,81.13,4,0.63,
+2026-12-22T19:45:00Z,Polymarket.com,LM,lowest-temperature-in-mexico-city-on-december-22-2026|13°C,Mexico City,2026-12-22,yes,0.565,,0,0,0,0,0.06,
