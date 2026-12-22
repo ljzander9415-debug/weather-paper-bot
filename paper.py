@@ -599,7 +599,8 @@ def live_stats(entries, res):
     op = [x for x in positions if x["status"] == "open" and x["rule"] in PORTFOLIO]
     open_pnl = {"bid": round(sum(x["open_pnl"] or 0 for x in op), 2), "mid": round(sum(x["open_pnl_mid"] or 0 for x in op), 2),
                 "cost": round(sum(x["dollars"] for x in op), 2),
-                "by_rule": {r: round(sum(x["open_pnl_mid"] or 0 for x in op if x["rule"] == r), 2) for r in RULES},
+                "by_rule": {r: round(sum(x["open_pnl_mid"] or 0 for x in positions if x["status"] == "open" and x["rule"] == r), 2)
+                            for r in RULES},   # every rule, test ones too, so their chart lines show
                 "settled": round(sum(x["pnl"] or 0 for x in positions if x["status"] != "open" and x["rule"] in PORTFOLIO), 2)}
     for x in feed:
         x["t"] = ampm(x["t"])
