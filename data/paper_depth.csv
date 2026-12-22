@@ -335,3 +335,6 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-22T09:35:00Z,Polymarket.com,H1,highest-temperature-in-lucknow-on-december-22-2026|22°C,Lucknow,2026-12-22,yes,0.82,0.93,1.79,0,0,0,0.64,
 2026-12-22T09:40:00Z,Polymarket.com,H1,highest-temperature-in-moscow-on-december-22-2026|3°C,Moscow,2026-12-22,yes,0.82,0.9,9.0,0,0,0,0.46,
 2026-12-22T09:40:00Z,Polymarket.com,H1,highest-temperature-in-karachi-on-december-22-2026|25°C,Karachi,2026-12-22,yes,0.82,0.79,7.9,21.7,27.0,3,0.65,
+2026-12-22T10:00:00Z,Polymarket.com,LN,lowest-temperature-in-milan-on-december-22-2026|NO: 0°C,Milan,2026-12-22,no,0.92,0.98,4.9,0,0,0,0.49,
+2026-12-22T10:00:00Z,Polymarket.com,L2,lowest-temperature-in-munich-on-december-22-2026|-1°C,Munich,2026-12-22,yes,0.93,0.98,4.9,0,0,0,0.58,
+2026-12-22T10:00:00Z,Polymarket.com,H1,highest-temperature-in-jeddah-on-december-22-2026|33°C,Jeddah,2026-12-22,yes,0.82,0.83,8.3,0,0,0,0.63,
