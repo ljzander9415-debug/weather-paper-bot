@@ -63,9 +63,10 @@ def build_isd():
     ids = {}
     for r in csv.DictReader(io.StringIO(hist.decode("utf-8", "replace"))):
         icao = (r.get("ICAO") or "").strip().upper()
-        if icao in STATIONS and (r.get("END") or "") >= "20261001":
-            ids.setdefault(icao, []).append(r["USAF"] + r["WBAN"])
-    print(f"ISD ids for {len(ids)}/{len(STATIONS)} stations", flush=True)
+        if icao in STATIONS and r.get("USAF") and r.get("WBAN"):
+            ids.setdefault(icao, []).append((r.get("END") or "", r["USAF"] + r["WBAN"]))
+    ids = {k: [sid for _, sid in sorted(v, reverse=True)][:4] for k, v in ids.items()}
+    print(f"ISD ids for {len(ids)}/{len(STATIONS)} stations; e.g. {list(ids.items())[:3]}", flush=True)
     lo, hi = (START - dt.timedelta(days=3)).isoformat(), (END + dt.timedelta(days=3)).isoformat()
     rows = []
     for st in STATIONS:
