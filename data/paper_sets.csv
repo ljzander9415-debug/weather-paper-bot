@@ -1,0 +1,2 @@
+logged_utc,event_slug,city,kind,date,local_time,ranges,sum_ask,cost,profit_pct
+2026-12-22T13:25:00Z,highest-temperature-in-london-on-december-22-2026,London,high,2026-12-22,2026-12-22 13:25,11,0.988,0.9887,1.15
