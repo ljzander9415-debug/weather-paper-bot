@@ -164,3 +164,6 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-22T04:50:00Z,LM,low,lowest-temperature-in-chengdu-on-december-22-2026,Chengdu,ZUUU,2026-12-22,C,2026-12-22 12:50,5°C,0.715,0.5,0.93,5.0,0.92,0.99,,,1000
 2026-12-22T04:55:00Z,H1,high,highest-temperature-in-manila-on-december-22-2026,Manila,RPLL,2026-12-22,C,2026-12-22 12:55,32°C,0.73,0.6,0.86,9.54,0.7,0.924,,,1000
 2026-12-22T04:55:00Z,LM,low,lowest-temperature-in-warsaw-on-december-22-2026,Warsaw,EPWA,2026-12-22,C,2026-12-22 05:55,5°C,0.57,0.55,0.59,36.0,0.56,1.017,,,1000
+2026-12-22T05:00:00Z,H1,high,highest-temperature-in-shanghai-on-december-22-2026,Shanghai,ZSPD,2026-12-22,C,2026-12-22 13:00,12°C,0.77,0.68,0.86,5.0,0.72,0.989,,,1000
+2026-12-22T05:00:00Z,H1,high,highest-temperature-in-taipei-on-december-22-2026,Taipei,RCSS,2026-12-22,C,2026-12-22 13:00,24°C,0.7,0.62,0.78,239.9,0.79,1.011,,,1000
+2026-12-22T05:00:00Z,H1,high,highest-temperature-in-chongqing-on-december-22-2026,Chongqing,ZUCK,2026-12-22,C,2026-12-22 13:00,9°C,0.685,0.58,0.79,10.0,0.78,0.966,,,1000
