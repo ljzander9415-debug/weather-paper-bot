@@ -386,3 +386,5 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-22T12:05:00Z,Polymarket.com,LM,lowest-temperature-in-sao-paulo-on-december-22-2026|22°C,Sao Paulo,2026-12-22,yes,0.93,,0,0,0,0,0.16,
 2026-12-22T12:10:00Z,Polymarket.com,LM,lowest-temperature-in-sao-paulo-on-december-22-2026|22°C,Sao Paulo,2026-12-22,yes,0.93,,0,0,0,0,0.19,
 2026-12-22T12:15:00Z,Polymarket.com,LM,lowest-temperature-in-sao-paulo-on-december-22-2026|22°C,Sao Paulo,2026-12-22,yes,0.93,,0,0,0,0,0.19,
+2026-12-22T12:20:00Z,Polymarket.com,LM,lowest-temperature-in-sao-paulo-on-december-22-2026|22°C,Sao Paulo,2026-12-22,yes,0.93,,0,0,0,0,0.19,
+2026-12-22T12:20:00Z,Polymarket.com,H1,highest-temperature-in-madrid-on-december-22-2026|11°C,Madrid,2026-12-22,yes,0.82,0.7,18.63,124.63,166.0,8,0.65,
