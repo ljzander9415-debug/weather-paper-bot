@@ -599,3 +599,9 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-22T17:30:00Z,H1,highest-temperature-in-miami-on-december-22-2026,78°F to 79°F,2026-12-22,0.7,21.48,15.04,0
 2026-12-22T17:30:00Z,H1,highest-temperature-in-miami-on-december-22-2026,78°F to 79°F,2026-12-22,0.71,36.92,26.21,0
 2026-12-22T17:35:00Z,LM,lowest-temperature-in-beijing-on-december-23-2026,-10°C,2026-12-23,0.53,20.0,10.6,1
+2026-12-22T17:40:00Z,H1,highest-temperature-in-toronto-on-december-22-2026,6°C,2026-12-22,0.66,25.0,16.5,1
+2026-12-22T17:40:00Z,H1,highest-temperature-in-toronto-on-december-22-2026,6°C,2026-12-22,0.67,26.61,17.83,1
+2026-12-22T17:40:00Z,H1,highest-temperature-in-toronto-on-december-22-2026,6°C,2026-12-22,0.68,10.64,7.24,1
+2026-12-22T17:40:00Z,H1,highest-temperature-in-toronto-on-december-22-2026,6°C,2026-12-22,0.69,33.03,22.79,1
+2026-12-22T17:40:00Z,H1,highest-temperature-in-toronto-on-december-22-2026,6°C,2026-12-22,0.7,14.99,10.49,1
+2026-12-22T17:40:00Z,H1,highest-temperature-in-toronto-on-december-22-2026,6°C,2026-12-22,0.71,24.81,17.62,1
