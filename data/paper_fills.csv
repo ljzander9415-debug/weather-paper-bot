@@ -394,3 +394,8 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-22T05:20:00Z,LM,lowest-temperature-in-london-on-december-22-2026,5°C,2026-12-22,0.84,5.0,4.2,1
 2026-12-22T05:20:00Z,LM,lowest-temperature-in-london-on-december-22-2026,5°C,2026-12-22,0.85,16.0,13.6,1
 2026-12-22T05:20:00Z,LM,lowest-temperature-in-london-on-december-22-2026,5°C,2026-12-22,0.88,16.03,14.11,1
+2026-12-22T05:25:00Z,H1,highest-temperature-in-tokyo-on-december-22-2026,10°C,2026-12-22,0.74,10.0,7.4,1
+2026-12-22T05:25:00Z,H1,highest-temperature-in-tokyo-on-december-22-2026,10°C,2026-12-22,0.75,25.0,18.75,1
+2026-12-22T05:25:00Z,H1,highest-temperature-in-tokyo-on-december-22-2026,10°C,2026-12-22,0.76,7.03,5.34,1
+2026-12-22T05:25:00Z,H1,highest-temperature-in-tokyo-on-december-22-2026,10°C,2026-12-22,0.78,21.93,17.11,1
+2026-12-22T05:25:00Z,H1,highest-temperature-in-tokyo-on-december-22-2026,10°C,2026-12-22,0.79,10.04,7.93,1
