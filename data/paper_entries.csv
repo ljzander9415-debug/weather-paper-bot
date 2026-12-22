@@ -263,3 +263,8 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-22T16:10:00Z,LM,low,lowest-temperature-in-seoul-on-december-23-2026,Seoul (Incheon),RKSI,2026-12-23,C,2026-12-23 01:10,4°C,0.545,0.54,0.55,10.0,0.46,0.981,,,1000
 2026-12-22T16:35:00Z,H1,high,highest-temperature-in-sao-paulo-on-december-22-2026,Sao Paulo,SBGR,2026-12-22,C,2026-12-22 13:35,34°C,0.785,0.72,0.85,5.0,0.79,1.005,,,1000
 2026-12-22T16:50:00Z,LM,low,lowest-temperature-in-shenzhen-on-december-23-2026,Shenzhen,ZGSZ,2026-12-23,C,2026-12-23 00:50,15°C,0.695,0.69,0.7,5.0,,0.945,,,1000
+2026-12-22T17:00:00Z,H1,high,highest-temperature-in-nyc-on-december-22-2026,NYC,KLGA,2026-12-22,F,2026-12-22 12:00,46°F to 47°F,0.76,0.74,0.78,20.0,0.66,1.006,,,1000
+2026-12-22T17:00:00Z,H1,high,highest-temperature-in-atlanta-on-december-22-2026,Atlanta,KATL,2026-12-22,F,2026-12-22 12:00,62°F to 63°F,0.665,0.62,0.71,20.0,0.67,1.002,,,1000
+2026-12-22T17:00:00Z,H1,high,highest-temperature-in-miami-on-december-22-2026,Miami,KMIA,2026-12-22,F,2026-12-22 12:00,78°F to 79°F,0.655,0.63,0.68,6.75,0.68,1.024,,,1000
+2026-12-22T17:00:00Z,L2,low,lowest-temperature-in-los-angeles-on-december-22-2026,Los Angeles,KLAX,2026-12-22,F,2026-12-22 09:00,50°F to 51°F,0.87,0.77,0.97,20.0,0.93,1.005,51,55,1000
+2026-12-22T17:00:00Z,LN,low,lowest-temperature-in-los-angeles-on-december-22-2026,Los Angeles,KLAX,2026-12-22,F,2026-12-22 09:00,NO: 48°F to 49°F,0.865,0.76,0.97,5.0,0.63,1.005,51,55,1000

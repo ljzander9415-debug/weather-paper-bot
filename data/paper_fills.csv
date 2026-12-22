@@ -585,3 +585,14 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-22T16:50:00Z,LM,lowest-temperature-in-shenzhen-on-december-23-2026,15°C,2026-12-23,0.92,12.5,11.5,1
 2026-12-22T16:50:00Z,LM,lowest-temperature-in-shenzhen-on-december-23-2026,15°C,2026-12-23,0.93,14.28,13.28,1
 2026-12-22T16:55:00Z,LM,lowest-temperature-in-shenzhen-on-december-23-2026,15°C,2026-12-23,0.69,5.0,3.45,0
+2026-12-22T17:00:00Z,H1,highest-temperature-in-nyc-on-december-22-2026,46°F to 47°F,2026-12-22,0.78,20.0,15.6,1
+2026-12-22T17:00:00Z,H1,highest-temperature-in-nyc-on-december-22-2026,46°F to 47°F,2026-12-22,0.79,5.88,4.65,1
+2026-12-22T17:00:00Z,H1,highest-temperature-in-nyc-on-december-22-2026,46°F to 47°F,2026-12-22,0.8,10.0,8.0,1
+2026-12-22T17:00:00Z,H1,highest-temperature-in-nyc-on-december-22-2026,46°F to 47°F,2026-12-22,0.81,39.1,31.67,1
+2026-12-22T17:00:00Z,H1,highest-temperature-in-nyc-on-december-22-2026,46°F to 47°F,2026-12-22,0.82,46.03,37.74,1
+2026-12-22T17:00:00Z,H1,highest-temperature-in-atlanta-on-december-22-2026,62°F to 63°F,2026-12-22,0.72,20.0,14.4,1
+2026-12-22T17:00:00Z,H1,highest-temperature-in-miami-on-december-22-2026,78°F to 79°F,2026-12-22,0.67,6.75,4.52,1
+2026-12-22T17:00:00Z,H1,highest-temperature-in-miami-on-december-22-2026,78°F to 79°F,2026-12-22,0.68,11.03,7.5,1
+2026-12-22T17:00:00Z,H1,highest-temperature-in-miami-on-december-22-2026,78°F to 79°F,2026-12-22,0.69,5.33,3.68,1
+2026-12-22T17:00:00Z,H1,highest-temperature-in-miami-on-december-22-2026,78°F to 79°F,2026-12-22,0.7,18.03,12.62,1
+2026-12-22T17:00:00Z,H1,highest-temperature-in-miami-on-december-22-2026,78°F to 79°F,2026-12-22,0.71,17.16,12.18,1
