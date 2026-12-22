@@ -143,3 +143,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-21T23:00:00Z,H1,high,highest-temperature-in-wellington-on-december-22-2026,Wellington,NZWN,2026-12-22,C,2026-12-22 12:00,16°C,0.77,0.7,0.84,9.97,0.85,1.004,,,1000
 2026-12-22T00:00:00Z,H1,high,highest-temperature-in-wellington-on-december-22-2026,Wellington,NZWN,2026-12-22,C,2026-12-22 13:00,16°C,0.67,0.6,0.74,15.73,0.75,0.989,,,1000
 2026-12-22T01:25:00Z,H1,high,highest-temperature-in-wellington-on-december-22-2026,Wellington,NZWN,2026-12-22,C,2026-12-22 14:25,18°C,0.7375,0.656,0.819,5.0,0.918,0.972,,,1000
+2026-12-22T02:40:00Z,L2,low,lowest-temperature-in-shenzhen-on-december-22-2026,Shenzhen,ZGSZ,2026-12-22,C,2026-12-22 10:40,12°C,0.89,0.8,0.98,5.0,0.92,1.131,12,15,1000
