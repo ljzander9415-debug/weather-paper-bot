@@ -11,7 +11,7 @@
   color-scheme: light;
   --bg: #f6f6f4; --surface-1: #ffffff; --border: #e4e4e0;
   --text-primary: #191919; --text-secondary: #666666; --grid: #ececec;
-  --series-free: #257de0; --series-free_bc: #f47230; --series-market: #00b894; --series-wethr: #f2a600; --us-kh: #7c4dff; --us-kc: #0e9aa7; --us-ph: #d6338a; --us-pl: #6b7a8f;
+  --series-free: #257de0; --series-free_bc: #f47230; --series-market: #00b894; --series-wethr: #f2a600; --us-kh: #7c4dff; --us-kc: #0e9aa7; --us-ph: #d6338a; --us-pl: #6b7a8f; --lm: #8d6e00;
   --ref: #9c9c9c; --chip: #efefef;
 }
 @media (prefers-color-scheme: dark) {
@@ -19,7 +19,7 @@
     color-scheme: dark;
     --bg: #111111; --surface-1: #191919; --border: #2c2c2c;
     --text-primary: #efefef; --text-secondary: #9c9c9c; --grid: #2a2a2a;
-    --series-free: #338ced; --series-free_bc: #e76624; --series-market: #00a888; --series-wethr: #d28e05; --us-kh: #9d7bff; --us-kc: #2bbcc8; --us-ph: #ec5fa6; --us-pl: #93a1b5;
+    --series-free: #338ced; --series-free_bc: #e76624; --series-market: #00a888; --series-wethr: #d28e05; --us-kh: #9d7bff; --us-kc: #2bbcc8; --us-ph: #ec5fa6; --us-pl: #93a1b5; --lm: #d4ad2a;
     --ref: #6b6b6b; --chip: #262626;
   }
 }
@@ -27,7 +27,7 @@
     color-scheme: dark;
     --bg: #111111; --surface-1: #191919; --border: #2c2c2c;
     --text-primary: #efefef; --text-secondary: #9c9c9c; --grid: #2a2a2a;
-    --series-free: #338ced; --series-free_bc: #e76624; --series-market: #00a888; --series-wethr: #d28e05; --us-kh: #9d7bff; --us-kc: #2bbcc8; --us-ph: #ec5fa6; --us-pl: #93a1b5;
+    --series-free: #338ced; --series-free_bc: #e76624; --series-market: #00a888; --series-wethr: #d28e05; --us-kh: #9d7bff; --us-kc: #2bbcc8; --us-ph: #ec5fa6; --us-pl: #93a1b5; --lm: #d4ad2a;
     --ref: #6b6b6b; --chip: #262626;
 }
 * { box-sizing: border-box; }
@@ -166,13 +166,22 @@ footer li { margin: 3px 0; }
       <div class="rule"><div class="rname"><span class="dot" style="background:var(--series-market)"></span>L2 · Low already set</div>
         <div>After 9 AM local, buy the range holding the day's low so far once the temperature is 2°C / 3°F above it, priced <b>50–90¢</b>. <b>$2</b> instead of $1 when under 70¢.</div></div>
       <div class="rule"><div class="rname"><span class="dot" style="background:var(--us-kh)"></span>H2 · High already set</div>
-        <div>Added Dec 21. The mirror of L2 for highs: from <b>3 PM local</b>, once the temperature is 2°C / 3°F below the day's high so far, buy the range holding that high, priced <b>50–95¢</b>. Counted with the other three. Not backtested yet (past temperature readings couldn't be downloaded), so watch its own record on the Live tab.</div></div>
+        <div>Added Dec 21. The mirror of L2 for highs: from <b>3 PM local</b>, once the temperature is 2°C / 3°F below the day's high so far, buy the range holding that high, priced <b>30–95¢</b>. Counted with the other three. Replay on 8 US cities (Oct 23–Dec 19): 98–99% won; the newer month, with more reliable prices, returned about +11–28% with no losses in ~50 trades. It loses money on Kalshi, so it runs on Polymarket.com only.</div></div>
+      <div class="rule"><div class="rname"><span class="dot" style="background:var(--lm)"></span>LM · Test: lows momentum</div>
+        <div>Added Dec 21, paper test, <b>not counted</b> in the totals. Buys a low-temperature range whose price jumped <b>10¢+ within the last hour</b>, priced <b>50–90¢</b> (usually a sign new readings just moved the market). Replay Oct 23–Dec 19: 1,777 trades, +8.6% / +6.6% by month.</div></div>
+      <div class="rule"><div class="rname"><span class="dot" style="background:var(--text-secondary)"></span>Mispriced-set watch</div>
+        <div>Added Dec 21. Flags any market where buying one of every range at the real asking prices costs under $1 (a near-guaranteed profit, since exactly one range wins). Logged below; not traded or counted.</div></div>
     </div>
   </div>
   <div class="kpis" id="paperkpis"></div>
   <div class="card section" id="paper-empty" hidden>
     <h2>No paper entries yet</h2>
     <div class="hint" style="margin:0">Entries appear when a rule triggers, mostly in each city's morning. If nothing shows after a few hours, double-click <b>check</b> in the WeatherTracker folder and look at data\paper_log.txt.</div>
+  </div>
+  <div class="card section" id="sets-card">
+    <h2>Mispriced-set watch</h2>
+    <div class="hint" id="setshint"></div>
+    <div class="tablewrap" style="max-height:320px"><table id="setstable"></table></div>
   </div>
   <div class="card section" id="paper-card">
     <h2>Live paper results</h2>
@@ -497,6 +506,7 @@ function render() {
   renderUS();
   renderLiq();
   renderCal();
+  renderSets();
 
   // Live paper rules
   {
@@ -505,8 +515,8 @@ function render() {
     const anyEntries = rules.some(r => r.signals);
     card.hidden = !anyEntries;
     document.getElementById('paper-empty').hidden = !!anyEntries;
-    const PC = { H1: css('--series-free'), L1: css('--series-free_bc'), L2: css('--series-market'), H2: css('--us-kh') };
-    const main = rules;
+    const PC = { H1: css('--series-free'), L1: css('--series-free_bc'), L2: css('--series-market'), H2: css('--us-kh'), LM: css('--lm') };
+    const main = rules.filter(r => r.rule !== 'LM');
     const sum = k => main.reduce((s, r) => s + (r[k] || 0), 0);
     const settled = sum('settled'), pnl = sum('pnl_at_ask');
     const wins = main.reduce((s, r) => s + (r.win_rate || 0) * (r.settled || 0), 0);
@@ -736,7 +746,7 @@ function renderExchanges() {
 
 function renderLive() {
   const L = DATA.paper && DATA.paper.live;
-  const PC = { H1: css('--series-free'), L1: css('--series-free_bc'), L2: css('--series-market'), H2: css('--us-kh') };
+  const PC = { H1: css('--series-free'), L1: css('--series-free_bc'), L2: css('--series-market'), H2: css('--us-kh'), LM: css('--lm') };
   const C3 = PC, MAIN = ['H1', 'L1', 'L2', 'H2'];
   if (!L) { document.getElementById('livehint').textContent = 'No live data yet: the 5-minute checks fill this in.'; return; }
   const ageMin = DATA.paper.updated ? Math.round((Date.now() - Date.parse(DATA.paper.updated.replace(' UTC', 'Z').replace(' ', 'T'))) / 60000) : null;
@@ -751,21 +761,21 @@ function renderLive() {
     const R = L.record || {}, OPn = L.open_pnl || {};
     const won = MAIN.reduce((s, k) => s + ((R[k] || {}).won || 0), 0), lost = MAIN.reduce((s, k) => s + ((R[k] || {}).lost || 0), 0);
     const realized = MAIN.reduce((s, k) => s + ((R[k] || {}).realized || 0), 0);
-    const per = MAIN.map(k => `${k} ${(R[k] || {}).won || 0}–${(R[k] || {}).lost || 0}`).join(' · ');
+    const per = MAIN.map(k => `${k} ${(R[k] || {}).won || 0}–${(R[k] || {}).lost || 0}`).join(' · ') + ` · test LM ${(R.LM || {}).won || 0}–${(R.LM || {}).lost || 0}`;
     const col = v => v > 0 ? 'up' : v < 0 ? 'down' : '';
     const openN = MAIN.reduce((s, k) => s + ((L.open_now || {})[k] || 0), 0);
     document.getElementById('livekpis').innerHTML =
       kpi('Record (won–lost)', `${won}–${lost}`, won + lost ? `${per} · ${Math.round(100 * won / (won + lost))}% won` : per + ' · no results yet') +
       kpi('Realized P&L', `<span class="${col(realized)}">${fmt$(realized)}</span>`, 'settled positions') +
       kpi('Unrealized P&L', `<span class="${col(OPn.mid || 0)}">${fmt$(OPn.mid || 0)}</span>`, `open positions at a fair price · ${fmt$(OPn.bid || 0)} if sold at the bid`) +
-      kpi('Open positions', openN, `$${Math.round(OPn.cost || 0)} invested · ${MAIN.map(k => k + ' ' + ((L.open_now || {})[k] || 0)).join(' · ')}`);
+      kpi('Open positions', openN, `$${Math.round(OPn.cost || 0)} invested · ${MAIN.map(k => k + ' ' + ((L.open_now || {})[k] || 0)).join(' · ')} · test LM ${(L.open_now || {}).LM || 0}`);
   }
   const OS = L.open_series || { t: [] };
-  document.getElementById('openchips').innerHTML = ['H1', 'L1', 'L2', 'H2'].map(k => `<div class="c"><span class="dot" style="background:${PC[k]}"></span>${k} open <b>${(L.open_now || {})[k] ?? 0}</b></div>`).join('');
+  document.getElementById('openchips').innerHTML = ['H1', 'L1', 'L2', 'H2', 'LM'].map(k => `<div class="c"><span class="dot" style="background:${PC[k]}"></span>${k} open <b>${(L.open_now || {})[k] ?? 0}</b></div>`).join('');
   const PH = DATA.paper.pnl_history;
   drawChart('openchart', PH && PH.t.length ? { type: 'line', data: { labels: PH.t, datasets: [
       { label: 'All four', data: PH.ALL, borderColor: css('--series-wethr'), backgroundColor: css('--series-wethr'), borderWidth: 2, pointRadius: 0, pointHoverRadius: 5, tension: 0 },
-      ...['H1', 'L1', 'L2', 'H2'].filter(k => PH[k]).map(k => ({ label: k, data: PH[k], borderColor: PC[k], backgroundColor: PC[k], borderWidth: 2, pointRadius: 0, pointHoverRadius: 5, tension: 0 }))] },
+      ...['H1', 'L1', 'L2', 'H2', 'LM'].filter(k => PH[k]).map(k => ({ label: k, data: PH[k], borderColor: PC[k], backgroundColor: PC[k], borderWidth: 2, pointRadius: 0, pointHoverRadius: 5, tension: 0 }))] },
     options: baseOpts({ y: { title: 'Live paper P&L ($)', money: true }, x: {} }, true) } : null, 'The line starts with the next 5-minute check.');
   const money = v => v == null ? '—' : '$' + v.toFixed(v < 10 ? 2 : 0);
   const pill = k => ({ html: `<span class="pill"><span class="dot" style="background:${PC[k]}"></span><b>${k}</b></span>`, v: k });
@@ -976,8 +986,8 @@ for (const k of Object.keys(EXCH)) {
   document.getElementById('ex-' + k + '-bt').innerHTML = exBacktest(k);
 }
 const LIQ = {
-  pm: { name: 'Polymarket.com', rules: ['H1', 'L1', 'L2', 'H2'], get: () => DATA.paper && DATA.paper.depth,
-    when: 'the first time the bot looks at each new position', color: () => ({ H1: css('--series-free'), L1: css('--series-free_bc'), L2: css('--series-market'), H2: css('--us-kh') }) },
+  pm: { name: 'Polymarket.com', rules: ['H1', 'L1', 'L2', 'H2', 'LM'], get: () => DATA.paper && DATA.paper.depth,
+    when: 'the first time the bot looks at each new position', color: () => ({ H1: css('--series-free'), L1: css('--series-free_bc'), L2: css('--series-market'), H2: css('--us-kh'), LM: css('--lm') }) },
   kalshi: { name: 'Kalshi', rules: ['KM', 'KC'], get: () => DATA.paper && DATA.paper.us && DATA.paper.us.live && DATA.paper.us.live.kalshi && DATA.paper.us.live.kalshi.depth,
     when: 'the moment each signal fires', color: () => US_COLOR() },
   pmus: { name: 'Polymarket US', rules: ['PL', 'PH'], get: () => DATA.paper && DATA.paper.us && DATA.paper.us.live && DATA.paper.us.live.pmus && DATA.paper.us.live.pmus.depth,
@@ -1172,7 +1182,7 @@ function table(id, head, rows, emptyMsg, defaultSort) {
 
 // ---------------------------------------------------------------- calendar: P&L per market day
 const CAL = {
-  pm: { name: 'Polymarket.com', rules: ['H1', 'L1', 'L2', 'H2'], test: [], get: () => DATA.paper && DATA.paper.live && DATA.paper.live.calendar, color: () => LIQ.pm.color() },
+  pm: { name: 'Polymarket.com', rules: ['H1', 'L1', 'L2', 'H2', 'LM'], test: ['LM'], get: () => DATA.paper && DATA.paper.live && DATA.paper.live.calendar, color: () => LIQ.pm.color() },
   kalshi: { name: 'Kalshi', rules: ['KM', 'KC'], test: [], get: () => DATA.paper && DATA.paper.us && DATA.paper.us.live && DATA.paper.us.live.kalshi && DATA.paper.us.live.kalshi.calendar, color: () => US_COLOR() },
   pmus: { name: 'Polymarket US', rules: ['PL', 'PH'], test: [], get: () => DATA.paper && DATA.paper.us && DATA.paper.us.live && DATA.paper.us.live.pmus && DATA.paper.us.live.pmus.calendar, color: () => US_COLOR() }
 };
@@ -1247,6 +1257,16 @@ function renderCal() {
         { n: srow[r].pnl, html: sgn(srow[r].pnl) }, { n: srow[r].won + srow[r].lost + srow[r].open, t: srow[r].won + srow[r].lost + srow[r].open },
         { n: srow[r].won, t: srow[r].won }, { n: srow[r].lost, t: srow[r].lost }, { n: srow[r].open, t: srow[r].open }]), 'Nothing that day.');
   }
+}
+
+function renderSets() {
+  const S = (DATA.paper && DATA.paper.sets) || { count: 0, recent: [] };
+  document.getElementById('setshint').textContent = S.count
+    ? `${S.count} times in ${S.events} markets, buying one of every range at the asking price cost under $1. "Profit" is per set if every range could be bought at that price (often only a few dollars are on offer).`
+    : 'Nothing yet: every check so far, buying one of every range at the asking prices cost $1 or more. If this stays empty, the backtest\'s "mispriced sets" were just stale prices.';
+  table('setstable', ['Time (Central)', 'City', 'Market', 'Market day', 'Ranges', 'Asks add up to', 'Cost with fees', 'Profit per set'],
+    S.recent.map(r => [r.t, r.city, r.kind, r.date, { n: +r.ranges, t: r.ranges }, { n: +r.sum_ask, t: (100 * r.sum_ask).toFixed(1) + '¢' },
+      { n: +r.cost, t: (100 * r.cost).toFixed(1) + '¢' }, { n: +r.profit_pct, t: '+' + (+r.profit_pct).toFixed(1) + '%' }]), 'None seen yet.');
 }
 
 const TABS = ['paper', 'live', 'research', 'pm-liq', 'pm-cal', 'kalshi', 'kalshi-live', 'kalshi-bt', 'kalshi-liq', 'kalshi-cal', 'pmus', 'pmus-live', 'pmus-bt', 'pmus-liq', 'pmus-cal', 'forecast'];

@@ -57,8 +57,12 @@ RULES = {
            "bt_cost": 0.06, "max_ask": 0.93, "mid": (0.50, 0.90)},
     # Added Dec 21: the mirror of L2 for highs. Counted with the others at the user's request;
     # not backtested yet (past temperature readings could not be downloaded from GitHub's servers).
-    "H2": {"kind": "high", "desc": "Highs: high looks set (high-so-far range, 3 PM+, reading 2C/3F below), 50-95c",
-           "bt_cost": 0.04, "max_ask": 0.97, "mid": (0.50, 0.95)},
+    "H2": {"kind": "high", "desc": "Highs: high looks set (high-so-far range, 3 PM+, reading 2C/3F below), 30-95c",
+           "bt_cost": 0.04, "max_ask": 0.97, "mid": (0.30, 0.95)},
+    # Paper test, added Dec 21 (not in the totals): a low range whose price jumped 10c+ within the
+    # last hour, bought at 50-90c. Replay Oct 23-Dec 19: 1,777 trades, +8.6% / +6.6% by month.
+    "LM": {"kind": "low", "desc": "Test: lows momentum (range up 10c+ in the last hour), 50-90c",
+           "bt_cost": 0.06, "max_ask": 0.93, "mid": (0.50, 0.90), "test": True},
 }
 PORTFOLIO = [r for r, m in RULES.items() if not m.get("test")]   # the rules that count toward totals
 L1_SKIP_STATIONS = {"EGLC", "LFPB", "KLGA"}
@@ -78,6 +82,9 @@ BOOK_STATE_JSON = DATA / "paper_book_state.json"
 DEPTH_CSV = DATA / "paper_depth.csv"   # order book at each new position's first look: how much was on offer
 DEPTH_FIELDS = ["logged_utc", "exchange", "rule", "market", "station", "date", "side", "cap", "best_ask",
                 "ask_at_best_usd", "ask_to_cap_usd", "ask_to_cap_shares", "levels_to_cap", "best_bid", "bid_at_best_usd"]
+MID_HIST_JSON = DATA / "paper_mid_hist.json"  # each range's fair price over the last ~2 hours (for LM)
+SETS_CSV = DATA / "paper_sets.csv"             # mispriced-set watch: every range's asking price adds up under $1
+SET_FIELDS = ["logged_utc", "event_slug", "city", "kind", "date", "local_time", "ranges", "sum_ask", "cost", "profit_pct"]
 MARKS_JSON = DATA / "paper_marks.json"  # latest bid/ask for every range we hold
 FAIR_MAX_SPREAD = 0.10  # value positions at the middle price only when bid and ask are this close
 PNL_HISTORY_CSV = DATA / "paper_pnl_history.csv"  # one row per rule per 5-minute check
@@ -631,6 +638,13 @@ def cmd_paper_snapshot():
     events = [x for x in (parse_market_event(e) for e in fetch_open_events()) if x and x["station"]]
     T.log(f"Paper: {len(events)} open temperature markets")
     new, readings_cache = [], {}
+    try:
+        mid_hist = json.loads(MID_HIST_JSON.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        mid_hist = {}
+    now_s = int(now.replace(tzinfo=dt.timezone.utc).timestamp())
+    sets = []
+    set_seen = {(r["event_slug"], r["local_time"][:13]) for r in T.read_csv(SETS_CSV)}
     for e in events:
         tzname = station_tz(e["station"], tzc)
         if not tzname:
@@ -645,6 +659,25 @@ def cmd_paper_snapshot():
         mids = [mid_of(b) for b in e["buckets"]]
         sum_mid = sum(m for m in mids if m is not None)
         lt = ln.strftime("%Y-%m-%d %H:%M")
+        # price an hour ago for every range (LM), then remember this check's price
+        hour_ago = {}
+        for b in live:
+            hist = [x for x in mid_hist.get(b["token"] or "", []) if now_s - x[0] <= 7200]
+            old = [x for x in hist if 50 * 60 <= now_s - x[0] <= 75 * 60]
+            if old:
+                hour_ago[b["label"]] = min(old, key=lambda x: abs(now_s - x[0] - 3600))[1]
+            m0 = mid_of(b)
+            if b["token"] and m0 is not None:
+                mid_hist[b["token"]] = hist + [[now_s, round(m0, 4)]]
+        # mispriced-set watch: buying one of every range costs under $1 at the real asking prices
+        asks = [b["ask"] for b in e["buckets"] if not b["closed"]]
+        if live and len(asks) == len(e["buckets"]) and all(a is not None and 0 < a < 1 for a in asks):
+            cost = sum(a + FEE_RATE * a * (1 - a) for a in asks)
+            if cost < 0.99 and (e["slug"], lt[:13]) not in set_seen:
+                set_seen.add((e["slug"], lt[:13]))
+                sets.append({"logged_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "event_slug": e["slug"], "city": e["city"],
+                             "kind": e["kind"], "date": e["date"].isoformat(), "local_time": lt, "ranges": len(asks),
+                             "sum_ask": round(sum(asks), 4), "cost": round(cost, 4), "profit_pct": round(100 * (1 / cost - 1), 2)})
 
         def add(rule, b, extreme=None, latest=None):
             new.append({"logged_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "rule": rule,
@@ -680,7 +713,7 @@ def cmd_paper_snapshot():
                     if latest <= high - (3 if e["unit"] == "F" else 2):
                         for b in live:
                             m = mid_of(b)
-                            if (b["lo"] <= high <= b["hi"] and m is not None and 0.50 <= m < 0.95
+                            if (b["lo"] <= high <= b["hi"] and m is not None and 0.30 <= m < 0.95
                                     and not already(entries + new, "H2", e["slug"], b["label"])):
                                 add("H2", b, extreme=high, latest=latest)
             continue
@@ -694,6 +727,13 @@ def cmd_paper_snapshot():
                         and e["station"] not in L1_SKIP_STATIONS
                         and not already(entries + new, "L1", e["slug"], b["label"])):
                     add("L1", b)
+        # LM (paper test): the range's price jumped 10c+ within the last hour
+        for b in live:
+            m = mid_of(b)
+            old = hour_ago.get(b["label"])
+            if (m is not None and old is not None and m - old >= 0.10 and 0.50 <= m < 0.90
+                    and not already(entries + new, "LM", e["slug"], b["label"])):
+                add("LM", b)
         if ln.hour >= 9 and clean:
             key = (e["station"], e["unit"])
             if key not in readings_cache:
@@ -713,6 +753,10 @@ def cmd_paper_snapshot():
                         if (b["lo"] <= low <= b["hi"] and m is not None and 0.50 <= m < 0.90
                                 and not already(entries + new, "L2", e["slug"], b["label"])):
                             add("L2", b, extreme=low, latest=latest)
+    MID_HIST_JSON.write_text(json.dumps({k: v for k, v in mid_hist.items() if v and now_s - v[-1][0] <= 7200}), encoding="utf-8")
+    T.append_csv(SETS_CSV, SET_FIELDS, sets)
+    if sets:
+        T.log(f"  mispriced sets seen: {len(sets)}")
     TZ_JSON.write_text(json.dumps(tzc, indent=1), encoding="utf-8")
     T.append_csv(ENTRIES_CSV, ENTRY_FIELDS, new)
     try:
@@ -801,6 +845,9 @@ def paper_stats():
             series.append([d, round(run, 3)])
         out["daily"][rule] = series
     out["scaled"] = scaled_stats(res)
+    sr = T.read_csv(SETS_CSV)
+    out["sets"] = {"count": len(sr), "events": len({r["event_slug"] for r in sr}),
+                   "recent": [dict(r, t=utc_to_home(r["logged_utc"])) for r in sorted(sr, key=lambda r: r["logged_utc"], reverse=True)[:40]]}
     try:
         import us_paper
         out["depth"] = us_paper.depth_stats(T.read_csv(DEPTH_CSV), list(RULES), utc_to_home)
