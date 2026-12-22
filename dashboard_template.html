@@ -160,19 +160,19 @@ footer li { margin: 3px 0; }
     <div class="hint">Polymarket.com daily highest- and lowest-temperature markets in about 45 cities. It checks every 5 minutes and only records what it would buy; it never places a real trade.</div>
     <div class="rulebox">
       <div class="rule"><div class="rname"><span class="dot" style="background:var(--series-free)"></span>H1 · Highs favourite</div>
-        <div>In "highest temperature" markets, buy any range priced <b>65–80¢</b>, every hour from noon to 5 PM local. The weakest rule: about break-even in backtests.</div></div>
+        <div>In "highest temperature" markets, buy any range priced <b>65–80¢</b>, every hour from noon to 5 PM local. All-city replay, Nov 22–Dec 19 (30-minute prices only): 1,569 trades, +7%.</div></div>
       <div class="rule"><div class="rname"><span class="dot" style="background:var(--series-free_bc)"></span>L1 · Cheap favourite</div>
         <div>From <b>8 AM local</b>, buy the range priced <b>50–80¢</b>, once per range per day, when the market's prices look real (all ranges add up to 90–115¢). Skips London, Paris and New York. <i>Changed Dec 21: it used to buy from midnight; a replay of Oct 23–Dec 19 showed the overnight buys lost money and waiting until 8 AM raised L1's return from +23% to +33%. Positions bought before the change stay in the record.</i></div></div>
       <div class="rule"><div class="rname"><span class="dot" style="background:var(--series-market)"></span>L2 · Low already set</div>
-        <div>After 9 AM local, buy the range holding the day's low so far once the temperature is 2°C / 3°F above it, priced <b>50–90¢</b>. <b>$2</b> instead of $1 when under 70¢.</div></div>
+        <div>After 9 AM local, buy the range holding the day's low so far once the temperature is 2°C / 3°F above it, priced <b>50–90¢</b>. <b>$2</b> instead of $1 when under 70¢. All-city replay, Nov 22–Dec 19 (30-minute prices only): 187 trades, +36%.</div></div>
       <div class="rule"><div class="rname"><span class="dot" style="background:var(--us-kh)"></span>H2 · High already set</div>
-        <div>Added Dec 21. The mirror of L2 for highs: from <b>3 PM local</b>, once the temperature is 2°C / 3°F below the day's high so far, buy the range holding that high, priced <b>30–95¢</b>. Counted with the other three. Replay on 8 US cities (Oct 23–Dec 19): 98–99% won; the newer month, with more reliable prices, returned about +11–28% with no losses in ~50 trades. It loses money on Kalshi, so it runs on Polymarket.com only.</div></div>
+        <div>Buy the range holding the day\'s high so far from <b>3 PM local</b>, once the temperature is <b>1°C / 2°F</b> below that high, priced <b>30–90¢</b>. <i>Changed Dec 22 (was 2°C / 3°F, 30–95¢): All-city replay, Nov 22–Dec 19 (30-minute prices only): 198 trades, +18%, versus +5% for the old setting.</i> Polymarket.com only.</div></div>
       <div class="rule"><div class="rname"><span class="dot" style="background:var(--hn)"></span>HN · Bet against: above the high</div>
-        <div>Added Dec 21. Buys <b>NO</b> (pays if that range does <i>not</i> win). From <b>1 PM local</b>, once the temperature is 1°C / 2°F below the day's high so far, bets against the range <b>just above</b> the high, NO priced <b>60–90¢</b>. Replay (8 US cities): 142 trades, 98% won, +22% / +21% by month.</div></div>
+        <div>Buys <b>NO</b> (pays if that range does <i>not</i> win). From <b>3 PM local</b>, once the temperature is 1°C / 2°F below the day\'s high so far, bets against the range <b>just above</b> the high, NO priced <b>60–90¢</b>. <i>Changed Dec 22 (was 1 PM): All-city replay, Nov 22–Dec 19 (30-minute prices only): 159 trades, +13%, 13 full losses (1 PM: +10%, 38 losses).</i></div></div>
       <div class="rule"><div class="rname"><span class="dot" style="background:var(--ln)"></span>LN · Bet against: below the low</div>
-        <div>Added Dec 21. When L2's "low looks set" condition is met (9 AM+, 2°C / 3°F above the low), bets against the range <b>just below</b> the low, NO priced <b>60–90¢</b>. Replay (8 US cities): 72 trades, 97% won, +21% / +10%.</div></div>
+        <div>Added Dec 21. When L2's "low looks set" condition is met (9 AM+, 2°C / 3°F above the low), bets against the range <b>just below</b> the low, NO priced <b>60–90¢</b>. All-city replay, Nov 22–Dec 19 (30-minute prices only): 204 trades, +13% (Celsius cities +15%, Fahrenheit +7%).</div></div>
       <div class="rule"><div class="rname"><span class="dot" style="background:var(--fn)"></span>FN · Bet against: far longshots (lows)</div>
-        <div>Added Dec 21. From <b>9 AM local</b>, bets against low-temperature ranges <b>3+ steps away</b> from the favourite that cost 10–25¢ (NO priced 75–90¢). Replay (all cities): 118 trades, 100% won, +11% / +9%.</div></div>
+        <div>Added Dec 21. From <b>9 AM local</b>, bets against low-temperature ranges <b>3+ steps away</b> from the favourite that cost 10–25¢ (NO priced 75–90¢). All-city replay, Nov 22–Dec 19 (30-minute prices only): 83 trades, none lost, +9%.</div></div>
       <div class="rule"><div class="rname"><span class="dot" style="background:var(--lm)"></span>LM · Test: lows momentum</div>
         <div>Added Dec 21, paper test, <b>not counted</b> in the totals. Buys a low-temperature range whose price jumped <b>10¢+ within the last hour</b>, priced <b>50–90¢</b> (usually a sign new readings just moved the market). Replay Oct 23–Dec 19: 1,777 trades, +8.6% / +6.6% by month.</div></div>
       <div class="rule"><div class="rname"><span class="dot" style="background:var(--text-secondary)"></span>Mispriced-set watch</div>
@@ -886,7 +886,7 @@ const EXCH = {
 const US_DESC = {
   KM: ['Highs, morning', '9 AM–2 PM local: the range holding the high so far once it is 2°F cooler, with the HRRR forecast keeping the rest of the day 1°F+ below it, priced 70–97¢.'],
   KC: ['Highs, near-certain', '9 AM–5 PM local: the range holding the high so far once it is 1°F cooler, with the HRRR forecast keeping the rest of the day 3°F+ below it, priced 85–97¢.'],
-  PH: ['Highs, high already set', 'From 10 AM local: the range holding the high so far once it is 3°F cooler, middle price 30–95¢, asking price at most 97¢.'],
+  PH: ['Highs, high already set', 'From 3 PM local: the range holding the high so far once it is 1°C / 2°F cooler, middle price 30–90¢, asking price at most 92¢.'],
   PL: ['Lows, ranges that can no longer win', 'From 4 AM local, buy NO on any range sitting entirely above the low so far, NO priced 30–97¢.']
 };
 const USBT = {

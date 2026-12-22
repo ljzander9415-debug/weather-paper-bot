@@ -55,14 +55,15 @@ RULES = {
            "bt_cost": 0.06, "max_ask": 0.85, "mid": (0.50, 0.80)},
     "L2": {"kind": "low", "desc": "Lows: low looks set (low-so-far range, 9 AM+, reading 2C/3F above), 50-90c",
            "bt_cost": 0.06, "max_ask": 0.93, "mid": (0.50, 0.90)},
-    # Added Dec 21: the mirror of L2 for highs. Counted with the others at the user's request;
-    # not backtested yet (past temperature readings could not be downloaded from GitHub's servers).
-    "H2": {"kind": "high", "desc": "Highs: high looks set (high-so-far range, 3 PM+, reading 2C/3F below), 30-95c",
-           "bt_cost": 0.04, "max_ask": 0.97, "mid": (0.30, 0.95)},
+    # Dec 22: retuned on the 48-city replay, Nov 22-Dec 19, 30-minute prices only: 1C/2F below at
+    # 30-90c returned +18% on 198 trades (the old 2C/3F at 30-95c returned +5% on 96).
+    "H2": {"kind": "high", "desc": "Highs: high looks set (high-so-far range, 3 PM+, reading 1C/2F below), 30-90c",
+           "bt_cost": 0.04, "max_ask": 0.92, "mid": (0.30, 0.90)},
     # Added Dec 21, counted in the totals at the user's request. Bet-against (NO) rules: each buys the NO
     # side (pays $1 if that range does NOT win); "mid" is the NO price. Replay Oct 23-Dec 19 (Polymarket.com):
     # HN 142 trades 98% won +22%/+21% by month (8 US cities); LN 72 trades 97% +21%/+10%; FN 118 trades 100% +11%/+9%.
-    "HN": {"kind": "high", "desc": "Highs NO: high looks set (1 PM+, reading 1C/2F below) - NO on the range above, 60-90c",
+    # Dec 22: from 3 PM instead of 1 PM: +13% on 159 trades, 13 full losses (1 PM: +10%, 38 losses).
+    "HN": {"kind": "high", "desc": "Highs NO: high looks set (3 PM+, reading 1C/2F below) - NO on the range above, 60-90c",
            "bt_cost": 0.02, "max_ask": 0.92, "mid": (0.60, 0.90)},
     "LN": {"kind": "low", "desc": "Lows NO: low looks set (9 AM+, reading 2C/3F above) - NO on the range below, 60-90c",
            "bt_cost": 0.06, "max_ask": 0.92, "mid": (0.60, 0.90)},
@@ -76,7 +77,8 @@ RULES = {
 PORTFOLIO = [r for r, m in RULES.items() if not m.get("test")]   # the rules that count toward totals
 L1_SKIP_STATIONS = {"EGLC", "LFPB", "KLGA"}
 L1_FROM_HOUR = 8   # local hour L1 starts buying
-H2_FROM_HOUR = 15  # local hour the H2 test starts looking
+H2_FROM_HOUR = 15  # local hour H2 starts looking
+HN_FROM_HOUR = 15  # local hour HN starts looking
 FEE_RATE = 0.01  # Polymarket weather taker fee: 0.01 x price x (1 - price) per share
 
 # Scaling in: aim for this many dollars per trade ($2x for L2 under 70c). Each 5-minute
@@ -453,7 +455,7 @@ def live_stats(entries, res):
         loc = [t.astimezone(z).hour for z in zones.values()]
         windows.append({"h": h, "H1": sum(12 <= x <= 16 for x in loc), "L2": sum(9 <= x <= 13 for x in loc),
                         "L1": sum(8 <= x <= 12 for x in loc), "H2": sum(15 <= x <= 20 for x in loc),
-                        "HN": sum(13 <= x <= 20 for x in loc), "LN": sum(9 <= x <= 13 for x in loc),
+                        "HN": sum(15 <= x <= 20 for x in loc), "LN": sum(9 <= x <= 13 for x in loc),
                         "FN": sum(9 <= x <= 15 for x in loc)})
     act = {"H1": [], "L2": []}
     for st, z in zones.items():
@@ -746,8 +748,8 @@ def cmd_paper_snapshot():
                     if m is not None and 0.65 <= m < 0.80 and not already(
                             entries + new, "H1", e["slug"], b["label"], lt[:13]):
                         add("H1", b)
-            # H2: the high looks set. From 3 PM local, once the latest reading is 2C / 3F below the day's
-            # high so far, buy the range holding that high.  HN: from 1 PM, once it is 1C / 2F below, bet
+            # H2: the high looks set. From 3 PM local, once the latest reading is 1C / 2F below the day's
+            # high so far, buy the range holding that high.  HN: from 3 PM, once it is 1C / 2F below, bet
             # against (buy NO on) the range just above it.
             if ln.hour >= 13 and 0.90 <= sum_mid <= 1.15:
                 key = (e["station"], e["unit"])
@@ -761,13 +763,13 @@ def cmd_paper_snapshot():
                 if obs:
                     high = max(v for _, v in obs)
                     latest = obs[-1][1]
-                    if ln.hour >= H2_FROM_HOUR and latest <= high - (3 if e["unit"] == "F" else 2):
+                    if ln.hour >= H2_FROM_HOUR and latest <= high - (2 if e["unit"] == "F" else 1):
                         for b in live:
                             m = mid_of(b)
-                            if (b["lo"] <= high <= b["hi"] and m is not None and 0.30 <= m < 0.95
+                            if (b["lo"] <= high <= b["hi"] and m is not None and 0.30 <= m < 0.90
                                     and not already(entries + new, "H2", e["slug"], b["label"])):
                                 add("H2", b, extreme=high, latest=latest)
-                    if latest <= high - (2 if e["unit"] == "F" else 1):
+                    if ln.hour >= HN_FROM_HOUR and latest <= high - (2 if e["unit"] == "F" else 1):
                         nb = neighbour(e, high, +1)
                         if nb is not None:
                             m = mid_of(nb)
