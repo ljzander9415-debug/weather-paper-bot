@@ -584,3 +584,4 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-22T16:50:00Z,LM,lowest-temperature-in-shenzhen-on-december-23-2026,15°C,2026-12-23,0.91,11.11,10.11,1
 2026-12-22T16:50:00Z,LM,lowest-temperature-in-shenzhen-on-december-23-2026,15°C,2026-12-23,0.92,12.5,11.5,1
 2026-12-22T16:50:00Z,LM,lowest-temperature-in-shenzhen-on-december-23-2026,15°C,2026-12-23,0.93,14.28,13.28,1
+2026-12-22T16:55:00Z,LM,lowest-temperature-in-shenzhen-on-december-23-2026,15°C,2026-12-23,0.69,5.0,3.45,0
