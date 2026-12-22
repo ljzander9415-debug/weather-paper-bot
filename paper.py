@@ -55,10 +55,10 @@ RULES = {
            "bt_cost": 0.06, "max_ask": 0.85, "mid": (0.50, 0.80)},
     "L2": {"kind": "low", "desc": "Lows: low looks set (low-so-far range, 9 AM+, reading 2C/3F above), 50-90c",
            "bt_cost": 0.06, "max_ask": 0.93, "mid": (0.50, 0.90)},
-    # Paper test, added Dec 21 (not in the totals): the mirror of L2 for highs. Not backtested:
-    # past temperature readings could not be downloaded from GitHub's servers.
-    "H2": {"kind": "high", "desc": "Test: high looks set (high-so-far range, 3 PM+, reading 2C/3F below), 50-95c",
-           "bt_cost": 0.04, "max_ask": 0.97, "mid": (0.50, 0.95), "test": True},
+    # Added Dec 21: the mirror of L2 for highs. Counted with the others at the user's request;
+    # not backtested yet (past temperature readings could not be downloaded from GitHub's servers).
+    "H2": {"kind": "high", "desc": "Highs: high looks set (high-so-far range, 3 PM+, reading 2C/3F below), 50-95c",
+           "bt_cost": 0.04, "max_ask": 0.97, "mid": (0.50, 0.95)},
 }
 PORTFOLIO = [r for r, m in RULES.items() if not m.get("test")]   # the rules that count toward totals
 L1_SKIP_STATIONS = {"EGLC", "LFPB", "KLGA"}
