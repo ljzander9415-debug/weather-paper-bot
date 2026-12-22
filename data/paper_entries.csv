@@ -246,3 +246,5 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-22T13:05:00Z,LN,low,lowest-temperature-in-munich-on-december-22-2026,Munich,EDDM,2026-12-22,C,2026-12-22 14:05,NO: -2°C,0.875,0.77,0.98,10.0,0.88,1.038,-1,2,1000
 2026-12-22T13:05:00Z,LM,low,lowest-temperature-in-mexico-city-on-december-22-2026,Mexico City,MMMX,2026-12-22,C,2026-12-22 07:05,13°C,0.505,0.02,0.99,18.18,0.76,0.505,,,1000
 2026-12-22T13:10:00Z,H1,high,highest-temperature-in-moscow-on-december-22-2026,Moscow,UUWW,2026-12-22,C,2026-12-22 16:10,3°C,0.675,0.44,0.91,10.0,0.92,0.866,,,1000
+2026-12-22T13:20:00Z,H1,high,highest-temperature-in-london-on-december-22-2026,London,EGLC,2026-12-22,C,2026-12-22 13:20,9°C,0.67,0.58,0.76,25.0,0.55,0.978,,,1000
+2026-12-22T13:20:00Z,H1,high,highest-temperature-in-ankara-on-december-22-2026,Ankara,LTAC,2026-12-22,C,2026-12-22 16:20,6°C,0.7545,0.514,0.995,120.0,0.987,0.804,,,1000

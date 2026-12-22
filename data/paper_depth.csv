@@ -408,3 +408,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-22T13:05:00Z,Polymarket.com,LM,lowest-temperature-in-mexico-city-on-december-22-2026|13°C,Mexico City,2026-12-22,yes,0.93,0.99,18.0,0,0,0,0.02,
 2026-12-22T13:10:00Z,Polymarket.com,LM,lowest-temperature-in-sao-paulo-on-december-22-2026|22°C,Sao Paulo,2026-12-22,yes,0.93,,0,0,0,0,0.18,
 2026-12-22T13:15:00Z,Polymarket.com,LM,lowest-temperature-in-sao-paulo-on-december-22-2026|22°C,Sao Paulo,2026-12-22,yes,0.93,,0,0,0,0,0.31,
+2026-12-22T13:20:00Z,Polymarket.com,LM,lowest-temperature-in-sao-paulo-on-december-22-2026|22°C,Sao Paulo,2026-12-22,yes,0.93,,0,0,0,0,0.2,
