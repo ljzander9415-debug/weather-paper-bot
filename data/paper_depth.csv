@@ -600,3 +600,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-22T20:00:00Z,Polymarket.com,H1,highest-temperature-in-san-francisco-on-december-22-2026|54°F to 55°F,San Francisco,2026-12-22,yes,0.775,0.73,14.6,43.16,57.78,4,0.7,
 2026-12-22T20:05:00Z,Polymarket.com,LM,lowest-temperature-in-mexico-city-on-december-22-2026|13°C,Mexico City,2026-12-22,yes,0.565,,0,0,0,0,0.07,
 2026-12-22T20:10:00Z,Polymarket.com,LM,lowest-temperature-in-mexico-city-on-december-22-2026|13°C,Mexico City,2026-12-22,yes,0.565,,0,0,0,0,0.07,
+2026-12-22T20:15:00Z,Polymarket.com,LM,lowest-temperature-in-mexico-city-on-december-22-2026|13°C,Mexico City,2026-12-22,yes,0.565,,0,0,0,0,0.07,
