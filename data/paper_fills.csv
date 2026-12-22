@@ -437,3 +437,10 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-22T06:35:00Z,HN,highest-temperature-in-singapore-on-december-22-2026,NO: 32°C,2026-12-22,0.9,10.85,9.77,1
 2026-12-22T06:35:00Z,HN,highest-temperature-in-singapore-on-december-22-2026,NO: 32°C,2026-12-22,0.91,10.0,9.1,1
 2026-12-22T06:35:00Z,HN,highest-temperature-in-singapore-on-december-22-2026,NO: 32°C,2026-12-22,0.92,44.54,40.98,1
+2026-12-22T06:45:00Z,LM,lowest-temperature-in-nyc-on-december-22-2026,38°F to 39°F,2026-12-22,0.67,5.0,3.35,1
+2026-12-22T06:45:00Z,LM,lowest-temperature-in-nyc-on-december-22-2026,38°F to 39°F,2026-12-22,0.7,5.0,3.5,1
+2026-12-22T06:45:00Z,LM,lowest-temperature-in-nyc-on-december-22-2026,38°F to 39°F,2026-12-22,0.89,52.0,46.28,1
+2026-12-22T06:45:00Z,LM,lowest-temperature-in-nyc-on-december-22-2026,38°F to 39°F,2026-12-22,0.9,10.0,9.0,1
+2026-12-22T06:45:00Z,LM,lowest-temperature-in-nyc-on-december-22-2026,38°F to 39°F,2026-12-22,0.91,11.11,10.11,1
+2026-12-22T06:45:00Z,LM,lowest-temperature-in-nyc-on-december-22-2026,38°F to 39°F,2026-12-22,0.92,17.5,16.1,1
+2026-12-22T06:45:00Z,LM,lowest-temperature-in-nyc-on-december-22-2026,38°F to 39°F,2026-12-22,0.93,12.54,11.66,1
