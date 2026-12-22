@@ -611,3 +611,13 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-22T18:00:00Z,L2,lowest-temperature-in-los-angeles-on-december-22-2026,50°F to 51°F,2026-12-22,0.93,20.0,18.6,0
 2026-12-22T18:05:00Z,H1,highest-temperature-in-toronto-on-december-22-2026,6°C,2026-12-22,0.62,7.92,4.91,0
 2026-12-22T18:15:00Z,LN,lowest-temperature-in-los-angeles-on-december-22-2026,NO: 48°F to 49°F,2026-12-22,0.89,5.0,4.45,0
+2026-12-22T18:20:00Z,L1,lowest-temperature-in-helsinki-on-december-22-2026,2°C,2026-12-22,0.57,5.0,2.85,0
+2026-12-22T18:20:00Z,L1,lowest-temperature-in-helsinki-on-december-22-2026,2°C,2026-12-22,0.58,5.0,2.9,0
+2026-12-22T18:20:00Z,LM,lowest-temperature-in-helsinki-on-december-22-2026,2°C,2026-12-22,0.57,5.0,2.85,0
+2026-12-22T18:20:00Z,LM,lowest-temperature-in-helsinki-on-december-22-2026,2°C,2026-12-22,0.58,5.0,2.9,0
+2026-12-22T18:20:00Z,H1,highest-temperature-in-houston-on-december-22-2026,76°F to 77°F,2026-12-22,0.66,6.68,4.41,1
+2026-12-22T18:20:00Z,H1,highest-temperature-in-houston-on-december-22-2026,76°F to 77°F,2026-12-22,0.67,10.64,7.13,1
+2026-12-22T18:20:00Z,H1,highest-temperature-in-houston-on-december-22-2026,76°F to 77°F,2026-12-22,0.68,45.72,31.09,1
+2026-12-22T18:20:00Z,H1,highest-temperature-in-houston-on-december-22-2026,76°F to 77°F,2026-12-22,0.69,5.82,4.02,1
+2026-12-22T18:20:00Z,H1,highest-temperature-in-houston-on-december-22-2026,76°F to 77°F,2026-12-22,0.7,29.12,20.38,1
+2026-12-22T18:20:00Z,H1,highest-temperature-in-houston-on-december-22-2026,76°F to 77°F,2026-12-22,0.71,46.44,32.97,1
