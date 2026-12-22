@@ -1,0 +1,31 @@
+name: research-backtest-4
+
+on:
+  workflow_dispatch:          # one-off research run: "Run workflow" button (never trades)
+
+permissions:
+  contents: write
+
+concurrency:
+  group: research-backtest-4
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Replay four price-only ideas (Oct 23 - Dec 19)
+        run: python bt4.py
+      - name: Save the result
+        run: |
+          git config user.name "paper-bot"
+          git config user.email "paper-bot@users.noreply.github.com"
+          git add -f data/bt4_results.json
+          git commit -m "Research backtest 4 results" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase -X ours origin main && git push && exit 0; sleep 15; done
+          exit 1
