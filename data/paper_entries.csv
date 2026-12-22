@@ -178,3 +178,6 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-22T05:25:00Z,H1,high,highest-temperature-in-tokyo-on-december-22-2026,Tokyo,RJTT,2026-12-22,C,2026-12-22 14:25,10°C,0.655,0.6,0.71,20.0,0.71,1.016,,,1000
 2026-12-22T05:25:00Z,H1,high,highest-temperature-in-chengdu-on-december-22-2026,Chengdu,ZUUU,2026-12-22,C,2026-12-22 13:25,7°C,0.655,0.58,0.73,9.54,0.7,0.97,,,1000
 2026-12-22T05:30:00Z,LM,low,lowest-temperature-in-milan-on-december-22-2026,Milan,LIMC,2026-12-22,C,2026-12-22 06:30,1°C,0.84,0.72,0.96,5.0,0.7,1.2,,,1000
+2026-12-22T05:40:00Z,H1,high,highest-temperature-in-beijing-on-december-22-2026,Beijing,ZBAA,2026-12-22,C,2026-12-22 13:40,3°C,0.7,0.62,0.78,30.38,0.77,1.002,,,1000
+2026-12-22T05:40:00Z,HN,high,highest-temperature-in-beijing-on-december-22-2026,Beijing,ZBAA,2026-12-22,C,2026-12-22 13:40,NO: 4°C,0.745,0.7,0.79,5.0,0.74,1.002,3,2,1000
+2026-12-22T05:40:00Z,LM,low,lowest-temperature-in-ankara-on-december-22-2026,Ankara,LTAC,2026-12-22,C,2026-12-22 08:40,-6°C,0.79,0.59,0.99,18.18,,0.79,,,1000
