@@ -11,7 +11,7 @@
   color-scheme: light;
   --bg: #f6f6f4; --surface-1: #ffffff; --border: #e4e4e0;
   --text-primary: #191919; --text-secondary: #666666; --grid: #ececec;
-  --series-free: #257de0; --series-free_bc: #f47230; --series-market: #00b894; --series-wethr: #f2a600; --us-kh: #7c4dff; --us-kc: #0e9aa7; --us-ph: #d6338a; --us-pl: #6b7a8f; --lm: #8d6e00; --hn: #5c6bc0; --ln: #2e7d32; --fn: #a1887f;
+  --series-free: #257de0; --series-free_bc: #f47230; --series-market: #00b894; --series-wethr: #f2a600; --us-kh: #7c4dff; --us-kc: #0e9aa7; --us-ph: #d6338a; --us-pl: #6b7a8f; --lm: #b5179e; --hn: #5c6bc0; --ln: #2e7d32; --fn: #a1887f;
   --ref: #9c9c9c; --chip: #efefef;
 }
 @media (prefers-color-scheme: dark) {
@@ -19,7 +19,7 @@
     color-scheme: dark;
     --bg: #111111; --surface-1: #191919; --border: #2c2c2c;
     --text-primary: #efefef; --text-secondary: #9c9c9c; --grid: #2a2a2a;
-    --series-free: #338ced; --series-free_bc: #e76624; --series-market: #00a888; --series-wethr: #d28e05; --us-kh: #9d7bff; --us-kc: #2bbcc8; --us-ph: #ec5fa6; --us-pl: #93a1b5; --lm: #d4ad2a; --hn: #8c9eff; --ln: #66bb6a; --fn: #c8a99c;
+    --series-free: #338ced; --series-free_bc: #e76624; --series-market: #00a888; --series-wethr: #d28e05; --us-kh: #9d7bff; --us-kc: #2bbcc8; --us-ph: #ec5fa6; --us-pl: #93a1b5; --lm: #e05fc4; --hn: #8c9eff; --ln: #66bb6a; --fn: #c8a99c;
     --ref: #6b6b6b; --chip: #262626;
   }
 }
@@ -27,7 +27,7 @@
     color-scheme: dark;
     --bg: #111111; --surface-1: #191919; --border: #2c2c2c;
     --text-primary: #efefef; --text-secondary: #9c9c9c; --grid: #2a2a2a;
-    --series-free: #338ced; --series-free_bc: #e76624; --series-market: #00a888; --series-wethr: #d28e05; --us-kh: #9d7bff; --us-kc: #2bbcc8; --us-ph: #ec5fa6; --us-pl: #93a1b5; --lm: #d4ad2a; --hn: #8c9eff; --ln: #66bb6a; --fn: #c8a99c;
+    --series-free: #338ced; --series-free_bc: #e76624; --series-market: #00a888; --series-wethr: #d28e05; --us-kh: #9d7bff; --us-kc: #2bbcc8; --us-ph: #ec5fa6; --us-pl: #93a1b5; --lm: #e05fc4; --hn: #8c9eff; --ln: #66bb6a; --fn: #c8a99c;
     --ref: #6b6b6b; --chip: #262626;
 }
 * { box-sizing: border-box; }
@@ -219,7 +219,7 @@ footer li { margin: 3px 0; }
     <div class="forecast-head">
       <div>
         <h2>Live paper P&amp;L</h2>
-        <div class="hint" style="margin:0">Running profit or loss per rule, updated every 5 minutes: settled results plus open positions at a fair price (the middle price when the market is tight; thin, wide quotes are ignored). It grows into a line like the backtest chart as days pass.</div>
+        <div class="hint" style="margin:0">Running profit or loss per rule, updated every 5 minutes: settled results plus open positions at a fair price (the middle price when the market is tight; thin, wide quotes are ignored). It grows into a line like the backtest chart as days pass. The dashed line is the total of all counted rules; a rule's own line appears once it has its first position.</div>
       </div>
       <div class="openchips" id="openchips"></div>
     </div>
@@ -780,8 +780,8 @@ function renderLive() {
   document.getElementById('openchips').innerHTML = ['H1', 'L1', 'L2', 'H2', 'HN', 'LN', 'FN', 'LM'].map(k => `<div class="c"><span class="dot" style="background:${PC[k]}"></span>${k} open <b>${(L.open_now || {})[k] ?? 0}</b></div>`).join('');
   const PH = DATA.paper.pnl_history;
   drawChart('openchart', PH && PH.t.length ? { type: 'line', data: { labels: PH.t, datasets: [
-      { label: 'All counted rules', data: PH.ALL, borderColor: css('--series-wethr'), backgroundColor: css('--series-wethr'), borderWidth: 2, pointRadius: 0, pointHoverRadius: 5, tension: 0 },
-      ...['H1', 'L1', 'L2', 'H2', 'HN', 'LN', 'FN', 'LM'].filter(k => PH[k]).map(k => ({ label: k, data: PH[k], borderColor: PC[k], backgroundColor: PC[k], borderWidth: 2, pointRadius: 0, pointHoverRadius: 5, tension: 0 }))] },
+      { label: 'All counted rules', data: PH.ALL, borderColor: css('--text-primary'), backgroundColor: css('--text-primary'), borderWidth: 2.5, borderDash: [6, 4], pointRadius: 0, pointHoverRadius: 5, tension: 0 },
+      ...['H1', 'L1', 'L2', 'H2', 'HN', 'LN', 'FN', 'LM'].filter(k => PH[k] && PH[k].some(v => v)).map(k => ({ label: k, data: PH[k], borderColor: PC[k], backgroundColor: PC[k], borderWidth: 2, pointRadius: 0, pointHoverRadius: 5, tension: 0 }))] },
     options: baseOpts({ y: { title: 'Live paper P&L ($)', money: true }, x: {} }, true) } : null, 'The line starts with the next 5-minute check.');
   const money = v => v == null ? '—' : '$' + v.toFixed(v < 10 ? 2 : 0);
   const pill = k => ({ html: `<span class="pill"><span class="dot" style="background:${PC[k]}"></span><b>${k}</b></span>`, v: k });
