@@ -496,7 +496,7 @@ def live_stats(entries, res):
     import us_paper as U
     cal = U.calendar(positions)
     positions = [x for x in positions if x["status"] == "open"] + \
-        sorted([x for x in positions if x["status"] != "open"], key=lambda x: x["last"] or "", reverse=True)[:20]
+        sorted([x for x in positions if x["status"] != "open"], key=lambda x: x["last"] or "", reverse=True)[:500]
     # open positions per rule over time: opened at the first bought entry, closed when the market settles
     settled_at = {}
     for x in T.read_csv(RESULTS_CSV):
