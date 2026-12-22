@@ -55,10 +55,15 @@ RULES = {
            "bt_cost": 0.06, "max_ask": 0.85, "mid": (0.50, 0.80)},
     "L2": {"kind": "low", "desc": "Lows: low looks set (low-so-far range, 9 AM+, reading 2C/3F above), 50-90c",
            "bt_cost": 0.06, "max_ask": 0.93, "mid": (0.50, 0.90)},
+    # Paper test, added Dec 21 (not in the totals): the mirror of L2 for highs. Not backtested:
+    # past temperature readings could not be downloaded from GitHub's servers.
+    "H2": {"kind": "high", "desc": "Test: high looks set (high-so-far range, 3 PM+, reading 2C/3F below), 50-95c",
+           "bt_cost": 0.04, "max_ask": 0.97, "mid": (0.50, 0.95), "test": True},
 }
 PORTFOLIO = [r for r, m in RULES.items() if not m.get("test")]   # the rules that count toward totals
 L1_SKIP_STATIONS = {"EGLC", "LFPB", "KLGA"}
 L1_FROM_HOUR = 8   # local hour L1 starts buying
+H2_FROM_HOUR = 15  # local hour the H2 test starts looking
 FEE_RATE = 0.01  # Polymarket weather taker fee: 0.01 x price x (1 - price) per share
 
 # Scaling in: aim for this many dollars per trade ($2x for L2 under 70c). Each 5-minute
@@ -392,7 +397,7 @@ def live_stats(entries, res):
         t = base + dt.timedelta(hours=h)
         loc = [t.astimezone(z).hour for z in zones.values()]
         windows.append({"h": h, "H1": sum(12 <= x <= 16 for x in loc), "L2": sum(9 <= x <= 13 for x in loc),
-                        "L1": sum(8 <= x <= 12 for x in loc)})
+                        "L1": sum(8 <= x <= 12 for x in loc), "H2": sum(15 <= x <= 20 for x in loc)})
     act = {"H1": [], "L2": []}
     for st, z in zones.items():
         hr = now.astimezone(z).hour
@@ -658,6 +663,26 @@ def cmd_paper_snapshot():
                     if m is not None and 0.65 <= m < 0.80 and not already(
                             entries + new, "H1", e["slug"], b["label"], lt[:13]):
                         add("H1", b)
+            # H2 (paper test): the high looks set. From 3 PM local, once the latest reading is
+            # 2C / 3F below the day's high so far, buy the range holding that high.
+            if ln.hour >= H2_FROM_HOUR and 0.90 <= sum_mid <= 1.15:
+                key = (e["station"], e["unit"])
+                if key not in readings_cache:
+                    try:
+                        readings_cache[key] = routine_readings(e["station"], e["unit"], local_midnight_utc(tzname, e["date"]))
+                    except Exception as ex:  # noqa: BLE001
+                        T.log(f"  readings failed for {e['station']}: {ex}")
+                        readings_cache[key] = None
+                obs = readings_cache[key]
+                if obs:
+                    high = max(v for _, v in obs)
+                    latest = obs[-1][1]
+                    if latest <= high - (3 if e["unit"] == "F" else 2):
+                        for b in live:
+                            m = mid_of(b)
+                            if (b["lo"] <= high <= b["hi"] and m is not None and 0.50 <= m < 0.95
+                                    and not already(entries + new, "H2", e["slug"], b["label"])):
+                                add("H2", b, extreme=high, latest=latest)
             continue
 
         # lows
