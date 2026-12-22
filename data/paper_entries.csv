@@ -167,3 +167,9 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-22T05:00:00Z,H1,high,highest-temperature-in-shanghai-on-december-22-2026,Shanghai,ZSPD,2026-12-22,C,2026-12-22 13:00,12°C,0.77,0.68,0.86,5.0,0.72,0.989,,,1000
 2026-12-22T05:00:00Z,H1,high,highest-temperature-in-taipei-on-december-22-2026,Taipei,RCSS,2026-12-22,C,2026-12-22 13:00,24°C,0.7,0.62,0.78,239.9,0.79,1.011,,,1000
 2026-12-22T05:00:00Z,H1,high,highest-temperature-in-chongqing-on-december-22-2026,Chongqing,ZUCK,2026-12-22,C,2026-12-22 13:00,9°C,0.685,0.58,0.79,10.0,0.78,0.966,,,1000
+2026-12-22T05:05:00Z,LN,low,lowest-temperature-in-austin-on-december-21-2026,Austin,KAUS,2026-12-21,F,2026-12-21 23:05,NO: 58°F to 59°F,0.895,0.8,0.99,5.0,0.66,1.04,60,66,1000
+2026-12-22T05:05:00Z,LM,low,lowest-temperature-in-munich-on-december-22-2026,Munich,EDDM,2026-12-22,C,2026-12-22 06:05,0°C,0.505,0.43,0.58,10.28,0.21,0.923,,,1000
+2026-12-22T05:05:00Z,H1,high,highest-temperature-in-hong-kong-on-december-22-2026,Hong Kong,VHKO,2026-12-22,C,2026-12-22 13:05,19°C,0.76,0.7,0.82,5.0,0.81,1.02,,,1000
+2026-12-22T05:05:00Z,H1,high,highest-temperature-in-busan-on-december-22-2026,Busan,RKPK,2026-12-22,C,2026-12-22 14:05,8°C,0.73,0.71,0.75,33.83,0.74,0.992,,,1000
+2026-12-22T05:05:00Z,H1,high,highest-temperature-in-manila-on-december-22-2026,Manila,RPLL,2026-12-22,C,2026-12-22 13:05,32°C,0.73,0.58,0.88,5.0,0.88,1.02,,,1000
+2026-12-22T05:05:00Z,LM,low,lowest-temperature-in-warsaw-on-december-22-2026,Warsaw,EPWA,2026-12-22,C,2026-12-22 06:05,6°C,0.5,0.4,0.6,10.0,0.19,0.962,,,1000
