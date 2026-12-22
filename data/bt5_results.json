@@ -1,0 +1,1593 @@
+{
+ "generated": "2026-12-22 03:36 UTC",
+ "events": 4892,
+ "results": {
+  "FARNO|low|d2|0.03-0.10|0": {
+   "m1": {
+    "trades": 832,
+    "win": 0.2536,
+    "pnl": -15.26,
+    "roi": -0.0183,
+    "full_losses": 9
+   },
+   "m2": {
+    "trades": 1284,
+    "win": 0.3606,
+    "pnl": -22.87,
+    "roi": -0.0178,
+    "full_losses": 19
+   },
+   "all": {
+    "trades": 2116,
+    "win": 0.3185,
+    "pnl": -38.13,
+    "roi": -0.018,
+    "full_losses": 28
+   }
+  },
+  "FARNO|low|d2|0.05-0.15|0": {
+   "m1": {
+    "trades": 502,
+    "win": 0.5876,
+    "pnl": -3.08,
+    "roi": -0.0061,
+    "full_losses": 10
+   },
+   "m2": {
+    "trades": 991,
+    "win": 0.664,
+    "pnl": 1.4,
+    "roi": 0.0014,
+    "full_losses": 19
+   },
+   "all": {
+    "trades": 1493,
+    "win": 0.6383,
+    "pnl": -1.68,
+    "roi": -0.0011,
+    "full_losses": 29
+   }
+  },
+  "FARNO|low|d2|0.03-0.10|9": {
+   "m1": {
+    "trades": 529,
+    "win": 0.2684,
+    "pnl": -7.33,
+    "roi": -0.0139,
+    "full_losses": 4
+   },
+   "m2": {
+    "trades": 956,
+    "win": 0.3651,
+    "pnl": -5.59,
+    "roi": -0.0058,
+    "full_losses": 3
+   },
+   "all": {
+    "trades": 1485,
+    "win": 0.3306,
+    "pnl": -12.92,
+    "roi": -0.0087,
+    "full_losses": 7
+   }
+  },
+  "FARNO|low|d2|0.05-0.15|9": {
+   "m1": {
+    "trades": 327,
+    "win": 0.5872,
+    "pnl": -0.36,
+    "roi": -0.0011,
+    "full_losses": 5
+   },
+   "m2": {
+    "trades": 722,
+    "win": 0.6551,
+    "pnl": 7.23,
+    "roi": 0.01,
+    "full_losses": 7
+   },
+   "all": {
+    "trades": 1049,
+    "win": 0.6339,
+    "pnl": 6.87,
+    "roi": 0.0065,
+    "full_losses": 12
+   }
+  },
+  "FARNO|low|d3|0.03-0.10|0": {
+   "m1": {
+    "trades": 406,
+    "win": 0.1626,
+    "pnl": -5.83,
+    "roi": -0.0144,
+    "full_losses": 1
+   },
+   "m2": {
+    "trades": 773,
+    "win": 0.3221,
+    "pnl": -8.46,
+    "roi": -0.0109,
+    "full_losses": 5
+   },
+   "all": {
+    "trades": 1179,
+    "win": 0.2672,
+    "pnl": -14.29,
+    "roi": -0.0121,
+    "full_losses": 6
+   }
+  },
+  "FARNO|low|d3|0.05-0.15|0": {
+   "m1": {
+    "trades": 180,
+    "win": 0.5278,
+    "pnl": 1.1,
+    "roi": 0.0061,
+    "full_losses": 1
+   },
+   "m2": {
+    "trades": 546,
+    "win": 0.6392,
+    "pnl": 5.68,
+    "roi": 0.0104,
+    "full_losses": 4
+   },
+   "all": {
+    "trades": 726,
+    "win": 0.6116,
+    "pnl": 6.78,
+    "roi": 0.0093,
+    "full_losses": 5
+   }
+  },
+  "FARNO|low|d3|0.03-0.10|9": {
+   "m1": {
+    "trades": 252,
+    "win": 0.1905,
+    "pnl": -3.47,
+    "roi": -0.0138,
+    "full_losses": 1
+   },
+   "m2": {
+    "trades": 575,
+    "win": 0.3461,
+    "pnl": -2.03,
+    "roi": -0.0035,
+    "full_losses": 0
+   },
+   "all": {
+    "trades": 827,
+    "win": 0.2987,
+    "pnl": -5.51,
+    "roi": -0.0067,
+    "full_losses": 1
+   }
+  },
+  "FARNO|low|d3|0.05-0.15|9": {
+   "m1": {
+    "trades": 123,
+    "win": 0.5366,
+    "pnl": 0.44,
+    "roi": 0.0036,
+    "full_losses": 1
+   },
+   "m2": {
+    "trades": 398,
+    "win": 0.6533,
+    "pnl": 6.63,
+    "roi": 0.0167,
+    "full_losses": 0
+   },
+   "all": {
+    "trades": 521,
+    "win": 0.6257,
+    "pnl": 7.07,
+    "roi": 0.0136,
+    "full_losses": 1
+   }
+  },
+  "FARNO|low|d2|0.03-0.10|12": {
+   "m1": {
+    "trades": 451,
+    "win": 0.2417,
+    "pnl": -7.11,
+    "roi": -0.0158,
+    "full_losses": 4
+   },
+   "m2": {
+    "trades": 880,
+    "win": 0.35,
+    "pnl": -5.63,
+    "roi": -0.0064,
+    "full_losses": 3
+   },
+   "all": {
+    "trades": 1331,
+    "win": 0.3133,
+    "pnl": -12.73,
+    "roi": -0.0096,
+    "full_losses": 7
+   }
+  },
+  "FARNO|low|d2|0.05-0.15|12": {
+   "m1": {
+    "trades": 269,
+    "win": 0.5428,
+    "pnl": -0.59,
+    "roi": -0.0022,
+    "full_losses": 4
+   },
+   "m2": {
+    "trades": 668,
+    "win": 0.6123,
+    "pnl": 4.25,
+    "roi": 0.0064,
+    "full_losses": 7
+   },
+   "all": {
+    "trades": 937,
+    "win": 0.5923,
+    "pnl": 3.66,
+    "roi": 0.0039,
+    "full_losses": 11
+   }
+  },
+  "FARNO|low|d2|0.03-0.10|15": {
+   "m1": {
+    "trades": 388,
+    "win": 0.2397,
+    "pnl": -5.72,
+    "roi": -0.0147,
+    "full_losses": 3
+   },
+   "m2": {
+    "trades": 794,
+    "win": 0.33,
+    "pnl": -5.19,
+    "roi": -0.0065,
+    "full_losses": 2
+   },
+   "all": {
+    "trades": 1182,
+    "win": 0.3003,
+    "pnl": -10.92,
+    "roi": -0.0092,
+    "full_losses": 5
+   }
+  },
+  "FARNO|low|d2|0.05-0.15|15": {
+   "m1": {
+    "trades": 227,
+    "win": 0.5242,
+    "pnl": -1.29,
+    "roi": -0.0057,
+    "full_losses": 4
+   },
+   "m2": {
+    "trades": 572,
+    "win": 0.6241,
+    "pnl": 4.33,
+    "roi": 0.0076,
+    "full_losses": 5
+   },
+   "all": {
+    "trades": 799,
+    "win": 0.5957,
+    "pnl": 3.04,
+    "roi": 0.0038,
+    "full_losses": 9
+   }
+  },
+  "FARNO|low|d2|0.10-0.25|0": {
+   "m1": {
+    "trades": 139,
+    "win": 0.9424,
+    "pnl": 4.89,
+    "roi": 0.0352,
+    "full_losses": 8
+   },
+   "m2": {
+    "trades": 389,
+    "win": 0.9589,
+    "pnl": 20.03,
+    "roi": 0.0515,
+    "full_losses": 16
+   },
+   "all": {
+    "trades": 528,
+    "win": 0.9545,
+    "pnl": 24.92,
+    "roi": 0.0472,
+    "full_losses": 24
+   }
+  },
+  "FARNO|low|d2|0.10-0.25|9": {
+   "m1": {
+    "trades": 85,
+    "win": 0.9529,
+    "pnl": 4.24,
+    "roi": 0.0499,
+    "full_losses": 4
+   },
+   "m2": {
+    "trades": 242,
+    "win": 0.9669,
+    "pnl": 13.87,
+    "roi": 0.0573,
+    "full_losses": 8
+   },
+   "all": {
+    "trades": 327,
+    "win": 0.9633,
+    "pnl": 18.11,
+    "roi": 0.0554,
+    "full_losses": 12
+   }
+  },
+  "FARNO|low|d2|0.10-0.25|12": {
+   "m1": {
+    "trades": 59,
+    "win": 0.9492,
+    "pnl": 2.76,
+    "roi": 0.0467,
+    "full_losses": 3
+   },
+   "m2": {
+    "trades": 185,
+    "win": 0.9622,
+    "pnl": 9.65,
+    "roi": 0.0521,
+    "full_losses": 7
+   },
+   "all": {
+    "trades": 244,
+    "win": 0.959,
+    "pnl": 12.4,
+    "roi": 0.0508,
+    "full_losses": 10
+   }
+  },
+  "FARNO|low|d2|0.10-0.25|15": {
+   "m1": {
+    "trades": 50,
+    "win": 0.94,
+    "pnl": 1.94,
+    "roi": 0.0389,
+    "full_losses": 3
+   },
+   "m2": {
+    "trades": 146,
+    "win": 0.9658,
+    "pnl": 8.42,
+    "roi": 0.0577,
+    "full_losses": 5
+   },
+   "all": {
+    "trades": 196,
+    "win": 0.9592,
+    "pnl": 10.36,
+    "roi": 0.0529,
+    "full_losses": 8
+   }
+  },
+  "FARNO|low|d3|0.10-0.25|0": {
+   "m1": {
+    "trades": 41,
+    "win": 1.0,
+    "pnl": 4.43,
+    "roi": 0.1081,
+    "full_losses": 0
+   },
+   "m2": {
+    "trades": 145,
+    "win": 0.9862,
+    "pnl": 10.81,
+    "roi": 0.0746,
+    "full_losses": 2
+   },
+   "all": {
+    "trades": 186,
+    "win": 0.9892,
+    "pnl": 15.25,
+    "roi": 0.082,
+    "full_losses": 2
+   }
+  },
+  "FARNO|low|d3|0.10-0.25|9": {
+   "m1": {
+    "trades": 29,
+    "win": 1.0,
+    "pnl": 3.12,
+    "roi": 0.1077,
+    "full_losses": 0
+   },
+   "m2": {
+    "trades": 89,
+    "win": 1.0,
+    "pnl": 8.08,
+    "roi": 0.0908,
+    "full_losses": 0
+   },
+   "all": {
+    "trades": 118,
+    "win": 1.0,
+    "pnl": 11.2,
+    "roi": 0.0949,
+    "full_losses": 0
+   }
+  },
+  "FARNO|low|d3|0.10-0.25|12": {
+   "m1": {
+    "trades": 18,
+    "win": 1.0,
+    "pnl": 1.76,
+    "roi": 0.0979,
+    "full_losses": 0
+   },
+   "m2": {
+    "trades": 64,
+    "win": 1.0,
+    "pnl": 5.54,
+    "roi": 0.0865,
+    "full_losses": 0
+   },
+   "all": {
+    "trades": 82,
+    "win": 1.0,
+    "pnl": 7.3,
+    "roi": 0.089,
+    "full_losses": 0
+   }
+  },
+  "FARNO|low|d3|0.10-0.25|15": {
+   "m1": {
+    "trades": 17,
+    "win": 1.0,
+    "pnl": 1.72,
+    "roi": 0.101,
+    "full_losses": 0
+   },
+   "m2": {
+    "trades": 46,
+    "win": 1.0,
+    "pnl": 4.05,
+    "roi": 0.0881,
+    "full_losses": 0
+   },
+   "all": {
+    "trades": 63,
+    "win": 1.0,
+    "pnl": 5.77,
+    "roi": 0.0916,
+    "full_losses": 0
+   }
+  },
+  "FARNO|high|d2|0.03-0.10|0": {
+   "m1": {
+    "trades": 2250,
+    "win": 0.9493,
+    "pnl": -38.95,
+    "roi": -0.0173,
+    "full_losses": 114
+   },
+   "m2": {
+    "trades": 2713,
+    "win": 0.9583,
+    "pnl": -20.17,
+    "roi": -0.0074,
+    "full_losses": 113
+   },
+   "all": {
+    "trades": 4963,
+    "win": 0.9543,
+    "pnl": -59.13,
+    "roi": -0.0119,
+    "full_losses": 227
+   }
+  },
+  "FARNO|high|d2|0.05-0.15|0": {
+   "m1": {
+    "trades": 1567,
+    "win": 0.9285,
+    "pnl": -22.22,
+    "roi": -0.0142,
+    "full_losses": 112
+   },
+   "m2": {
+    "trades": 2024,
+    "win": 0.9358,
+    "pnl": -11.19,
+    "roi": -0.0055,
+    "full_losses": 130
+   },
+   "all": {
+    "trades": 3591,
+    "win": 0.9326,
+    "pnl": -33.41,
+    "roi": -0.0093,
+    "full_losses": 242
+   }
+  },
+  "FARNO|high|d2|0.03-0.10|9": {
+   "m1": {
+    "trades": 1668,
+    "win": 0.946,
+    "pnl": -37.04,
+    "roi": -0.0222,
+    "full_losses": 90
+   },
+   "m2": {
+    "trades": 2081,
+    "win": 0.9606,
+    "pnl": -11.18,
+    "roi": -0.0054,
+    "full_losses": 82
+   },
+   "all": {
+    "trades": 3749,
+    "win": 0.9541,
+    "pnl": -48.22,
+    "roi": -0.0129,
+    "full_losses": 172
+   }
+  },
+  "FARNO|high|d2|0.05-0.15|9": {
+   "m1": {
+    "trades": 1073,
+    "win": 0.9254,
+    "pnl": -18.82,
+    "roi": -0.0175,
+    "full_losses": 80
+   },
+   "m2": {
+    "trades": 1488,
+    "win": 0.9415,
+    "pnl": 0.65,
+    "roi": 0.0004,
+    "full_losses": 87
+   },
+   "all": {
+    "trades": 2561,
+    "win": 0.9348,
+    "pnl": -18.18,
+    "roi": -0.0071,
+    "full_losses": 167
+   }
+  },
+  "FARNO|high|d2|0.05-0.15|12": {
+   "m1": {
+    "trades": 847,
+    "win": 0.9351,
+    "pnl": -5.7,
+    "roi": -0.0067,
+    "full_losses": 55
+   },
+   "m2": {
+    "trades": 801,
+    "win": 0.9476,
+    "pnl": 5.32,
+    "roi": 0.0066,
+    "full_losses": 42
+   },
+   "all": {
+    "trades": 1648,
+    "win": 0.9411,
+    "pnl": -0.38,
+    "roi": -0.0002,
+    "full_losses": 97
+   }
+  },
+  "FARNO|high|d2|0.10-0.25|0": {
+   "m1": {
+    "trades": 526,
+    "win": 0.8916,
+    "pnl": -0.49,
+    "roi": -0.0009,
+    "full_losses": 57
+   },
+   "m2": {
+    "trades": 943,
+    "win": 0.8918,
+    "pnl": 0.75,
+    "roi": 0.0008,
+    "full_losses": 102
+   },
+   "all": {
+    "trades": 1469,
+    "win": 0.8918,
+    "pnl": 0.26,
+    "roi": 0.0002,
+    "full_losses": 159
+   }
+  },
+  "FARNO|high|d2|0.10-0.25|9": {
+   "m1": {
+    "trades": 337,
+    "win": 0.9021,
+    "pnl": 5.87,
+    "roi": 0.0174,
+    "full_losses": 33
+   },
+   "m2": {
+    "trades": 648,
+    "win": 0.8889,
+    "pnl": 2.43,
+    "roi": 0.0037,
+    "full_losses": 72
+   },
+   "all": {
+    "trades": 985,
+    "win": 0.8934,
+    "pnl": 8.3,
+    "roi": 0.0084,
+    "full_losses": 105
+   }
+  },
+  "FARNO|high|d2|0.10-0.25|12": {
+   "m1": {
+    "trades": 258,
+    "win": 0.907,
+    "pnl": 6.87,
+    "roi": 0.0266,
+    "full_losses": 24
+   },
+   "m2": {
+    "trades": 312,
+    "win": 0.9071,
+    "pnl": 10.0,
+    "roi": 0.032,
+    "full_losses": 29
+   },
+   "all": {
+    "trades": 570,
+    "win": 0.907,
+    "pnl": 16.87,
+    "roi": 0.0296,
+    "full_losses": 53
+   }
+  },
+  "FARNO|high|d2|0.03-0.10|12": {
+   "m1": {
+    "trades": 1406,
+    "win": 0.9531,
+    "pnl": -21.19,
+    "roi": -0.0151,
+    "full_losses": 66
+   },
+   "m2": {
+    "trades": 1222,
+    "win": 0.9714,
+    "pnl": 5.93,
+    "roi": 0.0049,
+    "full_losses": 35
+   },
+   "all": {
+    "trades": 2628,
+    "win": 0.9616,
+    "pnl": -15.26,
+    "roi": -0.0058,
+    "full_losses": 101
+   }
+  },
+  "FARNO|high|d2|0.03-0.10|15": {
+   "m1": {
+    "trades": 780,
+    "win": 0.9679,
+    "pnl": -1.38,
+    "roi": -0.0018,
+    "full_losses": 25
+   },
+   "m2": {
+    "trades": 305,
+    "win": 0.9607,
+    "pnl": -2.51,
+    "roi": -0.0082,
+    "full_losses": 12
+   },
+   "all": {
+    "trades": 1085,
+    "win": 0.9659,
+    "pnl": -3.9,
+    "roi": -0.0036,
+    "full_losses": 37
+   }
+  },
+  "FARNO|high|d2|0.05-0.15|15": {
+   "m1": {
+    "trades": 416,
+    "win": 0.9495,
+    "pnl": 3.57,
+    "roi": 0.0086,
+    "full_losses": 21
+   },
+   "m2": {
+    "trades": 179,
+    "win": 0.9274,
+    "pnl": -2.8,
+    "roi": -0.0157,
+    "full_losses": 13
+   },
+   "all": {
+    "trades": 595,
+    "win": 0.9429,
+    "pnl": 0.77,
+    "roi": 0.0013,
+    "full_losses": 34
+   }
+  },
+  "FARNO|high|d2|0.10-0.25|15": {
+   "m1": {
+    "trades": 129,
+    "win": 0.8915,
+    "pnl": 1.44,
+    "roi": 0.0112,
+    "full_losses": 14
+   },
+   "m2": {
+    "trades": 63,
+    "win": 0.9048,
+    "pnl": 1.92,
+    "roi": 0.0304,
+    "full_losses": 6
+   },
+   "all": {
+    "trades": 192,
+    "win": 0.8958,
+    "pnl": 3.36,
+    "roi": 0.0175,
+    "full_losses": 20
+   }
+  },
+  "FARNO|high|d3|0.03-0.10|0": {
+   "m1": {
+    "trades": 317,
+    "win": 0.9653,
+    "pnl": -3.79,
+    "roi": -0.0119,
+    "full_losses": 11
+   },
+   "m2": {
+    "trades": 656,
+    "win": 0.971,
+    "pnl": -2.08,
+    "roi": -0.0032,
+    "full_losses": 19
+   },
+   "all": {
+    "trades": 973,
+    "win": 0.9692,
+    "pnl": -5.87,
+    "roi": -0.006,
+    "full_losses": 30
+   }
+  },
+  "FARNO|high|d3|0.03-0.10|9": {
+   "m1": {
+    "trades": 189,
+    "win": 0.963,
+    "pnl": -2.53,
+    "roi": -0.0134,
+    "full_losses": 7
+   },
+   "m2": {
+    "trades": 400,
+    "win": 0.9725,
+    "pnl": 0.47,
+    "roi": 0.0012,
+    "full_losses": 11
+   },
+   "all": {
+    "trades": 589,
+    "win": 0.9694,
+    "pnl": -2.06,
+    "roi": -0.0035,
+    "full_losses": 18
+   }
+  },
+  "FARNO|high|d3|0.03-0.10|12": {
+   "m1": {
+    "trades": 140,
+    "win": 0.9857,
+    "pnl": 1.49,
+    "roi": 0.0106,
+    "full_losses": 2
+   },
+   "m2": {
+    "trades": 168,
+    "win": 0.9762,
+    "pnl": 1.01,
+    "roi": 0.006,
+    "full_losses": 4
+   },
+   "all": {
+    "trades": 308,
+    "win": 0.9805,
+    "pnl": 2.5,
+    "roi": 0.0081,
+    "full_losses": 6
+   }
+  },
+  "FARNO|high|d3|0.03-0.10|15": {
+   "m1": {
+    "trades": 73,
+    "win": 0.9863,
+    "pnl": 0.65,
+    "roi": 0.009,
+    "full_losses": 1
+   },
+   "m2": {
+    "trades": 36,
+    "win": 0.9444,
+    "pnl": -0.83,
+    "roi": -0.023,
+    "full_losses": 2
+   },
+   "all": {
+    "trades": 109,
+    "win": 0.9725,
+    "pnl": -0.17,
+    "roi": -0.0016,
+    "full_losses": 3
+   }
+  },
+  "FARNO|high|d3|0.05-0.15|0": {
+   "m1": {
+    "trades": 107,
+    "win": 0.9346,
+    "pnl": -2.01,
+    "roi": -0.0188,
+    "full_losses": 7
+   },
+   "m2": {
+    "trades": 343,
+    "win": 0.9592,
+    "pnl": 3.17,
+    "roi": 0.0092,
+    "full_losses": 14
+   },
+   "all": {
+    "trades": 450,
+    "win": 0.9533,
+    "pnl": 1.16,
+    "roi": 0.0026,
+    "full_losses": 21
+   }
+  },
+  "FARNO|high|d3|0.05-0.15|9": {
+   "m1": {
+    "trades": 60,
+    "win": 0.9333,
+    "pnl": -1.02,
+    "roi": -0.017,
+    "full_losses": 4
+   },
+   "m2": {
+    "trades": 200,
+    "win": 0.97,
+    "pnl": 4.86,
+    "roi": 0.0243,
+    "full_losses": 6
+   },
+   "all": {
+    "trades": 260,
+    "win": 0.9615,
+    "pnl": 3.84,
+    "roi": 0.0148,
+    "full_losses": 10
+   }
+  },
+  "FARNO|high|d3|0.05-0.15|12": {
+   "m1": {
+    "trades": 45,
+    "win": 0.9333,
+    "pnl": -0.89,
+    "roi": -0.0198,
+    "full_losses": 3
+   },
+   "m2": {
+    "trades": 85,
+    "win": 0.9765,
+    "pnl": 2.91,
+    "roi": 0.0342,
+    "full_losses": 2
+   },
+   "all": {
+    "trades": 130,
+    "win": 0.9615,
+    "pnl": 2.01,
+    "roi": 0.0155,
+    "full_losses": 5
+   }
+  },
+  "FARNO|high|d3|0.05-0.15|15": {
+   "m1": {
+    "trades": 18,
+    "win": 0.8889,
+    "pnl": -1.22,
+    "roi": -0.0676,
+    "full_losses": 2
+   },
+   "m2": {
+    "trades": 25,
+    "win": 0.92,
+    "pnl": -0.54,
+    "roi": -0.0215,
+    "full_losses": 2
+   },
+   "all": {
+    "trades": 43,
+    "win": 0.907,
+    "pnl": -1.75,
+    "roi": -0.0408,
+    "full_losses": 4
+   }
+  },
+  "FARNO|low|d3|0.03-0.10|12": {
+   "m1": {
+    "trades": 213,
+    "win": 0.1643,
+    "pnl": -3.29,
+    "roi": -0.0155,
+    "full_losses": 1
+   },
+   "m2": {
+    "trades": 525,
+    "win": 0.341,
+    "pnl": -1.86,
+    "roi": -0.0035,
+    "full_losses": 0
+   },
+   "all": {
+    "trades": 738,
+    "win": 0.29,
+    "pnl": -5.15,
+    "roi": -0.007,
+    "full_losses": 1
+   }
+  },
+  "FARNO|low|d3|0.03-0.10|15": {
+   "m1": {
+    "trades": 181,
+    "win": 0.1657,
+    "pnl": -2.91,
+    "roi": -0.0161,
+    "full_losses": 1
+   },
+   "m2": {
+    "trades": 471,
+    "win": 0.3248,
+    "pnl": -2.16,
+    "roi": -0.0046,
+    "full_losses": 0
+   },
+   "all": {
+    "trades": 652,
+    "win": 0.2807,
+    "pnl": -5.06,
+    "roi": -0.0078,
+    "full_losses": 1
+   }
+  },
+  "FARNO|low|d3|0.05-0.15|12": {
+   "m1": {
+    "trades": 100,
+    "win": 0.49,
+    "pnl": 0.01,
+    "roi": 0.0001,
+    "full_losses": 1
+   },
+   "m2": {
+    "trades": 366,
+    "win": 0.6148,
+    "pnl": 5.3,
+    "roi": 0.0145,
+    "full_losses": 0
+   },
+   "all": {
+    "trades": 466,
+    "win": 0.588,
+    "pnl": 5.31,
+    "roi": 0.0114,
+    "full_losses": 1
+   }
+  },
+  "FARNO|low|d3|0.05-0.15|15": {
+   "m1": {
+    "trades": 85,
+    "win": 0.4824,
+    "pnl": -0.11,
+    "roi": -0.0013,
+    "full_losses": 1
+   },
+   "m2": {
+    "trades": 306,
+    "win": 0.6242,
+    "pnl": 4.34,
+    "roi": 0.0142,
+    "full_losses": 0
+   },
+   "all": {
+    "trades": 391,
+    "win": 0.5934,
+    "pnl": 4.23,
+    "roi": 0.0108,
+    "full_losses": 1
+   }
+  },
+  "L2NO|9|3F|0.10-0.40": {
+   "m1": {
+    "trades": 30,
+    "win": 1.0,
+    "pnl": 6.29,
+    "roi": 0.2095,
+    "full_losses": 0
+   },
+   "m2": {
+    "trades": 42,
+    "win": 0.9524,
+    "pnl": 4.06,
+    "roi": 0.0968,
+    "full_losses": 2
+   },
+   "all": {
+    "trades": 72,
+    "win": 0.9722,
+    "pnl": 10.35,
+    "roi": 0.1437,
+    "full_losses": 2
+   }
+  },
+  "H2NO|13|2F|0.03-0.15": {
+   "m1": {
+    "trades": 124,
+    "win": 1.0,
+    "pnl": 7.38,
+    "roi": 0.0595,
+    "full_losses": 0
+   },
+   "m2": {
+    "trades": 59,
+    "win": 0.9831,
+    "pnl": 2.01,
+    "roi": 0.034,
+    "full_losses": 1
+   },
+   "all": {
+    "trades": 183,
+    "win": 0.9945,
+    "pnl": 9.39,
+    "roi": 0.0513,
+    "full_losses": 1
+   }
+  },
+  "H2NO|13|3F|0.03-0.15": {
+   "m1": {
+    "trades": 114,
+    "win": 1.0,
+    "pnl": 6.25,
+    "roi": 0.0548,
+    "full_losses": 0
+   },
+   "m2": {
+    "trades": 25,
+    "win": 1.0,
+    "pnl": 1.2,
+    "roi": 0.0479,
+    "full_losses": 0
+   },
+   "all": {
+    "trades": 139,
+    "win": 1.0,
+    "pnl": 7.45,
+    "roi": 0.0536,
+    "full_losses": 0
+   }
+  },
+  "H2NO|15|2F|0.03-0.15": {
+   "m1": {
+    "trades": 123,
+    "win": 1.0,
+    "pnl": 7.34,
+    "roi": 0.0597,
+    "full_losses": 0
+   },
+   "m2": {
+    "trades": 47,
+    "win": 1.0,
+    "pnl": 2.19,
+    "roi": 0.0466,
+    "full_losses": 0
+   },
+   "all": {
+    "trades": 170,
+    "win": 1.0,
+    "pnl": 9.53,
+    "roi": 0.0561,
+    "full_losses": 0
+   }
+  },
+  "H2NO|15|3F|0.03-0.15": {
+   "m1": {
+    "trades": 113,
+    "win": 1.0,
+    "pnl": 6.21,
+    "roi": 0.0549,
+    "full_losses": 0
+   },
+   "m2": {
+    "trades": 20,
+    "win": 1.0,
+    "pnl": 0.88,
+    "roi": 0.0441,
+    "full_losses": 0
+   },
+   "all": {
+    "trades": 133,
+    "win": 1.0,
+    "pnl": 7.09,
+    "roi": 0.0533,
+    "full_losses": 0
+   }
+  },
+  "H2NO|13|2F|0.05-0.30": {
+   "m1": {
+    "trades": 133,
+    "win": 0.985,
+    "pnl": 15.85,
+    "roi": 0.1192,
+    "full_losses": 2
+   },
+   "m2": {
+    "trades": 50,
+    "win": 1.0,
+    "pnl": 6.21,
+    "roi": 0.1243,
+    "full_losses": 0
+   },
+   "all": {
+    "trades": 183,
+    "win": 0.9891,
+    "pnl": 22.06,
+    "roi": 0.1206,
+    "full_losses": 2
+   }
+  },
+  "H2NO|15|2F|0.05-0.30": {
+   "m1": {
+    "trades": 131,
+    "win": 0.9847,
+    "pnl": 15.54,
+    "roi": 0.1186,
+    "full_losses": 2
+   },
+   "m2": {
+    "trades": 35,
+    "win": 1.0,
+    "pnl": 3.14,
+    "roi": 0.0897,
+    "full_losses": 0
+   },
+   "all": {
+    "trades": 166,
+    "win": 0.988,
+    "pnl": 18.68,
+    "roi": 0.1125,
+    "full_losses": 2
+   }
+  },
+  "H2NO|17|2F|0.03-0.15": {
+   "m1": {
+    "trades": 115,
+    "win": 1.0,
+    "pnl": 6.54,
+    "roi": 0.0569,
+    "full_losses": 0
+   },
+   "m2": {
+    "trades": 23,
+    "win": 1.0,
+    "pnl": 0.95,
+    "roi": 0.0412,
+    "full_losses": 0
+   },
+   "all": {
+    "trades": 138,
+    "win": 1.0,
+    "pnl": 7.49,
+    "roi": 0.0543,
+    "full_losses": 0
+   }
+  },
+  "H2NO|17|2F|0.05-0.30": {
+   "m1": {
+    "trades": 111,
+    "win": 1.0,
+    "pnl": 14.1,
+    "roi": 0.127,
+    "full_losses": 0
+   },
+   "m2": {
+    "trades": 17,
+    "win": 1.0,
+    "pnl": 1.52,
+    "roi": 0.0895,
+    "full_losses": 0
+   },
+   "all": {
+    "trades": 128,
+    "win": 1.0,
+    "pnl": 15.62,
+    "roi": 0.1221,
+    "full_losses": 0
+   }
+  },
+  "H2NO|13|3F|0.05-0.30": {
+   "m1": {
+    "trades": 117,
+    "win": 0.9915,
+    "pnl": 14.13,
+    "roi": 0.1208,
+    "full_losses": 1
+   },
+   "m2": {
+    "trades": 17,
+    "win": 1.0,
+    "pnl": 2.2,
+    "roi": 0.1296,
+    "full_losses": 0
+   },
+   "all": {
+    "trades": 134,
+    "win": 0.9925,
+    "pnl": 16.34,
+    "roi": 0.1219,
+    "full_losses": 1
+   }
+  },
+  "H2NO|15|3F|0.05-0.30": {
+   "m1": {
+    "trades": 116,
+    "win": 0.9914,
+    "pnl": 13.92,
+    "roi": 0.12,
+    "full_losses": 1
+   },
+   "m2": {
+    "trades": 12,
+    "win": 1.0,
+    "pnl": 1.06,
+    "roi": 0.088,
+    "full_losses": 0
+   },
+   "all": {
+    "trades": 128,
+    "win": 0.9922,
+    "pnl": 14.97,
+    "roi": 0.117,
+    "full_losses": 1
+   }
+  },
+  "H2NO|17|3F|0.03-0.15": {
+   "m1": {
+    "trades": 108,
+    "win": 1.0,
+    "pnl": 5.79,
+    "roi": 0.0536,
+    "full_losses": 0
+   },
+   "m2": {
+    "trades": 13,
+    "win": 1.0,
+    "pnl": 0.57,
+    "roi": 0.0436,
+    "full_losses": 0
+   },
+   "all": {
+    "trades": 121,
+    "win": 1.0,
+    "pnl": 6.36,
+    "roi": 0.0526,
+    "full_losses": 0
+   }
+  },
+  "H2NO|17|3F|0.05-0.30": {
+   "m1": {
+    "trades": 103,
+    "win": 1.0,
+    "pnl": 12.56,
+    "roi": 0.1219,
+    "full_losses": 0
+   },
+   "m2": {
+    "trades": 7,
+    "win": 1.0,
+    "pnl": 0.63,
+    "roi": 0.0903,
+    "full_losses": 0
+   },
+   "all": {
+    "trades": 110,
+    "win": 1.0,
+    "pnl": 13.19,
+    "roi": 0.1199,
+    "full_losses": 0
+   }
+  },
+  "H2NO|13|2F|0.10-0.40": {
+   "m1": {
+    "trades": 107,
+    "win": 0.972,
+    "pnl": 23.76,
+    "roi": 0.2221,
+    "full_losses": 3
+   },
+   "m2": {
+    "trades": 35,
+    "win": 1.0,
+    "pnl": 7.5,
+    "roi": 0.2142,
+    "full_losses": 0
+   },
+   "all": {
+    "trades": 142,
+    "win": 0.9789,
+    "pnl": 31.26,
+    "roi": 0.2201,
+    "full_losses": 3
+   }
+  },
+  "H2NO|15|2F|0.10-0.40": {
+   "m1": {
+    "trades": 104,
+    "win": 0.9808,
+    "pnl": 23.77,
+    "roi": 0.2286,
+    "full_losses": 2
+   },
+   "m2": {
+    "trades": 21,
+    "win": 1.0,
+    "pnl": 4.5,
+    "roi": 0.2143,
+    "full_losses": 0
+   },
+   "all": {
+    "trades": 125,
+    "win": 0.984,
+    "pnl": 28.27,
+    "roi": 0.2262,
+    "full_losses": 2
+   }
+  },
+  "H2NO|17|2F|0.10-0.40": {
+   "m1": {
+    "trades": 83,
+    "win": 1.0,
+    "pnl": 21.08,
+    "roi": 0.2539,
+    "full_losses": 0
+   },
+   "m2": {
+    "trades": 11,
+    "win": 1.0,
+    "pnl": 3.04,
+    "roi": 0.2766,
+    "full_losses": 0
+   },
+   "all": {
+    "trades": 94,
+    "win": 1.0,
+    "pnl": 24.12,
+    "roi": 0.2566,
+    "full_losses": 0
+   }
+  },
+  "H2NO|13|3F|0.10-0.40": {
+   "m1": {
+    "trades": 84,
+    "win": 0.9762,
+    "pnl": 18.68,
+    "roi": 0.2224,
+    "full_losses": 2
+   },
+   "m2": {
+    "trades": 14,
+    "win": 1.0,
+    "pnl": 3.16,
+    "roi": 0.2255,
+    "full_losses": 0
+   },
+   "all": {
+    "trades": 98,
+    "win": 0.9796,
+    "pnl": 21.84,
+    "roi": 0.2228,
+    "full_losses": 2
+   }
+  },
+  "H2NO|15|3F|0.10-0.40": {
+   "m1": {
+    "trades": 82,
+    "win": 0.9878,
+    "pnl": 18.78,
+    "roi": 0.2291,
+    "full_losses": 1
+   },
+   "m2": {
+    "trades": 9,
+    "win": 1.0,
+    "pnl": 2.27,
+    "roi": 0.2526,
+    "full_losses": 0
+   },
+   "all": {
+    "trades": 91,
+    "win": 0.989,
+    "pnl": 21.06,
+    "roi": 0.2314,
+    "full_losses": 1
+   }
+  },
+  "H2NO|17|3F|0.10-0.40": {
+   "m1": {
+    "trades": 68,
+    "win": 1.0,
+    "pnl": 16.91,
+    "roi": 0.2487,
+    "full_losses": 0
+   },
+   "m2": {
+    "trades": 7,
+    "win": 1.0,
+    "pnl": 1.99,
+    "roi": 0.2846,
+    "full_losses": 0
+   },
+   "all": {
+    "trades": 75,
+    "win": 1.0,
+    "pnl": 18.9,
+    "roi": 0.252,
+    "full_losses": 0
+   }
+  },
+  "L2NO|9|3F|0.03-0.15": {
+   "m1": {
+    "trades": 36,
+    "win": 0.6111,
+    "pnl": 0.49,
+    "roi": 0.0137,
+    "full_losses": 0
+   },
+   "m2": {
+    "trades": 57,
+    "win": 0.5965,
+    "pnl": 1.07,
+    "roi": 0.0189,
+    "full_losses": 0
+   },
+   "all": {
+    "trades": 93,
+    "win": 0.6022,
+    "pnl": 1.57,
+    "roi": 0.0168,
+    "full_losses": 0
+   }
+  },
+  "L2NO|9|3F|0.05-0.30": {
+   "m1": {
+    "trades": 38,
+    "win": 0.8947,
+    "pnl": 3.56,
+    "roi": 0.0936,
+    "full_losses": 0
+   },
+   "m2": {
+    "trades": 57,
+    "win": 0.7895,
+    "pnl": 3.89,
+    "roi": 0.0682,
+    "full_losses": 0
+   },
+   "all": {
+    "trades": 95,
+    "win": 0.8316,
+    "pnl": 7.44,
+    "roi": 0.0783,
+    "full_losses": 0
+   }
+  },
+  "FARNO|high|d3|0.10-0.25|0": {
+   "m1": {
+    "trades": 13,
+    "win": 0.8462,
+    "pnl": -0.64,
+    "roi": -0.0491,
+    "full_losses": 2
+   },
+   "m2": {
+    "trades": 77,
+    "win": 0.9221,
+    "pnl": 2.35,
+    "roi": 0.0305,
+    "full_losses": 6
+   },
+   "all": {
+    "trades": 90,
+    "win": 0.9111,
+    "pnl": 1.71,
+    "roi": 0.019,
+    "full_losses": 8
+   }
+  },
+  "FARNO|high|d3|0.10-0.25|9": {
+   "m1": {
+    "trades": 8,
+    "win": 0.75,
+    "pnl": -1.17,
+    "roi": -0.1462,
+    "full_losses": 2
+   },
+   "m2": {
+    "trades": 45,
+    "win": 0.9333,
+    "pnl": 2.23,
+    "roi": 0.0495,
+    "full_losses": 3
+   },
+   "all": {
+    "trades": 53,
+    "win": 0.9057,
+    "pnl": 1.06,
+    "roi": 0.02,
+    "full_losses": 5
+   }
+  },
+  "FARNO|high|d3|0.10-0.25|12": {
+   "m1": {
+    "trades": 6,
+    "win": 0.6667,
+    "pnl": -1.41,
+    "roi": -0.2352,
+    "full_losses": 2
+   },
+   "m2": {
+    "trades": 22,
+    "win": 0.9545,
+    "pnl": 1.84,
+    "roi": 0.0834,
+    "full_losses": 1
+   },
+   "all": {
+    "trades": 28,
+    "win": 0.8929,
+    "pnl": 0.42,
+    "roi": 0.0152,
+    "full_losses": 3
+   }
+  },
+  "FARNO|high|d3|0.10-0.25|15": {
+   "m1": {
+    "trades": 3,
+    "win": 0.6667,
+    "pnl": -0.64,
+    "roi": -0.2117,
+    "full_losses": 1
+   },
+   "m2": {
+    "trades": 9,
+    "win": 1.0,
+    "pnl": 1.3,
+    "roi": 0.1448,
+    "full_losses": 0
+   },
+   "all": {
+    "trades": 12,
+    "win": 0.9167,
+    "pnl": 0.67,
+    "roi": 0.0557,
+    "full_losses": 1
+   }
+  }
+ }
+}
