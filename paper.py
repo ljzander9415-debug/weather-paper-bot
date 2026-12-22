@@ -452,7 +452,9 @@ def live_stats(entries, res):
         t = base + dt.timedelta(hours=h)
         loc = [t.astimezone(z).hour for z in zones.values()]
         windows.append({"h": h, "H1": sum(12 <= x <= 16 for x in loc), "L2": sum(9 <= x <= 13 for x in loc),
-                        "L1": sum(8 <= x <= 12 for x in loc), "H2": sum(15 <= x <= 20 for x in loc)})
+                        "L1": sum(8 <= x <= 12 for x in loc), "H2": sum(15 <= x <= 20 for x in loc),
+                        "HN": sum(13 <= x <= 20 for x in loc), "LN": sum(9 <= x <= 13 for x in loc),
+                        "FN": sum(9 <= x <= 15 for x in loc)})
     act = {"H1": [], "L2": []}
     for st, z in zones.items():
         hr = now.astimezone(z).hour

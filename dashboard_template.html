@@ -805,8 +805,8 @@ function renderLive() {
       x.won == null ? 'pending' : x.won ? 'won' : 'lost']),
     'Nothing yet.');
   const hrs = [...Array(24).keys()].map(h => (h % 12 || 12) + (h < 12 ? ' AM' : ' PM'));
-  document.getElementById('winhint').textContent = `How many cities are in each rule's time window, by hour of your day. Being in the window is not a trade: the price and the weather also have to line up, so only a few cities fire. In the backtests that meant about 7 L1 and 5 L2 positions a day, plus about 33 hourly H1 buys.`;
-  drawChart('winchart', { type: 'bar', data: { labels: hrs, datasets: ['L1', 'L2', 'H1', 'H2'].filter(k => L.windows[0] && k in L.windows[0]).map(k => ({ label: k, data: L.windows.map(w => w[k]), backgroundColor: C3[k], borderRadius: 4, borderSkipped: 'bottom' })) },
+  document.getElementById('winhint').textContent = `How many cities are in each rule's time window, by hour of your day. Being in the window is not a trade: the price and the weather also have to line up, so only a few cities fire. In the backtests that meant about 7 L1 and 5 L2 positions a day, plus about 33 hourly H1 buys; the newer rules (H2, HN, LN, FN) add roughly 2–8 positions a day each.`;
+  drawChart('winchart', { type: 'bar', data: { labels: hrs, datasets: ['L1', 'L2', 'H1', 'H2', 'HN', 'LN', 'FN'].filter(k => L.windows[0] && k in L.windows[0]).map(k => ({ label: k, data: L.windows.map(w => w[k]), backgroundColor: C3[k], borderRadius: 4, borderSkipped: 'bottom' })) },
     options: baseOpts({ y: { title: 'Cities' }, x: {} }, false) }, '');
   const any = Object.values(L.by_hour).some(a => a.some(v => v));
   drawChart('hourchart', any ? { type: 'bar', data: { labels: hrs, datasets: Object.keys(L.by_hour).map(k => ({ label: k, data: L.by_hour[k], backgroundColor: C3[k], borderRadius: 4, borderSkipped: 'bottom' })) },
