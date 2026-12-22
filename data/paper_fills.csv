@@ -682,3 +682,9 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-22T20:35:00Z,LM,lowest-temperature-in-chengdu-on-december-23-2026,2°C,2026-12-23,0.54,20.0,10.8,1
 2026-12-22T20:40:00Z,LM,lowest-temperature-in-shanghai-on-december-23-2026,8°C,2026-12-23,0.72,5.0,3.6,0
 2026-12-22T20:40:00Z,LM,lowest-temperature-in-shanghai-on-december-23-2026,8°C,2026-12-23,0.73,20.0,14.6,0
+2026-12-22T21:00:00Z,LN,lowest-temperature-in-milan-on-december-22-2026,NO: 0°C,2026-12-22,0.77,20.0,15.4,0
+2026-12-22T21:00:00Z,LN,lowest-temperature-in-milan-on-december-22-2026,NO: 0°C,2026-12-22,0.78,5.0,3.9,0
+2026-12-22T21:00:00Z,LN,lowest-temperature-in-milan-on-december-22-2026,NO: 0°C,2026-12-22,0.79,5.0,3.95,0
+2026-12-22T21:00:00Z,H1,highest-temperature-in-seattle-on-december-22-2026,36°F to 37°F,2026-12-22,0.78,7.05,5.5,1
+2026-12-22T21:00:00Z,H1,highest-temperature-in-seattle-on-december-22-2026,36°F to 37°F,2026-12-22,0.79,5.02,3.97,1
+2026-12-22T21:00:00Z,H1,highest-temperature-in-seattle-on-december-22-2026,36°F to 37°F,2026-12-22,0.8,15.17,12.14,1
