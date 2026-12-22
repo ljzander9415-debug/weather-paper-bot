@@ -430,3 +430,10 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-22T06:20:00Z,H1,highest-temperature-in-wuhan-on-december-22-2026,7°C,2026-12-22,0.7,5.0,3.5,1
 2026-12-22T06:20:00Z,H1,highest-temperature-in-wuhan-on-december-22-2026,7°C,2026-12-22,0.789,15.0,11.84,1
 2026-12-22T06:30:00Z,H1,highest-temperature-in-shenzhen-on-december-22-2026,17°C,2026-12-22,0.82,5.55,4.55,1
+2026-12-22T06:35:00Z,LM,lowest-temperature-in-munich-on-december-22-2026,-1°C,2026-12-22,0.89,20.0,17.8,0
+2026-12-22T06:35:00Z,LM,lowest-temperature-in-munich-on-december-22-2026,-1°C,2026-12-22,0.92,5.0,4.6,0
+2026-12-22T06:35:00Z,H1,highest-temperature-in-wuhan-on-december-22-2026,7°C,2026-12-22,0.801,34.25,27.43,0
+2026-12-22T06:35:00Z,H1,highest-temperature-in-wuhan-on-december-22-2026,7°C,2026-12-22,0.802,10.5,8.42,0
+2026-12-22T06:35:00Z,HN,highest-temperature-in-singapore-on-december-22-2026,NO: 32°C,2026-12-22,0.9,10.85,9.77,1
+2026-12-22T06:35:00Z,HN,highest-temperature-in-singapore-on-december-22-2026,NO: 32°C,2026-12-22,0.91,10.0,9.1,1
+2026-12-22T06:35:00Z,HN,highest-temperature-in-singapore-on-december-22-2026,NO: 32°C,2026-12-22,0.92,44.54,40.98,1
