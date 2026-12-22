@@ -473,3 +473,10 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-22T10:10:00Z,H1,highest-temperature-in-jeddah-on-december-22-2026,33°C,2026-12-22,0.76,8.07,6.13,0
 2026-12-22T10:10:00Z,H1,highest-temperature-in-jeddah-on-december-22-2026,33°C,2026-12-22,0.77,16.48,12.69,0
 2026-12-22T10:10:00Z,H1,highest-temperature-in-jeddah-on-december-22-2026,33°C,2026-12-22,0.82,35.0,28.7,0
+2026-12-22T10:15:00Z,H1,highest-temperature-in-tel-aviv-on-december-22-2026,23°C,2026-12-22,0.7,11.38,7.97,1
+2026-12-22T10:15:00Z,H1,highest-temperature-in-tel-aviv-on-december-22-2026,23°C,2026-12-22,0.71,5.0,3.55,1
+2026-12-22T10:15:00Z,H1,highest-temperature-in-tel-aviv-on-december-22-2026,23°C,2026-12-22,0.72,40.0,28.8,1
+2026-12-22T10:15:00Z,H1,highest-temperature-in-tel-aviv-on-december-22-2026,23°C,2026-12-22,0.75,20.0,15.0,1
+2026-12-22T10:15:00Z,H1,highest-temperature-in-tel-aviv-on-december-22-2026,23°C,2026-12-22,0.77,40.39,31.1,1
+2026-12-22T10:15:00Z,H1,highest-temperature-in-tel-aviv-on-december-22-2026,23°C,2026-12-22,0.78,11.3,8.81,1
+2026-12-22T10:15:00Z,H1,highest-temperature-in-tel-aviv-on-december-22-2026,23°C,2026-12-22,0.81,5.89,4.77,1
