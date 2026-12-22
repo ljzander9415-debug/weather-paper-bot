@@ -700,3 +700,4 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-22T23:05:00Z,HN,highest-temperature-in-seattle-on-december-22-2026,NO: 38°F to 39°F,2026-12-22,0.9,13.64,12.28,1
 2026-12-22T23:05:00Z,HN,highest-temperature-in-seattle-on-december-22-2026,NO: 38°F to 39°F,2026-12-22,0.91,14.92,13.58,1
 2026-12-22T23:05:00Z,HN,highest-temperature-in-seattle-on-december-22-2026,NO: 38°F to 39°F,2026-12-22,0.92,16.49,15.17,1
+2026-12-22T23:20:00Z,HN,highest-temperature-in-seattle-on-december-22-2026,NO: 38°F to 39°F,2026-12-22,0.9,12.1,10.89,0
