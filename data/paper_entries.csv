@@ -228,3 +228,5 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-22T11:30:00Z,H1,high,highest-temperature-in-ankara-on-december-22-2026,Ankara,LTAC,2026-12-22,C,2026-12-22 14:30,6°C,0.685,0.61,0.76,14.86,0.72,1.02,,,1000
 2026-12-22T11:35:00Z,LN,low,lowest-temperature-in-paris-on-december-22-2026,Paris,LFPB,2026-12-22,C,2026-12-22 12:35,NO: 6°C,0.855,0.77,0.94,5.0,0.76,0.989,7,9,1000
 2026-12-22T11:40:00Z,H1,high,highest-temperature-in-moscow-on-december-22-2026,Moscow,UUWW,2026-12-22,C,2026-12-22 14:40,3°C,0.71,0.49,0.93,20.0,0.7,1.059,,,1000
+2026-12-22T11:50:00Z,H1,high,highest-temperature-in-istanbul-on-december-22-2026,Istanbul,LTFM,2026-12-22,C,2026-12-22 14:50,15°C,0.67,0.56,0.78,15.0,0.7,1.038,,,1000
+2026-12-22T11:50:00Z,LM,low,lowest-temperature-in-wellington-on-december-23-2026,Wellington,NZWN,2026-12-23,C,2026-12-23 00:50,11°C,0.895,0.89,0.9,10.0,,1.03,,,1000

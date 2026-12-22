@@ -372,3 +372,7 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-22T11:35:00Z,Polymarket.com,LN,lowest-temperature-in-paris-on-december-22-2026|NO: 6°C,Paris,2026-12-22,no,0.92,0.91,4.55,22.95,25.0,2,0.77,
 2026-12-22T11:40:00Z,Polymarket.com,LM,lowest-temperature-in-sao-paulo-on-december-22-2026|22°C,Sao Paulo,2026-12-22,yes,0.93,,0,0,0,0,0.16,
 2026-12-22T11:45:00Z,Polymarket.com,LM,lowest-temperature-in-sao-paulo-on-december-22-2026|22°C,Sao Paulo,2026-12-22,yes,0.93,,0,0,0,0,0.22,
+2026-12-22T11:50:00Z,Polymarket.com,LM,lowest-temperature-in-sao-paulo-on-december-22-2026|22°C,Sao Paulo,2026-12-22,yes,0.93,,0,0,0,0,0.19,
+2026-12-22T11:50:00Z,Polymarket.com,LN,lowest-temperature-in-london-on-december-22-2026|NO: 4°C,London,2026-12-22,no,0.92,,0,0,0,0,0.87,
+2026-12-22T11:50:00Z,Polymarket.com,H1,highest-temperature-in-istanbul-on-december-22-2026|15°C,Istanbul,2026-12-22,yes,0.82,0.79,15.8,27.8,35.0,2,0.56,
+2026-12-22T11:50:00Z,Polymarket.com,LM,lowest-temperature-in-wellington-on-december-23-2026|11°C,Wellington,2026-12-23,yes,0.93,0.9,9.0,43.89,47.89,4,0.89,
