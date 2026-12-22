@@ -469,3 +469,4 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-22T09:45:00Z,L1,lowest-temperature-in-warsaw-on-december-22-2026,6°C,2026-12-22,0.84,5.0,4.2,0
 2026-12-22T09:45:00Z,L1,lowest-temperature-in-warsaw-on-december-22-2026,6°C,2026-12-22,0.85,20.0,17.0,0
 2026-12-22T09:50:00Z,L1,lowest-temperature-in-warsaw-on-december-22-2026,6°C,2026-12-22,0.76,20.0,15.2,0
+2026-12-22T09:55:00Z,L1,lowest-temperature-in-warsaw-on-december-22-2026,6°C,2026-12-22,0.77,16.23,12.5,0
