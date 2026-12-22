@@ -315,3 +315,5 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-22T05:40:00Z,Polymarket.com,HN,highest-temperature-in-beijing-on-december-22-2026|NO: 4°C,Beijing,2026-12-22,no,0.92,0.82,17.6,154.17,175.59,7,0.7,
 2026-12-22T05:40:00Z,Polymarket.com,LM,lowest-temperature-in-ankara-on-december-22-2026|-6°C,Ankara,2026-12-22,yes,0.93,0.99,18.0,0,0,0,0.59,
 2026-12-22T06:00:00Z,Polymarket.com,LM,lowest-temperature-in-munich-on-december-22-2026|-1°C,Munich,2026-12-22,yes,0.93,0.88,35.24,71.66,80.07,2,0.87,
+2026-12-22T06:05:00Z,Polymarket.com,H1,highest-temperature-in-singapore-on-december-22-2026|31°C,Singapore,2026-12-22,yes,0.82,0.82,8.2,8.2,10.0,1,0.68,
+2026-12-22T06:05:00Z,Polymarket.com,LM,lowest-temperature-in-beijing-on-december-22-2026|-10°C,Beijing,2026-12-22,yes,0.93,0.98,4.9,0,0,0,0.71,

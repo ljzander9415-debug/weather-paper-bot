@@ -186,3 +186,5 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-22T06:00:00Z,H1,high,highest-temperature-in-beijing-on-december-22-2026,Beijing,ZBAA,2026-12-22,C,2026-12-22 14:00,3°C,0.695,0.56,0.83,5.0,0.83,0.935,,,1000
 2026-12-22T06:00:00Z,H1,high,highest-temperature-in-chengdu-on-december-22-2026,Chengdu,ZUUU,2026-12-22,C,2026-12-22 14:00,7°C,0.79,0.7,0.88,28.56,0.79,1.011,,,1000
 2026-12-22T06:00:00Z,H1,high,highest-temperature-in-busan-on-december-22-2026,Busan,RKPK,2026-12-22,C,2026-12-22 15:00,8°C,0.67,0.38,0.96,5.0,0.93,0.788,,,1000
+2026-12-22T06:05:00Z,H1,high,highest-temperature-in-singapore-on-december-22-2026,Singapore,WSSS,2026-12-22,C,2026-12-22 14:05,31°C,0.76,0.68,0.84,10.0,0.87,1.03,,,1000
+2026-12-22T06:05:00Z,LM,low,lowest-temperature-in-beijing-on-december-22-2026,Beijing,ZBAA,2026-12-22,C,2026-12-22 14:05,-10°C,0.845,0.71,0.98,5.0,0.96,0.935,,,1000
