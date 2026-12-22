@@ -79,6 +79,7 @@ L1_SKIP_STATIONS = {"EGLC", "LFPB", "KLGA"}
 L1_FROM_HOUR = 8   # local hour L1 starts buying
 H2_FROM_HOUR = 15  # local hour H2 starts looking
 HN_FROM_HOUR = 15  # local hour HN starts looking
+MAX_OVER_SIGNAL = 0.06  # add to a position only up to 6c above the signal price
 FEE_RATE = 0.01  # Polymarket weather taker fee: 0.01 x price x (1 - price) per share
 
 # Scaling in: aim for this many dollars per trade ($2x for L2 under 70c). Each 5-minute
@@ -353,6 +354,11 @@ def scale_in(events, entries, now):
         if lv is None:
             continue
         cap = RULES[r["rule"]]["max_ask"]
+        # Dec 22: never pay more than 6c above the price when the signal fired - the backtests
+        # assumed mid + 2-6c, and buying up the book to max_ask was losing money live.
+        sig = T.fnum(r.get("mid"))
+        if sig is not None:
+            cap = min(cap, round(sig + MAX_OVER_SIGNAL, 4))
         seen = {float(k): v for k, v in st["seen"].items()}
         first = not seen and st["dollars"] == 0
         if first:
@@ -786,8 +792,8 @@ def cmd_paper_snapshot():
                 m = mid_of(b)
                 if (ln.hour >= L1_FROM_HOUR and m is not None and 0.50 <= m < 0.80
                         and e["station"] not in L1_SKIP_STATIONS
-                        and not already(entries + new, "L1", e["slug"], b["label"])):
-                    add("L1", b)
+                        and not any(r["rule"] == "L1" and r["event_slug"] == e["slug"] for r in entries + new)):
+                    add("L1", b)   # one range per market (Dec 22): it used to buy neighbours that could not both win
         # FN: from 9 AM, bet against (buy NO on) ranges 3+ steps from the favourite priced 10-25c
         if clean and ln.hour >= 9:
             order = sorted(e["buckets"], key=lambda b: b["lo"])
