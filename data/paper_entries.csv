@@ -254,3 +254,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-22T14:25:00Z,H1,high,highest-temperature-in-warsaw-on-december-22-2026,Warsaw,EPWA,2026-12-22,C,2026-12-22 15:25,6°C,0.68,0.57,0.79,5.0,0.87,0.996,,,1000
 2026-12-22T14:25:00Z,H1,high,highest-temperature-in-paris-on-december-22-2026,Paris,LFPB,2026-12-22,C,2026-12-22 15:25,10°C,0.789,0.599,0.979,5.0,0.972,0.818,,,1000
 2026-12-22T14:50:00Z,H1,high,highest-temperature-in-london-on-december-22-2026,London,EGLC,2026-12-22,C,2026-12-22 14:50,9°C,0.766,0.542,0.99,3.03,0.988,0.787,,,1000
+2026-12-22T15:00:00Z,H1,high,highest-temperature-in-warsaw-on-december-22-2026,Warsaw,EPWA,2026-12-22,C,2026-12-22 16:00,6°C,0.72,0.57,0.87,15.01,0.9,0.945,,,1000
