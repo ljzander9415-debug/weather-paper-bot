@@ -492,3 +492,10 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-22T11:00:00Z,H1,highest-temperature-in-madrid-on-december-22-2026,12°C,2026-12-22,0.81,5.26,4.26,1
 2026-12-22T11:00:00Z,H1,highest-temperature-in-madrid-on-december-22-2026,12°C,2026-12-22,0.82,5.55,4.55,1
 2026-12-22T11:00:00Z,LM,lowest-temperature-in-austin-on-december-22-2026,58°F to 59°F,2026-12-22,0.93,5.0,4.65,1
+2026-12-22T11:05:00Z,H1,highest-temperature-in-moscow-on-december-22-2026,3°C,2026-12-22,0.81,15.26,12.36,0
+2026-12-22T11:05:00Z,H1,highest-temperature-in-moscow-on-december-22-2026,3°C,2026-12-22,0.82,25.0,20.5,0
+2026-12-22T11:05:00Z,H1,highest-temperature-in-madrid-on-december-22-2026,12°C,2026-12-22,0.75,7.91,5.93,0
+2026-12-22T11:05:00Z,H1,highest-temperature-in-madrid-on-december-22-2026,12°C,2026-12-22,0.76,28.76,21.86,0
+2026-12-22T11:05:00Z,H1,highest-temperature-in-madrid-on-december-22-2026,12°C,2026-12-22,0.77,9.97,7.68,0
+2026-12-22T11:05:00Z,H1,highest-temperature-in-madrid-on-december-22-2026,12°C,2026-12-22,0.78,9.29,7.25,0
+2026-12-22T11:05:00Z,H1,highest-temperature-in-madrid-on-december-22-2026,12°C,2026-12-22,0.8,29.38,23.5,0
