@@ -59,6 +59,15 @@ RULES = {
     # not backtested yet (past temperature readings could not be downloaded from GitHub's servers).
     "H2": {"kind": "high", "desc": "Highs: high looks set (high-so-far range, 3 PM+, reading 2C/3F below), 30-95c",
            "bt_cost": 0.04, "max_ask": 0.97, "mid": (0.30, 0.95)},
+    # Added Dec 21, counted in the totals at the user's request. Bet-against (NO) rules: each buys the NO
+    # side (pays $1 if that range does NOT win); "mid" is the NO price. Replay Oct 23-Dec 19 (Polymarket.com):
+    # HN 142 trades 98% won +22%/+21% by month (8 US cities); LN 72 trades 97% +21%/+10%; FN 118 trades 100% +11%/+9%.
+    "HN": {"kind": "high", "desc": "Highs NO: high looks set (1 PM+, reading 1C/2F below) - NO on the range above, 60-90c",
+           "bt_cost": 0.02, "max_ask": 0.92, "mid": (0.60, 0.90)},
+    "LN": {"kind": "low", "desc": "Lows NO: low looks set (9 AM+, reading 2C/3F above) - NO on the range below, 60-90c",
+           "bt_cost": 0.06, "max_ask": 0.92, "mid": (0.60, 0.90)},
+    "FN": {"kind": "low", "desc": "Lows NO: from 9 AM, NO on ranges 3+ steps from the favourite (YES 10-25c), 75-90c",
+           "bt_cost": 0.06, "max_ask": 0.92, "mid": (0.75, 0.90)},
     # Paper test, added Dec 21 (not in the totals): a low range whose price jumped 10c+ within the
     # last hour, bought at 50-90c. Replay Oct 23-Dec 19: 1,777 trades, +8.6% / +6.6% by month.
     "LM": {"kind": "low", "desc": "Test: lows momentum (range up 10c+ in the last hour), 50-90c",
@@ -184,8 +193,47 @@ def parse_market_event(e):
                         "fee": mk.get("takerBaseFee"),
                         "yes_price": T.fnum(outcomes[0]) if outcomes else None})
     unit = "F" if any(re.search(r"\d\s*°?\s*F\b", b["label"]) for b in buckets) else "C"
+    nos = []
+    for mk, b in zip(e.get("markets") or [], buckets):
+        nos.append(no_side(b, second_token(mk.get("clobTokenIds"))))
     return {"slug": e.get("slug"), "kind": kind, "city": m.group(2), "date": date,
-            "station": station, "unit": unit, "buckets": buckets}
+            "station": station, "unit": unit, "buckets": buckets, "no_buckets": nos}
+
+
+NO_PREFIX = "NO: "
+
+
+def second_token(v):
+    if isinstance(v, str):
+        try:
+            v = json.loads(v)
+        except ValueError:
+            return None
+    return str(v[1]) if v and len(v) > 1 else None
+
+
+def no_side(b, token):
+    """The NO side of a range as a pseudo-range: pays $1 if the range does NOT win.
+    Its ask is 1 - the YES bid and its bid is 1 - the YES ask (Polymarket's two sides mirror each other)."""
+    inv = lambda x: None if x is None else round(1 - x, 4)  # noqa: E731
+    return {"label": NO_PREFIX + b["label"], "lo": b["lo"], "hi": b["hi"], "no_of": b["label"],
+            "bid": inv(b["ask"]), "ask": inv(b["bid"]) if b["bid"] else None, "last": inv(b["last"]),
+            "closed": b["closed"], "token": token, "fee": b["fee"], "yes_price": inv(b["yes_price"])}
+
+
+def all_buckets(e):
+    return e["buckets"] + e.get("no_buckets", [])
+
+
+def neighbour(e, value, step):
+    """NO side of the range next to the one holding `value` (+1 = the range above, -1 = below), if open."""
+    order = sorted(e["buckets"], key=lambda b: b["lo"])
+    k = next((i for i, b in enumerate(order) if b["lo"] <= value <= b["hi"]), None)
+    if k is None or not 0 <= k + step < len(order):
+        return None
+    lab = order[k + step]["label"]
+    nb = next((x for x in e.get("no_buckets", []) if x["no_of"] == lab), None)
+    return nb if nb and not nb["closed"] else None
 
 
 def fetch_open_events():
@@ -247,7 +295,7 @@ def save_marks(events, now):
     except Exception:  # noqa: BLE001
         marks = {}
     for e in events:
-        for b in e["buckets"]:
+        for b in all_buckets(e):
             if (e["slug"], b["label"]) in held:
                 k = f'{e["slug"]}|{b["label"]}'
                 prev = marks.get(k) or {}
@@ -278,7 +326,7 @@ def scale_in(events, entries, now):
     live = {}
     for e in events:
         if e.get("_today"):
-            for b in e["buckets"]:
+            for b in all_buckets(e):
                 if not b["closed"]:
                     live[(e["slug"], b["label"])] = b
     fills, done_keys, depth = [], set(), []
@@ -310,7 +358,7 @@ def scale_in(events, entries, now):
             best = min(lv) if lv else None
             depth.append({"logged_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "exchange": "Polymarket.com", "rule": r["rule"],
                           "market": f'{r["event_slug"]}|{r["bucket"]}', "station": r.get("city") or r["station"], "date": r["date"],
-                          "side": "yes", "cap": cap, "best_ask": best,
+                          "side": "no" if r["bucket"].startswith(NO_PREFIX) else "yes", "cap": cap, "best_ask": best,
                           "ask_at_best_usd": round(best * lv[best], 2) if best is not None else 0,
                           "ask_to_cap_usd": round(sum(pr * q for pr, q in upto), 2), "ask_to_cap_shares": round(sum(q for _, q in upto), 2),
                           "levels_to_cap": len(upto), "best_bid": b["bid"], "bid_at_best_usd": ""})
@@ -696,9 +744,10 @@ def cmd_paper_snapshot():
                     if m is not None and 0.65 <= m < 0.80 and not already(
                             entries + new, "H1", e["slug"], b["label"], lt[:13]):
                         add("H1", b)
-            # H2 (paper test): the high looks set. From 3 PM local, once the latest reading is
-            # 2C / 3F below the day's high so far, buy the range holding that high.
-            if ln.hour >= H2_FROM_HOUR and 0.90 <= sum_mid <= 1.15:
+            # H2: the high looks set. From 3 PM local, once the latest reading is 2C / 3F below the day's
+            # high so far, buy the range holding that high.  HN: from 1 PM, once it is 1C / 2F below, bet
+            # against (buy NO on) the range just above it.
+            if ln.hour >= 13 and 0.90 <= sum_mid <= 1.15:
                 key = (e["station"], e["unit"])
                 if key not in readings_cache:
                     try:
@@ -710,12 +759,19 @@ def cmd_paper_snapshot():
                 if obs:
                     high = max(v for _, v in obs)
                     latest = obs[-1][1]
-                    if latest <= high - (3 if e["unit"] == "F" else 2):
+                    if ln.hour >= H2_FROM_HOUR and latest <= high - (3 if e["unit"] == "F" else 2):
                         for b in live:
                             m = mid_of(b)
                             if (b["lo"] <= high <= b["hi"] and m is not None and 0.30 <= m < 0.95
                                     and not already(entries + new, "H2", e["slug"], b["label"])):
                                 add("H2", b, extreme=high, latest=latest)
+                    if latest <= high - (2 if e["unit"] == "F" else 1):
+                        nb = neighbour(e, high, +1)
+                        if nb is not None:
+                            m = mid_of(nb)
+                            if (m is not None and 0.60 <= m < 0.90
+                                    and not already(entries + new, "HN", e["slug"], nb["label"])):
+                                add("HN", nb, extreme=high, latest=latest)
             continue
 
         # lows
@@ -727,6 +783,19 @@ def cmd_paper_snapshot():
                         and e["station"] not in L1_SKIP_STATIONS
                         and not already(entries + new, "L1", e["slug"], b["label"])):
                     add("L1", b)
+        # FN: from 9 AM, bet against (buy NO on) ranges 3+ steps from the favourite priced 10-25c
+        if clean and ln.hour >= 9:
+            order = sorted(e["buckets"], key=lambda b: b["lo"])
+            pm = [(mid_of(b), k) for k, b in enumerate(order) if mid_of(b) is not None]
+            if pm:
+                fav = max(pm)[1]
+                nos = {x["no_of"]: x for x in e.get("no_buckets", [])}
+                for k, b in enumerate(order):
+                    ym = mid_of(b)
+                    nb = nos.get(b["label"])
+                    if (abs(k - fav) >= 3 and ym is not None and 0.10 <= ym < 0.25 and nb and not nb["closed"]
+                            and mid_of(nb) is not None and not already(entries + new, "FN", e["slug"], nb["label"])):
+                        add("FN", nb)
         # LM (paper test): the range's price jumped 10c+ within the last hour
         for b in live:
             m = mid_of(b)
@@ -753,6 +822,13 @@ def cmd_paper_snapshot():
                         if (b["lo"] <= low <= b["hi"] and m is not None and 0.50 <= m < 0.90
                                 and not already(entries + new, "L2", e["slug"], b["label"])):
                             add("L2", b, extreme=low, latest=latest)
+                    # LN: bet against (buy NO on) the range just below the day's low so far
+                    nb = neighbour(e, low, -1)
+                    if nb is not None:
+                        m = mid_of(nb)
+                        if (m is not None and 0.60 <= m < 0.90
+                                and not already(entries + new, "LN", e["slug"], nb["label"])):
+                            add("LN", nb, extreme=low, latest=latest)
     MID_HIST_JSON.write_text(json.dumps({k: v for k, v in mid_hist.items() if v and now_s - v[-1][0] <= 7200}), encoding="utf-8")
     T.append_csv(SETS_CSV, SET_FIELDS, sets)
     if sets:
@@ -792,6 +868,8 @@ def cmd_paper_settle():
         for b in e["buckets"]:
             rows.append({"event_slug": slug, "bucket": b["label"],
                          "won": 1 if b is winners[0] else 0, "settled_utc": ts})
+            rows.append({"event_slug": slug, "bucket": NO_PREFIX + b["label"],
+                         "won": 0 if b is winners[0] else 1, "settled_utc": ts})
     T.append_csv(RESULTS_CSV, RESULT_FIELDS, rows)
     if rows:
         T.log(f"Paper: settled {len({r['event_slug'] for r in rows})} markets")
