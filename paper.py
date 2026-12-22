@@ -71,7 +71,7 @@ RULES = {
            "bt_cost": 0.06, "max_ask": 0.92, "mid": (0.75, 0.90)},
     # Paper test, added Dec 21 (not in the totals): a low range whose price jumped 10c+ within the
     # last hour, bought at 50-90c. Replay Oct 23-Dec 19: 1,777 trades, +8.6% / +6.6% by month.
-    "LM": {"kind": "low", "desc": "Test: lows momentum (range up 10c+ in the last hour), 50-90c",
+    "LM": {"kind": "low", "desc": "Test: lows momentum (range up 10c+ in the last hour), 50-90c, one per market",
            "bt_cost": 0.06, "max_ask": 0.93, "mid": (0.50, 0.90), "test": True},
 }
 PORTFOLIO = [r for r, m in RULES.items() if not m.get("test")]   # the rules that count toward totals
@@ -801,13 +801,16 @@ def cmd_paper_snapshot():
                     if (abs(k - fav) >= 3 and ym is not None and 0.10 <= ym < 0.25 and nb and not nb["closed"]
                             and mid_of(nb) is not None and not already(entries + new, "FN", e["slug"], nb["label"])):
                         add("FN", nb)
-        # LM (paper test): the range's price jumped 10c+ within the last hour
-        for b in live:
+        # LM (paper test): the range's price jumped 10c+ within the last hour. One position per market
+        # (Dec 22): it used to also buy the neighbouring range when the market flipped, so one had to lose.
+        lm_taken = any(r["rule"] == "LM" and r["event_slug"] == e["slug"] for r in entries + new)
+        for b in ([] if lm_taken else live):
             m = mid_of(b)
             old = hour_ago.get(b["label"])
             if (m is not None and old is not None and m - old >= 0.10 and 0.50 <= m < 0.90
                     and not already(entries + new, "LM", e["slug"], b["label"])):
                 add("LM", b)
+                break
         if ln.hour >= 9 and clean:
             key = (e["station"], e["unit"])
             if key not in readings_cache:

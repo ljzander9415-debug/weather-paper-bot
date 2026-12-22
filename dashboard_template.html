@@ -174,7 +174,7 @@ footer li { margin: 3px 0; }
       <div class="rule"><div class="rname"><span class="dot" style="background:var(--fn)"></span>FN · Bet against: far longshots (lows)</div>
         <div>Added Dec 21. From <b>9 AM local</b>, bets against low-temperature ranges <b>3+ steps away</b> from the favourite that cost 10–25¢ (NO priced 75–90¢). All-city replay, Nov 22–Dec 19 (30-minute prices only): 83 trades, none lost, +9%.</div></div>
       <div class="rule"><div class="rname"><span class="dot" style="background:var(--lm)"></span>LM · Test: lows momentum</div>
-        <div>Added Dec 21, paper test, <b>not counted</b> in the totals. Buys a low-temperature range whose price jumped <b>10¢+ within the last hour</b>, priced <b>50–90¢</b> (usually a sign new readings just moved the market). Replay Oct 23–Dec 19: 1,777 trades, +8.6% / +6.6% by month.</div></div>
+        <div>Added Dec 21, paper test, <b>not counted</b> in the totals. Buys a low-temperature range whose price jumped <b>10¢+ within the last hour</b>, priced <b>50–90¢</b> (usually a sign new readings just moved the market). <i>Changed Dec 22: one position per market, so it no longer buys the neighbouring range too when the market flips.</i> The earlier backtest used 3-hour prices, too coarse to measure a 1-hour jump, so this rule is unproven. Replay Oct 23–Dec 19: 1,777 trades, +8.6% / +6.6% by month.</div></div>
       <div class="rule"><div class="rname"><span class="dot" style="background:var(--text-secondary)"></span>Mispriced-set watch</div>
         <div>Added Dec 21. Flags any market where buying one of every range at the real asking prices costs under $1 (a near-guaranteed profit, since exactly one range wins). Logged below; not traded or counted.</div></div>
     </div>
