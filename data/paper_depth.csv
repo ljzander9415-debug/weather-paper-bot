@@ -808,3 +808,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-23T08:50:00Z,Polymarket.com,HN,highest-temperature-in-tokyo-on-december-23-2026|NO: 11°C,Tokyo,2026-12-23,no,0.92,0.989,103.84,0,0,0,0.805,
 2026-12-23T09:05:00Z,Polymarket.com,H2,highest-temperature-in-seoul-on-december-23-2026|9°C,Seoul (Incheon),2026-12-23,yes,0.92,0.995,8.96,0,0,0,0.802,
 2026-12-23T09:15:00Z,Polymarket.com,L1,lowest-temperature-in-moscow-on-december-23-2026|1°C,Moscow,2026-12-23,yes,0.655,0.84,10.11,0,0,0,0.43,
+2026-12-23T09:55:00Z,Polymarket.com,LM,lowest-temperature-in-miami-on-december-23-2026|76°F to 77°F,Miami,2026-12-23,yes,0.555,0.92,4.62,0,0,0,0.1,
