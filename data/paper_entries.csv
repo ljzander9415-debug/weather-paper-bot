@@ -377,3 +377,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-23T14:00:00Z,H1,high,highest-temperature-in-paris-on-december-23-2026,Paris,LFPB,2026-12-23,C,2026-12-23 15:00,10°C,0.795,0.74,0.85,60.5,0.84,1.03,,,1000
 2026-12-23T14:00:00Z,H1,high,highest-temperature-in-milan-on-december-23-2026,Milan,LIMC,2026-12-23,C,2026-12-23 15:00,5°C,0.605,0.531,0.679,17.03,0.69,0.991,,,1000
 2026-12-23T14:00:00Z,H1,high,highest-temperature-in-cape-town-on-december-23-2026,Cape Town,FACT,2026-12-23,C,2026-12-23 16:00,22°C,0.723,0.506,0.94,6.0,0.94,0.807,,,1000
+2026-12-23T14:25:00Z,H1,high,highest-temperature-in-amsterdam-on-december-23-2026,Amsterdam,EHAM,2026-12-23,C,2026-12-23 15:25,11°C,0.605,0.46,0.75,10.16,0.6,1.137,,,1000
