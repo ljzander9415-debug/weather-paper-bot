@@ -362,3 +362,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-23T08:45:00Z,H2,high,highest-temperature-in-tokyo-on-december-23-2026,Tokyo,RJTT,2026-12-23,C,2026-12-23 17:45,10°C,0.8805,0.775,0.986,371.44,0.986,0.903,10,9,1000
 2026-12-23T08:50:00Z,HN,high,highest-temperature-in-tokyo-on-december-23-2026,Tokyo,RJTT,2026-12-23,C,2026-12-23 17:50,NO: 11°C,0.897,0.805,0.989,100.0,0.97,0.968,10,9,1000
 2026-12-23T09:05:00Z,H2,high,highest-temperature-in-seoul-on-december-23-2026,Seoul (Incheon),RKSI,2026-12-23,C,2026-12-23 18:05,9°C,0.8985,0.802,0.995,9.0,0.962,0.952,9,8,1000
+2026-12-23T09:15:00Z,L1,low,lowest-temperature-in-moscow-on-december-23-2026,Moscow,UUWW,2026-12-23,C,2026-12-23 12:15,1°C,0.635,0.43,0.84,14.03,0.69,1.138,,,1000
