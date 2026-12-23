@@ -408,3 +408,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-23T20:40:00Z,L2,low,lowest-temperature-in-wellington-on-december-24-2026,Wellington,NZWN,2026-12-24,C,2026-12-24 09:40,15°C,0.755,0.52,0.99,49.1,0.93,0.906,15,18,1000
 2026-12-23T21:15:00Z,H1,high,highest-temperature-in-mexico-city-on-december-23-2026,Mexico City,MMMX,2026-12-23,C,2026-12-23 15:15,24°C,0.68,0.57,0.79,10.0,0.56,1.013,,,1000
 2026-12-23T21:35:00Z,LM,low,lowest-temperature-in-chengdu-on-december-24-2026,Chengdu,ZUUU,2026-12-24,C,2026-12-24 05:35,6°C,0.825,0.81,0.84,20.0,0.68,1.2,,,1000
+2026-12-23T21:40:00Z,LM,low,lowest-temperature-in-shenzhen-on-december-24-2026,Shenzhen,ZGSZ,2026-12-24,C,2026-12-24 05:40,17°C,0.575,0.23,0.92,20.0,0.7,0.936,,,1000
