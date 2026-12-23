@@ -342,3 +342,5 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-23T06:00:00Z,H1,high,highest-temperature-in-tokyo-on-december-23-2026,Tokyo,RJTT,2026-12-23,C,2026-12-23 15:00,10°C,0.7455,0.697,0.794,5.0,0.795,1.02,,,1000
 2026-12-23T06:00:00Z,L2,low,lowest-temperature-in-jeddah-on-december-23-2026,Jeddah,OEJN,2026-12-23,C,2026-12-23 09:00,24°C,0.555,0.12,0.99,5.0,0.99,0.933,24,28,1000
 2026-12-23T06:00:00Z,LN,low,lowest-temperature-in-jeddah-on-december-23-2026,Jeddah,OEJN,2026-12-23,C,2026-12-23 09:00,NO: 23°C,0.6455,0.301,0.99,5.0,0.98,0.933,24,28,1000
+2026-12-23T06:10:00Z,FN,low,lowest-temperature-in-moscow-on-december-23-2026,Moscow,UUWW,2026-12-23,C,2026-12-23 09:10,NO: -4°C,0.875,0.751,0.999,170.0,0.98,1.111,,,1000
+2026-12-23T06:10:00Z,L1,low,lowest-temperature-in-helsinki-on-december-23-2026,Helsinki,EFHK,2026-12-23,C,2026-12-23 08:10,2°C,0.54,0.13,0.95,5.0,0.7,0.911,,,1000
