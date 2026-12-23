@@ -726,3 +726,4 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-23T14:45:00Z,H1,highest-temperature-in-madrid-on-december-23-2026,12°C,2026-12-23,0.68,5.96,4.05,1
 2026-12-23T14:45:00Z,H1,highest-temperature-in-madrid-on-december-23-2026,12°C,2026-12-23,0.69,44.74,30.87,1
 2026-12-23T14:45:00Z,H1,highest-temperature-in-madrid-on-december-23-2026,12°C,2026-12-23,0.75,29.93,22.45,1
+2026-12-23T14:55:00Z,H1,highest-temperature-in-madrid-on-december-23-2026,12°C,2026-12-23,0.74,5.0,3.7,0
