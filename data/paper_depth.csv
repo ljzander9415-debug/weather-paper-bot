@@ -749,3 +749,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-23T04:35:00Z,Polymarket.com,LM,lowest-temperature-in-sao-paulo-on-december-23-2026|21°C,Sao Paulo,2026-12-23,yes,0.585,0.69,11.04,0,0,0,0.44,
 2026-12-23T05:00:00Z,Polymarket.com,L1,lowest-temperature-in-ankara-on-december-23-2026|-5°C,Ankara,2026-12-23,yes,0.785,0.99,22.95,0,0,0,0.54,
 2026-12-23T05:00:00Z,Polymarket.com,L1,lowest-temperature-in-jeddah-on-december-23-2026|24°C,Jeddah,2026-12-23,yes,0.575,0.99,4.95,0,0,0,0.12,
+2026-12-23T05:40:00Z,Polymarket.com,L1,lowest-temperature-in-jeddah-on-december-23-2026|24°C,Jeddah,2026-12-23,yes,0.575,0.99,4.95,0,0,0,0.42,
