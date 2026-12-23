@@ -319,3 +319,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-23T00:00:00Z,L1,low,lowest-temperature-in-shanghai-on-december-23-2026,Shanghai,ZSPD,2026-12-23,C,2026-12-23 08:00,8°C,0.63,0.31,0.95,5.0,0.81,1.014,,,1000
 2026-12-23T00:00:00Z,L1,low,lowest-temperature-in-chengdu-on-december-23-2026,Chengdu,ZUUU,2026-12-23,C,2026-12-23 08:00,0°C,0.58,0.171,0.989,90.9,0.892,1.02,,,1000
 2026-12-23T00:00:00Z,L1,low,lowest-temperature-in-shenzhen-on-december-23-2026,Shenzhen,ZGSZ,2026-12-23,C,2026-12-23 08:00,13°C,0.653,0.316,0.99,5.0,0.99,1.054,,,1000
+2026-12-23T00:15:00Z,L1,low,lowest-temperature-in-beijing-on-december-23-2026,Beijing,ZBAA,2026-12-23,C,2026-12-23 08:15,-11°C,0.7495,0.503,0.996,265.0,0.99,1.022,,,1000
