@@ -395,3 +395,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-23T18:05:00Z,L1,low,lowest-temperature-in-sao-paulo-on-december-23-2026,Sao Paulo,SBGR,2026-12-23,C,2026-12-23 15:05,20°C,0.755,0.52,0.99,188.69,0.99,1.058,,,1000
 2026-12-23T18:05:00Z,L2,low,lowest-temperature-in-sao-paulo-on-december-23-2026,Sao Paulo,SBGR,2026-12-23,C,2026-12-23 15:05,20°C,0.755,0.52,0.99,188.69,0.99,1.058,20,34,1000
 2026-12-23T18:05:00Z,LN,low,lowest-temperature-in-sao-paulo-on-december-23-2026,Sao Paulo,SBGR,2026-12-23,C,2026-12-23 15:05,NO: 19°C,0.765,0.54,0.99,5.0,0.46,1.058,20,34,1000
+2026-12-23T18:25:00Z,FN,low,lowest-temperature-in-warsaw-on-december-23-2026,Warsaw,EPWA,2026-12-23,C,2026-12-23 19:25,NO: 1°C,0.8995,0.801,0.998,5.0,,1.113,,,1000
