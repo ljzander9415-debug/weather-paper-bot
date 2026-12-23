@@ -400,3 +400,6 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-23T19:00:00Z,LN,low,lowest-temperature-in-los-angeles-on-december-23-2026,Los Angeles,KLAX,2026-12-23,F,2026-12-23 11:00,NO: 42°F to 43°F,0.896,0.794,0.998,5.0,,1.147,45,58,1000
 2026-12-23T19:30:00Z,FN,low,lowest-temperature-in-warsaw-on-december-23-2026,Warsaw,EPWA,2026-12-23,C,2026-12-23 20:30,NO: -1°C,0.8745,0.751,0.998,5.0,,1.043,,,1000
 2026-12-23T19:35:00Z,LM,low,lowest-temperature-in-shanghai-on-december-24-2026,Shanghai,ZSPD,2026-12-24,C,2026-12-24 03:35,8°C,0.68,0.45,0.91,40.0,0.7,1.013,,,1000
+2026-12-23T20:00:00Z,H1,high,highest-temperature-in-panama-city-on-december-23-2026,Panama City,MPMG,2026-12-23,C,2026-12-23 15:00,33°C,0.7,0.49,0.91,,0.98,1.008,,,1000
+2026-12-23T20:00:00Z,H2,high,highest-temperature-in-panama-city-on-december-23-2026,Panama City,MPMG,2026-12-23,C,2026-12-23 15:00,33°C,0.7,0.49,0.91,,0.98,1.008,33,32,1000
+2026-12-23T20:00:00Z,HN,high,highest-temperature-in-panama-city-on-december-23-2026,Panama City,MPMG,2026-12-23,C,2026-12-23 15:00,NO: 34°C,0.695,0.47,0.92,,0.84,1.008,33,32,1000
