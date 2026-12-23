@@ -850,3 +850,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-23T18:05:00Z,Polymarket.com,L2,lowest-temperature-in-sao-paulo-on-december-23-2026|20°C,Sao Paulo,2026-12-23,yes,0.775,0.99,186.8,0,0,0,0.52,
 2026-12-23T18:05:00Z,Polymarket.com,LN,lowest-temperature-in-sao-paulo-on-december-23-2026|NO: 19°C,Sao Paulo,2026-12-23,no,0.785,0.98,4.9,0,0,0,0.54,
 2026-12-23T18:25:00Z,Polymarket.com,FN,lowest-temperature-in-warsaw-on-december-23-2026|NO: 1°C,Warsaw,2026-12-23,no,0.92,0.998,4.99,0,0,0,0.801,
+2026-12-23T18:50:00Z,Polymarket.com,FN,lowest-temperature-in-austin-on-december-23-2026|NO: 34°F to 35°F,Austin,2026-12-23,no,0.92,,0,0,0,0,0.82,
