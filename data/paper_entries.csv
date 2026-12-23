@@ -348,3 +348,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-23T07:00:00Z,HN,high,highest-temperature-in-shenzhen-on-december-23-2026,Shenzhen,ZGSZ,2026-12-23,C,2026-12-23 15:00,NO: 23°C,0.88,0.83,0.93,5.0,0.73,0.994,22,21,1000
 2026-12-23T07:00:00Z,H1,high,highest-temperature-in-guangzhou-on-december-23-2026,Guangzhou,ZGGG,2026-12-23,C,2026-12-23 15:00,22°C,0.795,0.72,0.87,60.5,0.85,1.081,,,1000
 2026-12-23T07:00:00Z,H1,high,highest-temperature-in-manila-on-december-23-2026,Manila,RPLL,2026-12-23,C,2026-12-23 15:00,31°C,0.7995,0.611,0.988,25.0,0.97,1.004,,,1000
+2026-12-23T07:05:00Z,H1,high,highest-temperature-in-tokyo-on-december-23-2026,Tokyo,RJTT,2026-12-23,C,2026-12-23 16:05,10°C,0.742,0.609,0.875,25.03,0.771,0.931,,,1000
