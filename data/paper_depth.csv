@@ -861,3 +861,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-23T20:25:00Z,Polymarket.com,LM,lowest-temperature-in-seoul-on-december-24-2026|1°C,Seoul (Incheon),2026-12-24,yes,0.525,0.5,15.0,30.4,60.2,2,0.5,
 2026-12-23T20:40:00Z,Polymarket.com,L1,lowest-temperature-in-wellington-on-december-24-2026|15°C,Wellington,2026-12-24,yes,0.775,0.99,48.61,0,0,0,0.52,
 2026-12-23T20:40:00Z,Polymarket.com,L2,lowest-temperature-in-wellington-on-december-24-2026|15°C,Wellington,2026-12-24,yes,0.775,0.99,48.61,0,0,0,0.52,
+2026-12-23T21:15:00Z,Polymarket.com,H1,highest-temperature-in-mexico-city-on-december-23-2026|24°C,Mexico City,2026-12-23,yes,0.74,0.77,7.7,0,0,0,0.57,
