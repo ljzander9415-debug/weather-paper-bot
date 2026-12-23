@@ -89,6 +89,8 @@ FEE_RATE = 0.01  # Polymarket weather taker fee: 0.01 x price x (1 - price) per 
 SCALE_TARGET = 100.0
 SCALE_MAX = 100.0  # no position grows past this, whatever the rule
 MIN_SHARES = 5  # Polymarket's minimum order
+BUY_WINDOW_MIN = 30   # Dec 22: only buy within this many minutes of the signal (Milan bought 13 h late)
+CITY_DAY_MAX = 150.0  # Dec 22: total paper dollars per city per day across all rules
 FILLS_CSV = DATA / "paper_fills.csv"
 BOOK_STATE_JSON = DATA / "paper_book_state.json"
 DEPTH_CSV = DATA / "paper_depth.csv"   # order book at each new position's first look: how much was on offer
@@ -333,6 +335,18 @@ def scale_in(events, entries, now):
                 if not b["closed"]:
                     live[(e["slug"], b["label"])] = b
     fills, done_keys, depth = [], set(), []
+
+    def city_day(slug):  # "lowest-temperature-in-milan-on-december-22-2026" -> "milan-on-december-22-2026"
+        return slug.split("-in-", 1)[-1]
+    latest_sig = {}  # H1 re-signals every hour: measure its window from the newest signal
+    for r in entries:
+        k = f'{r["rule"]}|{r["event_slug"]}|{r["bucket"]}'
+        latest_sig[k] = max(latest_sig.get(k, ""), r.get("logged_utc") or "")
+    city_spent = {}
+    for k, v in state.items():
+        cd = city_day(k.split("|")[1]) if k.count("|") >= 2 else None
+        if cd:
+            city_spent[cd] = city_spent.get(cd, 0.0) + v.get("dollars", 0.0)
     for r in entries:
         if r["rule"] not in RULES or not counts(r):
             continue
@@ -346,8 +360,17 @@ def scale_in(events, entries, now):
         if b is None or st["dollars"] >= target - 1:
             continue
         m = mid_of(b)
-        if m is None or m >= RULES[r["rule"]]["mid"][1]:
-            continue  # price has left the rule's range: stop adding
+        if m is None or m >= RULES[r["rule"]]["mid"][1] or m < RULES[r["rule"]]["mid"][0]:
+            continue  # price has left the rule's range (either way): stop adding
+        try:
+            age = (now - dt.datetime.strptime(latest_sig.get(key) or r["logged_utc"], "%Y-%m-%dT%H:%M:%SZ")).total_seconds() / 60
+        except (ValueError, TypeError):
+            age = 0
+        if age > BUY_WINDOW_MIN:
+            continue  # too long after the signal: the market may have moved on
+        cd = city_day(r["event_slug"])
+        if city_spent.get(cd, 0.0) >= CITY_DAY_MAX - 1:
+            continue  # this city already has its full day's exposure across all rules
         if st.get("first_price") is not None and m < st["first_price"] - 0.005:
             continue  # never average down: only add while the price is at or above the first buy
         lv = ask_levels(b["token"])
@@ -370,7 +393,7 @@ def scale_in(events, entries, now):
                           "ask_at_best_usd": round(best * lv[best], 2) if best is not None else 0,
                           "ask_to_cap_usd": round(sum(pr * q for pr, q in upto), 2), "ask_to_cap_shares": round(sum(q for _, q in upto), 2),
                           "levels_to_cap": len(upto), "best_bid": b["bid"], "bid_at_best_usd": ""})
-        left = target - st["dollars"]
+        left = min(target - st["dollars"], CITY_DAY_MAX - city_spent.get(cd, 0.0))
         for pr in sorted(lv):
             if pr > cap or left < 1:
                 break
@@ -385,6 +408,7 @@ def scale_in(events, entries, now):
                           "event_slug": r["event_slug"], "bucket": r["bucket"], "date": r["date"],
                           "price": pr, "shares": round(sh, 2), "dollars": d, "first": 1 if first else 0})
             st["dollars"] = round(st["dollars"] + d, 2)
+            city_spent[cd] = city_spent.get(cd, 0.0) + d
             if st.get("first_price") is None:
                 st["first_price"] = pr
             left -= d
