@@ -787,3 +787,6 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-23T07:10:00Z,Polymarket.com,L2,lowest-temperature-in-jeddah-on-december-23-2026|24°C,Jeddah,2026-12-23,yes,0.575,,0,0,0,0,0.15,
 2026-12-23T07:15:00Z,Polymarket.com,L2,lowest-temperature-in-jeddah-on-december-23-2026|24°C,Jeddah,2026-12-23,yes,0.575,,0,0,0,0,0.17,
 2026-12-23T07:20:00Z,Polymarket.com,L2,lowest-temperature-in-jeddah-on-december-23-2026|24°C,Jeddah,2026-12-23,yes,0.575,,0,0,0,0,0.15,
+2026-12-23T07:25:00Z,Polymarket.com,L2,lowest-temperature-in-jeddah-on-december-23-2026|24°C,Jeddah,2026-12-23,yes,0.575,,0,0,0,0,0.18,
+2026-12-23T07:25:00Z,Polymarket.com,H2,highest-temperature-in-singapore-on-december-23-2026|31°C,Singapore,2026-12-23,yes,0.92,0.909,22.51,40.77,44.76,2,0.882,
+2026-12-23T07:25:00Z,Polymarket.com,H1,highest-temperature-in-chongqing-on-december-23-2026|9°C,Chongqing,2026-12-23,yes,0.8,0.87,4.35,0,0,0,0.61,
