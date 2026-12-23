@@ -770,3 +770,5 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-23T06:30:00Z,Polymarket.com,L2,lowest-temperature-in-jeddah-on-december-23-2026|24°C,Jeddah,2026-12-23,yes,0.575,,0,0,0,0,0.25,
 2026-12-23T06:35:00Z,Polymarket.com,L1,lowest-temperature-in-jeddah-on-december-23-2026|24°C,Jeddah,2026-12-23,yes,0.575,,0,0,0,0,0.16,
 2026-12-23T06:35:00Z,Polymarket.com,L2,lowest-temperature-in-jeddah-on-december-23-2026|24°C,Jeddah,2026-12-23,yes,0.575,,0,0,0,0,0.16,
+2026-12-23T06:40:00Z,Polymarket.com,L1,lowest-temperature-in-jeddah-on-december-23-2026|24°C,Jeddah,2026-12-23,yes,0.575,,0,0,0,0,0.16,
+2026-12-23T06:40:00Z,Polymarket.com,L2,lowest-temperature-in-jeddah-on-december-23-2026|24°C,Jeddah,2026-12-23,yes,0.575,,0,0,0,0,0.16,
