@@ -157,7 +157,7 @@ footer li { margin: 3px 0; }
   <div class="exname">Polymarket.com</div>
   <div class="card section" id="plan">
     <h2>What the bot paper-trades</h2>
-    <div class="hint">Polymarket.com daily highest- and lowest-temperature markets in about 45 cities. It checks every 5 minutes and only records what it would buy; it never places a real trade.</div>
+    <div class="hint">Polymarket.com daily highest- and lowest-temperature markets in about 45 cities. It checks every 5 minutes and only records what it would buy; it never places a real trade. <b>How it buys (Dec 22):</b> highs rules pay the asking price, up to 6¢ above the signal price, within 30 minutes. Lows rules (L1, L2, LN, LM) wait instead: a buy order at the signal price + 2¢, open up to 2 hours, filled only if a seller comes down to it. At most $150 per city per day across all rules.</div>
     <div class="rulebox">
       <div class="rule"><div class="rname"><span class="dot" style="background:var(--series-free)"></span>H1 · Highs favourite</div>
         <div>In "highest temperature" markets, buy any range priced <b>60–80¢</b>, every hour from <b>3 PM to 6 PM local</b>. <i>Changed Dec 22 (was noon–5 PM, 65–80¢): +14% on 449 positions versus +6% on 800 in the all-city replay.</i> All-city replay, Nov 22–Dec 19 (30-minute prices only): 1,569 trades, +7%.</div></div>

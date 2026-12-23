@@ -95,6 +95,11 @@ SCALE_TARGET = 100.0
 SCALE_MAX = 100.0  # no position grows past this, whatever the rule
 MIN_SHARES = 5  # Polymarket's minimum order
 BUY_WINDOW_MIN = 30   # Dec 22: only buy within this many minutes of the signal (Milan bought 13 h late)
+# Dec 22: low-market asks sit ~15-19c above the middle price, so these rules wait instead of paying up:
+# a paper buy order at the signal price + 2c, open up to 2 hours, filled only if the ask comes down to it.
+MAKER_RULES = {"L1", "L2", "LN", "LM"}
+MAKER_OVER_SIGNAL = 0.02
+MAKER_WINDOW_MIN = 120
 CITY_DAY_MAX = 150.0  # Dec 22: total paper dollars per city per day across all rules
 FILLS_CSV = DATA / "paper_fills.csv"
 BOOK_STATE_JSON = DATA / "paper_book_state.json"
@@ -371,7 +376,8 @@ def scale_in(events, entries, now):
             age = (now - dt.datetime.strptime(latest_sig.get(key) or r["logged_utc"], "%Y-%m-%dT%H:%M:%SZ")).total_seconds() / 60
         except (ValueError, TypeError):
             age = 0
-        if age > BUY_WINDOW_MIN:
+        maker = r["rule"] in MAKER_RULES
+        if age > (MAKER_WINDOW_MIN if maker else BUY_WINDOW_MIN):
             continue  # too long after the signal: the market may have moved on
         cd = city_day(r["event_slug"])
         if city_spent.get(cd, 0.0) >= CITY_DAY_MAX - 1:
@@ -386,7 +392,7 @@ def scale_in(events, entries, now):
         # assumed mid + 2-6c, and buying up the book to max_ask was losing money live.
         sig = T.fnum(r.get("mid"))
         if sig is not None:
-            cap = min(cap, round(sig + MAX_OVER_SIGNAL, 4))
+            cap = min(cap, round(sig + (MAKER_OVER_SIGNAL if maker else MAX_OVER_SIGNAL), 4))
         seen = {float(k): v for k, v in st["seen"].items()}
         first = not seen and st["dollars"] == 0
         if first:
