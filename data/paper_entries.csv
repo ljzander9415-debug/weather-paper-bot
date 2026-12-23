@@ -392,3 +392,6 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-23T18:00:00Z,H1,high,highest-temperature-in-sao-paulo-on-december-23-2026,Sao Paulo,SBGR,2026-12-23,C,2026-12-23 15:00,35°C,0.7,0.55,0.85,20.99,0.96,1.01,,,1000
 2026-12-23T18:00:00Z,H2,high,highest-temperature-in-sao-paulo-on-december-23-2026,Sao Paulo,SBGR,2026-12-23,C,2026-12-23 15:00,35°C,0.7,0.55,0.85,20.99,0.96,1.01,35,34,1000
 2026-12-23T18:00:00Z,HN,high,highest-temperature-in-sao-paulo-on-december-23-2026,Sao Paulo,SBGR,2026-12-23,C,2026-12-23 15:00,NO: 36°C or higher,0.69,0.55,0.83,20.63,0.79,1.01,35,34,1000
+2026-12-23T18:05:00Z,L1,low,lowest-temperature-in-sao-paulo-on-december-23-2026,Sao Paulo,SBGR,2026-12-23,C,2026-12-23 15:05,20°C,0.755,0.52,0.99,188.69,0.99,1.058,,,1000
+2026-12-23T18:05:00Z,L2,low,lowest-temperature-in-sao-paulo-on-december-23-2026,Sao Paulo,SBGR,2026-12-23,C,2026-12-23 15:05,20°C,0.755,0.52,0.99,188.69,0.99,1.058,20,34,1000
+2026-12-23T18:05:00Z,LN,low,lowest-temperature-in-sao-paulo-on-december-23-2026,Sao Paulo,SBGR,2026-12-23,C,2026-12-23 15:05,NO: 19°C,0.765,0.54,0.99,5.0,0.46,1.058,20,34,1000
