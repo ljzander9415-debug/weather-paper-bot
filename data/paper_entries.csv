@@ -388,3 +388,7 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-23T17:10:00Z,LN,low,lowest-temperature-in-london-on-december-23-2026,London,EGLC,2026-12-23,C,2026-12-23 17:10,NO: 6°C,0.899,0.801,0.997,15.0,0.98,1.007,7,12,1000
 2026-12-23T17:45:00Z,LM,low,lowest-temperature-in-tokyo-on-december-24-2026,Tokyo,RJTT,2026-12-24,C,2026-12-24 02:45,7°C,0.58,0.46,0.7,10.0,0.48,1.016,,,1000
 2026-12-23T17:50:00Z,H1,high,highest-temperature-in-london-on-december-23-2026,London,EGLC,2026-12-23,C,2026-12-23 17:50,12°C,0.733,0.649,0.817,20.0,0.819,0.947,,,1000
+2026-12-23T18:00:00Z,FN,low,lowest-temperature-in-warsaw-on-december-23-2026,Warsaw,EPWA,2026-12-23,C,2026-12-23 19:00,NO: 5°C,0.763,0.683,0.843,5.0,0.9,1.019,,,1000
+2026-12-23T18:00:00Z,H1,high,highest-temperature-in-sao-paulo-on-december-23-2026,Sao Paulo,SBGR,2026-12-23,C,2026-12-23 15:00,35°C,0.7,0.55,0.85,20.99,0.96,1.01,,,1000
+2026-12-23T18:00:00Z,H2,high,highest-temperature-in-sao-paulo-on-december-23-2026,Sao Paulo,SBGR,2026-12-23,C,2026-12-23 15:00,35°C,0.7,0.55,0.85,20.99,0.96,1.01,35,34,1000
+2026-12-23T18:00:00Z,HN,high,highest-temperature-in-sao-paulo-on-december-23-2026,Sao Paulo,SBGR,2026-12-23,C,2026-12-23 15:00,NO: 36°C or higher,0.69,0.55,0.83,20.63,0.79,1.01,35,34,1000
