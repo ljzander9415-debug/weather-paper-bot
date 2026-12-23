@@ -47,14 +47,17 @@ ENTRY_FIELDS = ["logged_utc", "rule", "kind", "event_slug", "city", "station", "
 RESULT_FIELDS = ["event_slug", "bucket", "won", "settled_utc"]
 
 RULES = {
-    "H1": {"kind": "high", "desc": "Highs: any range 65-80c, hourly 12:00-16:59 local",
-           "bt_cost": 0.02, "max_ask": 0.82, "mid": (0.65, 0.80)},
+    # Dec 22: 3-5 PM at 60-80c (was noon-4 PM, 65-80c). 48-city replay Nov 22-Dec 19: +14% on 449
+    # positions vs +6% on 800, more profit from half the positions, better in both halves.
+    "H1": {"kind": "high", "desc": "Highs: any range 60-80c, hourly 15:00-17:59 local",
+           "bt_cost": 0.02, "max_ask": 0.82, "mid": (0.60, 0.80)},
     # Dec 21: L1 now waits until 8 AM local. Replaying Oct 23-Dec 19, buys from midnight-5 AM won 64%
     # and lost money; starting at 8 AM raised the return from +23% to +33% with the most total profit.
-    "L1": {"kind": "low", "desc": "Lows: any range 50-80c from 8 AM local, first entry per day (not London/Paris/NYC)",
+    "L1": {"kind": "low", "desc": "Lows: any range 50-80c, 8 AM-6:59 PM local, one per market (not London/Paris/NYC)",
            "bt_cost": 0.06, "max_ask": 0.85, "mid": (0.50, 0.80)},
-    "L2": {"kind": "low", "desc": "Lows: low looks set (low-so-far range, 9 AM+, reading 2C/3F above), 50-90c",
-           "bt_cost": 0.06, "max_ask": 0.93, "mid": (0.50, 0.90)},
+    # Dec 22: top price 80c (was 90c): buys at 80-90c made about +2% in the 48-city replay.
+    "L2": {"kind": "low", "desc": "Lows: low looks set (low-so-far range, 9 AM+, reading 2C/3F above), 50-80c",
+           "bt_cost": 0.06, "max_ask": 0.86, "mid": (0.50, 0.80)},
     # Dec 22: retuned on the 48-city replay, Nov 22-Dec 19, 30-minute prices only: 1C/2F below at
     # 30-90c returned +18% on 198 trades (the old 2C/3F at 30-95c returned +5% on 96).
     "H2": {"kind": "high", "desc": "Highs: high looks set (high-so-far range, 3 PM+, reading 1C/2F below), 30-90c",
@@ -77,6 +80,8 @@ RULES = {
 PORTFOLIO = [r for r, m in RULES.items() if not m.get("test")]   # the rules that count toward totals
 L1_SKIP_STATIONS = {"EGLC", "LFPB", "KLGA"}
 L1_FROM_HOUR = 8   # local hour L1 starts buying
+L1_TO_HOUR = 18    # last local hour L1 buys (Dec 22: buys after 7 PM held half its losses)
+H1_FROM_HOUR, H1_TO_HOUR = 15, 17  # H1 buys 3:00-5:59 PM local (Dec 22)
 H2_FROM_HOUR = 15  # local hour H2 starts looking
 HN_FROM_HOUR = 15  # local hour HN starts looking
 MAX_OVER_SIGNAL = 0.06  # add to a position only up to 6c above the signal price
@@ -483,8 +488,8 @@ def live_stats(entries, res):
     for h in range(24):
         t = base + dt.timedelta(hours=h)
         loc = [t.astimezone(z).hour for z in zones.values()]
-        windows.append({"h": h, "H1": sum(12 <= x <= 16 for x in loc), "L2": sum(9 <= x <= 13 for x in loc),
-                        "L1": sum(8 <= x <= 12 for x in loc), "H2": sum(15 <= x <= 20 for x in loc),
+        windows.append({"h": h, "H1": sum(15 <= x <= 17 for x in loc), "L2": sum(9 <= x <= 13 for x in loc),
+                        "L1": sum(8 <= x <= 18 for x in loc), "H2": sum(15 <= x <= 20 for x in loc),
                         "HN": sum(15 <= x <= 20 for x in loc), "LN": sum(9 <= x <= 13 for x in loc),
                         "FN": sum(9 <= x <= 15 for x in loc)})
     act = {"H1": [], "L2": []}
@@ -773,10 +778,10 @@ def cmd_paper_snapshot():
                         "taker_fee_bps": b["fee"]})
 
         if e["kind"] == "high":
-            if 12 <= ln.hour <= 16:
+            if H1_FROM_HOUR <= ln.hour <= H1_TO_HOUR:
                 for b in live:
                     m = mid_of(b)
-                    if m is not None and 0.65 <= m < 0.80 and not already(
+                    if m is not None and 0.60 <= m < 0.80 and not already(
                             entries + new, "H1", e["slug"], b["label"], lt[:13]):
                         add("H1", b)
             # H2: the high looks set. From 3 PM local, once the latest reading is 1C / 2F below the day's
@@ -814,7 +819,7 @@ def cmd_paper_snapshot():
         if clean:
             for b in live:
                 m = mid_of(b)
-                if (ln.hour >= L1_FROM_HOUR and m is not None and 0.50 <= m < 0.80
+                if (L1_FROM_HOUR <= ln.hour <= L1_TO_HOUR and m is not None and 0.50 <= m < 0.80
                         and e["station"] not in L1_SKIP_STATIONS
                         and not any(r["rule"] == "L1" and r["event_slug"] == e["slug"] for r in entries + new)):
                     add("L1", b)   # one range per market (Dec 22): it used to buy neighbours that could not both win
@@ -857,7 +862,7 @@ def cmd_paper_snapshot():
                 if latest >= low + (3 if e["unit"] == "F" else 2):
                     for b in live:
                         m = mid_of(b)
-                        if (b["lo"] <= low <= b["hi"] and m is not None and 0.50 <= m < 0.90
+                        if (b["lo"] <= low <= b["hi"] and m is not None and 0.50 <= m < 0.80
                                 and not already(entries + new, "L2", e["slug"], b["label"])):
                             add("L2", b, extreme=low, latest=latest)
                     # LN: bet against (buy NO on) the range just below the day's low so far
