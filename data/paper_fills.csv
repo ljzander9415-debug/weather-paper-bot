@@ -732,3 +732,4 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-23T17:45:00Z,LM,lowest-temperature-in-hong-kong-on-december-24-2026,20°C,2026-12-24,0.56,5.0,2.8,0
 2026-12-23T20:25:00Z,LM,lowest-temperature-in-seoul-on-december-24-2026,1°C,2026-12-24,0.5,30.0,15.0,1
 2026-12-23T20:25:00Z,LM,lowest-temperature-in-seoul-on-december-24-2026,1°C,2026-12-24,0.51,30.2,15.4,1
+2026-12-23T21:35:00Z,LM,lowest-temperature-in-chengdu-on-december-24-2026,6°C,2026-12-24,0.84,20.0,16.8,1
