@@ -374,3 +374,6 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-23T13:00:00Z,H1,high,highest-temperature-in-ankara-on-december-23-2026,Ankara,LTAC,2026-12-23,C,2026-12-23 16:00,8°C,0.61,0.4,0.82,9.97,0.8,0.915,,,1000
 2026-12-23T13:05:00Z,H1,high,highest-temperature-in-cape-town-on-december-23-2026,Cape Town,FACT,2026-12-23,C,2026-12-23 15:05,22°C,0.6275,0.4,0.855,40.0,0.791,0.941,,,1000
 2026-12-23T13:50:00Z,FN,low,lowest-temperature-in-moscow-on-december-23-2026,Moscow,UUWW,2026-12-23,C,2026-12-23 16:50,NO: -2°C,0.8355,0.672,0.999,147.02,0.98,1.093,,,1000
+2026-12-23T14:00:00Z,H1,high,highest-temperature-in-paris-on-december-23-2026,Paris,LFPB,2026-12-23,C,2026-12-23 15:00,10°C,0.795,0.74,0.85,60.5,0.84,1.03,,,1000
+2026-12-23T14:00:00Z,H1,high,highest-temperature-in-milan-on-december-23-2026,Milan,LIMC,2026-12-23,C,2026-12-23 15:00,5°C,0.605,0.531,0.679,17.03,0.69,0.991,,,1000
+2026-12-23T14:00:00Z,H1,high,highest-temperature-in-cape-town-on-december-23-2026,Cape Town,FACT,2026-12-23,C,2026-12-23 16:00,22°C,0.723,0.506,0.94,6.0,0.94,0.807,,,1000
