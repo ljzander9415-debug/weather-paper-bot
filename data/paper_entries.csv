@@ -358,3 +358,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-23T07:30:00Z,LN,low,lowest-temperature-in-karachi-on-december-23-2026,Karachi,OPKC,2026-12-23,C,2026-12-23 12:30,NO: 9°C or below,0.7055,0.412,0.999,160.0,0.97,0.98,10,24,1000
 2026-12-23T07:35:00Z,LN,low,lowest-temperature-in-ankara-on-december-23-2026,Ankara,LTAC,2026-12-23,C,2026-12-23 10:35,NO: -6°C or below,0.8915,0.785,0.998,5.0,0.801,0.959,-5,-2,1000
 2026-12-23T07:40:00Z,H1,high,highest-temperature-in-chengdu-on-december-23-2026,Chengdu,ZUUU,2026-12-23,C,2026-12-23 15:40,13°C,0.698,0.421,0.975,166.66,0.978,0.791,,,1000
+2026-12-23T08:10:00Z,FN,low,lowest-temperature-in-milan-on-december-23-2026,Milan,LIMC,2026-12-23,C,2026-12-23 09:10,NO: -3°C,0.856,0.713,0.999,160.0,,1.038,,,1000
