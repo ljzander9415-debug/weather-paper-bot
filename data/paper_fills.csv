@@ -719,3 +719,10 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-23T12:40:00Z,H1,highest-temperature-in-ankara-on-december-23-2026,8°C,2026-12-23,0.72,20.0,14.4,0
 2026-12-23T12:40:00Z,H1,highest-temperature-in-ankara-on-december-23-2026,8°C,2026-12-23,0.73,49.93,36.45,0
 2026-12-23T14:25:00Z,H1,highest-temperature-in-amsterdam-on-december-23-2026,11°C,2026-12-23,0.65,10.16,6.6,1
+2026-12-23T14:45:00Z,H1,highest-temperature-in-madrid-on-december-23-2026,12°C,2026-12-23,0.64,11.01,7.05,1
+2026-12-23T14:45:00Z,H1,highest-temperature-in-madrid-on-december-23-2026,12°C,2026-12-23,0.65,10.71,6.96,1
+2026-12-23T14:45:00Z,H1,highest-temperature-in-madrid-on-december-23-2026,12°C,2026-12-23,0.66,5.79,3.82,1
+2026-12-23T14:45:00Z,H1,highest-temperature-in-madrid-on-december-23-2026,12°C,2026-12-23,0.67,15.84,10.61,1
+2026-12-23T14:45:00Z,H1,highest-temperature-in-madrid-on-december-23-2026,12°C,2026-12-23,0.68,5.96,4.05,1
+2026-12-23T14:45:00Z,H1,highest-temperature-in-madrid-on-december-23-2026,12°C,2026-12-23,0.69,44.74,30.87,1
+2026-12-23T14:45:00Z,H1,highest-temperature-in-madrid-on-december-23-2026,12°C,2026-12-23,0.75,29.93,22.45,1
