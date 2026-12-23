@@ -751,3 +751,6 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-23T05:00:00Z,Polymarket.com,L1,lowest-temperature-in-jeddah-on-december-23-2026|24°C,Jeddah,2026-12-23,yes,0.575,0.99,4.95,0,0,0,0.12,
 2026-12-23T05:40:00Z,Polymarket.com,L1,lowest-temperature-in-jeddah-on-december-23-2026|24°C,Jeddah,2026-12-23,yes,0.575,0.99,4.95,0,0,0,0.42,
 2026-12-23T05:50:00Z,Polymarket.com,LM,lowest-temperature-in-nyc-on-december-23-2026|40°F to 41°F,NYC,2026-12-23,yes,0.65,0.7,3.5,0,0,0,0.59,
+2026-12-23T06:00:00Z,Polymarket.com,H1,highest-temperature-in-tokyo-on-december-23-2026|10°C,Tokyo,2026-12-23,yes,0.8055,0.756,3.88,55.55,70.39,3,0.697,
+2026-12-23T06:00:00Z,Polymarket.com,L2,lowest-temperature-in-jeddah-on-december-23-2026|24°C,Jeddah,2026-12-23,yes,0.575,0.99,4.95,0,0,0,0.12,
+2026-12-23T06:00:00Z,Polymarket.com,LN,lowest-temperature-in-jeddah-on-december-23-2026|NO: 23°C,Jeddah,2026-12-23,no,0.6655,0.99,4.95,0,0,0,0.301,
