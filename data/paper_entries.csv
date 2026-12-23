@@ -373,3 +373,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-23T12:35:00Z,LM,low,lowest-temperature-in-mexico-city-on-december-23-2026,Mexico City,MMMX,2026-12-23,C,2026-12-23 06:35,12°C,0.58,0.18,0.98,20.0,0.85,1.206,,,1000
 2026-12-23T13:00:00Z,H1,high,highest-temperature-in-ankara-on-december-23-2026,Ankara,LTAC,2026-12-23,C,2026-12-23 16:00,8°C,0.61,0.4,0.82,9.97,0.8,0.915,,,1000
 2026-12-23T13:05:00Z,H1,high,highest-temperature-in-cape-town-on-december-23-2026,Cape Town,FACT,2026-12-23,C,2026-12-23 15:05,22°C,0.6275,0.4,0.855,40.0,0.791,0.941,,,1000
+2026-12-23T13:50:00Z,FN,low,lowest-temperature-in-moscow-on-december-23-2026,Moscow,UUWW,2026-12-23,C,2026-12-23 16:50,NO: -2°C,0.8355,0.672,0.999,147.02,0.98,1.093,,,1000
