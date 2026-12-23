@@ -708,3 +708,4 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-23T00:40:00Z,LM,lowest-temperature-in-munich-on-december-23-2026,1°C,2026-12-23,0.51,20.0,10.2,0
 2026-12-23T00:55:00Z,LM,lowest-temperature-in-munich-on-december-23-2026,1°C,2026-12-23,0.5,20.0,10.0,0
 2026-12-23T03:50:00Z,LN,lowest-temperature-in-austin-on-december-22-2026,NO: 54°F to 55°F,2026-12-22,0.78,10.0,7.8,0
+2026-12-23T04:35:00Z,LM,lowest-temperature-in-warsaw-on-december-23-2026,4°C,2026-12-23,0.55,20.0,11.0,1
