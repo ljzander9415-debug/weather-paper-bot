@@ -801,3 +801,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-23T07:40:00Z,Polymarket.com,L2,lowest-temperature-in-jeddah-on-december-23-2026|24°C,Jeddah,2026-12-23,yes,0.575,,0,0,0,0,0.17,
 2026-12-23T07:40:00Z,Polymarket.com,H1,highest-temperature-in-chengdu-on-december-23-2026|13°C,Chengdu,2026-12-23,yes,0.758,0.988,82.33,0,0,0,0.421,
 2026-12-23T07:45:00Z,Polymarket.com,L2,lowest-temperature-in-jeddah-on-december-23-2026|24°C,Jeddah,2026-12-23,yes,0.575,,0,0,0,0,0.19,
+2026-12-23T07:50:00Z,Polymarket.com,L2,lowest-temperature-in-jeddah-on-december-23-2026|24°C,Jeddah,2026-12-23,yes,0.575,,0,0,0,0,0.17,
