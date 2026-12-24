@@ -755,3 +755,5 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-24T04:00:00Z,LM,lowest-temperature-in-jeddah-on-december-24-2026,24°C,2026-12-24,0.05,246.0,12.3,0
 2026-12-24T05:15:00Z,LN,lowest-temperature-in-chengdu-on-december-24-2026,NO: 5°C,2026-12-24,0.913,20.0,18.26,1
 2026-12-24T05:30:00Z,LM,lowest-temperature-in-sao-paulo-on-december-24-2026,21°C,2026-12-24,0.68,20.0,13.6,0
+2026-12-24T07:00:00Z,HN,highest-temperature-in-kuala-lumpur-on-december-24-2026,NO: 31°C,2026-12-24,0.8,5.0,4.0,1
+2026-12-24T07:00:00Z,HN,highest-temperature-in-kuala-lumpur-on-december-24-2026,NO: 31°C,2026-12-24,0.81,5.0,4.05,1
