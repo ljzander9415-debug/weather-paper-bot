@@ -912,3 +912,5 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-24T04:20:00Z,Polymarket.com,L1,lowest-temperature-in-karachi-on-december-24-2026|10°C,Karachi,2026-12-24,yes,0.62,,0,0,0,0,0.3,
 2026-12-24T04:25:00Z,Polymarket.com,LN,lowest-temperature-in-karachi-on-december-24-2026|NO: 9°C or below,Karachi,2026-12-24,no,0.865,0.99,54.49,0,0,0,0.7,
 2026-12-24T04:30:00Z,Polymarket.com,L1,lowest-temperature-in-shanghai-on-december-24-2026|8°C,Shanghai,2026-12-24,yes,0.69,0.97,5.82,0,0,0,0.37,
+2026-12-24T04:40:00Z,Polymarket.com,L1,lowest-temperature-in-karachi-on-december-24-2026|10°C,Karachi,2026-12-24,yes,0.62,,0,0,0,0,0.31,
+2026-12-24T04:40:00Z,Polymarket.com,L2,lowest-temperature-in-karachi-on-december-24-2026|10°C,Karachi,2026-12-24,yes,0.675,,0,0,0,0,0.31,
