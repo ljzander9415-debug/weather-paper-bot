@@ -872,3 +872,5 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-24T00:10:00Z,Polymarket.com,L1,lowest-temperature-in-chengdu-on-december-24-2026|6°C,Chengdu,2026-12-24,yes,0.695,0.96,19.2,0,0,0,0.39,
 2026-12-24T00:10:00Z,Polymarket.com,LM,lowest-temperature-in-moscow-on-december-24-2026|-1°C,Moscow,2026-12-24,yes,0.605,0.59,11.8,14.8,25.0,2,0.57,
 2026-12-24T01:05:00Z,Polymarket.com,LN,lowest-temperature-in-beijing-on-december-24-2026|NO: -4°C,Beijing,2026-12-24,no,0.675,0.98,19.6,0,0,0,0.32,
+2026-12-24T01:10:00Z,Polymarket.com,L2,lowest-temperature-in-seoul-on-december-24-2026|0°C,Seoul (Incheon),2026-12-24,yes,0.745,0.97,25.22,0,0,0,0.48,
+2026-12-24T01:10:00Z,Polymarket.com,LN,lowest-temperature-in-seoul-on-december-24-2026|NO: -1°C,Seoul (Incheon),2026-12-24,no,0.7405,0.99,44.41,0,0,0,0.451,
