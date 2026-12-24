@@ -964,3 +964,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-24T14:10:00Z,Polymarket.com,LM,lowest-temperature-in-beijing-on-december-24-2026|-6°C,Beijing,2026-12-24,yes,0.62,0.98,19.6,0,0,0,0.22,
 2026-12-24T14:10:00Z,Polymarket.com,L1,lowest-temperature-in-moscow-on-december-24-2026|-1°C,Moscow,2026-12-24,yes,0.605,0.95,4.75,0,0,0,0.23,
 2026-12-24T14:15:00Z,Polymarket.com,H1,highest-temperature-in-milan-on-december-24-2026|5°C,Milan,2026-12-24,yes,0.679,0.679,3.4,3.4,5.0,1,0.555,
+2026-12-24T14:35:00Z,Polymarket.com,LM,lowest-temperature-in-los-angeles-on-december-24-2026|46°F to 47°F,Los Angeles,2026-12-24,yes,0.73,0.94,4.7,0,0,0,0.48,
