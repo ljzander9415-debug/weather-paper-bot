@@ -955,3 +955,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-24T12:45:00Z,Polymarket.com,L1,lowest-temperature-in-helsinki-on-december-24-2026|-1°C,Helsinki,2026-12-24,yes,0.6375,0.996,4.98,0,0,0,0.239,
 2026-12-24T12:45:00Z,Polymarket.com,L2,lowest-temperature-in-helsinki-on-december-24-2026|-1°C,Helsinki,2026-12-24,yes,0.6375,0.996,4.98,0,0,0,0.239,
 2026-12-24T12:45:00Z,Polymarket.com,LN,lowest-temperature-in-helsinki-on-december-24-2026|NO: -2°C,Helsinki,2026-12-24,no,0.742,0.999,59.94,0,0,0,0.445,
+2026-12-24T13:00:00Z,Polymarket.com,H1,highest-temperature-in-cape-town-on-december-24-2026|29°C,Cape Town,2026-12-24,yes,0.82,0.88,6.6,0,0,0,0.64,
