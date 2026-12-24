@@ -778,3 +778,4 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-24T21:08:11Z,H1,highest-temperature-in-austin-on-december-24-2026,52°F to 53°F,2026-12-24,0.69,40.0,27.6,1
 2026-12-24T21:08:11Z,H1,highest-temperature-in-austin-on-december-24-2026,52°F to 53°F,2026-12-24,0.7,29.65,20.75,1
 2026-12-24T21:30:00Z,H2,highest-temperature-in-milan-on-december-24-2026,7°C,2026-12-24,0.892,25.0,22.3,1
+2026-12-24T21:35:00Z,H1,highest-temperature-in-austin-on-december-24-2026,54°F to 55°F,2026-12-24,0.78,5.04,3.93,1
