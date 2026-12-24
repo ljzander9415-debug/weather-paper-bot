@@ -992,3 +992,5 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-24T20:15:00Z,Polymarket.com,LM,lowest-temperature-in-tokyo-on-december-25-2026|6°C,Tokyo,2026-12-25,yes,0.52,0.69,20.7,0,0,0,0.32,
 2026-12-24T21:08:11Z,Polymarket.com,H1,highest-temperature-in-austin-on-december-24-2026|52°F to 53°F,Austin,2026-12-24,yes,0.715,0.69,27.6,48.35,69.65,2,0.62,
 2026-12-24T21:25:00Z,Polymarket.com,FN,lowest-temperature-in-los-angeles-on-december-24-2026|NO: 35°F or below,Los Angeles,2026-12-24,no,0.901,0.999,159.84,0,0,0,0.683,
+2026-12-24T21:30:00Z,Polymarket.com,H2,highest-temperature-in-milan-on-december-24-2026|7°C,Milan,2026-12-24,yes,0.899,0.892,22.3,22.3,25.0,1,0.764,
+2026-12-24T21:30:00Z,Polymarket.com,LM,lowest-temperature-in-shanghai-on-december-25-2026|4°C,Shanghai,2026-12-25,yes,0.52,0.7,3.5,0,0,0,0.3,
