@@ -739,3 +739,4 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-24T00:10:00Z,LM,lowest-temperature-in-moscow-on-december-24-2026,-1°C,2026-12-24,0.59,20.0,11.8,1
 2026-12-24T00:10:00Z,LM,lowest-temperature-in-moscow-on-december-24-2026,-1°C,2026-12-24,0.6,5.0,3.0,1
 2026-12-24T01:30:00Z,LM,lowest-temperature-in-moscow-on-december-24-2026,-1°C,2026-12-24,0.6,16.0,9.6,0
+2026-12-24T02:00:00Z,LM,lowest-temperature-in-moscow-on-december-24-2026,-1°C,2026-12-24,0.59,16.0,9.44,0
