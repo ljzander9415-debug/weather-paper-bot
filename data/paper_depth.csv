@@ -882,3 +882,5 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-24T02:30:00Z,Polymarket.com,LM,lowest-temperature-in-london-on-december-24-2026|10°C,London,2026-12-24,yes,0.745,0.79,19.75,0,0,0,0.57,
 2026-12-24T02:50:00Z,Polymarket.com,LM,lowest-temperature-in-karachi-on-december-24-2026|10°C,Karachi,2026-12-24,yes,0.83,,0,0,0,0,0.45,
 2026-12-24T02:55:00Z,Polymarket.com,LM,lowest-temperature-in-karachi-on-december-24-2026|10°C,Karachi,2026-12-24,yes,0.83,,0,0,0,0,0.24,
+2026-12-24T03:00:00Z,Polymarket.com,LM,lowest-temperature-in-karachi-on-december-24-2026|10°C,Karachi,2026-12-24,yes,0.83,,0,0,0,0,0.2,
+2026-12-24T03:00:00Z,Polymarket.com,L1,lowest-temperature-in-karachi-on-december-24-2026|10°C,Karachi,2026-12-24,yes,0.62,,0,0,0,0,0.2,
