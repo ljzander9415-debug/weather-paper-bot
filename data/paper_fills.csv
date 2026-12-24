@@ -749,3 +749,4 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-24T03:10:00Z,HN,highest-temperature-in-toronto-on-december-23-2026,NO: 13°C,2026-12-23,0.8,5.38,4.3,1
 2026-12-24T03:10:00Z,HN,highest-temperature-in-toronto-on-december-23-2026,NO: 13°C,2026-12-23,0.81,35.0,28.35,1
 2026-12-24T03:10:00Z,HN,highest-temperature-in-toronto-on-december-23-2026,NO: 13°C,2026-12-23,0.82,9.38,7.69,1
+2026-12-24T03:30:00Z,LM,lowest-temperature-in-london-on-december-24-2026,10°C,2026-12-24,0.74,20.0,14.8,0
