@@ -786,3 +786,10 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-24T21:40:00Z,H1,highest-temperature-in-dallas-on-december-24-2026,44°F to 45°F,2026-12-24,0.713,5.24,3.74,1
 2026-12-24T21:40:00Z,H1,highest-temperature-in-dallas-on-december-24-2026,44°F to 45°F,2026-12-24,0.724,5.36,3.88,1
 2026-12-24T21:40:00Z,H1,highest-temperature-in-dallas-on-december-24-2026,44°F to 45°F,2026-12-24,0.726,12.07,8.76,1
+2026-12-24T21:50:00Z,LM,lowest-temperature-in-tokyo-on-december-25-2026,6°C,2026-12-25,0.29,20.0,5.8,0
+2026-12-24T21:50:00Z,LM,lowest-temperature-in-tokyo-on-december-25-2026,6°C,2026-12-25,0.32,20.0,6.4,0
+2026-12-24T21:50:00Z,LM,lowest-temperature-in-tokyo-on-december-25-2026,6°C,2026-12-25,0.35,20.0,7.0,0
+2026-12-24T21:50:00Z,LM,lowest-temperature-in-tokyo-on-december-25-2026,6°C,2026-12-25,0.36,20.0,7.2,0
+2026-12-24T21:50:00Z,LM,lowest-temperature-in-tokyo-on-december-25-2026,6°C,2026-12-25,0.42,25.0,10.5,0
+2026-12-24T21:50:00Z,LM,lowest-temperature-in-tokyo-on-december-25-2026,6°C,2026-12-25,0.43,146.74,63.1,0
+2026-12-24T21:50:00Z,H1,highest-temperature-in-austin-on-december-24-2026,54°F to 55°F,2026-12-24,0.74,33.0,24.42,0

@@ -996,3 +996,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-24T21:30:00Z,Polymarket.com,LM,lowest-temperature-in-shanghai-on-december-25-2026|4°C,Shanghai,2026-12-25,yes,0.52,0.7,3.5,0,0,0,0.3,
 2026-12-24T21:35:00Z,Polymarket.com,H1,highest-temperature-in-austin-on-december-24-2026|54°F to 55°F,Austin,2026-12-24,yes,0.785,0.78,3.93,3.93,5.04,1,0.68,
 2026-12-24T21:40:00Z,Polymarket.com,H1,highest-temperature-in-dallas-on-december-24-2026|44°F to 45°F,Dallas,2026-12-24,yes,0.82,0.69,62.32,291.93,398.78,14,0.75,
+2026-12-24T21:50:00Z,Polymarket.com,H1,highest-temperature-in-dallas-on-december-24-2026|46°F to 47°F,Dallas,2026-12-24,yes,0.78,0.8,47.3,0,0,0,0.67,
