@@ -999,3 +999,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-24T21:50:00Z,Polymarket.com,H1,highest-temperature-in-dallas-on-december-24-2026|46°F to 47°F,Dallas,2026-12-24,yes,0.78,0.8,47.3,0,0,0,0.67,
 2026-12-24T22:30:00Z,Polymarket.com,H1,highest-temperature-in-mexico-city-on-december-24-2026|24°C,Mexico City,2026-12-24,yes,0.82,0.997,4.99,0,0,0,0.598,
 2026-12-24T22:30:00Z,Polymarket.com,LM,lowest-temperature-in-mexico-city-on-december-24-2026|14°C,Mexico City,2026-12-24,yes,0.58,0.95,4.75,0,0,0,0.2,
+2026-12-24T22:50:00Z,Polymarket.com,L1,lowest-temperature-in-mexico-city-on-december-24-2026|10°C,Mexico City,2026-12-24,yes,0.54,0.97,4.85,0,0,0,0.06,
