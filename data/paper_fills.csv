@@ -757,3 +757,9 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-24T05:30:00Z,LM,lowest-temperature-in-sao-paulo-on-december-24-2026,21°C,2026-12-24,0.68,20.0,13.6,0
 2026-12-24T07:00:00Z,HN,highest-temperature-in-kuala-lumpur-on-december-24-2026,NO: 31°C,2026-12-24,0.8,5.0,4.0,1
 2026-12-24T07:00:00Z,HN,highest-temperature-in-kuala-lumpur-on-december-24-2026,NO: 31°C,2026-12-24,0.81,5.0,4.05,1
+2026-12-24T07:10:00Z,H1,highest-temperature-in-kuala-lumpur-on-december-24-2026,30°C,2026-12-24,0.746,9.97,7.44,0
+2026-12-24T07:10:00Z,H1,highest-temperature-in-kuala-lumpur-on-december-24-2026,30°C,2026-12-24,0.747,20.0,14.94,0
+2026-12-24T07:10:00Z,H2,highest-temperature-in-kuala-lumpur-on-december-24-2026,30°C,2026-12-24,0.746,9.97,7.44,0
+2026-12-24T07:10:00Z,H2,highest-temperature-in-kuala-lumpur-on-december-24-2026,30°C,2026-12-24,0.747,20.0,14.94,0
+2026-12-24T07:10:00Z,HN,highest-temperature-in-kuala-lumpur-on-december-24-2026,NO: 31°C,2026-12-24,0.75,20.0,15.0,0
+2026-12-24T07:10:00Z,HN,highest-temperature-in-kuala-lumpur-on-december-24-2026,NO: 31°C,2026-12-24,0.81,15.0,12.15,0
