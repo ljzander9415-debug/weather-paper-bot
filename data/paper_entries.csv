@@ -476,3 +476,9 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-24T15:00:00Z,H1,high,highest-temperature-in-cape-town-on-december-24-2026,Cape Town,FACT,2026-12-24,C,2026-12-24 17:00,29°C,0.7615,0.528,0.995,15.0,0.99,0.791,,,1000
 2026-12-24T15:10:00Z,FN,low,lowest-temperature-in-miami-on-december-24-2026,Miami,KMIA,2026-12-24,F,2026-12-24 10:10,NO: 65°F or below,0.888,0.836,0.94,31.0,0.966,0.934,,,1000
 2026-12-24T15:10:00Z,LN,low,lowest-temperature-in-miami-on-december-24-2026,Miami,KMIA,2026-12-24,F,2026-12-24 10:10,NO: 74°F to 75°F,0.7255,0.488,0.963,5.0,0.883,0.934,77,83,1000
+2026-12-24T15:45:00Z,L2,low,lowest-temperature-in-beijing-on-december-24-2026,Beijing,ZBAA,2026-12-24,C,2026-12-24 23:45,-6°C,0.5895,0.18,0.999,110.0,0.998,0.995,-6,-1,1000
+2026-12-24T15:45:00Z,LN,low,lowest-temperature-in-beijing-on-december-24-2026,Beijing,ZBAA,2026-12-24,C,2026-12-24 23:45,NO: -7°C,0.701,0.403,0.999,10.0,,0.995,-6,-1,1000
+2026-12-24T15:45:00Z,FN,low,lowest-temperature-in-miami-on-december-24-2026,Miami,KMIA,2026-12-24,F,2026-12-24 10:45,NO: 70°F to 71°F,0.864,0.851,0.877,5.0,0.862,0.987,,,1000
+2026-12-24T15:45:00Z,FN,low,lowest-temperature-in-miami-on-december-24-2026,Miami,KMIA,2026-12-24,F,2026-12-24 10:45,NO: 72°F to 73°F,0.83,0.766,0.894,20.0,0.757,0.987,,,1000
+2026-12-24T15:45:00Z,FN,low,lowest-temperature-in-miami-on-december-24-2026,Miami,KMIA,2026-12-24,F,2026-12-24 10:45,NO: 74°F to 75°F,0.768,0.557,0.979,20.0,0.883,0.987,,,1000
+2026-12-24T15:45:00Z,FN,low,lowest-temperature-in-miami-on-december-24-2026,Miami,KMIA,2026-12-24,F,2026-12-24 10:45,NO: 76°F to 77°F,0.887,0.82,0.954,15.0,0.863,0.987,,,1000
