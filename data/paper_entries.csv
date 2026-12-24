@@ -446,3 +446,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-24T07:00:00Z,H2,high,highest-temperature-in-kuala-lumpur-on-december-24-2026,Kuala Lumpur,WMKK,2026-12-24,C,2026-12-24 15:00,30°C,0.7225,0.568,0.877,20.0,0.817,0.97,30,28,1000
 2026-12-24T07:00:00Z,HN,high,highest-temperature-in-kuala-lumpur-on-december-24-2026,Kuala Lumpur,WMKK,2026-12-24,C,2026-12-24 15:00,NO: 31°C,0.77,0.69,0.85,5.0,0.77,0.97,30,28,1000
 2026-12-24T07:00:00Z,H1,high,highest-temperature-in-guangzhou-on-december-24-2026,Guangzhou,ZGGG,2026-12-24,C,2026-12-24 15:00,21°C,0.75,0.6,0.9,8.5,0.87,1.048,,,1000
+2026-12-24T07:05:00Z,H1,high,highest-temperature-in-shenzhen-on-december-24-2026,Shenzhen,ZGSZ,2026-12-24,C,2026-12-24 15:05,23°C,0.797,0.681,0.913,20.0,0.987,0.913,,,1000
