@@ -498,3 +498,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-24T20:05:00Z,FN,low,lowest-temperature-in-austin-on-december-24-2026,Austin,KAUS,2026-12-24,F,2026-12-24 14:05,NO: 21°F or below,0.8995,0.8,0.999,150.03,,1.081,,,1000
 2026-12-24T20:15:00Z,LM,low,lowest-temperature-in-tokyo-on-december-25-2026,Tokyo,RJTT,2026-12-25,C,2026-12-25 05:15,6°C,0.5,0.32,0.68,25.0,0.42,1.199,,,1000
 2026-12-24T21:08:11Z,H1,high,highest-temperature-in-austin-on-december-24-2026,Austin,KAUS,2026-12-24,F,2026-12-24 15:08,52°F to 53°F,0.655,0.62,0.69,40.0,0.64,1.164,,,1000
+2026-12-24T21:25:00Z,FN,low,lowest-temperature-in-los-angeles-on-december-24-2026,Los Angeles,KLAX,2026-12-24,F,2026-12-24 13:25,NO: 35°F or below,0.841,0.683,0.999,160.0,,1.019,,,1000
