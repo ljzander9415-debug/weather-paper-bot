@@ -767,3 +767,5 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-24T14:00:00Z,H1,highest-temperature-in-madrid-on-december-24-2026,14°C,2026-12-24,0.68,16.98,11.55,1
 2026-12-24T14:00:00Z,H1,highest-temperature-in-madrid-on-december-24-2026,14°C,2026-12-24,0.69,5.17,3.57,1
 2026-12-24T14:15:00Z,H1,highest-temperature-in-milan-on-december-24-2026,5°C,2026-12-24,0.679,5.0,3.4,1
+2026-12-24T15:00:00Z,HN,highest-temperature-in-milan-on-december-24-2026,NO: 6°C,2026-12-24,0.919,29.32,26.95,1
+2026-12-24T15:00:00Z,HN,highest-temperature-in-milan-on-december-24-2026,NO: 6°C,2026-12-24,0.92,5.0,4.6,1
