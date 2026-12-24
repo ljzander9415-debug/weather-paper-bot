@@ -969,3 +969,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-24T15:00:00Z,Polymarket.com,HN,highest-temperature-in-milan-on-december-24-2026|NO: 6°C,Milan,2026-12-24,no,0.92,0.919,26.95,31.55,34.32,2,0.829,
 2026-12-24T15:10:00Z,Polymarket.com,FN,lowest-temperature-in-miami-on-december-24-2026|NO: 65°F or below,Miami,2026-12-24,no,0.92,0.94,29.14,0,0,0,0.836,
 2026-12-24T15:10:00Z,Polymarket.com,LN,lowest-temperature-in-miami-on-december-24-2026|NO: 74°F to 75°F,Miami,2026-12-24,no,0.7455,0.934,4.67,0,0,0,0.488,
+2026-12-24T15:35:00Z,Polymarket.com,LM,lowest-temperature-in-beijing-on-december-24-2026|-6°C,Beijing,2026-12-24,yes,0.62,0.999,59.94,0,0,0,0.129,
