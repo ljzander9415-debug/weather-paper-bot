@@ -1003,3 +1003,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-24T23:00:00Z,Polymarket.com,H1,highest-temperature-in-denver-on-december-24-2026|44°F to 45°F,Denver,2026-12-24,yes,0.788,0.997,61.08,0,0,0,0.459,
 2026-12-24T23:10:00Z,Polymarket.com,L1,lowest-temperature-in-seoul-on-december-25-2026|-8°C,Seoul (Incheon),2026-12-25,yes,0.53,0.69,7.61,0,0,0,0.32,
 2026-12-24T23:10:00Z,Polymarket.com,L1,lowest-temperature-in-tokyo-on-december-25-2026|6°C,Tokyo,2026-12-25,yes,0.59,0.4,40.0,153.7,365.0,5,0.55,
+2026-12-24T23:20:00Z,Polymarket.com,H1,highest-temperature-in-san-francisco-on-december-24-2026|54°F to 55°F,San Francisco,2026-12-24,yes,0.664,0.658,30.95,38.19,58.03,2,0.578,
