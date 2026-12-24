@@ -961,3 +961,5 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-24T13:30:00Z,Polymarket.com,H2,highest-temperature-in-karachi-on-december-24-2026|27°C,Karachi,2026-12-24,yes,0.9,0.817,196.08,453.01,548.14,4,0.786,
 2026-12-24T14:00:00Z,Polymarket.com,H1,highest-temperature-in-madrid-on-december-24-2026|14°C,Madrid,2026-12-24,yes,0.695,0.68,11.55,15.11,22.15,2,0.6,
 2026-12-24T14:00:00Z,Polymarket.com,L1,lowest-temperature-in-austin-on-december-24-2026|26°F to 27°F,Austin,2026-12-24,yes,0.545,0.95,4.75,0,0,0,0.11,
+2026-12-24T14:10:00Z,Polymarket.com,LM,lowest-temperature-in-beijing-on-december-24-2026|-6°C,Beijing,2026-12-24,yes,0.62,0.98,19.6,0,0,0,0.22,
+2026-12-24T14:10:00Z,Polymarket.com,L1,lowest-temperature-in-moscow-on-december-24-2026|-1°C,Moscow,2026-12-24,yes,0.605,0.95,4.75,0,0,0,0.23,
