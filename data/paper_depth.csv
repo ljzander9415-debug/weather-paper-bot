@@ -879,3 +879,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-24T02:05:00Z,Polymarket.com,L2,lowest-temperature-in-chengdu-on-december-24-2026|6°C,Chengdu,2026-12-24,yes,0.63,0.97,5.82,0,0,0,0.25,
 2026-12-24T02:10:00Z,Polymarket.com,LM,lowest-temperature-in-paris-on-december-24-2026|8°C,Paris,2026-12-24,yes,0.655,0.67,3.35,0,0,0,0.6,
 2026-12-24T02:15:00Z,Polymarket.com,LM,lowest-temperature-in-jeddah-on-december-24-2026|24°C,Jeddah,2026-12-24,yes,0.565,0.87,4.35,0,0,0,0.25,
+2026-12-24T02:30:00Z,Polymarket.com,LM,lowest-temperature-in-london-on-december-24-2026|10°C,London,2026-12-24,yes,0.745,0.79,19.75,0,0,0,0.57,
