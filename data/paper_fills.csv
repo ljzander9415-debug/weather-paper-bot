@@ -763,3 +763,4 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-24T07:10:00Z,H2,highest-temperature-in-kuala-lumpur-on-december-24-2026,30°C,2026-12-24,0.747,20.0,14.94,0
 2026-12-24T07:10:00Z,HN,highest-temperature-in-kuala-lumpur-on-december-24-2026,NO: 31°C,2026-12-24,0.75,20.0,15.0,0
 2026-12-24T07:10:00Z,HN,highest-temperature-in-kuala-lumpur-on-december-24-2026,NO: 31°C,2026-12-24,0.81,15.0,12.15,0
+2026-12-24T13:30:00Z,H2,highest-temperature-in-karachi-on-december-24-2026,27°C,2026-12-24,0.817,122.4,100.0,1

@@ -462,3 +462,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-24T13:00:00Z,H1,high,highest-temperature-in-cape-town-on-december-24-2026,Cape Town,FACT,2026-12-24,C,2026-12-24 15:00,29°C,0.785,0.64,0.93,7.5,0.75,0.961,,,1000
 2026-12-24T13:05:00Z,H2,high,highest-temperature-in-cape-town-on-december-24-2026,Cape Town,FACT,2026-12-24,C,2026-12-24 15:05,29°C,0.785,0.64,0.93,5.0,0.75,0.961,29,28,1000
 2026-12-24T13:05:00Z,HN,high,highest-temperature-in-cape-town-on-december-24-2026,Cape Town,FACT,2026-12-24,C,2026-12-24 15:05,NO: 30°C,0.84,0.73,0.95,2.83,0.66,0.961,29,28,1000
+2026-12-24T13:30:00Z,H2,high,highest-temperature-in-karachi-on-december-24-2026,Karachi,OPKC,2026-12-24,C,2026-12-24 18:30,27°C,0.84,0.786,0.894,207.03,0.972,0.998,27,21,1000
