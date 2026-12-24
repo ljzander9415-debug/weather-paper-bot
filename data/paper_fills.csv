@@ -802,3 +802,11 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-24T23:10:00Z,L1,lowest-temperature-in-tokyo-on-december-25-2026,6°C,2026-12-25,0.41,20.0,8.2,1
 2026-12-24T23:20:00Z,H1,highest-temperature-in-san-francisco-on-december-24-2026,54°F to 55°F,2026-12-24,0.658,47.03,30.95,1
 2026-12-24T23:20:00Z,H1,highest-temperature-in-san-francisco-on-december-24-2026,54°F to 55°F,2026-12-24,0.659,11.0,7.25,1
+2026-12-24T23:30:00Z,H1,highest-temperature-in-san-francisco-on-december-24-2026,54°F to 55°F,2026-12-24,0.592,5.02,2.97,0
+2026-12-24T23:30:00Z,H1,highest-temperature-in-san-francisco-on-december-24-2026,54°F to 55°F,2026-12-24,0.607,5.17,3.14,0
+2026-12-24T23:30:00Z,H1,highest-temperature-in-san-francisco-on-december-24-2026,54°F to 55°F,2026-12-24,0.622,5.24,3.26,0
+2026-12-24T23:30:00Z,H1,highest-temperature-in-san-francisco-on-december-24-2026,54°F to 55°F,2026-12-24,0.624,5.0,3.12,0
+2026-12-24T23:30:00Z,H1,highest-temperature-in-san-francisco-on-december-24-2026,54°F to 55°F,2026-12-24,0.625,5.0,3.12,0
+2026-12-24T23:30:00Z,H1,highest-temperature-in-san-francisco-on-december-24-2026,54°F to 55°F,2026-12-24,0.637,5.32,3.39,0
+2026-12-24T23:30:00Z,H1,highest-temperature-in-san-francisco-on-december-24-2026,54°F to 55°F,2026-12-24,0.638,6.03,3.85,0
+2026-12-24T23:30:00Z,H1,highest-temperature-in-san-francisco-on-december-24-2026,54°F to 55°F,2026-12-24,0.651,5.05,3.29,0
