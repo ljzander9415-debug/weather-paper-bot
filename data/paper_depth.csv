@@ -927,3 +927,6 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-24T05:35:00Z,Polymarket.com,L2,lowest-temperature-in-karachi-on-december-24-2026|10°C,Karachi,2026-12-24,yes,0.675,,0,0,0,0,0.23,
 2026-12-24T05:40:00Z,Polymarket.com,L2,lowest-temperature-in-karachi-on-december-24-2026|10°C,Karachi,2026-12-24,yes,0.675,,0,0,0,0,0.4,
 2026-12-24T05:55:00Z,Polymarket.com,L2,lowest-temperature-in-karachi-on-december-24-2026|10°C,Karachi,2026-12-24,yes,0.675,,0,0,0,0,0.25,
+2026-12-24T06:00:00Z,Polymarket.com,L2,lowest-temperature-in-karachi-on-december-24-2026|10°C,Karachi,2026-12-24,yes,0.675,,0,0,0,0,0.22,
+2026-12-24T06:00:00Z,Polymarket.com,H1,highest-temperature-in-busan-on-december-24-2026|14°C,Busan,2026-12-24,yes,0.7995,0.988,102.09,0,0,0,0.58,
+2026-12-24T06:00:00Z,Polymarket.com,FN,lowest-temperature-in-ankara-on-december-24-2026|NO: -5°C or below,Ankara,2026-12-24,no,0.9025,0.999,159.84,0,0,0,0.686,

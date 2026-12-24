@@ -437,3 +437,5 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-24T05:15:00Z,LM,low,lowest-temperature-in-milan-on-december-24-2026,Milan,LIMC,2026-12-24,C,2026-12-24 06:15,-1°C,0.58,0.47,0.69,5.0,0.69,0.835,,,1000
 2026-12-24T05:15:00Z,LN,low,lowest-temperature-in-chengdu-on-december-24-2026,Chengdu,ZUUU,2026-12-24,C,2026-12-24 13:15,NO: 5°C,0.894,0.875,0.913,20.0,0.91,1.067,6,9,1000
 2026-12-24T05:20:00Z,LM,low,lowest-temperature-in-sao-paulo-on-december-24-2026,Sao Paulo,SBGR,2026-12-24,C,2026-12-24 02:20,21°C,0.66,0.63,0.69,20.0,,1.125,,,1000
+2026-12-24T06:00:00Z,H1,high,highest-temperature-in-busan-on-december-24-2026,Busan,RKPK,2026-12-24,C,2026-12-24 15:00,14°C,0.7395,0.58,0.899,103.33,0.866,1.137,,,1000
+2026-12-24T06:00:00Z,FN,low,lowest-temperature-in-ankara-on-december-24-2026,Ankara,LTAC,2026-12-24,C,2026-12-24 09:00,NO: -5°C or below,0.8425,0.686,0.999,160.0,,1.107,,,1000
