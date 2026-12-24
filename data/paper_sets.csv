@@ -1,3 +1,4 @@
 logged_utc,event_slug,city,kind,date,local_time,ranges,sum_ask,cost,profit_pct
 2026-12-22T13:25:00Z,highest-temperature-in-london-on-december-22-2026,London,high,2026-12-22,2026-12-22 13:25,11,0.988,0.9887,1.15
 2026-12-23T16:25:00Z,highest-temperature-in-cape-town-on-december-23-2026,Cape Town,high,2026-12-23,2026-12-23 18:25,11,0.974,0.9749,2.57
+2026-12-24T03:20:00Z,lowest-temperature-in-paris-on-december-24-2026,Paris,low,2026-12-24,2026-12-24 04:20,11,0.982,0.9866,1.35

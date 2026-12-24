@@ -894,3 +894,5 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-24T03:10:00Z,Polymarket.com,HN,highest-temperature-in-toronto-on-december-23-2026|NO: 13°C,Toronto,2026-12-23,no,0.835,0.8,4.3,40.35,49.76,3,0.74,
 2026-12-24T03:15:00Z,Polymarket.com,LM,lowest-temperature-in-karachi-on-december-24-2026|10°C,Karachi,2026-12-24,yes,0.83,,0,0,0,0,0.23,
 2026-12-24T03:15:00Z,Polymarket.com,L1,lowest-temperature-in-karachi-on-december-24-2026|10°C,Karachi,2026-12-24,yes,0.62,,0,0,0,0,0.23,
+2026-12-24T03:20:00Z,Polymarket.com,LM,lowest-temperature-in-karachi-on-december-24-2026|10°C,Karachi,2026-12-24,yes,0.83,,0,0,0,0,0.24,
+2026-12-24T03:20:00Z,Polymarket.com,L1,lowest-temperature-in-karachi-on-december-24-2026|10°C,Karachi,2026-12-24,yes,0.62,,0,0,0,0,0.24,
