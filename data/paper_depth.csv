@@ -1099,3 +1099,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-25T07:10:00Z,Polymarket.com,FN,lowest-temperature-in-helsinki-on-december-25-2026|NO: 0°C,Helsinki,2026-12-25,no,0.89,0.97,4.85,0,0,0,0.69,
 2026-12-25T07:15:00Z,Polymarket.com,H1,highest-temperature-in-singapore-on-december-25-2026|30°C,Singapore,2026-12-25,yes,0.68,0.64,13.1,45.16,68.6,5,0.59,
 2026-12-25T07:25:00Z,Polymarket.com,H1,highest-temperature-in-manila-on-december-25-2026|30°C,Manila,2026-12-25,yes,0.678,0.567,8.82,34.46,59.72,5,0.536,
+2026-12-25T08:15:00Z,Polymarket.com,FN,lowest-temperature-in-shenzhen-on-december-25-2026|NO: 9°C or below,Shenzhen,2026-12-25,no,0.92,0.97,48.82,0,0,0,0.82,
