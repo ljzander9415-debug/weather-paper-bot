@@ -1049,3 +1049,5 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-25T02:15:00Z,Polymarket.com,LM,lowest-temperature-in-munich-on-december-25-2026|5°C,Munich,2026-12-25,yes,0.535,0.69,3.45,0,0,0,0.34,
 2026-12-25T02:20:00Z,Polymarket.com,L1,lowest-temperature-in-chengdu-on-december-25-2026|3°C,Chengdu,2026-12-25,yes,0.655,,0,0,0,0,0.3,
 2026-12-25T02:20:00Z,Polymarket.com,L2,lowest-temperature-in-chengdu-on-december-25-2026|3°C,Chengdu,2026-12-25,yes,0.655,,0,0,0,0,0.3,
+2026-12-25T02:25:00Z,Polymarket.com,L1,lowest-temperature-in-chengdu-on-december-25-2026|3°C,Chengdu,2026-12-25,yes,0.655,,0,0,0,0,0.38,
+2026-12-25T02:25:00Z,Polymarket.com,L2,lowest-temperature-in-chengdu-on-december-25-2026|3°C,Chengdu,2026-12-25,yes,0.655,,0,0,0,0,0.38,
