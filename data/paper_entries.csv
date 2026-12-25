@@ -546,3 +546,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-25T07:00:00Z,H1,high,highest-temperature-in-kuala-lumpur-on-december-25-2026,Kuala Lumpur,WMKK,2026-12-25,C,2026-12-25 15:00,32°C,0.785,0.62,0.95,10.0,0.95,0.939,,,1000
 2026-12-25T07:00:00Z,L1,low,lowest-temperature-in-amsterdam-on-december-25-2026,Amsterdam,EHAM,2026-12-25,C,2026-12-25 08:00,11°C,0.565,0.19,0.94,20.0,0.69,0.955,,,1000
 2026-12-25T07:00:00Z,LM,low,lowest-temperature-in-sao-paulo-on-december-25-2026,Sao Paulo,SBGR,2026-12-25,C,2026-12-25 04:00,21°C,0.575,0.29,0.86,5.0,0.7,0.675,,,1000
+2026-12-25T07:05:00Z,L1,low,lowest-temperature-in-warsaw-on-december-25-2026,Warsaw,EPWA,2026-12-25,C,2026-12-25 08:05,4°C,0.69,0.48,0.9,5.0,0.83,0.985,,,1000

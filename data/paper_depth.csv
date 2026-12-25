@@ -1093,3 +1093,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-25T07:00:00Z,Polymarket.com,H1,highest-temperature-in-kuala-lumpur-on-december-25-2026|32°C,Kuala Lumpur,2026-12-25,yes,0.82,0.95,9.5,0,0,0,0.62,
 2026-12-25T07:00:00Z,Polymarket.com,L1,lowest-temperature-in-amsterdam-on-december-25-2026|11°C,Amsterdam,2026-12-25,yes,0.585,0.96,19.2,0,0,0,0.19,
 2026-12-25T07:00:00Z,Polymarket.com,LM,lowest-temperature-in-sao-paulo-on-december-25-2026|21°C,Sao Paulo,2026-12-25,yes,0.595,0.86,4.3,0,0,0,0.29,
+2026-12-25T07:05:00Z,Polymarket.com,L1,lowest-temperature-in-warsaw-on-december-25-2026|4°C,Warsaw,2026-12-25,yes,0.71,0.89,4.45,0,0,0,0.48,
