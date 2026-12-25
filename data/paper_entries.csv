@@ -595,3 +595,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-25T20:40:00Z,LM,low,lowest-temperature-in-wellington-on-december-26-2026,Wellington,NZWN,2026-12-26,C,2026-12-26 09:40,14°C,0.625,0.28,0.97,5.0,0.7,0.915,,,1000
 2026-12-25T20:40:00Z,L2,low,lowest-temperature-in-wellington-on-december-26-2026,Wellington,NZWN,2026-12-26,C,2026-12-26 09:40,14°C,0.625,0.28,0.97,5.0,0.7,0.915,14,16,1000
 2026-12-25T20:40:00Z,LN,low,lowest-temperature-in-wellington-on-december-26-2026,Wellington,NZWN,2026-12-26,C,2026-12-26 09:40,NO: 13°C,0.71,0.43,0.99,20.0,,0.915,14,16,1000
+2026-12-25T21:50:00Z,LM,low,lowest-temperature-in-moscow-on-december-26-2026,Moscow,UUWW,2026-12-26,C,2026-12-26 00:50,-5°C,0.605,0.31,0.9,10.0,0.84,0.605,,,1000
