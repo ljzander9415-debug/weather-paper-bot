@@ -1131,3 +1131,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-25T14:05:00Z,Polymarket.com,LM,lowest-temperature-in-mexico-city-on-december-25-2026|7°C,Mexico City,2026-12-25,yes,0.54,,0,0,0,0,0.03,
 2026-12-25T14:10:00Z,Polymarket.com,LM,lowest-temperature-in-mexico-city-on-december-25-2026|7°C,Mexico City,2026-12-25,yes,0.54,,0,0,0,0,0.08,
 2026-12-25T14:10:00Z,Polymarket.com,H1,highest-temperature-in-milan-on-december-25-2026|11°C,Milan,2026-12-25,yes,0.7825,0.83,2.12,0,0,0,0.623,
+2026-12-25T14:15:00Z,Polymarket.com,LM,lowest-temperature-in-mexico-city-on-december-25-2026|7°C,Mexico City,2026-12-25,yes,0.54,,0,0,0,0,0.1,
