@@ -527,3 +527,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-25T01:50:00Z,LM,low,lowest-temperature-in-london-on-december-25-2026,London,EGLC,2026-12-25,C,2026-12-25 01:50,12°C,0.525,0.36,0.69,5.0,0.32,0.997,,,1000
 2026-12-25T02:15:00Z,LM,low,lowest-temperature-in-munich-on-december-25-2026,Munich,EDDM,2026-12-25,C,2026-12-25 03:15,5°C,0.515,0.34,0.69,5.0,0.28,1.385,,,1000
 2026-12-25T02:30:00Z,LM,low,lowest-temperature-in-milan-on-december-25-2026,Milan,LIMC,2026-12-25,C,2026-12-25 03:30,-1°C,0.51,0.19,0.83,16.0,0.69,0.616,,,1000
+2026-12-25T02:40:00Z,FN,low,lowest-temperature-in-seoul-on-december-25-2026,Seoul (Incheon),RKSI,2026-12-25,C,2026-12-25 11:40,NO: -5°C,0.894,0.802,0.986,20.0,0.963,1.091,,,1000
