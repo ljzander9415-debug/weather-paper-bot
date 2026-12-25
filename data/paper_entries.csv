@@ -576,3 +576,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-25T15:10:00Z,LM,low,lowest-temperature-in-shenzhen-on-december-25-2026,Shenzhen,ZGSZ,2026-12-25,C,2026-12-25 23:10,12°C,0.89,0.8,0.98,,0.96,1.01,,,1000
 2026-12-25T15:15:00Z,FN,low,lowest-temperature-in-beijing-on-december-25-2026,Beijing,ZBAA,2026-12-25,C,2026-12-25 23:15,NO: -13°C,0.755,0.52,0.99,50.0,,1.005,,,1000
 2026-12-25T15:15:00Z,LM,low,lowest-temperature-in-beijing-on-december-25-2026,Beijing,ZBAA,2026-12-25,C,2026-12-25 23:15,-10°C,0.51,0.16,0.86,5.0,0.7,1.005,,,1000
+2026-12-25T15:50:00Z,LM,low,lowest-temperature-in-seoul-on-december-26-2026,Seoul (Incheon),RKSI,2026-12-26,C,2026-12-26 00:50,-10°C,0.525,0.36,0.69,13.84,0.4,1.421,,,1000
