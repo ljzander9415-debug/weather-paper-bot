@@ -1075,3 +1075,5 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-25T03:00:00Z,Polymarket.com,L1,lowest-temperature-in-chengdu-on-december-25-2026|3°C,Chengdu,2026-12-25,yes,0.655,,0,0,0,0,0.26,
 2026-12-25T03:00:00Z,Polymarket.com,L2,lowest-temperature-in-chengdu-on-december-25-2026|3°C,Chengdu,2026-12-25,yes,0.655,,0,0,0,0,0.26,
 2026-12-25T03:05:00Z,Polymarket.com,LM,lowest-temperature-in-jeddah-on-december-25-2026|24°C,Jeddah,2026-12-25,yes,0.595,0.93,4.65,0,0,0,0.22,
+2026-12-25T04:00:00Z,Polymarket.com,LM,lowest-temperature-in-nyc-on-december-24-2026|58°F to 59°F,NYC,2026-12-24,yes,0.535,0.66,3.3,0,0,0,0.35,
+2026-12-25T04:00:00Z,Polymarket.com,LM,lowest-temperature-in-miami-on-december-24-2026|76°F to 77°F,Miami,2026-12-24,yes,0.5985,0.699,3.49,0,0,0,0.46,
