@@ -1148,3 +1148,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-25T15:35:00Z,Polymarket.com,LM,lowest-temperature-in-beijing-on-december-25-2026|-10°C,Beijing,2026-12-25,yes,0.53,0.998,119.76,0,0,0,0.125,
 2026-12-25T15:50:00Z,Polymarket.com,LM,lowest-temperature-in-seoul-on-december-26-2026|-10°C,Seoul (Incheon),2026-12-26,yes,0.545,0.6,8.3,0,0,0,0.36,
 2026-12-25T15:55:00Z,Polymarket.com,LN,lowest-temperature-in-miami-on-december-25-2026|NO: 54°F to 55°F,Miami,2026-12-25,no,0.755,0.88,4.4,0,0,0,0.59,
+2026-12-25T16:00:00Z,Polymarket.com,L1,lowest-temperature-in-los-angeles-on-december-25-2026|44°F to 45°F,Los Angeles,2026-12-25,yes,0.54,0.98,4.9,0,0,0,0.07,
