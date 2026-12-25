@@ -1152,3 +1152,5 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-25T16:15:00Z,Polymarket.com,LM,lowest-temperature-in-miami-on-december-25-2026|56°F to 57°F,Miami,2026-12-25,yes,0.54,0.69,3.45,0,0,0,0.31,
 2026-12-25T16:30:00Z,Polymarket.com,L2,lowest-temperature-in-ankara-on-december-25-2026|2°C,Ankara,2026-12-25,yes,0.77,0.97,4.85,0,0,0,0.53,
 2026-12-25T17:00:00Z,Polymarket.com,L2,lowest-temperature-in-los-angeles-on-december-25-2026|44°F to 45°F,Los Angeles,2026-12-25,yes,0.55,0.98,4.9,0,0,0,0.08,
+2026-12-25T17:10:00Z,Polymarket.com,L1,lowest-temperature-in-miami-on-december-25-2026|56°F to 57°F,Miami,2026-12-25,yes,0.735,0.87,4.35,0,0,0,0.53,
+2026-12-25T17:10:00Z,Polymarket.com,L2,lowest-temperature-in-miami-on-december-25-2026|56°F to 57°F,Miami,2026-12-25,yes,0.735,0.87,4.35,0,0,0,0.53,
