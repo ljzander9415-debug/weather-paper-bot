@@ -860,3 +860,7 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-25T22:55:00Z,H2,highest-temperature-in-chicago-on-december-25-2026,34°F to 35°F,2026-12-25,0.41,10.44,4.28,1
 2026-12-25T22:55:00Z,H2,highest-temperature-in-chicago-on-december-25-2026,34°F to 35°F,2026-12-25,0.42,10.0,4.2,1
 2026-12-25T22:55:00Z,H2,highest-temperature-in-chicago-on-december-25-2026,34°F to 35°F,2026-12-25,0.43,25.36,10.9,1
+2026-12-25T23:30:00Z,H1,highest-temperature-in-chicago-on-december-25-2026,36°F to 37°F,2026-12-25,0.63,7.48,4.71,1
+2026-12-25T23:30:00Z,H1,highest-temperature-in-chicago-on-december-25-2026,36°F to 37°F,2026-12-25,0.65,83.7,54.41,1
+2026-12-25T23:30:00Z,H1,highest-temperature-in-chicago-on-december-25-2026,36°F to 37°F,2026-12-25,0.67,7.33,4.91,1
+2026-12-25T23:30:00Z,H1,highest-temperature-in-chicago-on-december-25-2026,36°F to 37°F,2026-12-25,0.68,5.0,3.4,1

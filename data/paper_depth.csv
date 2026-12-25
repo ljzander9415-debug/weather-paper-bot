@@ -1177,3 +1177,5 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-25T22:55:00Z,Polymarket.com,H2,highest-temperature-in-chicago-on-december-25-2026|34°F to 35°F,Chicago,2026-12-25,yes,0.435,0.36,7.2,31.05,77.58,6,0.35,
 2026-12-25T23:10:00Z,Polymarket.com,H2,highest-temperature-in-denver-on-december-25-2026|52°F to 53°F,Denver,2026-12-25,yes,0.92,0.997,66.46,0,0,0,0.775,
 2026-12-25T23:10:00Z,Polymarket.com,L1,lowest-temperature-in-seoul-on-december-26-2026|-10°C,Seoul (Incheon),2026-12-26,yes,0.695,0.84,4.2,0,0,0,0.61,
+2026-12-25T23:30:00Z,Polymarket.com,H1,highest-temperature-in-chicago-on-december-25-2026|36°F to 37°F,Chicago,2026-12-25,yes,0.68,0.63,4.71,67.43,103.51,4,0.61,
+2026-12-25T23:30:00Z,Polymarket.com,LM,lowest-temperature-in-hong-kong-on-december-26-2026|11°C,Hong Kong,2026-12-26,yes,0.875,0.88,4.4,0,0,0,0.82,
