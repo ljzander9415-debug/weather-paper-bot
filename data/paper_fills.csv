@@ -816,3 +816,4 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-25T00:05:00Z,H1,highest-temperature-in-san-francisco-on-december-24-2026,56°F to 57°F,2026-12-24,0.78,109.82,85.66,1
 2026-12-25T00:40:00Z,L1,lowest-temperature-in-shanghai-on-december-25-2026,3°C,2026-12-25,0.57,5.0,2.85,1
 2026-12-25T01:35:00Z,L1,lowest-temperature-in-shanghai-on-december-25-2026,3°C,2026-12-25,0.58,20.0,11.6,0
+2026-12-25T01:50:00Z,L1,lowest-temperature-in-shanghai-on-december-25-2026,3°C,2026-12-25,0.58,40.0,23.2,0
