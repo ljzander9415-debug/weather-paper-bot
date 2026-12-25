@@ -21,3 +21,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-23T23:01:20Z,Polymarket US,PH,tc-temp-atlhigh-2026-12-23-gte66lt67f,KATL,2026-12-23,yes,0.97,0.6,0.02,0.02,0.04,1,0.01,0.03
 2026-12-24T14:05:59Z,Kalshi,KM,KXHIGHTATL-26DEC24-B63.5,KATL,2026-12-24,yes,0.97,0.97,2.91,2.91,3.0,1,0.95,50.35
 2026-12-24T14:05:59Z,Kalshi,KC,KXHIGHTATL-26DEC24-B63.5,KATL,2026-12-24,yes,0.97,0.97,2.91,2.91,3.0,1,0.95,50.35
+2026-12-25T03:25:15Z,Polymarket US,PH,tc-temp-seahigh-2026-12-24-gte47lt48f,KSEA,2026-12-24,yes,0.97,0.98,462.05,0,0,0,0.05,0.05
