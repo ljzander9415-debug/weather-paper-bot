@@ -818,3 +818,4 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-25T01:35:00Z,L1,lowest-temperature-in-shanghai-on-december-25-2026,3°C,2026-12-25,0.58,20.0,11.6,0
 2026-12-25T01:50:00Z,L1,lowest-temperature-in-shanghai-on-december-25-2026,3°C,2026-12-25,0.58,40.0,23.2,0
 2026-12-25T01:55:00Z,L1,lowest-temperature-in-shanghai-on-december-25-2026,3°C,2026-12-25,0.58,25.0,14.5,0
+2026-12-25T02:15:00Z,L1,lowest-temperature-in-shanghai-on-december-25-2026,3°C,2026-12-25,0.58,30.0,17.4,0
