@@ -1182,3 +1182,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-25T23:35:00Z,Polymarket.com,LM,lowest-temperature-in-nyc-on-december-25-2026|36°F to 37°F,NYC,2026-12-25,yes,0.585,0.7,6.0,0,0,0,0.43,
 2026-12-25T23:35:00Z,Polymarket.com,LM,lowest-temperature-in-helsinki-on-december-26-2026|4°C,Helsinki,2026-12-26,yes,0.565,0.84,4.2,0,0,0,0.24,
 2026-12-25T23:50:00Z,Polymarket.com,LM,lowest-temperature-in-paris-on-december-26-2026|9°C,Paris,2026-12-26,yes,0.615,0.62,3.1,0,0,0,0.55,
+2026-12-25T23:55:00Z,Polymarket.com,H1,highest-temperature-in-seattle-on-december-25-2026|48°F to 49°F,Seattle,2026-12-25,yes,0.82,0.996,53.02,0,0,0,0.539,
