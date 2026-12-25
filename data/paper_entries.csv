@@ -603,3 +603,5 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-25T22:00:00Z,H1,high,highest-temperature-in-mexico-city-on-december-25-2026,Mexico City,MMMX,2026-12-25,C,2026-12-25 16:00,22°C,0.728,0.505,0.951,24.77,0.881,0.982,,,1000
 2026-12-25T22:50:00Z,LM,low,lowest-temperature-in-chengdu-on-december-26-2026,Chengdu,ZUUU,2026-12-26,C,2026-12-26 06:50,2°C,0.5,0.31,0.69,10.0,0.7,0.725,,,1000
 2026-12-25T22:55:00Z,H2,high,highest-temperature-in-chicago-on-december-25-2026,Chicago,KORD,2026-12-25,F,2026-12-25 16:55,34°F to 35°F,0.375,0.35,0.4,20.0,0.39,0.995,34,32,1000
+2026-12-25T23:10:00Z,H2,high,highest-temperature-in-denver-on-december-25-2026,Denver,KDEN,2026-12-25,F,2026-12-25 16:10,52°F to 53°F,0.886,0.775,0.997,66.66,0.99,0.919,53,50,1000
+2026-12-25T23:10:00Z,L1,low,lowest-temperature-in-seoul-on-december-26-2026,Seoul (Incheon),RKSI,2026-12-26,C,2026-12-26 08:10,-10°C,0.675,0.61,0.74,5.0,0.52,1.095,,,1000
