@@ -1166,3 +1166,6 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-25T20:40:00Z,Polymarket.com,L2,lowest-temperature-in-wellington-on-december-26-2026|14°C,Wellington,2026-12-26,yes,0.645,0.97,4.85,0,0,0,0.28,
 2026-12-25T20:40:00Z,Polymarket.com,LN,lowest-temperature-in-wellington-on-december-26-2026|NO: 13°C,Wellington,2026-12-26,no,0.73,0.99,19.8,0,0,0,0.43,
 2026-12-25T21:50:00Z,Polymarket.com,LM,lowest-temperature-in-moscow-on-december-26-2026|-5°C,Moscow,2026-12-26,yes,0.625,0.9,9.0,0,0,0,0.31,
+2026-12-25T21:55:00Z,Polymarket.com,H1,highest-temperature-in-dallas-on-december-25-2026|60°F to 61°F,Dallas,2026-12-25,yes,0.6685,0.989,61.7,0,0,0,0.227,
+2026-12-25T21:55:00Z,Polymarket.com,H1,highest-temperature-in-austin-on-december-25-2026|62°F to 63°F,Austin,2026-12-25,yes,0.82,0.989,19.78,0,0,0,0.539,
+2026-12-25T21:55:00Z,Polymarket.com,H1,highest-temperature-in-mexico-city-on-december-25-2026|22°C,Mexico City,2026-12-25,yes,0.82,0.919,18.38,0,0,0,0.633,

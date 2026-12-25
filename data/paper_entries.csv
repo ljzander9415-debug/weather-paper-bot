@@ -596,3 +596,6 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-25T20:40:00Z,L2,low,lowest-temperature-in-wellington-on-december-26-2026,Wellington,NZWN,2026-12-26,C,2026-12-26 09:40,14°C,0.625,0.28,0.97,5.0,0.7,0.915,14,16,1000
 2026-12-25T20:40:00Z,LN,low,lowest-temperature-in-wellington-on-december-26-2026,Wellington,NZWN,2026-12-26,C,2026-12-26 09:40,NO: 13°C,0.71,0.43,0.99,20.0,,0.915,14,16,1000
 2026-12-25T21:50:00Z,LM,low,lowest-temperature-in-moscow-on-december-26-2026,Moscow,UUWW,2026-12-26,C,2026-12-26 00:50,-5°C,0.605,0.31,0.9,10.0,0.84,0.605,,,1000
+2026-12-25T21:55:00Z,H1,high,highest-temperature-in-dallas-on-december-25-2026,Dallas,KDAL,2026-12-25,F,2026-12-25 15:55,60°F to 61°F,0.6085,0.227,0.99,62.39,0.976,1.004,,,1000
+2026-12-25T21:55:00Z,H1,high,highest-temperature-in-austin-on-december-25-2026,Austin,KAUS,2026-12-25,F,2026-12-25 15:55,62°F to 63°F,0.7635,0.539,0.988,20.0,0.941,0.897,,,1000
+2026-12-25T21:55:00Z,H1,high,highest-temperature-in-mexico-city-on-december-25-2026,Mexico City,MMMX,2026-12-25,C,2026-12-25 15:55,22°C,0.7765,0.633,0.92,20.0,0.975,0.968,,,1000
