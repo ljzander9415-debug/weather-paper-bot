@@ -1006,3 +1006,5 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-24T23:20:00Z,Polymarket.com,H1,highest-temperature-in-san-francisco-on-december-24-2026|54°F to 55°F,San Francisco,2026-12-24,yes,0.664,0.658,30.95,38.19,58.03,2,0.578,
 2026-12-24T23:50:00Z,Polymarket.com,LM,lowest-temperature-in-paris-on-december-25-2026|10°C,Paris,2026-12-25,yes,0.91,0.9,9.0,167.18,183.82,2,0.88,
 2026-12-25T00:00:00Z,Polymarket.com,L1,lowest-temperature-in-hong-kong-on-december-25-2026|14°C,Hong Kong,2026-12-25,yes,0.59,0.59,8.8,8.8,14.92,1,0.55,
+2026-12-25T00:05:00Z,Polymarket.com,H1,highest-temperature-in-san-francisco-on-december-24-2026|56°F to 57°F,San Francisco,2026-12-24,yes,0.82,0.78,105.92,130.7,166.39,5,0.76,
+2026-12-25T00:05:00Z,Polymarket.com,FN,lowest-temperature-in-seoul-on-december-25-2026|NO: -4°C,Seoul (Incheon),2026-12-25,no,0.92,0.994,178.92,0,0,0,0.789,
