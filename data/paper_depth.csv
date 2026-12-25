@@ -1082,3 +1082,5 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-25T04:40:00Z,Polymarket.com,FN,lowest-temperature-in-beijing-on-december-25-2026|NO: -11°C,Beijing,2026-12-25,no,0.92,0.97,19.4,0,0,0,0.81,
 2026-12-25T04:45:00Z,Polymarket.com,LN,lowest-temperature-in-tokyo-on-december-25-2026|NO: 5°C,Tokyo,2026-12-25,no,0.915,0.96,35.04,0,0,0,0.83,
 2026-12-25T05:05:00Z,Polymarket.com,L2,lowest-temperature-in-tokyo-on-december-25-2026|6°C,Tokyo,2026-12-25,yes,0.735,0.97,5.82,0,0,0,0.49,
+2026-12-25T05:55:00Z,Polymarket.com,LM,lowest-temperature-in-hong-kong-on-december-25-2026|14°C,Hong Kong,2026-12-25,yes,0.545,0.59,2.27,0,0,0,0.46,
+2026-12-25T05:55:00Z,Polymarket.com,LM,lowest-temperature-in-helsinki-on-december-25-2026|3°C,Helsinki,2026-12-25,yes,0.82,0.92,4.6,0,0,0,0.7,
