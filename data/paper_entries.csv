@@ -591,3 +591,7 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-25T20:00:00Z,H1,high,highest-temperature-in-toronto-on-december-25-2026,Toronto,CYYZ,2026-12-25,C,2026-12-25 15:00,-1°C,0.66,0.44,0.88,14.28,0.74,0.984,,,1000
 2026-12-25T20:10:00Z,H2,high,highest-temperature-in-toronto-on-december-25-2026,Toronto,CYYZ,2026-12-25,C,2026-12-25 15:10,-1°C,0.86,0.83,0.89,55.51,0.86,1.004,-1,-2,1000
 2026-12-25T20:10:00Z,HN,high,highest-temperature-in-toronto-on-december-25-2026,Toronto,CYYZ,2026-12-25,C,2026-12-25 15:10,NO: 0°C,0.865,0.84,0.89,45.0,0.89,1.004,-1,-2,1000
+2026-12-25T20:40:00Z,L1,low,lowest-temperature-in-wellington-on-december-26-2026,Wellington,NZWN,2026-12-26,C,2026-12-26 09:40,14°C,0.625,0.28,0.97,5.0,0.7,0.915,,,1000
+2026-12-25T20:40:00Z,LM,low,lowest-temperature-in-wellington-on-december-26-2026,Wellington,NZWN,2026-12-26,C,2026-12-26 09:40,14°C,0.625,0.28,0.97,5.0,0.7,0.915,,,1000
+2026-12-25T20:40:00Z,L2,low,lowest-temperature-in-wellington-on-december-26-2026,Wellington,NZWN,2026-12-26,C,2026-12-26 09:40,14°C,0.625,0.28,0.97,5.0,0.7,0.915,14,16,1000
+2026-12-25T20:40:00Z,LN,low,lowest-temperature-in-wellington-on-december-26-2026,Wellington,NZWN,2026-12-26,C,2026-12-26 09:40,NO: 13°C,0.71,0.43,0.99,20.0,,0.915,14,16,1000
