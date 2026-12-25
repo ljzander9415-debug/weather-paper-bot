@@ -1060,3 +1060,6 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-25T02:40:00Z,Polymarket.com,L1,lowest-temperature-in-chengdu-on-december-25-2026|3°C,Chengdu,2026-12-25,yes,0.655,,0,0,0,0,0.31,
 2026-12-25T02:40:00Z,Polymarket.com,L2,lowest-temperature-in-chengdu-on-december-25-2026|3°C,Chengdu,2026-12-25,yes,0.655,,0,0,0,0,0.31,
 2026-12-25T02:40:00Z,Polymarket.com,FN,lowest-temperature-in-seoul-on-december-25-2026|NO: -5°C,Seoul (Incheon),2026-12-25,no,0.92,0.986,19.72,0,0,0,0.802,
+2026-12-25T02:40:47Z,Polymarket.com,LM,lowest-temperature-in-karachi-on-december-25-2026|9°C,Karachi,2026-12-25,yes,0.525,,0,0,0,0,0.66,
+2026-12-25T02:40:47Z,Polymarket.com,L1,lowest-temperature-in-chengdu-on-december-25-2026|3°C,Chengdu,2026-12-25,yes,0.655,,0,0,0,0,0.43,
+2026-12-25T02:40:47Z,Polymarket.com,L2,lowest-temperature-in-chengdu-on-december-25-2026|3°C,Chengdu,2026-12-25,yes,0.655,,0,0,0,0,0.43,
