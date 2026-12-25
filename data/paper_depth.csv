@@ -1013,3 +1013,5 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-25T00:40:00Z,Polymarket.com,L1,lowest-temperature-in-shanghai-on-december-25-2026|3°C,Shanghai,2026-12-25,yes,0.585,0.57,2.85,2.85,5.0,1,0.56,
 2026-12-25T00:50:00Z,Polymarket.com,LN,lowest-temperature-in-sao-paulo-on-december-24-2026|NO: 19°C,Sao Paulo,2026-12-24,no,0.8255,0.999,59.94,0,0,0,0.612,
 2026-12-25T01:00:00Z,Polymarket.com,LM,lowest-temperature-in-karachi-on-december-25-2026|9°C,Karachi,2026-12-25,yes,0.525,0.67,10.72,0,0,0,0.32,
+2026-12-25T01:05:00Z,Polymarket.com,L1,lowest-temperature-in-chengdu-on-december-25-2026|3°C,Chengdu,2026-12-25,yes,0.655,,0,0,0,0,0.27,
+2026-12-25T01:05:00Z,Polymarket.com,L2,lowest-temperature-in-chengdu-on-december-25-2026|3°C,Chengdu,2026-12-25,yes,0.655,,0,0,0,0,0.27,
