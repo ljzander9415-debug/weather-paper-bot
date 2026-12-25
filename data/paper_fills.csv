@@ -850,3 +850,7 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-25T15:20:00Z,H1,highest-temperature-in-madrid-on-december-25-2026,14°C,2026-12-25,0.69,9.51,6.56,0
 2026-12-25T16:10:00Z,LM,lowest-temperature-in-seoul-on-december-26-2026,-10°C,2026-12-26,0.39,8.0,3.12,0
 2026-12-25T16:40:00Z,LM,lowest-temperature-in-seoul-on-december-26-2026,-10°C,2026-12-26,0.54,15.0,8.1,0
+2026-12-25T20:10:00Z,H2,highest-temperature-in-toronto-on-december-25-2026,-1°C,2026-12-25,0.86,55.51,47.74,1
+2026-12-25T20:10:00Z,H2,highest-temperature-in-toronto-on-december-25-2026,-1°C,2026-12-25,0.87,60.07,52.26,1
+2026-12-25T20:10:00Z,HN,highest-temperature-in-toronto-on-december-25-2026,NO: 0°C,2026-12-25,0.86,45.0,38.7,1
+2026-12-25T20:10:00Z,HN,highest-temperature-in-toronto-on-december-25-2026,NO: 0°C,2026-12-25,0.87,12.99,11.3,1
