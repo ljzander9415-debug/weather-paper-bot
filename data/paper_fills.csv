@@ -854,3 +854,9 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-25T20:10:00Z,H2,highest-temperature-in-toronto-on-december-25-2026,-1°C,2026-12-25,0.87,60.07,52.26,1
 2026-12-25T20:10:00Z,HN,highest-temperature-in-toronto-on-december-25-2026,NO: 0°C,2026-12-25,0.86,45.0,38.7,1
 2026-12-25T20:10:00Z,HN,highest-temperature-in-toronto-on-december-25-2026,NO: 0°C,2026-12-25,0.87,12.99,11.3,1
+2026-12-25T22:55:00Z,H2,highest-temperature-in-chicago-on-december-25-2026,34°F to 35°F,2026-12-25,0.36,20.0,7.2,1
+2026-12-25T22:55:00Z,H2,highest-temperature-in-chicago-on-december-25-2026,34°F to 35°F,2026-12-25,0.37,6.24,2.31,1
+2026-12-25T22:55:00Z,H2,highest-temperature-in-chicago-on-december-25-2026,34°F to 35°F,2026-12-25,0.39,5.54,2.16,1
+2026-12-25T22:55:00Z,H2,highest-temperature-in-chicago-on-december-25-2026,34°F to 35°F,2026-12-25,0.41,10.44,4.28,1
+2026-12-25T22:55:00Z,H2,highest-temperature-in-chicago-on-december-25-2026,34°F to 35°F,2026-12-25,0.42,10.0,4.2,1
+2026-12-25T22:55:00Z,H2,highest-temperature-in-chicago-on-december-25-2026,34°F to 35°F,2026-12-25,0.43,25.36,10.9,1

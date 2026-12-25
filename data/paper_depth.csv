@@ -1174,3 +1174,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-25T22:15:00Z,Polymarket.com,LN,lowest-temperature-in-wellington-on-december-26-2026|NO: 13°C,Wellington,2026-12-26,no,0.73,,0,0,0,0,0.53,
 2026-12-25T22:20:00Z,Polymarket.com,LN,lowest-temperature-in-wellington-on-december-26-2026|NO: 13°C,Wellington,2026-12-26,no,0.73,0.97,4.85,0,0,0,0.53,
 2026-12-25T22:50:00Z,Polymarket.com,LM,lowest-temperature-in-chengdu-on-december-26-2026|2°C,Chengdu,2026-12-26,yes,0.52,0.69,6.9,0,0,0,0.31,
+2026-12-25T22:55:00Z,Polymarket.com,H2,highest-temperature-in-chicago-on-december-25-2026|34°F to 35°F,Chicago,2026-12-25,yes,0.435,0.36,7.2,31.05,77.58,6,0.35,
