@@ -554,3 +554,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-25T07:25:00Z,H1,high,highest-temperature-in-manila-on-december-25-2026,Manila,RPLL,2026-12-25,C,2026-12-25 15:25,30°C,0.618,0.536,0.7,15.55,0.7,1.02,,,1000
 2026-12-25T08:15:00Z,FN,low,lowest-temperature-in-shenzhen-on-december-25-2026,Shenzhen,ZGSZ,2026-12-25,C,2026-12-25 16:15,NO: 9°C or below,0.895,0.82,0.97,50.33,0.78,0.965,,,1000
 2026-12-25T09:45:00Z,FN,low,lowest-temperature-in-shanghai-on-december-25-2026,Shanghai,ZSPD,2026-12-25,C,2026-12-25 17:45,NO: 0°C,0.7505,0.503,0.998,5.0,,1.098,,,1000
+2026-12-25T11:10:00Z,FN,low,lowest-temperature-in-warsaw-on-december-25-2026,Warsaw,EPWA,2026-12-25,C,2026-12-25 12:10,NO: 0°C,0.8605,0.722,0.999,60.0,0.71,0.974,,,1000
