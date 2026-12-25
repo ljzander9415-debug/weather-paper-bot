@@ -1054,3 +1054,5 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-25T02:30:00Z,Polymarket.com,L1,lowest-temperature-in-chengdu-on-december-25-2026|3°C,Chengdu,2026-12-25,yes,0.655,,0,0,0,0,0.26,
 2026-12-25T02:30:00Z,Polymarket.com,L2,lowest-temperature-in-chengdu-on-december-25-2026|3°C,Chengdu,2026-12-25,yes,0.655,,0,0,0,0,0.26,
 2026-12-25T02:30:00Z,Polymarket.com,LM,lowest-temperature-in-milan-on-december-25-2026|-1°C,Milan,2026-12-25,yes,0.53,0.83,13.28,0,0,0,0.19,
+2026-12-25T02:35:00Z,Polymarket.com,L1,lowest-temperature-in-chengdu-on-december-25-2026|3°C,Chengdu,2026-12-25,yes,0.655,,0,0,0,0,0.26,
+2026-12-25T02:35:00Z,Polymarket.com,L2,lowest-temperature-in-chengdu-on-december-25-2026|3°C,Chengdu,2026-12-25,yes,0.655,,0,0,0,0,0.26,
