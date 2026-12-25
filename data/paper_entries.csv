@@ -571,3 +571,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-25T13:46:12Z,H1,high,highest-temperature-in-helsinki-on-december-25-2026,Helsinki,EFHK,2026-12-25,C,2026-12-25 15:46,4°C,0.77,0.62,0.92,13.75,0.96,0.957,,,1000
 2026-12-25T14:00:00Z,H1,high,highest-temperature-in-paris-on-december-25-2026,Paris,LFPB,2026-12-25,C,2026-12-25 15:00,11°C,0.743,0.698,0.788,5.98,0.795,0.996,,,1000
 2026-12-25T14:00:00Z,H1,high,highest-temperature-in-istanbul-on-december-25-2026,Istanbul,LTFM,2026-12-25,C,2026-12-25 17:00,9°C,0.782,0.58,0.984,5.0,0.985,0.801,,,1000
+2026-12-25T14:10:00Z,H1,high,highest-temperature-in-milan-on-december-25-2026,Milan,LIMC,2026-12-25,C,2026-12-25 15:10,11°C,0.7225,0.623,0.822,2.56,0.784,1.0,,,1000
