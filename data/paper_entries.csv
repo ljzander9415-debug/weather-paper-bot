@@ -557,3 +557,7 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-25T11:10:00Z,FN,low,lowest-temperature-in-warsaw-on-december-25-2026,Warsaw,EPWA,2026-12-25,C,2026-12-25 12:10,NO: 0°C,0.8605,0.722,0.999,60.0,0.71,0.974,,,1000
 2026-12-25T11:25:00Z,FN,low,lowest-temperature-in-beijing-on-december-25-2026,Beijing,ZBAA,2026-12-25,C,2026-12-25 19:25,NO: -7°C,0.865,0.83,0.9,10.0,0.85,1.025,,,1000
 2026-12-25T12:50:00Z,H2,high,highest-temperature-in-istanbul-on-december-25-2026,Istanbul,LTFM,2026-12-25,C,2026-12-25 15:50,9°C,0.8955,0.808,0.983,153.03,0.982,0.955,9,8,1000
+2026-12-25T12:55:00Z,H1,high,highest-temperature-in-istanbul-on-december-25-2026,Istanbul,LTFM,2026-12-25,C,2026-12-25 15:55,9°C,0.6505,0.32,0.981,94.0,0.982,0.746,,,1000
+2026-12-25T12:55:00Z,L2,low,lowest-temperature-in-london-on-december-25-2026,London,EGLC,2026-12-25,C,2026-12-25 12:55,12°C,0.715,0.44,0.99,25.0,0.95,1.102,12,14,1000
+2026-12-25T12:55:00Z,LN,low,lowest-temperature-in-london-on-december-25-2026,London,EGLC,2026-12-25,C,2026-12-25 12:55,NO: 11°C,0.6215,0.244,0.999,5.0,0.969,1.102,12,14,1000
+2026-12-25T12:55:00Z,LM,low,lowest-temperature-in-mexico-city-on-december-25-2026,Mexico City,MMMX,2026-12-25,C,2026-12-25 06:55,7°C,0.52,0.05,0.99,18.18,0.7,0.525,,,1000
