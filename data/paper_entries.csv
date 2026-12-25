@@ -519,3 +519,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-25T00:35:00Z,LM,low,lowest-temperature-in-ankara-on-december-25-2026,Ankara,LTAC,2026-12-25,C,2026-12-25 03:35,2°C,0.79,0.69,0.89,5.0,0.7,0.967,,,1000
 2026-12-25T00:40:00Z,L1,low,lowest-temperature-in-shanghai-on-december-25-2026,Shanghai,ZSPD,2026-12-25,C,2026-12-25 08:40,3°C,0.565,0.56,0.57,5.0,0.56,1.101,,,1000
 2026-12-25T00:50:00Z,LN,low,lowest-temperature-in-sao-paulo-on-december-24-2026,Sao Paulo,SBGR,2026-12-24,C,2026-12-24 21:50,NO: 19°C,0.8055,0.612,0.999,60.0,,1.15,20,23,1000
+2026-12-25T01:00:00Z,LM,low,lowest-temperature-in-karachi-on-december-25-2026,Karachi,OPKC,2026-12-25,C,2026-12-25 06:00,9°C,0.505,0.32,0.69,16.0,,0.997,,,1000
