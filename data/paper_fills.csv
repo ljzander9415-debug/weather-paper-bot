@@ -833,3 +833,4 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-25T07:25:00Z,H1,highest-temperature-in-manila-on-december-25-2026,30°C,2026-12-25,0.57,5.0,2.85,1
 2026-12-25T07:25:00Z,H1,highest-temperature-in-manila-on-december-25-2026,30°C,2026-12-25,0.583,6.74,3.93,1
 2026-12-25T07:25:00Z,H1,highest-temperature-in-manila-on-december-25-2026,30°C,2026-12-25,0.584,27.43,16.02,1
+2026-12-25T11:25:00Z,FN,lowest-temperature-in-beijing-on-december-25-2026,NO: -7°C,2026-12-25,0.9,10.0,9.0,1
