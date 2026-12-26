@@ -1260,3 +1260,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-26T15:20:00Z,Polymarket.com,FN,lowest-temperature-in-munich-on-december-26-2026|NO: 0°C or below,Munich,2026-12-26,no,0.9105,0.999,9.99,0,0,0,0.702,
 2026-12-26T15:20:00Z,Polymarket.com,FN,lowest-temperature-in-munich-on-december-26-2026|NO: 1°C,Munich,2026-12-26,no,0.92,,0,0,0,0,0.83,
 2026-12-26T15:20:00Z,Polymarket.com,FN,lowest-temperature-in-amsterdam-on-december-26-2026|NO: 7°C,Amsterdam,2026-12-26,no,0.835,,0,0,0,0,0.59,
+2026-12-26T15:30:00Z,Polymarket.com,FN,lowest-temperature-in-munich-on-december-26-2026|NO: 1°C,Munich,2026-12-26,no,0.92,0.95,23.75,0,0,0,0.83,
