@@ -1300,3 +1300,7 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-26T21:15:00Z,Polymarket.com,LM,lowest-temperature-in-shenzhen-on-december-27-2026|7°C,Shenzhen,2026-12-27,yes,0.59,0.69,3.45,0,0,0,0.45,
 2026-12-26T21:25:00Z,Polymarket.com,LM,lowest-temperature-in-munich-on-december-26-2026|4°C,Munich,2026-12-26,yes,0.82,0.8,4.0,4.0,5.0,1,0.69,
 2026-12-26T21:30:00Z,Polymarket.com,LM,lowest-temperature-in-amsterdam-on-december-26-2026|8°C,Amsterdam,2026-12-26,yes,0.525,0.69,3.45,0,0,0,0.08,
+2026-12-26T21:55:00Z,Polymarket.com,H1,highest-temperature-in-dallas-on-december-26-2026|70°F to 71°F,Dallas,2026-12-26,yes,0.695,0.99,960.01,0,0,0,0.41,
+2026-12-26T21:55:00Z,Polymarket.com,H1,highest-temperature-in-houston-on-december-26-2026|72°F to 73°F,Houston,2026-12-26,yes,0.82,0.999,26.8,0,0,0,0.594,
+2026-12-26T21:55:00Z,Polymarket.com,H2,highest-temperature-in-houston-on-december-26-2026|72°F to 73°F,Houston,2026-12-26,yes,0.8565,0.999,26.8,0,0,0,0.594,
+2026-12-26T21:55:00Z,Polymarket.com,HN,highest-temperature-in-houston-on-december-26-2026|NO: 74°F to 75°F,Houston,2026-12-26,no,0.8605,0.999,169.83,0,0,0,0.602,
