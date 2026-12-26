@@ -643,3 +643,5 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-26T08:25:00Z,L2,low,lowest-temperature-in-milan-on-december-26-2026,Milan,LIMC,2026-12-26,C,2026-12-26 09:25,-2°C,0.62,0.27,0.97,9.97,0.97,1.048,-2,0,1000
 2026-12-26T08:25:00Z,LN,low,lowest-temperature-in-milan-on-december-26-2026,Milan,LIMC,2026-12-26,C,2026-12-26 09:25,NO: -3°C,0.625,0.28,0.97,45.0,0.9,1.048,-2,0,1000
 2026-12-26T08:25:00Z,FN,low,lowest-temperature-in-warsaw-on-december-26-2026,Warsaw,EPWA,2026-12-26,C,2026-12-26 09:25,NO: 1°C,0.76,0.56,0.96,,,0.965,,,1000
+2026-12-26T09:25:00Z,L1,low,lowest-temperature-in-shanghai-on-december-26-2026,Shanghai,ZSPD,2026-12-26,C,2026-12-26 17:25,-1°C,0.53,0.47,0.59,5.0,,1.046,,,1000
+2026-12-26T09:25:00Z,LM,low,lowest-temperature-in-shanghai-on-december-26-2026,Shanghai,ZSPD,2026-12-26,C,2026-12-26 17:25,-1°C,0.53,0.47,0.59,5.0,,1.046,,,1000
