@@ -1265,3 +1265,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-26T15:35:00Z,Polymarket.com,H2,highest-temperature-in-madrid-on-december-26-2026|16°C,Madrid,2026-12-26,yes,0.9,,0,0,0,0,0.72,
 2026-12-26T15:35:00Z,Polymarket.com,HN,highest-temperature-in-madrid-on-december-26-2026|NO: 17°C or higher,Madrid,2026-12-26,no,0.915,,0,0,0,0,0.73,
 2026-12-26T15:40:00Z,Polymarket.com,LM,lowest-temperature-in-shenzhen-on-december-26-2026|10°C,Shenzhen,2026-12-26,yes,0.6015,,0,0,0,0,0.165,
+2026-12-26T15:45:00Z,Polymarket.com,LM,lowest-temperature-in-shenzhen-on-december-26-2026|10°C,Shenzhen,2026-12-26,yes,0.6015,,0,0,0,0,0.228,
