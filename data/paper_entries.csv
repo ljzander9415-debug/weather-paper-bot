@@ -619,3 +619,7 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-26T01:25:00Z,FN,low,lowest-temperature-in-shanghai-on-december-26-2026,Shanghai,ZSPD,2026-12-26,C,2026-12-26 09:25,NO: -4°C,0.804,0.611,0.997,5.0,,1.131,,,1000
 2026-12-26T03:10:00Z,LN,low,lowest-temperature-in-seoul-on-december-26-2026,Seoul (Incheon),RKSI,2026-12-26,C,2026-12-26 12:10,NO: -11°C,0.84,0.74,0.94,12.8,0.97,1.076,-10,-8,1000
 2026-12-26T04:00:00Z,FN,low,lowest-temperature-in-karachi-on-december-26-2026,Karachi,OPKC,2026-12-26,C,2026-12-26 09:00,NO: 7°C or below,0.871,0.743,0.999,60.0,0.74,0.919,,,1000
+2026-12-26T04:05:00Z,L2,low,lowest-temperature-in-seoul-on-december-26-2026,Seoul (Incheon),RKSI,2026-12-26,C,2026-12-26 13:05,-10°C,0.69,0.45,0.93,40.0,0.94,1.062,-10,-7,1000
+2026-12-26T04:05:00Z,LM,low,lowest-temperature-in-jeddah-on-december-26-2026,Jeddah,OEJN,2026-12-26,C,2026-12-26 07:05,25°C,0.645,0.33,0.96,5.0,0.85,0.645,,,1000
+2026-12-26T04:05:00Z,FN,low,lowest-temperature-in-karachi-on-december-26-2026,Karachi,OPKC,2026-12-26,C,2026-12-26 09:05,NO: 9°C,0.845,0.79,0.9,52.22,0.6,0.935,,,1000
+2026-12-26T04:05:00Z,LN,low,lowest-temperature-in-karachi-on-december-26-2026,Karachi,OPKC,2026-12-26,C,2026-12-26 09:05,NO: 12°C,0.79,0.62,0.96,20.0,,0.935,13,16,1000
