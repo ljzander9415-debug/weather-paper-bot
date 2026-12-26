@@ -1189,3 +1189,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-26T01:10:00Z,Polymarket.com,LN,lowest-temperature-in-shanghai-on-december-26-2026|NO: -1°C,Shanghai,2026-12-26,no,0.715,0.79,19.75,0,0,0,0.43,
 2026-12-26T01:10:00Z,Polymarket.com,LM,lowest-temperature-in-milan-on-december-26-2026|-2°C,Milan,2026-12-26,yes,0.52,0.64,3.2,0,0,0,0.36,
 2026-12-26T01:25:00Z,Polymarket.com,FN,lowest-temperature-in-shanghai-on-december-26-2026|NO: -4°C,Shanghai,2026-12-26,no,0.864,0.997,4.99,0,0,0,0.611,
+2026-12-26T01:40:00Z,Polymarket.com,LN,lowest-temperature-in-shanghai-on-december-26-2026|NO: -1°C,Shanghai,2026-12-26,no,0.715,0.94,23.5,0,0,0,0.43,
