@@ -1203,3 +1203,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-26T05:40:00Z,Polymarket.com,LN,lowest-temperature-in-shenzhen-on-december-26-2026|NO: 10°C,Shenzhen,2026-12-26,no,0.725,0.97,4.85,0,0,0,0.45,
 2026-12-26T06:00:00Z,Polymarket.com,L1,lowest-temperature-in-helsinki-on-december-26-2026|4°C,Helsinki,2026-12-26,yes,0.685,0.99,10.0,0,0,0,0.341,
 2026-12-26T06:00:00Z,Polymarket.com,LM,lowest-temperature-in-miami-on-december-26-2026|52°F to 53°F,Miami,2026-12-26,yes,0.915,0.91,0.01,0.01,0.01,1,0.88,
+2026-12-26T06:10:00Z,Polymarket.com,LN,lowest-temperature-in-shenzhen-on-december-26-2026|NO: 10°C,Shenzhen,2026-12-26,no,0.725,0.93,4.65,0,0,0,0.42,
