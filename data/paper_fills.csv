@@ -878,3 +878,7 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-26T07:05:00Z,LM,lowest-temperature-in-nyc-on-december-26-2026,34°F to 35°F,2026-12-26,0.6,5.0,3.0,0
 2026-12-26T07:05:00Z,LM,lowest-temperature-in-sao-paulo-on-december-26-2026,22°C,2026-12-26,0.81,5.0,4.05,0
 2026-12-26T08:10:00Z,FN,lowest-temperature-in-munich-on-december-26-2026,NO: 4°C,2026-12-26,0.89,16.0,14.24,1
+2026-12-26T09:50:00Z,L1,lowest-temperature-in-shanghai-on-december-26-2026,-1°C,2026-12-26,0.54,5.0,2.7,0
+2026-12-26T09:50:00Z,L1,lowest-temperature-in-shanghai-on-december-26-2026,-1°C,2026-12-26,0.55,30.0,16.5,0
+2026-12-26T09:50:00Z,LM,lowest-temperature-in-shanghai-on-december-26-2026,-1°C,2026-12-26,0.54,5.0,2.7,0
+2026-12-26T09:50:00Z,LM,lowest-temperature-in-shanghai-on-december-26-2026,-1°C,2026-12-26,0.55,30.0,16.5,0
