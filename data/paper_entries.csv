@@ -656,3 +656,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-26T12:00:00Z,H1,high,highest-temperature-in-ankara-on-december-26-2026,Ankara,LTAC,2026-12-26,C,2026-12-26 15:00,10°C,0.72,0.62,0.82,5.0,0.76,0.983,,,1000
 2026-12-26T12:00:00Z,H1,high,highest-temperature-in-moscow-on-december-26-2026,Moscow,UUWW,2026-12-26,C,2026-12-26 15:00,-2°C,0.775,0.62,0.93,6.0,0.84,0.917,,,1000
 2026-12-26T12:10:00Z,LM,low,lowest-temperature-in-mexico-city-on-december-26-2026,Mexico City,MMMX,2026-12-26,C,2026-12-26 06:10,8°C,0.535,0.12,0.95,5.0,0.7,0.83,,,1000
+2026-12-26T12:50:00Z,FN,low,lowest-temperature-in-warsaw-on-december-26-2026,Warsaw,EPWA,2026-12-26,C,2026-12-26 13:50,NO: 3°C,0.825,0.71,0.94,20.0,0.76,1.095,,,1000
