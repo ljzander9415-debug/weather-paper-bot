@@ -869,3 +869,4 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-25T23:55:00Z,LM,lowest-temperature-in-hong-kong-on-december-26-2026,11°C,2026-12-26,0.87,20.0,17.4,0
 2026-12-26T00:05:00Z,LM,lowest-temperature-in-paris-on-december-26-2026,9°C,2026-12-26,0.61,5.0,3.05,0
 2026-12-26T04:05:00Z,FN,lowest-temperature-in-karachi-on-december-26-2026,NO: 9°C,2026-12-26,0.9,52.22,47.0,1
+2026-12-26T04:40:00Z,FN,lowest-temperature-in-shenzhen-on-december-26-2026,NO: 6°C,2026-12-26,0.92,5.0,4.6,0
