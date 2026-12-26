@@ -1232,3 +1232,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-26T11:45:00Z,Polymarket.com,FN,lowest-temperature-in-shenzhen-on-december-26-2026|NO: 8°C,Shenzhen,2026-12-26,no,0.86,0.99,19.8,0,0,0,0.61,
 2026-12-26T12:00:00Z,Polymarket.com,H1,highest-temperature-in-ankara-on-december-26-2026|10°C,Ankara,2026-12-26,yes,0.78,0.84,4.2,0,0,0,0.62,
 2026-12-26T12:00:00Z,Polymarket.com,H1,highest-temperature-in-moscow-on-december-26-2026|-2°C,Moscow,2026-12-26,yes,0.82,0.95,5.7,0,0,0,0.62,
+2026-12-26T12:10:00Z,Polymarket.com,LM,lowest-temperature-in-mexico-city-on-december-26-2026|8°C,Mexico City,2026-12-26,yes,0.555,0.96,4.8,0,0,0,0.12,
