@@ -1209,3 +1209,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-26T06:35:00Z,Polymarket.com,LN,lowest-temperature-in-shenzhen-on-december-26-2026|NO: 10°C,Shenzhen,2026-12-26,no,0.725,,0,0,0,0,0.52,
 2026-12-26T06:40:00Z,Polymarket.com,LN,lowest-temperature-in-shenzhen-on-december-26-2026|NO: 10°C,Shenzhen,2026-12-26,no,0.725,0.69,3.45,3.45,5.0,1,0.43,
 2026-12-26T06:50:00Z,Polymarket.com,LM,lowest-temperature-in-austin-on-december-26-2026|37°F or below,Austin,2026-12-26,yes,0.745,0.69,3.45,31.94,44.03,2,0.56,
+2026-12-26T06:55:00Z,Polymarket.com,LM,lowest-temperature-in-nyc-on-december-26-2026|34°F to 35°F,NYC,2026-12-26,yes,0.6,0.65,3.25,0,0,0,0.39,
