@@ -1222,3 +1222,7 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-26T08:25:00Z,Polymarket.com,FN,lowest-temperature-in-warsaw-on-december-26-2026|NO: 1°C,Warsaw,2026-12-26,no,0.82,,0,0,0,0,0.56,
 2026-12-26T09:25:00Z,Polymarket.com,L1,lowest-temperature-in-shanghai-on-december-26-2026|-1°C,Shanghai,2026-12-26,yes,0.55,0.59,2.95,0,0,0,0.47,
 2026-12-26T09:25:00Z,Polymarket.com,LM,lowest-temperature-in-shanghai-on-december-26-2026|-1°C,Shanghai,2026-12-26,yes,0.55,0.59,2.95,0,0,0,0.47,
+2026-12-26T10:00:00Z,Polymarket.com,H1,highest-temperature-in-lucknow-on-december-26-2026|24°C,Lucknow,2026-12-26,yes,0.82,0.99,131.25,0,0,0,0.58,
+2026-12-26T10:00:00Z,Polymarket.com,FN,lowest-temperature-in-munich-on-december-26-2026|NO: 5°C,Munich,2026-12-26,no,0.92,0.999,9.99,0,0,0,0.737,
+2026-12-26T10:00:00Z,Polymarket.com,FN,lowest-temperature-in-munich-on-december-26-2026|NO: 6°C,Munich,2026-12-26,no,0.92,0.998,19.96,0,0,0,0.751,
+2026-12-26T10:00:00Z,Polymarket.com,H2,highest-temperature-in-karachi-on-december-26-2026|24°C,Karachi,2026-12-26,yes,0.918,0.991,220.22,0,0,0,0.728,

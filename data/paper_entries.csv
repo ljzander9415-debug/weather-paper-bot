@@ -645,3 +645,7 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-26T08:25:00Z,FN,low,lowest-temperature-in-warsaw-on-december-26-2026,Warsaw,EPWA,2026-12-26,C,2026-12-26 09:25,NO: 1°C,0.76,0.56,0.96,,,0.965,,,1000
 2026-12-26T09:25:00Z,L1,low,lowest-temperature-in-shanghai-on-december-26-2026,Shanghai,ZSPD,2026-12-26,C,2026-12-26 17:25,-1°C,0.53,0.47,0.59,5.0,,1.046,,,1000
 2026-12-26T09:25:00Z,LM,low,lowest-temperature-in-shanghai-on-december-26-2026,Shanghai,ZSPD,2026-12-26,C,2026-12-26 17:25,-1°C,0.53,0.47,0.59,5.0,,1.046,,,1000
+2026-12-26T10:00:00Z,H1,high,highest-temperature-in-lucknow-on-december-26-2026,Lucknow,VILK,2026-12-26,C,2026-12-26 15:30,24°C,0.785,0.58,0.99,132.58,0.99,0.848,,,1000
+2026-12-26T10:00:00Z,FN,low,lowest-temperature-in-munich-on-december-26-2026,Munich,EDDM,2026-12-26,C,2026-12-26 11:00,NO: 5°C,0.868,0.737,0.999,10.0,,1.149,,,1000
+2026-12-26T10:00:00Z,FN,low,lowest-temperature-in-munich-on-december-26-2026,Munich,EDDM,2026-12-26,C,2026-12-26 11:00,NO: 6°C,0.8745,0.751,0.998,20.0,0.997,1.149,,,1000
+2026-12-26T10:00:00Z,H2,high,highest-temperature-in-karachi-on-december-26-2026,Karachi,OPKC,2026-12-26,C,2026-12-26 15:00,24°C,0.858,0.728,0.988,426.79,0.982,0.908,24,23,1000
