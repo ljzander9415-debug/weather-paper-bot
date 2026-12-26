@@ -664,3 +664,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-26T13:55:00Z,LM,low,lowest-temperature-in-london-on-december-26-2026,London,EGLC,2026-12-26,C,2026-12-26 13:55,7°C,0.635,0.43,0.84,5.0,0.8,1.415,,,1000
 2026-12-26T14:00:00Z,H1,high,highest-temperature-in-warsaw-on-december-26-2026,Warsaw,EPWA,2026-12-26,C,2026-12-26 15:00,4°C,0.7875,0.655,0.92,20.0,0.963,0.951,,,1000
 2026-12-26T14:00:00Z,H1,high,highest-temperature-in-moscow-on-december-26-2026,Moscow,UUWW,2026-12-26,C,2026-12-26 17:00,-2°C,0.715,0.57,0.86,50.0,0.84,0.978,,,1000
+2026-12-26T14:05:00Z,H1,high,highest-temperature-in-cape-town-on-december-26-2026,Cape Town,FACT,2026-12-26,C,2026-12-26 16:05,26°C,0.625,0.28,0.97,5.0,0.95,0.885,,,1000
