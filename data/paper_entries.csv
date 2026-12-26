@@ -625,3 +625,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-26T04:05:00Z,LN,low,lowest-temperature-in-karachi-on-december-26-2026,Karachi,OPKC,2026-12-26,C,2026-12-26 09:05,NO: 12°C,0.79,0.62,0.96,20.0,,0.935,13,16,1000
 2026-12-26T04:20:00Z,FN,low,lowest-temperature-in-shenzhen-on-december-26-2026,Shenzhen,ZGSZ,2026-12-26,C,2026-12-26 12:20,NO: 6°C,0.88,0.78,0.98,5.0,0.75,0.955,,,1000
 2026-12-26T05:15:00Z,L1,low,lowest-temperature-in-ankara-on-december-26-2026,Ankara,LTAC,2026-12-26,C,2026-12-26 08:15,0°C,0.785,0.71,0.86,21.0,0.64,0.97,,,1000
+2026-12-26T05:40:00Z,LN,low,lowest-temperature-in-shenzhen-on-december-26-2026,Shenzhen,ZGSZ,2026-12-26,C,2026-12-26 13:40,NO: 10°C,0.705,0.45,0.96,5.0,,1.02,11,13,1000
