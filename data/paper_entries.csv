@@ -705,3 +705,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-26T21:05:00Z,H1,high,highest-temperature-in-mexico-city-on-december-26-2026,Mexico City,MMMX,2026-12-26,C,2026-12-26 15:05,22°C,0.612,0.527,0.697,5.0,0.629,0.993,,,1000
 2026-12-26T21:15:00Z,LM,low,lowest-temperature-in-shenzhen-on-december-27-2026,Shenzhen,ZGSZ,2026-12-27,C,2026-12-27 05:15,7°C,0.57,0.45,0.69,5.0,0.69,1.11,,,1000
 2026-12-26T21:25:00Z,LM,low,lowest-temperature-in-munich-on-december-26-2026,Munich,EDDM,2026-12-26,C,2026-12-26 22:25,4°C,0.8,0.69,0.91,25.0,0.7,1.53,,,1000
+2026-12-26T21:30:00Z,LM,low,lowest-temperature-in-amsterdam-on-december-26-2026,Amsterdam,EHAM,2026-12-26,C,2026-12-26 22:30,8°C,0.505,0.08,0.93,5.0,0.69,0.865,,,1000
