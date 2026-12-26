@@ -682,3 +682,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-26T15:35:00Z,H2,high,highest-temperature-in-madrid-on-december-26-2026,Madrid,LEMD,2026-12-26,C,2026-12-26 16:35,16°C,0.84,0.72,0.96,,0.96,0.985,16,15,1000
 2026-12-26T15:35:00Z,HN,high,highest-temperature-in-madrid-on-december-26-2026,Madrid,LEMD,2026-12-26,C,2026-12-26 16:35,NO: 17°C or higher,0.855,0.73,0.98,,0.93,0.985,16,15,1000
 2026-12-26T15:40:00Z,LM,low,lowest-temperature-in-shenzhen-on-december-26-2026,Shenzhen,ZGSZ,2026-12-26,C,2026-12-26 23:40,10°C,0.5815,0.165,0.998,,0.997,0.881,,,1000
+2026-12-26T16:00:00Z,LM,low,lowest-temperature-in-wellington-on-december-27-2026,Wellington,NZWN,2026-12-27,C,2026-12-27 05:00,12°C,0.525,0.21,0.84,3.99,0.71,1.285,,,1000
