@@ -1236,3 +1236,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-26T12:50:00Z,Polymarket.com,FN,lowest-temperature-in-warsaw-on-december-26-2026|NO: 3°C,Warsaw,2026-12-26,no,0.885,0.94,18.8,0,0,0,0.71,
 2026-12-26T13:05:00Z,Polymarket.com,FN,lowest-temperature-in-amsterdam-on-december-26-2026|NO: 10°C,Amsterdam,2026-12-26,no,0.885,0.96,19.2,0,0,0,0.69,
 2026-12-26T13:10:00Z,Polymarket.com,H1,highest-temperature-in-cape-town-on-december-26-2026|25°C,Cape Town,2026-12-26,yes,0.82,0.93,4.65,0,0,0,0.64,
+2026-12-26T13:25:00Z,Polymarket.com,LM,lowest-temperature-in-mexico-city-on-december-26-2026|8°C,Mexico City,2026-12-26,yes,0.555,,0,0,0,0,0.18,
