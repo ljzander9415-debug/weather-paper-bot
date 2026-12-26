@@ -1198,3 +1198,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-26T04:05:00Z,Polymarket.com,LM,lowest-temperature-in-jeddah-on-december-26-2026|25°C,Jeddah,2026-12-26,yes,0.665,0.96,4.8,0,0,0,0.33,
 2026-12-26T04:05:00Z,Polymarket.com,FN,lowest-temperature-in-karachi-on-december-26-2026|NO: 9°C,Karachi,2026-12-26,no,0.905,0.9,47.0,47.0,52.22,1,0.79,
 2026-12-26T04:05:00Z,Polymarket.com,LN,lowest-temperature-in-karachi-on-december-26-2026|NO: 12°C,Karachi,2026-12-26,no,0.81,0.96,19.2,0,0,0,0.62,
+2026-12-26T04:20:00Z,Polymarket.com,FN,lowest-temperature-in-shenzhen-on-december-26-2026|NO: 6°C,Shenzhen,2026-12-26,no,0.92,0.95,4.75,0,0,0,0.78,

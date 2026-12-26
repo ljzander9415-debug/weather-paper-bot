@@ -623,3 +623,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-26T04:05:00Z,LM,low,lowest-temperature-in-jeddah-on-december-26-2026,Jeddah,OEJN,2026-12-26,C,2026-12-26 07:05,25°C,0.645,0.33,0.96,5.0,0.85,0.645,,,1000
 2026-12-26T04:05:00Z,FN,low,lowest-temperature-in-karachi-on-december-26-2026,Karachi,OPKC,2026-12-26,C,2026-12-26 09:05,NO: 9°C,0.845,0.79,0.9,52.22,0.6,0.935,,,1000
 2026-12-26T04:05:00Z,LN,low,lowest-temperature-in-karachi-on-december-26-2026,Karachi,OPKC,2026-12-26,C,2026-12-26 09:05,NO: 12°C,0.79,0.62,0.96,20.0,,0.935,13,16,1000
+2026-12-26T04:20:00Z,FN,low,lowest-temperature-in-shenzhen-on-december-26-2026,Shenzhen,ZGSZ,2026-12-26,C,2026-12-26 12:20,NO: 6°C,0.88,0.78,0.98,5.0,0.75,0.955,,,1000
