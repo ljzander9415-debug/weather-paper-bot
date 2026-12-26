@@ -1238,3 +1238,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-26T13:10:00Z,Polymarket.com,H1,highest-temperature-in-cape-town-on-december-26-2026|25°C,Cape Town,2026-12-26,yes,0.82,0.93,4.65,0,0,0,0.64,
 2026-12-26T13:25:00Z,Polymarket.com,LM,lowest-temperature-in-mexico-city-on-december-26-2026|8°C,Mexico City,2026-12-26,yes,0.555,,0,0,0,0,0.18,
 2026-12-26T13:30:00Z,Polymarket.com,LM,lowest-temperature-in-mexico-city-on-december-26-2026|8°C,Mexico City,2026-12-26,yes,0.555,,0,0,0,0,0.23,
+2026-12-26T13:35:00Z,Polymarket.com,LM,lowest-temperature-in-mexico-city-on-december-26-2026|8°C,Mexico City,2026-12-26,yes,0.555,,0,0,0,0,0.16,
