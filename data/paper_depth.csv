@@ -1216,3 +1216,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-26T07:00:00Z,Polymarket.com,H1,highest-temperature-in-manila-on-december-26-2026|32°C,Manila,2026-12-26,yes,0.695,0.97,9.34,0,0,0,0.53,
 2026-12-26T07:00:00Z,Polymarket.com,LM,lowest-temperature-in-sao-paulo-on-december-26-2026|22°C,Sao Paulo,2026-12-26,yes,0.83,0.9,25.23,0,0,0,0.71,
 2026-12-26T07:10:00Z,Polymarket.com,L1,lowest-temperature-in-milan-on-december-26-2026|-2°C,Milan,2026-12-26,yes,0.795,0.97,38.7,0,0,0,0.59,
+2026-12-26T08:10:00Z,Polymarket.com,FN,lowest-temperature-in-munich-on-december-26-2026|NO: 4°C,Munich,2026-12-26,no,0.91,0.89,14.24,14.24,16.0,1,0.79,
