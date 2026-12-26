@@ -1304,3 +1304,5 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-26T21:55:00Z,Polymarket.com,H1,highest-temperature-in-houston-on-december-26-2026|72°F to 73°F,Houston,2026-12-26,yes,0.82,0.999,26.8,0,0,0,0.594,
 2026-12-26T21:55:00Z,Polymarket.com,H2,highest-temperature-in-houston-on-december-26-2026|72°F to 73°F,Houston,2026-12-26,yes,0.8565,0.999,26.8,0,0,0,0.594,
 2026-12-26T21:55:00Z,Polymarket.com,HN,highest-temperature-in-houston-on-december-26-2026|NO: 74°F to 75°F,Houston,2026-12-26,no,0.8605,0.999,169.83,0,0,0,0.602,
+2026-12-26T22:05:00Z,Polymarket.com,L1,lowest-temperature-in-wellington-on-december-27-2026|12°C,Wellington,2026-12-27,yes,0.6675,0.997,39.78,0,0,0,0.298,
+2026-12-26T22:05:00Z,Polymarket.com,L2,lowest-temperature-in-wellington-on-december-27-2026|12°C,Wellington,2026-12-27,yes,0.6675,0.997,39.78,0,0,0,0.298,
