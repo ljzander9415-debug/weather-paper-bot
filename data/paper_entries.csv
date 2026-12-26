@@ -693,3 +693,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-26T18:50:00Z,L2,low,lowest-temperature-in-mexico-city-on-december-26-2026,Mexico City,MMMX,2026-12-26,C,2026-12-26 12:50,8°C,0.775,0.55,1.0,,0.99,0.921,8,18,1000
 2026-12-26T19:05:00Z,FN,low,lowest-temperature-in-munich-on-december-26-2026,Munich,EDDM,2026-12-26,C,2026-12-26 20:05,NO: 2°C,0.9,0.85,0.95,30.0,0.75,1.03,,,1000
 2026-12-26T19:10:00Z,FN,low,lowest-temperature-in-munich-on-december-26-2026,Munich,EDDM,2026-12-26,C,2026-12-26 20:10,NO: 3°C,0.86,0.81,0.91,5.0,0.76,0.902,,,1000
+2026-12-26T20:00:00Z,H1,high,highest-temperature-in-toronto-on-december-26-2026,Toronto,CYYZ,2026-12-26,C,2026-12-26 15:00,6°C,0.755,0.63,0.88,2.08,0.76,0.98,,,1000
