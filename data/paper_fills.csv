@@ -889,3 +889,5 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-26T15:05:00Z,H1,highest-temperature-in-helsinki-on-december-26-2026,6°C,2026-12-26,0.82,15.18,12.45,0
 2026-12-26T19:10:00Z,FN,lowest-temperature-in-munich-on-december-26-2026,NO: 3°C,2026-12-26,0.91,5.0,4.55,1
 2026-12-26T19:10:00Z,FN,lowest-temperature-in-munich-on-december-26-2026,NO: 3°C,2026-12-26,0.92,25.0,23.0,1
+2026-12-26T20:15:00Z,LM,lowest-temperature-in-karachi-on-december-27-2026,5°C or below,2026-12-27,0.42,5.0,2.1,1
+2026-12-26T20:15:00Z,LM,lowest-temperature-in-karachi-on-december-27-2026,5°C or below,2026-12-27,0.43,5.0,2.15,1

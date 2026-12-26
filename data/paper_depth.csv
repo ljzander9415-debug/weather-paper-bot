@@ -1286,3 +1286,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-26T20:05:00Z,Polymarket.com,L1,lowest-temperature-in-mexico-city-on-december-26-2026|8°C,Mexico City,2026-12-26,yes,0.795,,0,0,0,0,0.51,
 2026-12-26T20:05:00Z,Polymarket.com,L2,lowest-temperature-in-mexico-city-on-december-26-2026|8°C,Mexico City,2026-12-26,yes,0.795,,0,0,0,0,0.51,
 2026-12-26T20:05:00Z,Polymarket.com,LM,lowest-temperature-in-seoul-on-december-27-2026|-10°C,Seoul (Incheon),2026-12-27,yes,0.6,0.71,7.83,0,0,0,0.3,
+2026-12-26T20:15:00Z,Polymarket.com,LM,lowest-temperature-in-karachi-on-december-27-2026|5°C or below,Karachi,2026-12-27,yes,0.62,0.42,2.1,4.25,10.0,2,0.3,
