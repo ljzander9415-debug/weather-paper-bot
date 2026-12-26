@@ -1310,3 +1310,7 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-26T22:25:00Z,Polymarket.com,LM,lowest-temperature-in-beijing-on-december-27-2026|-13°C or below,Beijing,2026-12-27,yes,0.535,0.77,3.85,0,0,0,0.27,
 2026-12-26T22:35:00Z,Polymarket.com,LM,lowest-temperature-in-shanghai-on-december-27-2026|-2°C,Shanghai,2026-12-27,yes,0.865,0.8,4.0,4.0,5.0,1,0.8,
 2026-12-26T23:00:00Z,Polymarket.com,L1,lowest-temperature-in-seoul-on-december-27-2026|-10°C,Seoul (Incheon),2026-12-27,yes,0.73,0.95,4.75,0,0,0,0.5,
+2026-12-26T23:15:00Z,Polymarket.com,L1,lowest-temperature-in-los-angeles-on-december-26-2026|50°F to 51°F,Los Angeles,2026-12-26,yes,0.81,0.99,12.91,0,0,0,0.59,
+2026-12-26T23:15:00Z,Polymarket.com,L2,lowest-temperature-in-los-angeles-on-december-26-2026|50°F to 51°F,Los Angeles,2026-12-26,yes,0.81,0.99,12.91,0,0,0,0.59,
+2026-12-26T23:15:00Z,Polymarket.com,L1,lowest-temperature-in-tokyo-on-december-27-2026|1°C,Tokyo,2026-12-27,yes,0.59,0.96,4.8,0,0,0,0.17,
+2026-12-26T23:15:00Z,Polymarket.com,LM,lowest-temperature-in-chengdu-on-december-27-2026|2°C,Chengdu,2026-12-27,yes,0.58,0.84,16.8,0,0,0,0.29,
