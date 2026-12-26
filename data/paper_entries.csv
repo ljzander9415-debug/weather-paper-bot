@@ -666,3 +666,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-26T14:00:00Z,H1,high,highest-temperature-in-moscow-on-december-26-2026,Moscow,UUWW,2026-12-26,C,2026-12-26 17:00,-2°C,0.715,0.57,0.86,50.0,0.84,0.978,,,1000
 2026-12-26T14:05:00Z,H1,high,highest-temperature-in-cape-town-on-december-26-2026,Cape Town,FACT,2026-12-26,C,2026-12-26 16:05,26°C,0.625,0.28,0.97,5.0,0.95,0.885,,,1000
 2026-12-26T14:15:00Z,FN,low,lowest-temperature-in-warsaw-on-december-26-2026,Warsaw,EPWA,2026-12-26,C,2026-12-26 15:15,NO: 0°C,0.81,0.65,0.97,45.0,,1.1,,,1000
+2026-12-26T14:20:00Z,H1,high,highest-temperature-in-milan-on-december-26-2026,Milan,LIMC,2026-12-26,C,2026-12-26 15:20,7°C,0.7915,0.638,0.945,9.0,0.973,0.992,,,1000
