@@ -874,3 +874,6 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-26T06:40:00Z,LM,lowest-temperature-in-miami-on-december-26-2026,52°F to 53°F,2026-12-26,0.906,5.0,4.53,0
 2026-12-26T06:50:00Z,LM,lowest-temperature-in-austin-on-december-26-2026,37°F or below,2026-12-26,0.69,5.0,3.45,1
 2026-12-26T06:50:00Z,LM,lowest-temperature-in-austin-on-december-26-2026,37°F or below,2026-12-26,0.73,39.03,28.49,1
+2026-12-26T07:05:00Z,LM,lowest-temperature-in-nyc-on-december-26-2026,34°F to 35°F,2026-12-26,0.59,7.0,4.13,0
+2026-12-26T07:05:00Z,LM,lowest-temperature-in-nyc-on-december-26-2026,34°F to 35°F,2026-12-26,0.6,5.0,3.0,0
+2026-12-26T07:05:00Z,LM,lowest-temperature-in-sao-paulo-on-december-26-2026,22°C,2026-12-26,0.81,5.0,4.05,0
