@@ -1277,3 +1277,5 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-26T18:30:00Z,Polymarket.com,LM,lowest-temperature-in-hong-kong-on-december-27-2026|9°C,Hong Kong,2026-12-27,yes,0.655,0.8,4.0,0,0,0,0.46,
 2026-12-26T18:50:00Z,Polymarket.com,L1,lowest-temperature-in-mexico-city-on-december-26-2026|8°C,Mexico City,2026-12-26,yes,0.795,,0,0,0,0,0.55,
 2026-12-26T18:50:00Z,Polymarket.com,L2,lowest-temperature-in-mexico-city-on-december-26-2026|8°C,Mexico City,2026-12-26,yes,0.795,,0,0,0,0,0.55,
+2026-12-26T18:55:00Z,Polymarket.com,L1,lowest-temperature-in-mexico-city-on-december-26-2026|8°C,Mexico City,2026-12-26,yes,0.795,,0,0,0,0,0.55,
+2026-12-26T18:55:00Z,Polymarket.com,L2,lowest-temperature-in-mexico-city-on-december-26-2026|8°C,Mexico City,2026-12-26,yes,0.795,,0,0,0,0,0.55,
