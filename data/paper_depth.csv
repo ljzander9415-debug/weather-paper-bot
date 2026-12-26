@@ -1256,3 +1256,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-26T14:45:00Z,Polymarket.com,LN,lowest-temperature-in-miami-on-december-26-2026|NO: 51°F or below,Miami,2026-12-26,no,0.894,0.994,75.16,0,0,0,0.754,
 2026-12-26T14:55:00Z,Polymarket.com,H1,highest-temperature-in-helsinki-on-december-26-2026|6°C,Helsinki,2026-12-26,yes,0.82,0.83,33.71,0,0,0,0.77,
 2026-12-26T15:00:00Z,Polymarket.com,LM,lowest-temperature-in-los-angeles-on-december-26-2026|50°F to 51°F,Los Angeles,2026-12-26,yes,0.865,0.97,24.25,0,0,0,0.72,
+2026-12-26T15:05:00Z,Polymarket.com,H2,highest-temperature-in-cape-town-on-december-26-2026|26°C,Cape Town,2026-12-26,yes,0.89,0.99,252.69,0,0,0,0.67,

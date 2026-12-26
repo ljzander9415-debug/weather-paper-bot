@@ -884,3 +884,6 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-26T09:50:00Z,LM,lowest-temperature-in-shanghai-on-december-26-2026,-1°C,2026-12-26,0.55,30.0,16.5,0
 2026-12-26T14:05:00Z,H1,highest-temperature-in-moscow-on-december-26-2026,-2°C,2026-12-26,0.82,5.0,4.1,0
 2026-12-26T14:25:00Z,H1,highest-temperature-in-madrid-on-december-26-2026,16°C,2026-12-26,0.7,5.0,3.5,1
+2026-12-26T15:05:00Z,H1,highest-temperature-in-helsinki-on-december-26-2026,6°C,2026-12-26,0.8,7.99,6.39,0
+2026-12-26T15:05:00Z,H1,highest-temperature-in-helsinki-on-december-26-2026,6°C,2026-12-26,0.81,25.0,20.25,0
+2026-12-26T15:05:00Z,H1,highest-temperature-in-helsinki-on-december-26-2026,6°C,2026-12-26,0.82,15.18,12.45,0
