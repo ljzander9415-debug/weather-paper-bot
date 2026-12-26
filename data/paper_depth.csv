@@ -1296,3 +1296,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-26T20:45:00Z,Polymarket.com,L1,lowest-temperature-in-mexico-city-on-december-26-2026|8°C,Mexico City,2026-12-26,yes,0.795,,0,0,0,0,0.56,
 2026-12-26T20:45:00Z,Polymarket.com,L2,lowest-temperature-in-mexico-city-on-december-26-2026|8°C,Mexico City,2026-12-26,yes,0.795,,0,0,0,0,0.56,
 2026-12-26T20:50:00Z,Polymarket.com,LN,lowest-temperature-in-wellington-on-december-27-2026|NO: 11°C,Wellington,2026-12-27,no,0.915,0.999,59.94,0,0,0,0.791,
+2026-12-26T21:05:00Z,Polymarket.com,H1,highest-temperature-in-mexico-city-on-december-26-2026|22°C,Mexico City,2026-12-26,yes,0.672,0.695,13.9,0,0,0,0.527,
