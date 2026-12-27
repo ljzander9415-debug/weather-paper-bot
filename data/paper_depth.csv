@@ -1325,3 +1325,5 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-27T01:15:00Z,Polymarket.com,LN,lowest-temperature-in-sao-paulo-on-december-26-2026|NO: 21°C,Sao Paulo,2026-12-26,no,0.8855,0.998,350.89,0,0,0,0.733,
 2026-12-27T01:20:00Z,Polymarket.com,FN,lowest-temperature-in-chengdu-on-december-27-2026|NO: -2°C,Chengdu,2026-12-27,no,0.92,0.97,5.82,0,0,0,0.76,
 2026-12-27T02:00:00Z,Polymarket.com,LM,lowest-temperature-in-milan-on-december-27-2026|-3°C,Milan,2026-12-27,yes,0.785,0.85,4.25,0,0,0,0.7,
+2026-12-27T02:05:00Z,Polymarket.com,H2,highest-temperature-in-wellington-on-december-27-2026|25°C,Wellington,2026-12-27,yes,0.905,0.97,262.91,0,0,0,0.77,
+2026-12-27T02:05:00Z,Polymarket.com,HN,highest-temperature-in-wellington-on-december-27-2026|NO: 26°C,Wellington,2026-12-27,no,0.92,0.964,20.14,0,0,0,0.787,
