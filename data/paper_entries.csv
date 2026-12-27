@@ -745,3 +745,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-27T04:05:00Z,LM,low,lowest-temperature-in-paris-on-december-27-2026,Paris,LFPB,2026-12-27,C,2026-12-27 05:05,8°C,0.6315,0.564,0.699,5.0,0.564,1.13,,,1000
 2026-12-27T04:10:00Z,LM,low,lowest-temperature-in-moscow-on-december-27-2026,Moscow,UUWW,2026-12-27,C,2026-12-27 07:10,-3°C,0.67,0.4,0.94,20.0,0.7,1.01,,,1000
 2026-12-27T04:20:00Z,LM,low,lowest-temperature-in-london-on-december-27-2026,London,EGLC,2026-12-27,C,2026-12-27 04:20,6°C,0.55,0.4,0.7,5.0,0.58,0.929,,,1000
+2026-12-27T04:30:00Z,LM,low,lowest-temperature-in-warsaw-on-december-27-2026,Warsaw,EPWA,2026-12-27,C,2026-12-27 05:30,2°C,0.5,0.31,0.69,16.0,0.27,0.85,,,1000
