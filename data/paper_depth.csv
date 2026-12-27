@@ -1354,3 +1354,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-27T04:30:00Z,Polymarket.com,LM,lowest-temperature-in-warsaw-on-december-27-2026|2°C,Warsaw,2026-12-27,yes,0.52,0.67,10.72,0,0,0,0.31,
 2026-12-27T04:50:00Z,Polymarket.com,H2,highest-temperature-in-nyc-on-december-26-2026|46°F to 47°F,NYC,2026-12-26,yes,0.879,0.998,63.54,0,0,0,0.64,
 2026-12-27T04:50:00Z,Polymarket.com,HN,highest-temperature-in-nyc-on-december-26-2026|NO: 48°F to 49°F,NYC,2026-12-26,no,0.8785,0.998,0.03,0,0,0,0.639,
+2026-12-27T05:10:00Z,Polymarket.com,L1,lowest-temperature-in-moscow-on-december-27-2026|-3°C,Moscow,2026-12-27,yes,0.63,0.85,17.0,0,0,0,0.36,
