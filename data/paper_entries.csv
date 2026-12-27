@@ -809,3 +809,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-27T17:15:00Z,LN,low,lowest-temperature-in-los-angeles-on-december-27-2026,Los Angeles,KLAX,2026-12-27,F,2026-12-27 09:15,NO: 46°F to 47°F,0.656,0.313,0.999,10.0,0.771,0.964,48,58,1000
 2026-12-27T17:30:00Z,LM,low,lowest-temperature-in-shanghai-on-december-28-2026,Shanghai,ZSPD,2026-12-28,C,2026-12-28 01:30,-2°C,0.805,0.71,0.9,10.0,0.7,1.01,,,1000
 2026-12-27T17:45:00Z,FN,low,lowest-temperature-in-austin-on-december-27-2026,Austin,KAUS,2026-12-27,F,2026-12-27 11:45,NO: 32°F to 33°F,0.845,0.74,0.95,5.0,0.83,0.935,,,1000
+2026-12-27T17:50:00Z,LM,low,lowest-temperature-in-tokyo-on-december-28-2026,Tokyo,RJTT,2026-12-28,C,2026-12-28 02:50,1°C,0.52,0.38,0.66,5.0,0.45,1.155,,,1000
