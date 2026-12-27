@@ -767,3 +767,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-27T08:00:00Z,LN,low,lowest-temperature-in-munich-on-december-27-2026,Munich,EDDM,2026-12-27,C,2026-12-27 09:00,NO: 1°C,0.84,0.75,0.93,5.0,0.97,1.086,2,5,1000
 2026-12-27T08:10:00Z,LM,low,lowest-temperature-in-sao-paulo-on-december-27-2026,Sao Paulo,SBGR,2026-12-27,C,2026-12-27 05:10,23°C,0.52,0.37,0.67,5.0,0.7,0.967,,,1000
 2026-12-27T08:55:00Z,LM,low,lowest-temperature-in-helsinki-on-december-27-2026,Helsinki,EFHK,2026-12-27,C,2026-12-27 10:55,3°C,0.545,0.22,0.87,7.14,0.7,1.255,,,1000
+2026-12-27T09:00:00Z,L1,low,lowest-temperature-in-helsinki-on-december-27-2026,Helsinki,EFHK,2026-12-27,C,2026-12-27 11:00,3°C,0.695,0.69,0.7,7.14,0.7,1.065,,,1000

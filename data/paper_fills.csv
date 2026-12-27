@@ -912,3 +912,4 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-27T08:05:00Z,LM,lowest-temperature-in-amsterdam-on-december-27-2026,7°C,2026-12-27,0.6,5.0,3.0,0
 2026-12-27T08:05:00Z,LM,lowest-temperature-in-amsterdam-on-december-27-2026,7°C,2026-12-27,0.61,7.0,4.27,0
 2026-12-27T08:05:00Z,LM,lowest-temperature-in-amsterdam-on-december-27-2026,7°C,2026-12-27,0.77,30.0,23.1,0
+2026-12-27T09:00:00Z,L1,lowest-temperature-in-helsinki-on-december-27-2026,3°C,2026-12-27,0.7,7.14,5.0,1
