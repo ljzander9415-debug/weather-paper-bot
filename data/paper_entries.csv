@@ -803,3 +803,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-27T16:25:00Z,H1,high,highest-temperature-in-amsterdam-on-december-27-2026,Amsterdam,EHAM,2026-12-27,C,2026-12-27 17:25,10°C,0.615,0.59,0.64,5.0,0.6,1.014,,,1000
 2026-12-27T16:40:00Z,H2,high,highest-temperature-in-london-on-december-27-2026,London,EGLC,2026-12-27,C,2026-12-27 16:40,11°C,0.31,0.28,0.34,20.06,0.3,1.005,11,10,1000
 2026-12-27T16:45:00Z,H1,high,highest-temperature-in-warsaw-on-december-27-2026,Warsaw,EPWA,2026-12-27,C,2026-12-27 17:45,5°C,0.77,0.75,0.79,66.48,0.8,0.991,,,1000
+2026-12-27T16:50:00Z,LM,low,lowest-temperature-in-hong-kong-on-december-28-2026,Hong Kong,VHKO,2026-12-28,C,2026-12-28 00:50,11°C,0.755,0.67,0.84,34.97,0.7,1.025,,,1000
