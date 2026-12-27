@@ -1350,3 +1350,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-27T04:00:00Z,Polymarket.com,LN,lowest-temperature-in-karachi-on-december-27-2026|NO: 6°C,Karachi,2026-12-27,no,0.776,0.999,47.52,0,0,0,0.513,
 2026-12-27T04:05:00Z,Polymarket.com,LM,lowest-temperature-in-paris-on-december-27-2026|8°C,Paris,2026-12-27,yes,0.6515,0.669,3.35,0,0,0,0.564,
 2026-12-27T04:10:00Z,Polymarket.com,LM,lowest-temperature-in-moscow-on-december-27-2026|-3°C,Moscow,2026-12-27,yes,0.69,0.85,17.0,0,0,0,0.4,
+2026-12-27T04:20:00Z,Polymarket.com,LM,lowest-temperature-in-london-on-december-27-2026|6°C,London,2026-12-27,yes,0.57,0.7,3.5,0,0,0,0.4,
