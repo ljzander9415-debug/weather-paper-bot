@@ -1445,3 +1445,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-27T21:50:00Z,Polymarket.com,L2,lowest-temperature-in-milan-on-december-27-2026|-3°C,Milan,2026-12-27,yes,0.6125,0.999,54.94,0,0,0,0.186,
 2026-12-27T21:50:00Z,Polymarket.com,LN,lowest-temperature-in-milan-on-december-27-2026|NO: -4°C,Milan,2026-12-27,no,0.6695,0.999,9.99,0,0,0,0.3,
 2026-12-27T22:45:00Z,Polymarket.com,LM,lowest-temperature-in-moscow-on-december-28-2026|-3°C,Moscow,2026-12-28,yes,0.635,0.89,16.91,0,0,0,0.34,
+2026-12-27T23:00:00Z,Polymarket.com,L1,lowest-temperature-in-tokyo-on-december-28-2026|1°C,Tokyo,2026-12-28,yes,0.8185,0.988,19.76,0,0,0,0.609,
