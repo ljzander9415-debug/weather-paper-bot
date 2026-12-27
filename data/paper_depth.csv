@@ -1448,3 +1448,5 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-27T23:00:00Z,Polymarket.com,L1,lowest-temperature-in-tokyo-on-december-28-2026|1°C,Tokyo,2026-12-28,yes,0.8185,0.988,19.76,0,0,0,0.609,
 2026-12-27T23:05:00Z,Polymarket.com,H1,highest-temperature-in-san-francisco-on-december-27-2026|54°F to 55°F,San Francisco,2026-12-27,yes,0.705,0.66,13.19,46.67,69.45,4,0.63,
 2026-12-27T23:05:00Z,Polymarket.com,LM,lowest-temperature-in-jeddah-on-december-28-2026|25°C,Jeddah,2026-12-28,yes,0.61,0.69,3.45,0,0,0,0.49,
+2026-12-27T23:10:00Z,Polymarket.com,H2,highest-temperature-in-atlanta-on-december-27-2026|42°F to 43°F,Atlanta,2026-12-27,yes,0.885,0.84,0.21,88.88,102.47,5,0.81,
+2026-12-27T23:10:00Z,Polymarket.com,HN,highest-temperature-in-atlanta-on-december-27-2026|NO: 44°F to 45°F,Atlanta,2026-12-27,no,0.905,0.87,6.69,28.74,32.69,3,0.82,
