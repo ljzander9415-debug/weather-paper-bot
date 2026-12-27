@@ -736,3 +736,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-27T02:05:00Z,HN,high,highest-temperature-in-wellington-on-december-27-2026,Wellington,NZWN,2026-12-27,C,2026-12-27 15:05,NO: 26°C,0.8705,0.787,0.954,5.0,0.839,0.989,25,24,1000
 2026-12-27T02:10:00Z,L2,low,lowest-temperature-in-chengdu-on-december-27-2026,Chengdu,ZUUU,2026-12-27,C,2026-12-27 10:10,2°C,0.71,0.43,0.99,18.18,0.97,0.943,2,5,1000
 2026-12-27T02:10:00Z,LM,low,lowest-temperature-in-jeddah-on-december-27-2026,Jeddah,OEJN,2026-12-27,C,2026-12-27 05:10,25°C,0.69,0.51,0.87,5.0,0.7,1.029,,,1000
+2026-12-27T02:25:00Z,H1,high,highest-temperature-in-wellington-on-december-27-2026,Wellington,NZWN,2026-12-27,C,2026-12-27 15:25,25°C,0.795,0.65,0.94,5.0,0.77,1.019,,,1000
