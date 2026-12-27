@@ -962,3 +962,4 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-27T23:10:00Z,HN,highest-temperature-in-atlanta-on-december-27-2026,NO: 44°F to 45°F,2026-12-27,0.87,7.69,6.69,1
 2026-12-27T23:10:00Z,HN,highest-temperature-in-atlanta-on-december-27-2026,NO: 44°F to 45°F,2026-12-27,0.88,20.0,17.6,1
 2026-12-27T23:10:00Z,HN,highest-temperature-in-atlanta-on-december-27-2026,NO: 44°F to 45°F,2026-12-27,0.89,5.0,4.45,1
+2026-12-27T23:20:00Z,HN,highest-temperature-in-atlanta-on-december-27-2026,NO: 44°F to 45°F,2026-12-27,0.89,16.43,14.62,0
