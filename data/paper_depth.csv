@@ -1432,3 +1432,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-27T17:45:00Z,Polymarket.com,FN,lowest-temperature-in-austin-on-december-27-2026|NO: 32°F to 33°F,Austin,2026-12-27,no,0.905,0.95,4.75,0,0,0,0.74,
 2026-12-27T17:50:00Z,Polymarket.com,LM,lowest-temperature-in-tokyo-on-december-28-2026|1°C,Tokyo,2026-12-28,yes,0.54,0.64,3.2,0,0,0,0.38,
 2026-12-27T18:00:00Z,Polymarket.com,H1,highest-temperature-in-buenos-aires-on-december-27-2026|28°C,Buenos Aires,2026-12-27,yes,0.7,0.79,3.95,0,0,0,0.5,
+2026-12-27T18:25:00Z,Polymarket.com,L2,lowest-temperature-in-warsaw-on-december-27-2026|2°C,Warsaw,2026-12-27,yes,0.8155,0.989,19.78,0,0,0,0.602,
