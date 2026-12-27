@@ -1380,3 +1380,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-27T09:55:00Z,Polymarket.com,LN,lowest-temperature-in-munich-on-december-27-2026|NO: 1°C,Munich,2026-12-27,no,0.86,0.93,4.65,0,0,0,0.58,
 2026-12-27T10:35:00Z,Polymarket.com,LM,lowest-temperature-in-miami-on-december-27-2026|68°F to 69°F,Miami,2026-12-27,yes,0.55,0.63,3.15,0,0,0,0.41,
 2026-12-27T10:45:00Z,Polymarket.com,LM,lowest-temperature-in-los-angeles-on-december-27-2026|48°F to 49°F,Los Angeles,2026-12-27,yes,0.525,0.56,8.96,0,0,0,0.36,
+2026-12-27T10:55:00Z,Polymarket.com,LN,lowest-temperature-in-london-on-december-27-2026|NO: 5°C,London,2026-12-27,no,0.915,0.999,159.84,0,0,0,0.791,
