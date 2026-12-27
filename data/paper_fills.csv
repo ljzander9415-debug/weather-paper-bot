@@ -900,3 +900,6 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-26T21:25:00Z,LM,lowest-temperature-in-munich-on-december-26-2026,4°C,2026-12-26,0.8,5.0,4.0,1
 2026-12-26T22:35:00Z,LM,lowest-temperature-in-shanghai-on-december-27-2026,-2°C,2026-12-27,0.8,5.0,4.0,1
 2026-12-27T01:00:00Z,LM,lowest-temperature-in-munich-on-december-27-2026,2°C,2026-12-27,0.54,5.0,2.7,1
+2026-12-27T04:15:00Z,LM,lowest-temperature-in-paris-on-december-27-2026,8°C,2026-12-27,0.639,5.0,3.2,0
+2026-12-27T04:15:00Z,LM,lowest-temperature-in-paris-on-december-27-2026,8°C,2026-12-27,0.64,5.0,3.2,0
+2026-12-27T04:15:00Z,LM,lowest-temperature-in-paris-on-december-27-2026,8°C,2026-12-27,0.648,5.0,3.24,0
