@@ -1408,3 +1408,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-27T15:25:00Z,Polymarket.com,FN,lowest-temperature-in-austin-on-december-27-2026|NO: 40°F to 41°F,Austin,2026-12-27,no,0.92,0.93,9.3,0,0,0,0.83,
 2026-12-27T15:55:00Z,Polymarket.com,L2,lowest-temperature-in-paris-on-december-27-2026|8°C,Paris,2026-12-27,yes,0.819,0.957,4.79,0,0,0,0.64,
 2026-12-27T16:15:00Z,Polymarket.com,L1,lowest-temperature-in-los-angeles-on-december-27-2026|48°F to 49°F,Los Angeles,2026-12-27,yes,0.625,,0,0,0,0,0.21,
+2026-12-27T16:20:00Z,Polymarket.com,L1,lowest-temperature-in-los-angeles-on-december-27-2026|48°F to 49°F,Los Angeles,2026-12-27,yes,0.625,,0,0,0,0,0.23,
