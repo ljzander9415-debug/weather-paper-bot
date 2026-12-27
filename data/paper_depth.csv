@@ -1394,3 +1394,7 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-27T13:10:00Z,Polymarket.com,LM,lowest-temperature-in-mexico-city-on-december-27-2026|7°C,Mexico City,2026-12-27,yes,0.545,0.93,4.65,0,0,0,0.12,
 2026-12-27T13:25:00Z,Polymarket.com,H2,highest-temperature-in-ankara-on-december-27-2026|7°C,Ankara,2026-12-27,yes,0.9155,0.99,60.39,0,0,0,0.717,
 2026-12-27T13:25:00Z,Polymarket.com,HN,highest-temperature-in-ankara-on-december-27-2026|NO: 8°C,Ankara,2026-12-27,no,0.92,0.994,34.79,0,0,0,0.729,
+2026-12-27T14:00:00Z,Polymarket.com,H1,highest-temperature-in-madrid-on-december-27-2026|13°C,Madrid,2026-12-27,yes,0.695,0.7,3.5,0,0,0,0.58,
+2026-12-27T14:00:00Z,Polymarket.com,H1,highest-temperature-in-warsaw-on-december-27-2026|5°C,Warsaw,2026-12-27,yes,0.665,0.68,3.4,0,0,0,0.54,
+2026-12-27T14:00:00Z,Polymarket.com,H1,highest-temperature-in-amsterdam-on-december-27-2026|10°C,Amsterdam,2026-12-27,yes,0.76,0.72,14.4,77.92,105.0,4,0.68,
+2026-12-27T14:00:00Z,Polymarket.com,LN,lowest-temperature-in-miami-on-december-27-2026|NO: 64°F to 65°F,Miami,2026-12-27,no,0.895,0.98,9.8,0,0,0,0.81,

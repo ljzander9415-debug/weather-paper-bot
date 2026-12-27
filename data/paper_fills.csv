@@ -915,3 +915,7 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-27T09:00:00Z,L1,lowest-temperature-in-helsinki-on-december-27-2026,3°C,2026-12-27,0.7,7.14,5.0,1
 2026-12-27T09:05:00Z,L1,lowest-temperature-in-helsinki-on-december-27-2026,3°C,2026-12-27,0.59,5.0,2.95,0
 2026-12-27T09:05:00Z,L1,lowest-temperature-in-helsinki-on-december-27-2026,3°C,2026-12-27,0.6,10.0,6.0,0
+2026-12-27T14:00:00Z,H1,highest-temperature-in-amsterdam-on-december-27-2026,10°C,2026-12-27,0.72,20.0,14.4,1
+2026-12-27T14:00:00Z,H1,highest-temperature-in-amsterdam-on-december-27-2026,10°C,2026-12-27,0.73,25.97,18.96,1
+2026-12-27T14:00:00Z,H1,highest-temperature-in-amsterdam-on-december-27-2026,10°C,2026-12-27,0.75,29.93,22.45,1
+2026-12-27T14:00:00Z,H1,highest-temperature-in-amsterdam-on-december-27-2026,10°C,2026-12-27,0.76,29.1,22.12,1
