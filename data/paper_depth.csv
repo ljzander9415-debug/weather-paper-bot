@@ -1318,3 +1318,6 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-27T00:05:00Z,Polymarket.com,L1,lowest-temperature-in-beijing-on-december-27-2026|-12°C,Beijing,2026-12-27,yes,0.785,0.99,4.84,0,0,0,0.54,
 2026-12-27T00:35:00Z,Polymarket.com,FN,lowest-temperature-in-tokyo-on-december-27-2026|NO: -2°C,Tokyo,2026-12-27,no,0.92,0.998,4.99,0,0,0,0.774,
 2026-12-27T01:00:00Z,Polymarket.com,LM,lowest-temperature-in-munich-on-december-27-2026|2°C,Munich,2026-12-27,yes,0.54,0.54,2.7,2.7,5.0,1,0.47,
+2026-12-27T01:05:00Z,Polymarket.com,LM,lowest-temperature-in-ankara-on-december-27-2026|2°C,Ankara,2026-12-27,yes,0.785,0.86,4.3,0,0,0,0.67,
+2026-12-27T01:05:00Z,Polymarket.com,L2,lowest-temperature-in-beijing-on-december-27-2026|-12°C,Beijing,2026-12-27,yes,0.745,0.99,4.84,0,0,0,0.46,
+2026-12-27T01:05:00Z,Polymarket.com,LN,lowest-temperature-in-beijing-on-december-27-2026|NO: -13°C or below,Beijing,2026-12-27,no,0.757,0.998,49.9,0,0,0,0.476,
