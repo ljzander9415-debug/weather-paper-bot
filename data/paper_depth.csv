@@ -1366,3 +1366,5 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-27T07:10:00Z,Polymarket.com,LM,lowest-temperature-in-nyc-on-december-27-2026|40°F to 41°F,NYC,2026-12-27,yes,0.54,0.57,11.4,0,0,0,0.47,
 2026-12-27T07:25:00Z,Polymarket.com,H1,highest-temperature-in-chengdu-on-december-27-2026|13°C,Chengdu,2026-12-27,yes,0.785,0.8,11.03,0,0,0,0.65,
 2026-12-27T07:25:00Z,Polymarket.com,L1,lowest-temperature-in-munich-on-december-27-2026|2°C,Munich,2026-12-27,yes,0.785,0.94,4.7,0,0,0,0.59,
+2026-12-27T07:30:00Z,Polymarket.com,L1,lowest-temperature-in-amsterdam-on-december-27-2026|7°C,Amsterdam,2026-12-27,yes,0.775,0.81,4.05,0,0,0,0.7,
+2026-12-27T07:30:00Z,Polymarket.com,LM,lowest-temperature-in-amsterdam-on-december-27-2026|7°C,Amsterdam,2026-12-27,yes,0.775,0.81,4.05,0,0,0,0.7,
