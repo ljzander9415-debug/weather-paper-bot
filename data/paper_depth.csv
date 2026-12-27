@@ -1436,3 +1436,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-27T18:35:00Z,Polymarket.com,L2,lowest-temperature-in-los-angeles-on-december-27-2026|48°F to 49°F,Los Angeles,2026-12-27,yes,0.53,,0,0,0,0,0.56,
 2026-12-27T20:05:00Z,Polymarket.com,LN,lowest-temperature-in-warsaw-on-december-27-2026|NO: 1°C,Warsaw,2026-12-27,no,0.775,0.99,4.95,0,0,0,0.52,
 2026-12-27T20:35:00Z,Polymarket.com,LN,lowest-temperature-in-warsaw-on-december-27-2026|NO: 1°C,Warsaw,2026-12-27,no,0.775,,0,0,0,0,0.38,
+2026-12-27T20:45:00Z,Polymarket.com,HN,highest-temperature-in-amsterdam-on-december-27-2026|NO: 10°C,Amsterdam,2026-12-27,no,0.74,0.62,13.19,45.53,71.54,6,0.65,
