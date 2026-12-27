@@ -765,3 +765,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-27T07:50:00Z,H2,high,highest-temperature-in-singapore-on-december-27-2026,Singapore,WSSS,2026-12-27,C,2026-12-27 15:50,27°C,0.8915,0.871,0.912,11.0,0.924,1.0,27,26,1000
 2026-12-27T07:50:00Z,HN,high,highest-temperature-in-singapore-on-december-27-2026,Singapore,WSSS,2026-12-27,C,2026-12-27 15:50,NO: 28°C,0.8975,0.882,0.913,34.94,0.937,1.0,27,26,1000
 2026-12-27T08:00:00Z,LN,low,lowest-temperature-in-munich-on-december-27-2026,Munich,EDDM,2026-12-27,C,2026-12-27 09:00,NO: 1°C,0.84,0.75,0.93,5.0,0.97,1.086,2,5,1000
+2026-12-27T08:10:00Z,LM,low,lowest-temperature-in-sao-paulo-on-december-27-2026,Sao Paulo,SBGR,2026-12-27,C,2026-12-27 05:10,23°C,0.52,0.37,0.67,5.0,0.7,0.967,,,1000
