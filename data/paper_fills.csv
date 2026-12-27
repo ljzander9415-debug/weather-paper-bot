@@ -928,3 +928,5 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-27T14:20:00Z,H1,highest-temperature-in-madrid-on-december-27-2026,13°C,2026-12-27,0.67,17.03,11.41,0
 2026-12-27T14:20:00Z,H1,highest-temperature-in-madrid-on-december-27-2026,13°C,2026-12-27,0.68,29.05,19.75,0
 2026-12-27T14:20:00Z,H1,highest-temperature-in-madrid-on-december-27-2026,13°C,2026-12-27,0.69,9.97,6.88,0
+2026-12-27T16:00:00Z,H1,highest-temperature-in-london-on-december-27-2026,12°C,2026-12-27,0.79,28.94,22.86,0
+2026-12-27T16:00:00Z,H1,highest-temperature-in-london-on-december-27-2026,12°C,2026-12-27,0.8,10.88,8.7,0
