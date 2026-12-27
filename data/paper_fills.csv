@@ -941,3 +941,7 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-27T16:55:00Z,H2,highest-temperature-in-london-on-december-27-2026,11°C,2026-12-27,0.34,42.03,14.29,0
 2026-12-27T16:55:00Z,H2,highest-temperature-in-london-on-december-27-2026,11°C,2026-12-27,0.35,36.39,12.74,0
 2026-12-27T16:55:00Z,H2,highest-temperature-in-london-on-december-27-2026,11°C,2026-12-27,0.37,20.0,7.4,0
+2026-12-27T17:30:00Z,LM,lowest-temperature-in-hong-kong-on-december-28-2026,11°C,2026-12-28,0.59,29.97,17.68,0
+2026-12-27T17:30:00Z,LM,lowest-temperature-in-hong-kong-on-december-28-2026,11°C,2026-12-28,0.64,20.0,12.8,0
+2026-12-27T17:30:00Z,LM,lowest-temperature-in-hong-kong-on-december-28-2026,11°C,2026-12-28,0.74,29.93,22.15,0
+2026-12-27T17:30:00Z,LM,lowest-temperature-in-hong-kong-on-december-28-2026,11°C,2026-12-28,0.75,16.0,12.0,0
