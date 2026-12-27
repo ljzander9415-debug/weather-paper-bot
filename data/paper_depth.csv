@@ -1323,3 +1323,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-27T01:05:00Z,Polymarket.com,LN,lowest-temperature-in-beijing-on-december-27-2026|NO: -13°C or below,Beijing,2026-12-27,no,0.757,0.998,49.9,0,0,0,0.476,
 2026-12-27T01:10:00Z,Polymarket.com,FN,lowest-temperature-in-chengdu-on-december-27-2026|NO: -3°C or below,Chengdu,2026-12-27,no,0.8345,0.998,49.9,0,0,0,0.551,
 2026-12-27T01:15:00Z,Polymarket.com,LN,lowest-temperature-in-sao-paulo-on-december-26-2026|NO: 21°C,Sao Paulo,2026-12-26,no,0.8855,0.998,350.89,0,0,0,0.733,
+2026-12-27T01:20:00Z,Polymarket.com,FN,lowest-temperature-in-chengdu-on-december-27-2026|NO: -2°C,Chengdu,2026-12-27,no,0.92,0.97,5.82,0,0,0,0.76,
