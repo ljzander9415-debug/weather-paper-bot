@@ -812,3 +812,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-27T17:50:00Z,LM,low,lowest-temperature-in-tokyo-on-december-28-2026,Tokyo,RJTT,2026-12-28,C,2026-12-28 02:50,1°C,0.52,0.38,0.66,5.0,0.45,1.155,,,1000
 2026-12-27T18:00:00Z,H1,high,highest-temperature-in-buenos-aires-on-december-27-2026,Buenos Aires,SAEZ,2026-12-27,C,2026-12-27 15:00,28°C,0.64,0.5,0.78,5.0,0.6,1.004,,,1000
 2026-12-27T18:25:00Z,L2,low,lowest-temperature-in-warsaw-on-december-27-2026,Warsaw,EPWA,2026-12-27,C,2026-12-27 19:25,2°C,0.7955,0.602,0.989,20.0,0.93,0.902,2,5,1000
+2026-12-27T20:05:00Z,LN,low,lowest-temperature-in-warsaw-on-december-27-2026,Warsaw,EPWA,2026-12-27,C,2026-12-27 21:05,NO: 1°C,0.755,0.52,0.99,5.0,,0.929,2,5,1000
