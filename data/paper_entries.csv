@@ -818,3 +818,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-27T21:05:00Z,HN,high,highest-temperature-in-buenos-aires-on-december-27-2026,Buenos Aires,SAEZ,2026-12-27,C,2026-12-27 18:05,NO: 29°C,0.85,0.706,0.994,214.03,0.96,1.123,28,27,1000
 2026-12-27T21:05:00Z,H1,high,highest-temperature-in-mexico-city-on-december-27-2026,Mexico City,MMMX,2026-12-27,C,2026-12-27 15:05,18°C,0.615,0.54,0.69,5.0,0.35,1.037,,,1000
 2026-12-27T21:10:00Z,LM,low,lowest-temperature-in-beijing-on-december-28-2026,Beijing,ZBAA,2026-12-28,C,2026-12-28 05:10,-9°C,0.56,0.27,0.85,5.0,0.7,1.24,,,1000
+2026-12-27T21:15:00Z,LM,low,lowest-temperature-in-shenzhen-on-december-28-2026,Shenzhen,ZGSZ,2026-12-28,C,2026-12-28 05:15,10°C,0.68,0.66,0.7,5.0,0.54,1.005,,,1000
