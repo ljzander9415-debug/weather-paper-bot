@@ -945,3 +945,4 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-27T17:30:00Z,LM,lowest-temperature-in-hong-kong-on-december-28-2026,11°C,2026-12-28,0.64,20.0,12.8,0
 2026-12-27T17:30:00Z,LM,lowest-temperature-in-hong-kong-on-december-28-2026,11°C,2026-12-28,0.74,29.93,22.15,0
 2026-12-27T17:30:00Z,LM,lowest-temperature-in-hong-kong-on-december-28-2026,11°C,2026-12-28,0.75,16.0,12.0,0
+2026-12-27T18:55:00Z,LM,lowest-temperature-in-shanghai-on-december-28-2026,-2°C,2026-12-28,0.44,5.0,2.2,0
