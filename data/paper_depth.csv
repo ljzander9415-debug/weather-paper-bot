@@ -1417,3 +1417,5 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-27T16:45:00Z,Polymarket.com,L1,lowest-temperature-in-los-angeles-on-december-27-2026|48°F to 49°F,Los Angeles,2026-12-27,yes,0.625,,0,0,0,0,0.33,
 2026-12-27T16:50:00Z,Polymarket.com,L1,lowest-temperature-in-los-angeles-on-december-27-2026|48°F to 49°F,Los Angeles,2026-12-27,yes,0.625,,0,0,0,0,0.33,
 2026-12-27T16:50:00Z,Polymarket.com,LM,lowest-temperature-in-hong-kong-on-december-28-2026|11°C,Hong Kong,2026-12-28,yes,0.775,0.84,29.37,0,0,0,0.67,
+2026-12-27T17:00:00Z,Polymarket.com,L1,lowest-temperature-in-los-angeles-on-december-27-2026|48°F to 49°F,Los Angeles,2026-12-27,yes,0.625,,0,0,0,0,0.02,
+2026-12-27T17:00:00Z,Polymarket.com,L2,lowest-temperature-in-los-angeles-on-december-27-2026|48°F to 49°F,Los Angeles,2026-12-27,yes,0.53,,0,0,0,0,0.02,
