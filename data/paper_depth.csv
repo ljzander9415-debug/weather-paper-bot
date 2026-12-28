@@ -1563,3 +1563,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-28T10:05:00Z,Polymarket.com,L2,lowest-temperature-in-milan-on-december-28-2026|-1°C,Milan,2026-12-28,yes,0.685,,0,0,0,0,0.31,
 2026-12-28T10:05:00Z,Polymarket.com,FN,lowest-temperature-in-ankara-on-december-28-2026|NO: 1°C,Ankara,2026-12-28,no,0.91,0.99,4.95,0,0,0,0.71,
 2026-12-28T10:10:00Z,Polymarket.com,L2,lowest-temperature-in-milan-on-december-28-2026|-1°C,Milan,2026-12-28,yes,0.685,,0,0,0,0,0.31,
+2026-12-28T10:15:00Z,Polymarket.com,L2,lowest-temperature-in-milan-on-december-28-2026|-1°C,Milan,2026-12-28,yes,0.685,,0,0,0,0,0.35,
