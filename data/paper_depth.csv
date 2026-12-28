@@ -1457,3 +1457,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-28T00:15:00Z,Polymarket.com,L1,lowest-temperature-in-chengdu-on-december-28-2026|6°C,Chengdu,2026-12-28,yes,0.5285,0.69,13.8,0,0,0,0.338,
 2026-12-28T00:25:00Z,Polymarket.com,LM,lowest-temperature-in-chengdu-on-december-28-2026|6°C,Chengdu,2026-12-28,yes,0.5765,0.64,6.4,0,0,0,0.423,
 2026-12-28T00:35:00Z,Polymarket.com,LM,lowest-temperature-in-karachi-on-december-28-2026|6°C,Karachi,2026-12-28,yes,0.66,0.83,4.15,0,0,0,0.45,
+2026-12-28T00:55:00Z,Polymarket.com,H1,highest-temperature-in-seattle-on-december-27-2026|50°F to 51°F,Seattle,2026-12-27,yes,0.8095,0.995,12.69,0,0,0,0.503,
