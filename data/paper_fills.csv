@@ -975,3 +975,8 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-28T06:00:00Z,H1,highest-temperature-in-tokyo-on-december-28-2026,10°C,2026-12-28,0.73,40.0,29.2,1
 2026-12-28T06:05:00Z,H1,highest-temperature-in-tokyo-on-december-28-2026,10°C,2026-12-28,0.001,240.03,0.24,0
 2026-12-28T06:05:00Z,H1,highest-temperature-in-tokyo-on-december-28-2026,10°C,2026-12-28,0.002,1095.0,2.19,0
+2026-12-28T06:30:00Z,LM,lowest-temperature-in-warsaw-on-december-28-2026,2°C,2026-12-28,0.01,889.79,8.9,0
+2026-12-28T06:30:00Z,LM,lowest-temperature-in-warsaw-on-december-28-2026,2°C,2026-12-28,0.02,51.01,1.02,0
+2026-12-28T06:30:00Z,LM,lowest-temperature-in-warsaw-on-december-28-2026,2°C,2026-12-28,0.1,90.0,9.0,0
+2026-12-28T06:30:00Z,LM,lowest-temperature-in-warsaw-on-december-28-2026,2°C,2026-12-28,0.55,31.1,17.11,0
+2026-12-28T06:30:00Z,LM,lowest-temperature-in-warsaw-on-december-28-2026,2°C,2026-12-28,0.7,23.33,16.33,0
