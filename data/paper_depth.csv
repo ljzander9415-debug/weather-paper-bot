@@ -1510,3 +1510,5 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-28T06:30:00Z,Polymarket.com,H2,highest-temperature-in-seattle-on-december-27-2026|50°F to 51°F,Seattle,2026-12-27,yes,0.892,0.998,9.97,0,0,0,0.666,
 2026-12-28T06:35:00Z,Polymarket.com,L1,lowest-temperature-in-wellington-on-december-28-2026|16°C,Wellington,2026-12-28,yes,0.57,,0,0,0,0,0.12,
 2026-12-28T06:35:00Z,Polymarket.com,L2,lowest-temperature-in-wellington-on-december-28-2026|16°C,Wellington,2026-12-28,yes,0.57,,0,0,0,0,0.12,
+2026-12-28T06:40:00Z,Polymarket.com,L1,lowest-temperature-in-wellington-on-december-28-2026|16°C,Wellington,2026-12-28,yes,0.57,,0,0,0,0,0.26,
+2026-12-28T06:40:00Z,Polymarket.com,L2,lowest-temperature-in-wellington-on-december-28-2026|16°C,Wellington,2026-12-28,yes,0.57,,0,0,0,0,0.26,
