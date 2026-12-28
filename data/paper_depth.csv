@@ -1478,3 +1478,5 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-28T05:30:00Z,Polymarket.com,LN,lowest-temperature-in-wellington-on-december-28-2026|NO: 15°C,Wellington,2026-12-28,no,0.665,0.99,4.95,0,0,0,0.3,
 2026-12-28T05:35:00Z,Polymarket.com,L1,lowest-temperature-in-wellington-on-december-28-2026|16°C,Wellington,2026-12-28,yes,0.57,,0,0,0,0,0.1,
 2026-12-28T05:35:00Z,Polymarket.com,L2,lowest-temperature-in-wellington-on-december-28-2026|16°C,Wellington,2026-12-28,yes,0.57,,0,0,0,0,0.1,
+2026-12-28T05:40:00Z,Polymarket.com,L1,lowest-temperature-in-wellington-on-december-28-2026|16°C,Wellington,2026-12-28,yes,0.57,,0,0,0,0,0.26,
+2026-12-28T05:40:00Z,Polymarket.com,L2,lowest-temperature-in-wellington-on-december-28-2026|16°C,Wellington,2026-12-28,yes,0.57,,0,0,0,0,0.26,
