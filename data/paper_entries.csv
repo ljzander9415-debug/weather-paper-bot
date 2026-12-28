@@ -875,3 +875,5 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-28T07:10:00Z,HN,high,highest-temperature-in-manila-on-december-28-2026,Manila,RPLL,2026-12-28,C,2026-12-28 15:10,NO: 29°C,0.805,0.75,0.86,6.25,0.83,0.911,28,27,1000
 2026-12-28T07:15:00Z,H1,high,highest-temperature-in-chongqing-on-december-28-2026,Chongqing,ZUCK,2026-12-28,C,2026-12-28 15:15,8°C,0.6225,0.546,0.699,25.0,0.699,1.001,,,1000
 2026-12-28T07:15:00Z,L1,low,lowest-temperature-in-milan-on-december-28-2026,Milan,LIMC,2026-12-28,C,2026-12-28 08:15,-1°C,0.745,0.6,0.89,10.0,0.9,0.955,,,1000
+2026-12-28T07:20:00Z,H2,high,highest-temperature-in-kuala-lumpur-on-december-28-2026,Kuala Lumpur,WMKK,2026-12-28,C,2026-12-28 15:20,31°C,0.891,0.803,0.979,5.0,0.99,1.031,31,30,1000
+2026-12-28T07:20:00Z,HN,high,highest-temperature-in-kuala-lumpur-on-december-28-2026,Kuala Lumpur,WMKK,2026-12-28,C,2026-12-28 15:20,NO: 32°C,0.8865,0.775,0.998,450.34,0.95,1.031,31,30,1000

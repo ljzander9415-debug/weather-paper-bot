@@ -994,3 +994,5 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-28T06:35:00Z,LM,lowest-temperature-in-warsaw-on-december-28-2026,2°C,2026-12-28,0.55,5.0,2.75,0
 2026-12-28T07:05:00Z,LM,lowest-temperature-in-austin-on-december-28-2026,27°F or below,2026-12-28,0.65,20.0,13.0,0
 2026-12-28T07:05:00Z,LM,lowest-temperature-in-austin-on-december-28-2026,27°F or below,2026-12-28,0.66,5.0,3.3,0
+2026-12-28T07:20:00Z,H1,highest-temperature-in-chongqing-on-december-28-2026,8°C,2026-12-28,0.679,5.0,3.4,0
+2026-12-28T07:20:00Z,H1,highest-temperature-in-chongqing-on-december-28-2026,8°C,2026-12-28,0.68,14.63,9.95,0
