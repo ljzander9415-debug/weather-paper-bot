@@ -966,3 +966,10 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-27T23:25:00Z,H2,highest-temperature-in-atlanta-on-december-27-2026,42°F to 43°F,2026-12-27,0.88,12.87,11.33,0
 2026-12-27T23:25:00Z,HN,highest-temperature-in-atlanta-on-december-27-2026,NO: 44°F to 45°F,2026-12-27,0.9,7.38,6.64,0
 2026-12-28T00:00:00Z,LM,lowest-temperature-in-helsinki-on-december-28-2026,3°C,2026-12-28,0.62,30.0,18.6,1
+2026-12-28T06:00:00Z,H1,highest-temperature-in-tokyo-on-december-28-2026,10°C,2026-12-28,0.01,471.81,4.72,1
+2026-12-28T06:00:00Z,H1,highest-temperature-in-tokyo-on-december-28-2026,10°C,2026-12-28,0.05,246.0,12.3,1
+2026-12-28T06:00:00Z,H1,highest-temperature-in-tokyo-on-december-28-2026,10°C,2026-12-28,0.2,48.0,9.6,1
+2026-12-28T06:00:00Z,H1,highest-temperature-in-tokyo-on-december-28-2026,10°C,2026-12-28,0.39,20.0,7.8,1
+2026-12-28T06:00:00Z,H1,highest-temperature-in-tokyo-on-december-28-2026,10°C,2026-12-28,0.59,25.0,14.75,1
+2026-12-28T06:00:00Z,H1,highest-temperature-in-tokyo-on-december-28-2026,10°C,2026-12-28,0.64,30.0,19.2,1
+2026-12-28T06:00:00Z,H1,highest-temperature-in-tokyo-on-december-28-2026,10°C,2026-12-28,0.73,40.0,29.2,1
