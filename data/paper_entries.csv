@@ -884,3 +884,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-28T08:55:00Z,LN,low,lowest-temperature-in-milan-on-december-28-2026,Milan,LIMC,2026-12-28,C,2026-12-28 09:55,NO: -2°C,0.6085,0.237,0.98,5.0,,1.119,-1,3,1000
 2026-12-28T09:00:00Z,H1,high,highest-temperature-in-kuala-lumpur-on-december-28-2026,Kuala Lumpur,WMKK,2026-12-28,C,2026-12-28 17:00,31°C,0.7665,0.537,0.996,36.58,0.997,0.816,,,1000
 2026-12-28T09:30:00Z,H1,high,highest-temperature-in-lucknow-on-december-28-2026,Lucknow,VILK,2026-12-28,C,2026-12-28 15:00,23°C,0.655,0.52,0.79,14.18,0.7,0.995,,,1000
+2026-12-28T09:35:00Z,LN,low,lowest-temperature-in-ankara-on-december-28-2026,Ankara,LTAC,2026-12-28,C,2026-12-28 12:35,NO: 4°C,0.735,0.51,0.96,30.0,0.54,0.991,5,7,1000
