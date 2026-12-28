@@ -869,3 +869,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-28T07:00:00Z,LN,low,lowest-temperature-in-helsinki-on-december-28-2026,Helsinki,EFHK,2026-12-28,C,2026-12-28 09:00,NO: 1°C,0.885,0.79,0.98,10.0,,0.961,2,4,1000
 2026-12-28T07:00:00Z,L1,low,lowest-temperature-in-jeddah-on-december-28-2026,Jeddah,OEJN,2026-12-28,C,2026-12-28 10:00,25°C,0.55,0.11,0.99,289.9,0.99,0.946,,,1000
 2026-12-28T07:00:00Z,L2,low,lowest-temperature-in-jeddah-on-december-28-2026,Jeddah,OEJN,2026-12-28,C,2026-12-28 10:00,25°C,0.55,0.11,0.99,264.97,0.99,0.946,25,29,1000
+2026-12-28T07:05:00Z,H1,high,highest-temperature-in-kuala-lumpur-on-december-28-2026,Kuala Lumpur,WMKK,2026-12-28,C,2026-12-28 15:05,31°C,0.6455,0.301,0.99,10.0,0.973,0.978,,,1000
