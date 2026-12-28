@@ -859,3 +859,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-28T06:00:00Z,H1,high,highest-temperature-in-tokyo-on-december-28-2026,Tokyo,RJTT,2026-12-28,C,2026-12-28 15:00,10°C,0.76,0.67,0.85,60.0,0.73,1.019,,,1000
 2026-12-28T06:00:00Z,FN,low,lowest-temperature-in-ankara-on-december-28-2026,Ankara,LTAC,2026-12-28,C,2026-12-28 09:00,NO: -1°C,0.871,0.743,0.999,10.0,,0.965,,,1000
 2026-12-28T06:00:00Z,LN,low,lowest-temperature-in-jeddah-on-december-28-2026,Jeddah,OEJN,2026-12-28,C,2026-12-28 09:00,NO: 24°C,0.855,0.72,0.99,5.0,0.68,1.006,25,28,1000
+2026-12-28T06:10:00Z,LM,low,lowest-temperature-in-warsaw-on-december-28-2026,Warsaw,EPWA,2026-12-28,C,2026-12-28 07:10,2°C,0.72,0.51,0.93,5.0,0.69,0.999,,,1000
