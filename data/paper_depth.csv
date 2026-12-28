@@ -1620,3 +1620,5 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-28T23:40:00Z,Polymarket.com,L1,lowest-temperature-in-tokyo-on-december-29-2026|3°C,Tokyo,2026-12-29,yes,0.71,,0,0,0,0,0.18,
 2026-12-28T23:45:00Z,Polymarket.com,L1,lowest-temperature-in-tokyo-on-december-29-2026|3°C,Tokyo,2026-12-29,yes,0.71,,0,0,0,0,0.41,
 2026-12-28T23:50:00Z,Polymarket.com,L1,lowest-temperature-in-tokyo-on-december-29-2026|3°C,Tokyo,2026-12-29,yes,0.71,,0,0,0,0,0.28,
+2026-12-28T23:55:00Z,Polymarket.com,L1,lowest-temperature-in-tokyo-on-december-29-2026|3°C,Tokyo,2026-12-29,yes,0.71,,0,0,0,0,0.35,
+2026-12-28T23:55:00Z,Polymarket.com,H1,highest-temperature-in-seattle-on-december-28-2026|54°F to 55°F,Seattle,2026-12-28,yes,0.81,0.999,285.77,0,0,0,0.501,
