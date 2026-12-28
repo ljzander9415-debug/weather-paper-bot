@@ -808,7 +808,9 @@ function renderLive() {
     const openN = MAIN.reduce((s, k) => s + ((L.open_now || {})[k] || 0), 0);
     document.getElementById('livekpis').innerHTML =
       kpi('Record (won–lost)', `${won}–${lost}`, won + lost ? `${per} · ${Math.round(100 * won / (won + lost))}% won` : per + ' · no results yet') +
-      kpi('Realized P&L', `<span class="${col(realized)}">${fmt$(realized)}</span>`, 'settled positions') +
+      kpi('Realized P&L (all time)', `<span class="${col(realized)}">${fmt$(realized)}</span>`, 'settled positions, incl. Dec 21–22 before the fixes') +
+      (() => { const S = L.record_since || {}; const w = MAIN.reduce((s, k) => s + ((S[k] || {}).won || 0), 0), l = MAIN.reduce((s, k) => s + ((S[k] || {}).lost || 0), 0), r = MAIN.reduce((s, k) => s + ((S[k] || {}).realized || 0), 0);
+        return kpi('Since Dec 23 fixes', `<span class="${col(r)}">${fmt$(r)}</span>`, `${w}–${l} · ` + MAIN.map(k => `${k} ${fmt$((S[k] || {}).realized || 0)}`).join(' · ') + ` · test LM ${fmt$((S.LM || {}).realized || 0)}`); })() +
       kpi('Unrealized P&L', `<span class="${col(OPn.mid || 0)}">${fmt$(OPn.mid || 0)}</span>`, `open positions at a fair price · ${fmt$(OPn.bid || 0)} if sold at the bid`) +
       kpi('Open positions', openN, `$${Math.round(OPn.cost || 0)} invested · ${MAIN.map(k => k + ' ' + ((L.open_now || {})[k] || 0)).join(' · ')} · test LM ${(L.open_now || {}).LM || 0}`);
   }

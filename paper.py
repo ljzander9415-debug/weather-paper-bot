@@ -100,7 +100,8 @@ BUY_WINDOW_MIN = 30   # Dec 22: only buy within this many minutes of the signal 
 MAKER_RULES = {"L1", "L2", "LN", "LM"}
 MAKER_OVER_SIGNAL = 0.02
 MAKER_WINDOW_MIN = 120
-CITY_DAY_MAX = 150.0  # Dec 22: total paper dollars per city per day across all rules
+CITY_DAY_MAX = 150.0
+FIXES_FROM_HOME = "2026-12-22 21:15"  # home (Central) time the current rule set took over  # Dec 22: total paper dollars per city per day across all rules
 FILLS_CSV = DATA / "paper_fills.csv"
 BOOK_STATE_JSON = DATA / "paper_book_state.json"
 DEPTH_CSV = DATA / "paper_depth.csv"   # order book at each new position's first look: how much was on offer
@@ -621,6 +622,12 @@ def live_stats(entries, res):
                   "lost": sum(1 for x in positions if x["rule"] == r and x["status"] == "lost"),
                   "realized": round(sum(x["pnl"] or 0 for x in positions if x["rule"] == r and x["status"] != "open"), 2)}
               for r in RULES}
+    # Dec 28: the same record for positions opened after the Dec 22 fixes (first fill from 9:15 PM CT Dec 22)
+    since = [x for x in positions if (x["first"] or "") >= FIXES_FROM_HOME]
+    record_since = {r: {"won": sum(1 for x in since if x["rule"] == r and x["status"] == "won"),
+                        "lost": sum(1 for x in since if x["rule"] == r and x["status"] == "lost"),
+                        "realized": round(sum(x["pnl"] or 0 for x in since if x["rule"] == r and x["status"] != "open"), 2)}
+                    for r in RULES}
     import us_paper as U
     cal = U.calendar(positions)
     positions = [x for x in positions if x["status"] == "open"] + \
@@ -671,7 +678,7 @@ def live_stats(entries, res):
     for x in positions:
         x["first"], x["last"] = ampm(x["first"] or ""), ampm(x["last"] or "")
     return {"tz": HOME_TZ, "now": ampm(now.astimezone(home).strftime("%Y-%m-%d %H:%M")), "windows": windows,
-            "open_series": series, "open_now": open_now, "calendar": cal, "open_pnl": open_pnl, "record": record,
+            "open_series": series, "open_now": open_now, "calendar": cal, "open_pnl": open_pnl, "record": record, "record_since": record_since,
             "active_now": {k: sorted(v) for k, v in act.items()}, "by_hour": by_hour,
             "feed": feed[:60], "positions": positions}
 
