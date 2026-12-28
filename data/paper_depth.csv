@@ -1555,3 +1555,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-28T09:30:00Z,Polymarket.com,H1,highest-temperature-in-lucknow-on-december-28-2026|23°C,Lucknow,2026-12-28,yes,0.715,0.94,28.99,0,0,0,0.52,
 2026-12-28T09:35:00Z,Polymarket.com,L2,lowest-temperature-in-milan-on-december-28-2026|-1°C,Milan,2026-12-28,yes,0.685,,0,0,0,0,0.28,
 2026-12-28T09:35:00Z,Polymarket.com,LN,lowest-temperature-in-ankara-on-december-28-2026|NO: 4°C,Ankara,2026-12-28,no,0.755,0.93,27.9,0,0,0,0.51,
+2026-12-28T09:40:00Z,Polymarket.com,L2,lowest-temperature-in-milan-on-december-28-2026|-1°C,Milan,2026-12-28,yes,0.685,,0,0,0,0,0.32,
