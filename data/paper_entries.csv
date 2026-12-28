@@ -870,3 +870,6 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-28T07:00:00Z,L1,low,lowest-temperature-in-jeddah-on-december-28-2026,Jeddah,OEJN,2026-12-28,C,2026-12-28 10:00,25°C,0.55,0.11,0.99,289.9,0.99,0.946,,,1000
 2026-12-28T07:00:00Z,L2,low,lowest-temperature-in-jeddah-on-december-28-2026,Jeddah,OEJN,2026-12-28,C,2026-12-28 10:00,25°C,0.55,0.11,0.99,264.97,0.99,0.946,25,29,1000
 2026-12-28T07:05:00Z,H1,high,highest-temperature-in-kuala-lumpur-on-december-28-2026,Kuala Lumpur,WMKK,2026-12-28,C,2026-12-28 15:05,31°C,0.6455,0.301,0.99,10.0,0.973,0.978,,,1000
+2026-12-28T07:10:00Z,H1,high,highest-temperature-in-manila-on-december-28-2026,Manila,RPLL,2026-12-28,C,2026-12-28 15:10,28°C,0.6075,0.419,0.796,10.0,0.754,0.911,,,1000
+2026-12-28T07:10:00Z,H2,high,highest-temperature-in-manila-on-december-28-2026,Manila,RPLL,2026-12-28,C,2026-12-28 15:10,28°C,0.6075,0.419,0.796,10.0,0.754,0.911,28,27,1000
+2026-12-28T07:10:00Z,HN,high,highest-temperature-in-manila-on-december-28-2026,Manila,RPLL,2026-12-28,C,2026-12-28 15:10,NO: 29°C,0.805,0.75,0.86,6.25,0.83,0.911,28,27,1000
