@@ -973,3 +973,5 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-28T06:00:00Z,H1,highest-temperature-in-tokyo-on-december-28-2026,10°C,2026-12-28,0.59,25.0,14.75,1
 2026-12-28T06:00:00Z,H1,highest-temperature-in-tokyo-on-december-28-2026,10°C,2026-12-28,0.64,30.0,19.2,1
 2026-12-28T06:00:00Z,H1,highest-temperature-in-tokyo-on-december-28-2026,10°C,2026-12-28,0.73,40.0,29.2,1
+2026-12-28T06:05:00Z,H1,highest-temperature-in-tokyo-on-december-28-2026,10°C,2026-12-28,0.001,240.03,0.24,0
+2026-12-28T06:05:00Z,H1,highest-temperature-in-tokyo-on-december-28-2026,10°C,2026-12-28,0.002,1095.0,2.19,0

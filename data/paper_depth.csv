@@ -1492,3 +1492,5 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-28T06:00:00Z,Polymarket.com,H1,highest-temperature-in-tokyo-on-december-28-2026|10°C,Tokyo,2026-12-28,yes,0.82,0.01,4.72,184.42,990.81,9,0.67,
 2026-12-28T06:00:00Z,Polymarket.com,FN,lowest-temperature-in-ankara-on-december-28-2026|NO: -1°C,Ankara,2026-12-28,no,0.92,0.999,9.99,0,0,0,0.743,
 2026-12-28T06:00:00Z,Polymarket.com,LN,lowest-temperature-in-jeddah-on-december-28-2026|NO: 24°C,Jeddah,2026-12-28,no,0.875,0.99,4.95,0,0,0,0.72,
+2026-12-28T06:05:00Z,Polymarket.com,L1,lowest-temperature-in-wellington-on-december-28-2026|16°C,Wellington,2026-12-28,yes,0.57,,0,0,0,0,0.1,
+2026-12-28T06:05:00Z,Polymarket.com,L2,lowest-temperature-in-wellington-on-december-28-2026|16°C,Wellington,2026-12-28,yes,0.57,,0,0,0,0,0.1,
