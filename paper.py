@@ -332,6 +332,24 @@ def save_marks(events, now):
     MARKS_JSON.write_text(json.dumps(marks), encoding="utf-8")
 
 
+def drop_phantom_fills(entries):
+    """Remove paper fills priced more than 10c under their signal price (phantom asks, see scale_in)."""
+    sig = {}
+    for r in entries:
+        k = (r["rule"], r["event_slug"], r["bucket"])
+        if k not in sig:
+            sig[k] = T.fnum(r.get("mid"))
+    rows = T.read_csv(FILLS_CSV)
+    keep = [x for x in rows if not (sig.get((x["rule"], x["event_slug"], x["bucket"])) is not None
+                                    and float(x["price"]) < sig[(x["rule"], x["event_slug"], x["bucket"])] - 0.10)]
+    if len(keep) < len(rows):
+        with open(FILLS_CSV, "w", newline="", encoding="utf-8") as fh:
+            w = csv.DictWriter(fh, fieldnames=FILL_FIELDS, extrasaction="ignore")
+            w.writeheader()
+            w.writerows(keep)
+        T.log(f"Paper: removed {len(rows) - len(keep)} phantom fills")
+
+
 def scale_in(events, entries, now):
     """Paper-add to today's open positions as new liquidity appears at acceptable prices."""
     try:
@@ -405,7 +423,12 @@ def scale_in(events, entries, now):
                           "ask_to_cap_usd": round(sum(pr * q for pr, q in upto), 2), "ask_to_cap_shares": round(sum(q for _, q in upto), 2),
                           "levels_to_cap": len(upto), "best_bid": b["bid"], "bid_at_best_usd": ""})
         left = min(target - st["dollars"], CITY_DAY_MAX - city_spent.get(cd, 0.0))
+        # Dec 28: the book feed sometimes lists phantom asks at 1-20c on ranges trading near 70c
+        # (they could never really fill). Ignore anything more than 10c under the signal price or the bid.
+        floor = max(b["bid"] or 0.0, (sig - 0.10) if sig is not None else 0.0)
         for pr in sorted(lv):
+            if pr < floor - 1e-9:
+                continue
             if pr > cap or left < 1:
                 break
             new = lv[pr] - seen.get(pr, 0.0)
@@ -885,6 +908,7 @@ def cmd_paper_snapshot():
     TZ_JSON.write_text(json.dumps(tzc, indent=1), encoding="utf-8")
     T.append_csv(ENTRIES_CSV, ENTRY_FIELDS, new)
     try:
+        drop_phantom_fills(entries + new)
         scale_in(events, entries + new, now)
         save_marks(events, now)
     except Exception as ex:  # noqa: BLE001
