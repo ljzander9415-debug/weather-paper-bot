@@ -1517,3 +1517,5 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-28T06:50:00Z,Polymarket.com,L1,lowest-temperature-in-wellington-on-december-28-2026|16°C,Wellington,2026-12-28,yes,0.57,,0,0,0,0,0.2,
 2026-12-28T06:50:00Z,Polymarket.com,L2,lowest-temperature-in-wellington-on-december-28-2026|16°C,Wellington,2026-12-28,yes,0.57,,0,0,0,0,0.2,
 2026-12-28T06:50:00Z,Polymarket.com,LM,lowest-temperature-in-austin-on-december-28-2026|27°F or below,Austin,2026-12-28,yes,0.725,0.95,4.75,0,0,0,0.54,
+2026-12-28T06:55:00Z,Polymarket.com,L1,lowest-temperature-in-wellington-on-december-28-2026|16°C,Wellington,2026-12-28,yes,0.57,,0,0,0,0,0.35,
+2026-12-28T06:55:00Z,Polymarket.com,L2,lowest-temperature-in-wellington-on-december-28-2026|16°C,Wellington,2026-12-28,yes,0.57,,0,0,0,0,0.35,
