@@ -1603,3 +1603,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-28T19:25:00Z,Polymarket.com,LM,lowest-temperature-in-shenzhen-on-december-29-2026|11°C,Shenzhen,2026-12-29,yes,0.595,0.69,3.45,0,0,0,0.45,
 2026-12-28T20:00:00Z,Polymarket.com,H1,highest-temperature-in-miami-on-december-28-2026|66°F to 67°F,Miami,2026-12-28,yes,0.797,0.793,3.97,19.85,25.0,2,0.723,
 2026-12-28T20:35:00Z,Polymarket.com,H1,highest-temperature-in-nyc-on-december-28-2026|48°F to 49°F,NYC,2026-12-28,yes,0.755,0.77,20.15,0,0,0,0.66,
+2026-12-28T21:00:00Z,Polymarket.com,H1,highest-temperature-in-mexico-city-on-december-28-2026|22°C,Mexico City,2026-12-28,yes,0.735,0.84,10.19,0,0,0,0.58,
