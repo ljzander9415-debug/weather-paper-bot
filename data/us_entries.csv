@@ -37,3 +37,4 @@ logged_utc,exchange,rule,market,event,station,date,kind,lo,hi,side,price,mid,siz
 2026-12-28T00:00:51Z,Polymarket US,PH,tc-temp-nychigh-2026-12-27-gte46lt47f,tc-temp-nychigh-2026-12-27,KNYC,2026-12-27,H,46,47,yes,0.92,0.915,1300.0,0.11,47,44,100.0
 2026-12-28T02:50:45Z,Polymarket US,PH,tc-temp-seahigh-2026-12-27-gte50lt51f,tc-temp-seahigh-2026-12-27,KSEA,2026-12-27,H,50,51,yes,0.95,0.925,770.0,0.11,51,47,100.0
 2026-12-28T15:01:14Z,Polymarket US,PH,tc-temp-miahigh-2026-12-28-lt70f,tc-temp-miahigh-2026-12-28,KMIA,2026-12-28,H,-999,69,yes,0.53,0.475,810.0,0.11,67,61,100.0
+2026-12-28T16:01:29Z,Polymarket US,PH,tc-temp-dsmhigh-2026-12-28-gte34lt35f,tc-temp-dsmhigh-2026-12-28,KDSM,2026-12-28,H,34,35,yes,0.59,0.3,880.0,0.11,35,32,100.0
