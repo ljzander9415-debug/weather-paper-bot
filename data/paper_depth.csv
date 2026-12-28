@@ -1473,3 +1473,6 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-28T04:10:00Z,Polymarket.com,L2,lowest-temperature-in-chengdu-on-december-28-2026|6°C,Chengdu,2026-12-28,yes,0.74,0.963,12.43,0,0,0,0.461,
 2026-12-28T04:10:00Z,Polymarket.com,LN,lowest-temperature-in-chengdu-on-december-28-2026|NO: 5°C,Chengdu,2026-12-28,no,0.71,0.99,19.8,0,0,0,0.39,
 2026-12-28T05:00:00Z,Polymarket.com,L1,lowest-temperature-in-moscow-on-december-28-2026|-3°C,Moscow,2026-12-28,yes,0.635,0.95,4.75,0,0,0,0.28,
+2026-12-28T05:30:00Z,Polymarket.com,L1,lowest-temperature-in-wellington-on-december-28-2026|16°C,Wellington,2026-12-28,yes,0.57,,0,0,0,0,0.1,
+2026-12-28T05:30:00Z,Polymarket.com,L2,lowest-temperature-in-wellington-on-december-28-2026|16°C,Wellington,2026-12-28,yes,0.57,,0,0,0,0,0.1,
+2026-12-28T05:30:00Z,Polymarket.com,LN,lowest-temperature-in-wellington-on-december-28-2026|NO: 15°C,Wellington,2026-12-28,no,0.665,0.99,4.95,0,0,0,0.3,

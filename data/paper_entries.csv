@@ -852,3 +852,6 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-28T04:10:00Z,L2,low,lowest-temperature-in-chengdu-on-december-28-2026,Chengdu,ZUUU,2026-12-28,C,2026-12-28 12:10,6°C,0.72,0.461,0.979,12.91,0.905,1.08,6,9,1000
 2026-12-28T04:10:00Z,LN,low,lowest-temperature-in-chengdu-on-december-28-2026,Chengdu,ZUUU,2026-12-28,C,2026-12-28 12:10,NO: 5°C,0.69,0.39,0.99,20.0,,1.08,6,9,1000
 2026-12-28T05:00:00Z,L1,low,lowest-temperature-in-moscow-on-december-28-2026,Moscow,UUWW,2026-12-28,C,2026-12-28 08:00,-3°C,0.615,0.28,0.95,5.0,0.44,1.048,,,1000
+2026-12-28T05:30:00Z,L1,low,lowest-temperature-in-wellington-on-december-28-2026,Wellington,NZWN,2026-12-28,C,2026-12-28 18:30,16°C,0.55,0.1,1.0,,0.99,0.905,,,1000
+2026-12-28T05:30:00Z,L2,low,lowest-temperature-in-wellington-on-december-28-2026,Wellington,NZWN,2026-12-28,C,2026-12-28 18:30,16°C,0.55,0.1,1.0,,0.99,0.905,16,20,1000
+2026-12-28T05:30:00Z,LN,low,lowest-temperature-in-wellington-on-december-28-2026,Wellington,NZWN,2026-12-28,C,2026-12-28 18:30,NO: 15°C,0.645,0.3,0.99,5.0,,0.905,16,20,1000
