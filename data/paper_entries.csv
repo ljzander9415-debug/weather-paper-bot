@@ -916,3 +916,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-28T17:25:00Z,LM,low,lowest-temperature-in-beijing-on-december-29-2026,Beijing,ZBAA,2026-12-29,C,2026-12-29 01:25,-10°C,0.5,0.34,0.66,5.0,,0.945,,,1000
 2026-12-28T18:00:00Z,H1,high,highest-temperature-in-buenos-aires-on-december-28-2026,Buenos Aires,SAEZ,2026-12-28,C,2026-12-28 15:00,31°C,0.655,0.45,0.86,28.56,0.75,1.076,,,1000
 2026-12-28T18:25:00Z,LM,low,lowest-temperature-in-shanghai-on-december-29-2026,Shanghai,ZSPD,2026-12-29,C,2026-12-29 02:25,2°C,0.535,0.38,0.69,25.0,0.32,1.235,,,1000
+2026-12-28T18:40:00Z,LM,low,lowest-temperature-in-seoul-on-december-29-2026,Seoul (Incheon),RKSI,2026-12-29,C,2026-12-29 03:40,-5°C,0.515,0.36,0.67,5.0,0.38,1.002,,,1000
