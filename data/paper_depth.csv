@@ -1454,3 +1454,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-28T00:00:00Z,Polymarket.com,LM,lowest-temperature-in-munich-on-december-28-2026|3°C,Munich,2026-12-28,yes,0.83,0.86,13.76,0,0,0,0.75,
 2026-12-28T00:00:00Z,Polymarket.com,L1,lowest-temperature-in-beijing-on-december-28-2026|-9°C,Beijing,2026-12-28,yes,0.54,0.86,13.76,0,0,0,0.17,
 2026-12-28T00:00:00Z,Polymarket.com,LM,lowest-temperature-in-helsinki-on-december-28-2026|3°C,Helsinki,2026-12-28,yes,0.62,0.62,18.6,18.6,30.0,1,0.5,
+2026-12-28T00:15:00Z,Polymarket.com,L1,lowest-temperature-in-chengdu-on-december-28-2026|6°C,Chengdu,2026-12-28,yes,0.5285,0.69,13.8,0,0,0,0.338,
