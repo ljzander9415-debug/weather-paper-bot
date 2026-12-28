@@ -1010,3 +1010,7 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-28T14:00:00Z,H1,highest-temperature-in-warsaw-on-december-28-2026,6°C,2026-12-28,0.75,9.97,7.48,1
 2026-12-28T14:00:00Z,H1,highest-temperature-in-warsaw-on-december-28-2026,6°C,2026-12-28,0.76,10.06,7.65,1
 2026-12-28T14:05:00Z,H1,highest-temperature-in-milan-on-december-28-2026,10°C,2026-12-28,0.79,31.21,24.66,1
+2026-12-28T14:15:00Z,H2,highest-temperature-in-warsaw-on-december-28-2026,5°C,2026-12-28,0.31,40.68,12.61,1
+2026-12-28T14:15:00Z,H2,highest-temperature-in-warsaw-on-december-28-2026,5°C,2026-12-28,0.32,5.13,1.64,1
+2026-12-28T14:15:00Z,H2,highest-temperature-in-warsaw-on-december-28-2026,5°C,2026-12-28,0.33,53.03,17.5,1
+2026-12-28T14:15:00Z,H2,highest-temperature-in-warsaw-on-december-28-2026,5°C,2026-12-28,0.35,10.23,3.58,1
