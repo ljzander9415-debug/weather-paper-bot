@@ -841,3 +841,5 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-28T01:00:00Z,L2,low,lowest-temperature-in-beijing-on-december-28-2026,Beijing,ZBAA,2026-12-28,C,2026-12-28 09:00,-9°C,0.72,0.45,0.99,81.9,0.99,1.111,-9,-5,1000
 2026-12-28T01:00:00Z,LN,low,lowest-temperature-in-beijing-on-december-28-2026,Beijing,ZBAA,2026-12-28,C,2026-12-28 09:00,NO: -10°C,0.655,0.32,0.99,45.03,,1.111,-9,-5,1000
 2026-12-28T01:10:00Z,LM,low,lowest-temperature-in-london-on-december-28-2026,London,EGLC,2026-12-28,C,2026-12-28 01:10,7°C,0.535,0.41,0.66,30.0,0.6,1.026,,,1000
+2026-12-28T01:35:00Z,FN,low,lowest-temperature-in-seoul-on-december-28-2026,Seoul (Incheon),RKSI,2026-12-28,C,2026-12-28 10:35,NO: -3°C,0.9,0.81,0.99,6.0,0.87,0.955,,,1000
+2026-12-28T01:35:00Z,LN,low,lowest-temperature-in-seoul-on-december-28-2026,Seoul (Incheon),RKSI,2026-12-28,C,2026-12-28 10:35,NO: -1°C,0.645,0.3,0.99,20.0,0.69,0.955,0,2,1000
