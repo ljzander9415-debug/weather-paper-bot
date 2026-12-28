@@ -927,3 +927,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-28T21:50:00Z,LM,low,lowest-temperature-in-moscow-on-december-29-2026,Moscow,UUWW,2026-12-29,C,2026-12-29 00:50,-2°C,0.67,0.45,0.89,25.0,0.7,0.731,,,1000
 2026-12-28T22:05:00Z,LM,low,lowest-temperature-in-jeddah-on-december-29-2026,Jeddah,OEJN,2026-12-29,C,2026-12-29 01:05,24°C,0.64,0.61,0.67,10.0,,0.865,,,1000
 2026-12-28T22:55:00Z,HN,high,highest-temperature-in-denver-on-december-28-2026,Denver,KDEN,2026-12-28,F,2026-12-28 15:55,NO: 50°F to 51°F,0.8755,0.752,0.999,175.42,0.988,1.067,49,45,1000
+2026-12-28T23:05:00Z,L1,low,lowest-temperature-in-tokyo-on-december-29-2026,Tokyo,RJTT,2026-12-29,C,2026-12-29 08:05,3°C,0.69,0.41,0.97,6.0,0.91,1.148,,,1000
