@@ -1595,3 +1595,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-28T17:00:00Z,Polymarket.com,L2,lowest-temperature-in-nyc-on-december-28-2026|44°F to 45°F,NYC,2026-12-28,yes,0.545,0.59,11.8,0,0,0,0.33,
 2026-12-28T17:00:00Z,Polymarket.com,LN,lowest-temperature-in-nyc-on-december-28-2026|NO: 42°F to 43°F,NYC,2026-12-28,no,0.63,0.86,17.2,0,0,0,0.53,
 2026-12-28T17:25:00Z,Polymarket.com,LM,lowest-temperature-in-beijing-on-december-29-2026|-10°C,Beijing,2026-12-29,yes,0.52,0.66,3.3,0,0,0,0.34,
+2026-12-28T18:00:00Z,Polymarket.com,H1,highest-temperature-in-buenos-aires-on-december-28-2026|31°C,Buenos Aires,2026-12-28,yes,0.715,0.93,26.56,0,0,0,0.45,
