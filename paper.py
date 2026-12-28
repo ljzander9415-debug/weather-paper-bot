@@ -101,7 +101,16 @@ MAKER_RULES = {"L1", "L2", "LN", "LM"}
 MAKER_OVER_SIGNAL = 0.02
 MAKER_WINDOW_MIN = 120
 CITY_DAY_MAX = 150.0
-FIXES_FROM_HOME = "2026-12-22 21:15"  # home (Central) time the current rule set took over  # Dec 22: total paper dollars per city per day across all rules
+HIGHS_MARKET_MAX = 100.0  # Dec 28: H1, H2 and HN on one highs market are one bet ("the high is set")
+HIGHS_RULES = {"H1", "H2", "HN"}
+FIXES_FROM_HOME = "2026-12-22 21:15"  # home (Central) time the current rule set took over
+FIXES_FROM_UTC = "2026-12-23T03:15:00Z"  # same moment in UTC: the dashboard counts only from here
+
+
+def stats_fills():
+    """Paper fills the dashboard counts: from the Dec 23 fixes on."""
+    return [x for x in T.read_csv(FILLS_CSV) if x["logged_utc"] >= FIXES_FROM_UTC]
+  # Dec 22: total paper dollars per city per day across all rules
 FILLS_CSV = DATA / "paper_fills.csv"
 BOOK_STATE_JSON = DATA / "paper_book_state.json"
 DEPTH_CSV = DATA / "paper_depth.csv"   # order book at each new position's first look: how much was on offer
@@ -371,8 +380,10 @@ def scale_in(events, entries, now):
     for r in entries:
         k = f'{r["rule"]}|{r["event_slug"]}|{r["bucket"]}'
         latest_sig[k] = max(latest_sig.get(k, ""), r.get("logged_utc") or "")
-    city_spent = {}
+    city_spent, highs_spent = {}, {}
     for k, v in state.items():
+        if k.split("|")[0] in HIGHS_RULES and k.count("|") >= 2:
+            highs_spent[k.split("|")[1]] = highs_spent.get(k.split("|")[1], 0.0) + v.get("dollars", 0.0)
         cd = city_day(k.split("|")[1]) if k.count("|") >= 2 else None
         if cd:
             city_spent[cd] = city_spent.get(cd, 0.0) + v.get("dollars", 0.0)
@@ -424,6 +435,9 @@ def scale_in(events, entries, now):
                           "ask_to_cap_usd": round(sum(pr * q for pr, q in upto), 2), "ask_to_cap_shares": round(sum(q for _, q in upto), 2),
                           "levels_to_cap": len(upto), "best_bid": b["bid"], "bid_at_best_usd": ""})
         left = min(target - st["dollars"], CITY_DAY_MAX - city_spent.get(cd, 0.0))
+        hi_rule = r["rule"] in HIGHS_RULES
+        if hi_rule:
+            left = min(left, HIGHS_MARKET_MAX - highs_spent.get(r["event_slug"], 0.0))
         # Dec 28: the book feed sometimes lists phantom asks at 1-20c on ranges trading near 70c
         # (they could never really fill). Ignore anything more than 10c under the signal price or the bid.
         floor = max(b["bid"] or 0.0, (sig - 0.10) if sig is not None else 0.0)
@@ -444,6 +458,8 @@ def scale_in(events, entries, now):
                           "price": pr, "shares": round(sh, 2), "dollars": d, "first": 1 if first else 0})
             st["dollars"] = round(st["dollars"] + d, 2)
             city_spent[cd] = city_spent.get(cd, 0.0) + d
+            if hi_rule:
+                highs_spent[r["event_slug"]] = highs_spent.get(r["event_slug"], 0.0) + d
             if st.get("first_price") is None:
                 st["first_price"] = pr
             left -= d
@@ -553,7 +569,7 @@ def live_stats(entries, res):
                      "price": a, "dollars": stake_of(r) if bought else None, "date": r["date"],
                      "won": res.get((r["event_slug"], r["bucket"]))})
     pos, grouped = {}, {}
-    for x in T.read_csv(FILLS_CSV):
+    for x in stats_fills():
         t = home_time(x["logged_utc"])
         k = (x["rule"], x["event_slug"], x["bucket"])
         d, sh = float(x["dollars"]), float(x["shares"])
@@ -685,7 +701,7 @@ def live_stats(entries, res):
 
 def scaled_stats(res):
     """Results if every trade aimed for SCALE_TARGET dollars and only took offered liquidity."""
-    rows = T.read_csv(FILLS_CSV)
+    rows = stats_fills()
     out = {"target": SCALE_TARGET, "rules": []}
     for rule in RULES:
         pos = {}
@@ -957,7 +973,7 @@ def cmd_paper_settle():
 
 # --------------------------------------------------------------------- scoring
 def paper_stats():
-    entries = T.read_csv(ENTRIES_CSV)
+    entries = [r for r in T.read_csv(ENTRIES_CSV) if r["logged_utc"] >= FIXES_FROM_UTC]
     res = {(r["event_slug"], r["bucket"]): int(r["won"]) for r in T.read_csv(RESULTS_CSV)}
     out = {"rules": [], "daily": {}, "recent": [], "first": None, "updated": T.utcnow().strftime("%Y-%m-%d %H:%M UTC")}
     if entries:
@@ -1029,7 +1045,7 @@ def paper_stats():
         T.log(f"  live stats failed: {ex}")
         out["live"] = None
     size = {}
-    for x in T.read_csv(FILLS_CSV):
+    for x in stats_fills():
         k = (x["rule"], x["event_slug"], x["bucket"])
         size[k] = size.get(k, 0.0) + float(x["dollars"])
     out["recent"] = [dict({k: r[k] for k in ("local_time", "rule", "city", "bucket", "mid", "ask", "ask_size")}, ct=utc_to_home(r["logged_utc"]),
@@ -1083,23 +1099,51 @@ def record_pnl(st):
 
 
 def pnl_history():
-    """{t: [...], H1: [...], ...}: total P&L (realized + unrealized) per rule at each check, last 30 days."""
+    """{t: [...], H1: [...], ...}: P&L per rule at each check since the Dec 23 fixes.
+    Realized = positions opened since the fixes that had settled by then; unrealized = as logged."""
     rows = T.read_csv(PNL_HISTORY_CSV)
     if not rows:
         return None
-    cutoff = (T.utcnow() - dt.timedelta(days=30)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    settled_at = {(r["event_slug"], r["bucket"]): (int(r["won"]), r.get("settled_utc") or "")
+                  for r in T.read_csv(RESULTS_CSV)}
+    pos = {}
+    for x in stats_fills():
+        q = pos.setdefault((x["rule"], x["event_slug"], x["bucket"]), [0.0, 0.0])
+        q[0] += float(x["dollars"])
+        q[1] += float(x["shares"])
+    done = []  # (settled_utc, rule, pnl)
+    for (rule, slug, bucket), (d, sh) in pos.items():
+        s = settled_at.get((slug, bucket))
+        if s is not None and s[1]:
+            done.append((s[1], rule, sh * s[0] - d))
+    done.sort()
+    # Older positions still open at the cutoff carry unrealized P&L into the log, so the chart starts
+    # once the last of them (counted rules) has settled.
+    start = FIXES_FROM_UTC
+    old = {}
+    for x in T.read_csv(FILLS_CSV):
+        if x["logged_utc"] < FIXES_FROM_UTC and x["rule"] in PORTFOLIO:
+            old[(x["event_slug"], x["bucket"])] = 1
+    for k in old:
+        s = settled_at.get(k)
+        if s is not None and s[1] > start:
+            start = s[1]
     by_t = {}
     for r in rows:
-        if r["logged_utc"] < cutoff or r["rule"] not in RULES:
+        if r["logged_utc"] < start or r["rule"] not in RULES:
             continue
-        by_t.setdefault(r["logged_utc"], {})[r["rule"]] = (T.fnum(r["realized"]) or 0) + (T.fnum(r["unrealized"]) or 0)
+        by_t.setdefault(r["logged_utc"], {})[r["rule"]] = T.fnum(r["unrealized"]) or 0
     ts = sorted(by_t)
     out = {"t": [utc_to_home(t).replace(",", "") for t in ts]}
     for rule in RULES:
-        last, ser = 0.0, []
+        ser, k, real, unr = [], 0, 0.0, 0.0
+        mine = [x for x in done if x[1] == rule]
         for t in ts:
-            last = by_t[t].get(rule, last)
-            ser.append(round(last, 2))
+            while k < len(mine) and mine[k][0] <= t:
+                real += mine[k][2]
+                k += 1
+            unr = by_t[t].get(rule, unr)
+            ser.append(round(real + unr, 2))
         out[rule] = ser
     out["ALL"] = [round(sum(out[r][i] for r in PORTFOLIO), 2) for i in range(len(ts))]
     return out
