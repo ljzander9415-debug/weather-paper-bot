@@ -1548,3 +1548,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-28T07:50:00Z,Polymarket.com,L2,lowest-temperature-in-helsinki-on-december-28-2026|2°C,Helsinki,2026-12-28,yes,0.8,0.97,5.82,0,0,0,0.59,
 2026-12-28T08:55:00Z,Polymarket.com,L2,lowest-temperature-in-milan-on-december-28-2026|-1°C,Milan,2026-12-28,yes,0.685,0.99,32.82,0,0,0,0.34,
 2026-12-28T08:55:00Z,Polymarket.com,LN,lowest-temperature-in-milan-on-december-28-2026|NO: -2°C,Milan,2026-12-28,no,0.6285,0.98,4.9,0,0,0,0.237,
+2026-12-28T09:15:00Z,Polymarket.com,L2,lowest-temperature-in-milan-on-december-28-2026|-1°C,Milan,2026-12-28,yes,0.685,,0,0,0,0,0.39,
