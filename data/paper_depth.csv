@@ -1587,3 +1587,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-28T14:15:00Z,Polymarket.com,H2,highest-temperature-in-warsaw-on-december-28-2026|5°C,Warsaw,2026-12-28,yes,0.36,0.31,12.61,44.01,133.71,5,0.28,
 2026-12-28T14:15:00Z,Polymarket.com,FN,lowest-temperature-in-miami-on-december-28-2026|NO: 53°F or below,Miami,2026-12-28,no,0.92,0.999,59.94,0,0,0,0.764,
 2026-12-28T14:50:00Z,Polymarket.com,L1,lowest-temperature-in-amsterdam-on-december-28-2026|8°C,Amsterdam,2026-12-28,yes,0.545,0.59,11.8,0,0,0,0.46,
+2026-12-28T14:55:00Z,Polymarket.com,LM,lowest-temperature-in-paris-on-december-28-2026|8°C,Paris,2026-12-28,yes,0.525,0.54,5.4,0,0,0,0.5,
