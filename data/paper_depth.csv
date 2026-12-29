@@ -1715,3 +1715,5 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-29T21:00:00Z,Polymarket.com,H1,highest-temperature-in-dallas-on-december-29-2026|56°F to 57°F,Dallas,2026-12-29,yes,0.82,0.79,31.6,252.62,316.27,2,0.74,
 2026-12-29T21:05:00Z,Polymarket.com,H1,highest-temperature-in-panama-city-on-december-29-2026|33°C,Panama City,2026-12-29,yes,0.675,,0,0,0,0,0.23,
 2026-12-29T21:10:00Z,Polymarket.com,H1,highest-temperature-in-panama-city-on-december-29-2026|33°C,Panama City,2026-12-29,yes,0.675,,0,0,0,0,0.21,
+2026-12-29T21:15:00Z,Polymarket.com,H1,highest-temperature-in-panama-city-on-december-29-2026|33°C,Panama City,2026-12-29,yes,0.675,,0,0,0,0,0.23,
+2026-12-29T21:15:00Z,Polymarket.com,H1,highest-temperature-in-mexico-city-on-december-29-2026|20°C,Mexico City,2026-12-29,yes,0.678,0.699,10.48,0,0,0,0.537,
