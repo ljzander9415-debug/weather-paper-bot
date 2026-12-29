@@ -966,3 +966,5 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-29T09:00:00Z,LN,low,lowest-temperature-in-london-on-december-29-2026,London,EGLC,2026-12-29,C,2026-12-29 09:00,NO: 6°C,0.881,0.767,0.995,81.61,0.78,1.006,7,9,1000
 2026-12-29T09:00:00Z,L2,low,lowest-temperature-in-munich-on-december-29-2026,Munich,EDDM,2026-12-29,C,2026-12-29 10:00,5°C,0.735,0.57,0.9,46.0,0.76,1.015,5,7,1000
 2026-12-29T09:00:00Z,LN,low,lowest-temperature-in-munich-on-december-29-2026,Munich,EDDM,2026-12-29,C,2026-12-29 10:00,NO: 4°C,0.82,0.7,0.94,20.0,0.76,1.015,5,7,1000
+2026-12-29T09:10:00Z,H2,high,highest-temperature-in-taipei-on-december-29-2026,Taipei,RCSS,2026-12-29,C,2026-12-29 17:10,18°C or below,0.709,0.668,0.75,275.0,0.75,1.04,18,17,1000
+2026-12-29T09:10:00Z,HN,high,highest-temperature-in-taipei-on-december-29-2026,Taipei,RCSS,2026-12-29,C,2026-12-29 17:10,NO: 19°C,0.755,0.71,0.8,31.89,0.66,1.04,18,17,1000

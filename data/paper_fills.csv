@@ -955,3 +955,4 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-29T07:10:00Z,H1,highest-temperature-in-guangzhou-on-december-29-2026,17°C,2026-12-29,0.698,5.0,3.49,1
 2026-12-29T07:10:00Z,H1,highest-temperature-in-guangzhou-on-december-29-2026,17°C,2026-12-29,0.699,78.27,54.71,1
 2026-12-29T07:10:00Z,H1,highest-temperature-in-guangzhou-on-december-29-2026,17°C,2026-12-29,0.7,5.0,3.5,1
+2026-12-29T09:10:00Z,H2,highest-temperature-in-taipei-on-december-29-2026,18°C or below,2026-12-29,0.75,133.33,100.0,1
