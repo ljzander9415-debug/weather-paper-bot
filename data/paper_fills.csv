@@ -949,3 +949,5 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-29T05:10:00Z,LM,lowest-temperature-in-sao-paulo-on-december-29-2026,23°C,2026-12-29,0.66,5.0,3.3,0
 2026-12-29T06:20:00Z,LM,lowest-temperature-in-nyc-on-december-29-2026,40°F to 41°F,2026-12-29,0.78,40.0,31.2,1
 2026-12-29T06:20:00Z,LM,lowest-temperature-in-nyc-on-december-29-2026,40°F to 41°F,2026-12-29,0.79,6.25,4.94,1
+2026-12-29T06:55:00Z,LM,lowest-temperature-in-miami-on-december-29-2026,54°F to 55°F,2026-12-29,0.57,6.91,3.94,0
+2026-12-29T06:55:00Z,LM,lowest-temperature-in-miami-on-december-29-2026,54°F to 55°F,2026-12-29,0.58,165.62,96.06,0
