@@ -1698,3 +1698,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-29T17:05:00Z,Polymarket.com,LN,lowest-temperature-in-miami-on-december-29-2026|NO: 54°F to 55°F,Miami,2026-12-29,no,0.662,0.957,45.9,0,0,0,0.327,
 2026-12-29T17:05:00Z,Polymarket.com,LM,lowest-temperature-in-hong-kong-on-december-30-2026|18°C,Hong Kong,2026-12-30,yes,0.84,0.84,4.2,4.2,5.0,1,0.78,
 2026-12-29T17:40:00Z,Polymarket.com,LN,lowest-temperature-in-los-angeles-on-december-29-2026|NO: 50°F to 51°F,Los Angeles,2026-12-29,no,0.858,0.999,59.94,0,0,0,0.677,
+2026-12-29T17:45:00Z,Polymarket.com,LM,lowest-temperature-in-shanghai-on-december-30-2026|6°C,Shanghai,2026-12-30,yes,0.645,0.88,4.4,0,0,0,0.37,
