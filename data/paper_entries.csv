@@ -973,3 +973,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-29T10:20:00Z,FN,low,lowest-temperature-in-ankara-on-december-29-2026,Ankara,LTAC,2026-12-29,C,2026-12-29 13:20,NO: -3°C,0.835,0.671,0.999,60.0,,1.065,,,1000
 2026-12-29T10:30:00Z,L1,low,lowest-temperature-in-amsterdam-on-december-29-2026,Amsterdam,EHAM,2026-12-29,C,2026-12-29 11:30,8°C,0.64,0.31,0.97,5.75,0.83,0.936,,,1000
 2026-12-29T10:50:00Z,LN,low,lowest-temperature-in-ankara-on-december-29-2026,Ankara,LTAC,2026-12-29,C,2026-12-29 13:50,NO: 1°C,0.67,0.38,0.96,5.0,0.54,0.934,2,4,1000
+2026-12-29T10:55:00Z,LN,low,lowest-temperature-in-helsinki-on-december-29-2026,Helsinki,EFHK,2026-12-29,C,2026-12-29 12:55,NO: 1°C,0.705,0.44,0.97,30.0,,1.115,2,4,1000
