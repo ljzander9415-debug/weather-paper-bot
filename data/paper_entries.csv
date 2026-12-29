@@ -962,3 +962,7 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-29T08:00:00Z,H1,high,highest-temperature-in-taipei-on-december-29-2026,Taipei,RCSS,2026-12-29,C,2026-12-29 16:00,18°C or below,0.6715,0.603,0.74,50.0,0.728,1.037,,,1000
 2026-12-29T08:30:00Z,FN,low,lowest-temperature-in-ankara-on-december-29-2026,Ankara,LTAC,2026-12-29,C,2026-12-29 11:30,NO: -2°C,0.8,0.61,0.99,,,1.121,,,1000
 2026-12-29T08:30:00Z,FN,low,lowest-temperature-in-ankara-on-december-29-2026,Ankara,LTAC,2026-12-29,C,2026-12-29 11:30,NO: -1°C,0.81,0.63,0.99,,,1.121,,,1000
+2026-12-29T09:00:00Z,H1,high,highest-temperature-in-taipei-on-december-29-2026,Taipei,RCSS,2026-12-29,C,2026-12-29 17:00,18°C or below,0.636,0.539,0.733,5.0,0.705,1.032,,,1000
+2026-12-29T09:00:00Z,LN,low,lowest-temperature-in-london-on-december-29-2026,London,EGLC,2026-12-29,C,2026-12-29 09:00,NO: 6°C,0.881,0.767,0.995,81.61,0.78,1.006,7,9,1000
+2026-12-29T09:00:00Z,L2,low,lowest-temperature-in-munich-on-december-29-2026,Munich,EDDM,2026-12-29,C,2026-12-29 10:00,5°C,0.735,0.57,0.9,46.0,0.76,1.015,5,7,1000
+2026-12-29T09:00:00Z,LN,low,lowest-temperature-in-munich-on-december-29-2026,Munich,EDDM,2026-12-29,C,2026-12-29 10:00,NO: 4°C,0.82,0.7,0.94,20.0,0.76,1.015,5,7,1000
