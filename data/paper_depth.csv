@@ -1664,3 +1664,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-29T10:20:00Z,Polymarket.com,FN,lowest-temperature-in-ankara-on-december-29-2026|NO: -3°C,Ankara,2026-12-29,no,0.895,0.999,59.94,0,0,0,0.671,
 2026-12-29T10:30:00Z,Polymarket.com,LN,lowest-temperature-in-munich-on-december-29-2026|NO: 4°C,Munich,2026-12-29,no,0.84,0.97,29.1,0,0,0,0.69,
 2026-12-29T10:30:00Z,Polymarket.com,L1,lowest-temperature-in-amsterdam-on-december-29-2026|8°C,Amsterdam,2026-12-29,yes,0.66,0.97,5.58,0,0,0,0.31,
+2026-12-29T10:50:00Z,Polymarket.com,LN,lowest-temperature-in-ankara-on-december-29-2026|NO: 1°C,Ankara,2026-12-29,no,0.69,0.96,4.8,0,0,0,0.38,
