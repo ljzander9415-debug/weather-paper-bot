@@ -935,3 +935,5 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-29T00:00:00Z,LM,low,lowest-temperature-in-helsinki-on-december-29-2026,Helsinki,EFHK,2026-12-29,C,2026-12-29 02:00,1°C,0.54,0.42,0.66,5.0,,1.116,,,1000
 2026-12-29T00:20:00Z,LN,low,lowest-temperature-in-wellington-on-december-29-2026,Wellington,NZWN,2026-12-29,C,2026-12-29 13:20,NO: 17°C,0.62,0.48,0.76,46.0,0.57,0.915,18,20,1000
 2026-12-29T00:20:00Z,LN,low,lowest-temperature-in-tokyo-on-december-29-2026,Tokyo,RJTT,2026-12-29,C,2026-12-29 09:20,NO: 2°C,0.894,0.79,0.998,70.0,0.8,1.084,3,8,1000
+2026-12-29T00:35:00Z,LM,low,lowest-temperature-in-wellington-on-december-29-2026,Wellington,NZWN,2026-12-29,C,2026-12-29 13:35,17°C,0.55,0.16,0.94,16.0,0.48,1.385,,,1000
+2026-12-29T00:35:00Z,LM,low,lowest-temperature-in-milan-on-december-29-2026,Milan,LIMC,2026-12-29,C,2026-12-29 01:35,-2°C,0.585,0.57,0.6,20.0,0.57,1.021,,,1000
