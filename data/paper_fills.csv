@@ -956,3 +956,8 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-29T07:10:00Z,H1,highest-temperature-in-guangzhou-on-december-29-2026,17°C,2026-12-29,0.699,78.27,54.71,1
 2026-12-29T07:10:00Z,H1,highest-temperature-in-guangzhou-on-december-29-2026,17°C,2026-12-29,0.7,5.0,3.5,1
 2026-12-29T09:10:00Z,H2,highest-temperature-in-taipei-on-december-29-2026,18°C or below,2026-12-29,0.75,133.33,100.0,1
+2026-12-29T12:00:00Z,LN,lowest-temperature-in-ankara-on-december-29-2026,NO: 1°C,2026-12-29,0.62,25.0,15.5,1
+2026-12-29T12:00:00Z,LN,lowest-temperature-in-ankara-on-december-29-2026,NO: 1°C,2026-12-29,0.63,10.0,6.3,1
+2026-12-29T12:00:00Z,LN,lowest-temperature-in-helsinki-on-december-29-2026,NO: 1°C,2026-12-29,0.69,31.09,21.45,0
+2026-12-29T12:00:00Z,LN,lowest-temperature-in-helsinki-on-december-29-2026,NO: 1°C,2026-12-29,0.71,7.05,5.01,0
+2026-12-29T12:00:00Z,L2,lowest-temperature-in-helsinki-on-december-29-2026,2°C,2026-12-29,0.62,20.0,12.4,0
