@@ -958,3 +958,5 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-29T07:10:00Z,H1,high,highest-temperature-in-guangzhou-on-december-29-2026,Guangzhou,ZGGG,2026-12-29,C,2026-12-29 15:10,17°C,0.647,0.645,0.649,5.0,0.629,1.01,,,1000
 2026-12-29T07:15:00Z,H1,high,highest-temperature-in-tokyo-on-december-29-2026,Tokyo,RJTT,2026-12-29,C,2026-12-29 16:15,11°C,0.787,0.584,0.99,8.0,0.99,0.907,,,1000
 2026-12-29T07:45:00Z,H1,high,highest-temperature-in-taipei-on-december-29-2026,Taipei,RCSS,2026-12-29,C,2026-12-29 15:45,18°C or below,0.605,0.487,0.723,10.0,0.728,1.052,,,1000
+2026-12-29T08:00:00Z,H1,high,highest-temperature-in-tokyo-on-december-29-2026,Tokyo,RJTT,2026-12-29,C,2026-12-29 17:00,11°C,0.7725,0.548,0.997,529.8,0.622,0.937,,,1000
+2026-12-29T08:00:00Z,H1,high,highest-temperature-in-taipei-on-december-29-2026,Taipei,RCSS,2026-12-29,C,2026-12-29 16:00,18°C or below,0.6715,0.603,0.74,50.0,0.728,1.037,,,1000
