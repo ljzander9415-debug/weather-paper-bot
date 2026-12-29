@@ -1687,3 +1687,5 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-29T14:00:00Z,Polymarket.com,H2,highest-temperature-in-amsterdam-on-december-29-2026|10°C,Amsterdam,2026-12-29,yes,0.91,0.88,17.6,48.17,54.03,3,0.82,
 2026-12-29T14:00:00Z,Polymarket.com,HN,highest-temperature-in-amsterdam-on-december-29-2026|NO: 11°C,Amsterdam,2026-12-29,no,0.92,0.88,23.5,68.75,76.38,3,0.83,
 2026-12-29T14:20:00Z,Polymarket.com,H1,highest-temperature-in-amsterdam-on-december-29-2026|10°C,Amsterdam,2026-12-29,yes,0.82,0.89,4.45,0,0,0,0.74,
+2026-12-29T15:00:00Z,Polymarket.com,H1,highest-temperature-in-madrid-on-december-29-2026|17°C,Madrid,2026-12-29,yes,0.82,0.88,7.33,0,0,0,0.73,
+2026-12-29T15:00:00Z,Polymarket.com,LN,lowest-temperature-in-austin-on-december-29-2026|NO: 26°F to 27°F,Austin,2026-12-29,no,0.888,0.999,59.94,0,0,0,0.737,
