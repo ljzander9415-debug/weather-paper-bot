@@ -1643,3 +1643,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-29T04:20:00Z,Polymarket.com,LM,lowest-temperature-in-sao-paulo-on-december-29-2026|23°C,Sao Paulo,2026-12-29,yes,0.665,0.69,3.45,0,0,0,0.6,
 2026-12-29T06:05:00Z,Polymarket.com,H1,highest-temperature-in-tokyo-on-december-29-2026|11°C,Tokyo,2026-12-29,yes,0.82,0.97,124.63,0,0,0,0.6,
 2026-12-29T06:10:00Z,Polymarket.com,L1,lowest-temperature-in-helsinki-on-december-29-2026|1°C,Helsinki,2026-12-29,yes,0.52,0.66,3.3,0,0,0,0.33,
+2026-12-29T06:20:00Z,Polymarket.com,LM,lowest-temperature-in-nyc-on-december-29-2026|40°F to 41°F,NYC,2026-12-29,yes,0.79,0.78,31.2,36.14,46.25,2,0.76,
