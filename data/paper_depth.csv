@@ -1648,3 +1648,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-29T07:00:00Z,Polymarket.com,H1,highest-temperature-in-chongqing-on-december-29-2026|10°C,Chongqing,2026-12-29,yes,0.82,0.93,116.25,0,0,0,0.7,
 2026-12-29T07:00:00Z,Polymarket.com,H1,highest-temperature-in-chengdu-on-december-29-2026|13°C,Chengdu,2026-12-29,yes,0.725,0.78,7.04,0,0,0,0.53,
 2026-12-29T07:00:00Z,Polymarket.com,L1,lowest-temperature-in-munich-on-december-29-2026|5°C,Munich,2026-12-29,yes,0.72,0.75,7.5,0,0,0,0.61,
+2026-12-29T07:10:00Z,Polymarket.com,H1,highest-temperature-in-guangzhou-on-december-29-2026|17°C,Guangzhou,2026-12-29,yes,0.707,0.697,3.48,65.19,93.27,4,0.645,
