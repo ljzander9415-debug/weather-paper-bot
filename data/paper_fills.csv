@@ -945,3 +945,4 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-29T02:25:00Z,H2,highest-temperature-in-wellington-on-december-29-2026,20°C,2026-12-29,0.92,20.0,18.4,0
 2026-12-29T02:25:00Z,HN,highest-temperature-in-wellington-on-december-29-2026,NO: 21°C,2026-12-29,0.91,20.85,18.97,0
 2026-12-29T02:25:00Z,HN,highest-temperature-in-wellington-on-december-29-2026,NO: 21°C,2026-12-29,0.92,15.04,13.84,0
+2026-12-29T02:40:00Z,LM,lowest-temperature-in-paris-on-december-29-2026,8°C,2026-12-29,0.6,120.25,72.15,0
