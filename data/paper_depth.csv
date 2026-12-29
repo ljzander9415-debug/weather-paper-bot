@@ -1723,3 +1723,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-29T21:50:00Z,Polymarket.com,LM,lowest-temperature-in-chengdu-on-december-30-2026|6°C,Chengdu,2026-12-30,yes,0.535,0.7,3.5,0,0,0,0.34,
 2026-12-29T22:00:00Z,Polymarket.com,H1,highest-temperature-in-panama-city-on-december-29-2026|33°C,Panama City,2026-12-29,yes,0.675,,0,0,0,0,0.31,
 2026-12-29T22:05:00Z,Polymarket.com,H1,highest-temperature-in-panama-city-on-december-29-2026|33°C,Panama City,2026-12-29,yes,0.675,0.998,13.74,0,0,0,0.217,
+2026-12-29T22:35:00Z,Polymarket.com,LM,lowest-temperature-in-jeddah-on-december-30-2026|22°C,Jeddah,2026-12-30,yes,0.605,0.69,3.45,0,0,0,0.48,

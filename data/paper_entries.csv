@@ -1019,3 +1019,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-29T21:50:00Z,LM,low,lowest-temperature-in-chengdu-on-december-30-2026,Chengdu,ZUUU,2026-12-30,C,2026-12-30 05:50,6°C,0.515,0.34,0.69,5.0,,0.815,,,1000
 2026-12-29T22:00:00Z,H1,high,highest-temperature-in-panama-city-on-december-29-2026,Panama City,MPMG,2026-12-29,C,2026-12-29 17:00,33°C,0.655,0.31,1.0,,0.95,0.655,,,1000
 2026-12-29T22:20:00Z,H1,high,highest-temperature-in-mexico-city-on-december-29-2026,Mexico City,MMMX,2026-12-29,C,2026-12-29 16:20,20°C,0.644,0.4,0.888,10.0,0.723,1.077,,,1000
+2026-12-29T22:35:00Z,LM,low,lowest-temperature-in-jeddah-on-december-30-2026,Jeddah,OEJN,2026-12-30,C,2026-12-30 01:35,22°C,0.585,0.48,0.69,5.0,,1.091,,,1000
