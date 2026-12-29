@@ -1625,3 +1625,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-29T00:00:00Z,Polymarket.com,L1,lowest-temperature-in-tokyo-on-december-29-2026|3°C,Tokyo,2026-12-29,yes,0.71,,0,0,0,0,0.12,
 2026-12-29T00:00:00Z,Polymarket.com,LM,lowest-temperature-in-helsinki-on-december-29-2026|1°C,Helsinki,2026-12-29,yes,0.56,0.66,3.3,0,0,0,0.42,
 2026-12-29T00:05:00Z,Polymarket.com,L1,lowest-temperature-in-tokyo-on-december-29-2026|3°C,Tokyo,2026-12-29,yes,0.71,,0,0,0,0,0.13,
+2026-12-29T00:10:00Z,Polymarket.com,L1,lowest-temperature-in-tokyo-on-december-29-2026|3°C,Tokyo,2026-12-29,yes,0.71,,0,0,0,0,0.52,
