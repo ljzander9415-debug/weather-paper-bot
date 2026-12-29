@@ -1637,3 +1637,5 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-29T02:00:00Z,Polymarket.com,LM,lowest-temperature-in-paris-on-december-29-2026|8°C,Paris,2026-12-29,yes,0.62,0.66,68.66,0,0,0,0.58,
 2026-12-29T02:15:00Z,Polymarket.com,LN,lowest-temperature-in-beijing-on-december-29-2026|NO: -10°C,Beijing,2026-12-29,no,0.864,0.999,59.94,0,0,0,0.689,
 2026-12-29T02:20:00Z,Polymarket.com,LM,lowest-temperature-in-munich-on-december-29-2026|5°C,Munich,2026-12-29,yes,0.53,0.7,3.5,0,0,0,0.34,
+2026-12-29T02:35:00Z,Polymarket.com,L1,lowest-temperature-in-wellington-on-december-29-2026|17°C,Wellington,2026-12-29,yes,0.52,0.78,16.38,0,0,0,0.05,
+2026-12-29T02:35:00Z,Polymarket.com,LM,lowest-temperature-in-amsterdam-on-december-29-2026|8°C,Amsterdam,2026-12-29,yes,0.62,0.82,4.1,0,0,0,0.42,
