@@ -4,3 +4,4 @@ logged_utc,event_slug,city,kind,date,local_time,ranges,sum_ask,cost,profit_pct
 2026-12-24T03:20:00Z,lowest-temperature-in-paris-on-december-24-2026,Paris,low,2026-12-24,2026-12-24 04:20,11,0.982,0.9866,1.35
 2026-12-24T15:30:00Z,highest-temperature-in-karachi-on-december-24-2026,Karachi,high,2026-12-24,2026-12-24 20:30,11,0.978,0.9823,1.8
 2026-12-29T04:55:00Z,highest-temperature-in-beijing-on-december-29-2026,Beijing,high,2026-12-29,2026-12-29 12:55,11,0.94,0.9442,5.91
+2026-12-29T19:00:00Z,highest-temperature-in-dallas-on-december-29-2026,Dallas,high,2026-12-29,2026-12-29 13:00,11,0.981,0.9854,1.49
