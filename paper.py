@@ -79,7 +79,7 @@ RULES = {
 }
 # Dec 29: switched off after a week of live paper since the Dec 23 fixes (H2 -$140, LN -$104, HN -$69,
 # LM -$35). Their signals are still logged, but they take no paper positions and don't count.
-OFF_RULES = {"H2", "HN", "LN", "LM"}
+OFF_RULES = {"H2", "HN", "LN", "LM", "FN"}  # FN off Dec 29: ~+1% at real prices
 for _r in OFF_RULES:
     RULES[_r]["test"] = True
 PORTFOLIO = [r for r, m in RULES.items() if not m.get("test")]   # the rules that count toward totals
@@ -105,6 +105,13 @@ BUY_WINDOW_MIN = 30   # Dec 22: only buy within this many minutes of the signal 
 MAKER_RULES = {"L1", "L2", "LN", "LM"}
 MAKER_OVER_SIGNAL = 0.02
 MAKER_WINDOW_MIN = 120
+MAKER_WINDOW_RULE = {"H1": 30}  # H1 re-signals hourly, so its order lives 30 min per signal
+# Dec 29: a waiting buy order also fills when real sellers trade at or below its price (Polymarket's
+# public trade feed). We count only half of that volume, since other buyers sit at the same price.
+TRADE_FILL_SHARE = 0.5
+# Tested Dec 29 on a week of live signals and left OFF: orders that sellers trade into are the losers
+# (H1 11-10, -35%; L1/L2 almost no such trades). Sellers dumping at our price know something.
+USE_TRADE_FILLS = False
 CITY_DAY_MAX = 150.0
 HIGHS_MARKET_MAX = 100.0  # Dec 28: H1, H2 and HN on one highs market are one bet ("the high is set")
 HIGHS_RULES = {"H1", "H2", "HN"}
@@ -219,7 +226,7 @@ def parse_market_event(e):
                 outcomes = None
         buckets.append({"label": label, "lo": rng[0], "hi": rng[1], "bid": bid, "ask": ask,
                         "last": T.fnum(mk.get("lastTradePrice")), "closed": bool(mk.get("closed")),
-                        "token": T.first_token(mk.get("clobTokenIds")),
+                        "token": T.first_token(mk.get("clobTokenIds")), "cond": mk.get("conditionId"),
                         "fee": mk.get("takerBaseFee"),
                         "yes_price": T.fnum(outcomes[0]) if outcomes else None})
     unit = "F" if any(re.search(r"\d\s*°?\s*F\b", b["label"]) for b in buckets) else "C"
@@ -248,7 +255,7 @@ def no_side(b, token):
     inv = lambda x: None if x is None else round(1 - x, 4)  # noqa: E731
     return {"label": NO_PREFIX + b["label"], "lo": b["lo"], "hi": b["hi"], "no_of": b["label"],
             "bid": inv(b["ask"]), "ask": inv(b["bid"]) if b["bid"] else None, "last": inv(b["last"]),
-            "closed": b["closed"], "token": token, "fee": b["fee"], "yes_price": inv(b["yes_price"])}
+            "closed": b["closed"], "token": token, "fee": b["fee"], "yes_price": inv(b["yes_price"]), "cond": b.get("cond")}
 
 
 def all_buckets(e):
@@ -297,6 +304,38 @@ def ask_size(token):
         return round(asks[0][1], 2) if asks else None
     except Exception:  # noqa: BLE001
         return None
+
+
+def sold_at_or_below(cond, token, start, end, price):
+    """Shares of `token` that sellers traded at or below `price` between start and end (epoch seconds).
+    Uses Polymarket's Data API v2 trade feed (newest first; it filters by condition_id and side only)."""
+    if end <= start or not cond:
+        return 0.0
+    tot, cur = 0.0, None
+    for _ in range(5):
+        params = {"condition_id": cond, "side": "SELL", "limit": 500}
+        if cur:
+            params["cursor"] = cur
+        try:
+            k = T.get_json("https://data-api.polymarket.com/v2/trades", params, retries=2)
+        except Exception:  # noqa: BLE001
+            return tot
+        rows = (k or {}).get("data") or []
+        oldest = None
+        for x in rows:
+            try:
+                ts = int(x["timestamp"])
+                oldest = ts if oldest is None else min(oldest, ts)
+                if (str(x.get("token_id")) == str(token) and start <= ts <= end
+                        and float(x["price"]) <= price + 1e-9):
+                    tot += float(x["size"])
+            except (KeyError, TypeError, ValueError):
+                continue
+        pg = (k or {}).get("pagination") or {}
+        if not rows or not pg.get("has_more") or (oldest is not None and oldest < start):
+            break
+        cur = pg.get("next_cursor")
+    return tot
 
 
 def ask_levels(token):
@@ -412,7 +451,7 @@ def scale_in(events, entries, now):
         except (ValueError, TypeError):
             age = 0
         maker = r["rule"] in MAKER_RULES
-        if age > (MAKER_WINDOW_MIN if maker else BUY_WINDOW_MIN):
+        if age > (MAKER_WINDOW_RULE.get(r["rule"], MAKER_WINDOW_MIN) if maker else BUY_WINDOW_MIN):
             continue  # too long after the signal: the market may have moved on
         cd = city_day(r["event_slug"])
         if city_spent.get(cd, 0.0) >= CITY_DAY_MAX - 1:
@@ -468,6 +507,25 @@ def scale_in(events, entries, now):
             if st.get("first_price") is None:
                 st["first_price"] = pr
             left -= d
+        # waiting orders: sellers who traded at or below our price since the last check
+        if USE_TRADE_FILLS and maker and left >= 1 and b.get("cond") and b.get("token"):
+            since = st.get("trade_ts") or int(dt.datetime.strptime(latest_sig.get(key) or r["logged_utc"],
+                                                                  "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc).timestamp())
+            nowts = int(now.replace(tzinfo=dt.timezone.utc).timestamp())
+            vol = sold_at_or_below(b["cond"], b["token"], since, nowts, cap)
+            st["trade_ts"] = nowts
+            sh = min(vol * TRADE_FILL_SHARE, left / cap) if vol else 0
+            if sh >= MIN_SHARES:
+                d = round(sh * cap, 2)
+                fills.append({"logged_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "rule": r["rule"],
+                              "event_slug": r["event_slug"], "bucket": r["bucket"], "date": r["date"],
+                              "price": cap, "shares": round(sh, 2), "dollars": d, "first": 1 if st["dollars"] == 0 else 0})
+                st["dollars"] = round(st["dollars"] + d, 2)
+                city_spent[cd] = city_spent.get(cd, 0.0) + d
+                if hi_rule:
+                    highs_spent[r["event_slug"]] = highs_spent.get(r["event_slug"], 0.0) + d
+                if st.get("first_price") is None:
+                    st["first_price"] = cap
         st["seen"] = {str(k): v for k, v in lv.items()}
     # forget positions from older market days
     cutoff = (now.date() - dt.timedelta(days=3)).isoformat()
