@@ -1053,3 +1053,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-30T04:35:00Z,LN,low,lowest-temperature-in-karachi-on-december-30-2026,Karachi,OPKC,2026-12-30,C,2026-12-30 09:35,NO: 14°C,0.715,0.46,0.97,25.0,,0.931,15,17,1000
 2026-12-30T05:00:00Z,L1,low,lowest-temperature-in-moscow-on-december-30-2026,Moscow,UUWW,2026-12-30,C,2026-12-30 08:00,0°C,0.635,0.3,0.97,11.0,0.7,1.044,,,1000
 2026-12-30T05:05:00Z,L1,low,lowest-temperature-in-jeddah-on-december-30-2026,Jeddah,OEJN,2026-12-30,C,2026-12-30 08:05,23°C,0.75,0.71,0.79,5.0,0.7,1.0,,,1000
+2026-12-30T05:30:00Z,LM,low,lowest-temperature-in-paris-on-december-30-2026,Paris,LFPB,2026-12-30,C,2026-12-30 06:30,8°C,0.67,0.47,0.87,11.0,0.68,1.051,,,1000
