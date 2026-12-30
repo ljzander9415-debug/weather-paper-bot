@@ -998,3 +998,5 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-30T15:20:00Z,H1,highest-temperature-in-madrid-on-december-30-2026,10°C,2026-12-30,0.64,5.0,3.2,0
 2026-12-30T15:20:00Z,H1,highest-temperature-in-madrid-on-december-30-2026,10°C,2026-12-30,0.65,5.0,3.25,0
 2026-12-30T15:20:00Z,H1,highest-temperature-in-madrid-on-december-30-2026,10°C,2026-12-30,0.66,17.99,11.87,0
+2026-12-30T18:05:00Z,H1,highest-temperature-in-buenos-aires-on-december-30-2026,23°C,2026-12-30,0.744,19.26,14.33,0
+2026-12-30T18:05:00Z,H1,highest-temperature-in-buenos-aires-on-december-30-2026,23°C,2026-12-30,0.745,5.0,3.73,0
