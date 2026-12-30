@@ -1740,3 +1740,5 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-30T02:50:00Z,Polymarket.com,L2,lowest-temperature-in-los-angeles-on-december-29-2026|52°F to 53°F,Los Angeles,2026-12-29,yes,0.7855,0.999,59.94,0,0,0,0.532,
 2026-12-30T04:25:00Z,Polymarket.com,L1,lowest-temperature-in-shenzhen-on-december-30-2026|16°C,Shenzhen,2026-12-30,yes,0.785,,0,0,0,0,0.53,
 2026-12-30T04:25:00Z,Polymarket.com,L2,lowest-temperature-in-shenzhen-on-december-30-2026|16°C,Shenzhen,2026-12-30,yes,0.785,,0,0,0,0,0.53,
+2026-12-30T04:30:00Z,Polymarket.com,L1,lowest-temperature-in-shenzhen-on-december-30-2026|16°C,Shenzhen,2026-12-30,yes,0.785,,0,0,0,0,0.56,
+2026-12-30T04:30:00Z,Polymarket.com,L2,lowest-temperature-in-shenzhen-on-december-30-2026|16°C,Shenzhen,2026-12-30,yes,0.785,,0,0,0,0,0.56,
