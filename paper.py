@@ -77,6 +77,11 @@ RULES = {
     "LM": {"kind": "low", "desc": "Test: lows momentum (range up 10c+ in the last hour), 50-90c, one per market",
            "bt_cost": 0.06, "max_ask": 0.93, "mid": (0.50, 0.90), "test": True},
 }
+# Dec 29: switched off after a week of live paper since the Dec 23 fixes (H2 -$140, LN -$104, HN -$69,
+# LM -$35). Their signals are still logged, but they take no paper positions and don't count.
+OFF_RULES = {"H2", "HN", "LN", "LM"}
+for _r in OFF_RULES:
+    RULES[_r]["test"] = True
 PORTFOLIO = [r for r, m in RULES.items() if not m.get("test")]   # the rules that count toward totals
 L1_SKIP_STATIONS = {"EGLC", "LFPB", "KLGA"}
 L1_FROM_HOUR = 8   # local hour L1 starts buying
@@ -388,7 +393,7 @@ def scale_in(events, entries, now):
         if cd:
             city_spent[cd] = city_spent.get(cd, 0.0) + v.get("dollars", 0.0)
     for r in entries:
-        if r["rule"] not in RULES or not counts(r):
+        if r["rule"] not in RULES or not counts(r) or r["rule"] in OFF_RULES:
             continue
         key = f'{r["rule"]}|{r["event_slug"]}|{r["bucket"]}'
         if key in done_keys:
