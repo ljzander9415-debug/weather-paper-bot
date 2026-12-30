@@ -1734,3 +1734,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-29T23:25:00Z,Polymarket.com,L1,lowest-temperature-in-seoul-on-december-30-2026|-3°C,Seoul (Incheon),2026-12-30,yes,0.81,0.989,9.86,0,0,0,0.591,
 2026-12-30T00:30:00Z,Polymarket.com,L2,lowest-temperature-in-tokyo-on-december-30-2026|6°C,Tokyo,2026-12-30,yes,0.595,0.99,12.92,0,0,0,0.16,
 2026-12-30T00:30:00Z,Polymarket.com,LN,lowest-temperature-in-tokyo-on-december-30-2026|NO: 5°C,Tokyo,2026-12-30,no,0.67,,0,0,0,0,0.31,
+2026-12-30T00:55:00Z,Polymarket.com,HN,highest-temperature-in-seattle-on-december-29-2026|NO: 52°F to 53°F,Seattle,2026-12-29,no,0.92,0.995,52.78,0,0,0,0.801,
