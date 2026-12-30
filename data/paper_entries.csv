@@ -1081,3 +1081,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-30T13:00:00Z,H2,high,highest-temperature-in-helsinki-on-december-30-2026,Helsinki,EFHK,2026-12-30,C,2026-12-30 15:00,2°C,0.835,0.81,0.86,5.0,0.89,1.002,2,1,1000
 2026-12-30T13:00:00Z,HN,high,highest-temperature-in-helsinki-on-december-30-2026,Helsinki,EFHK,2026-12-30,C,2026-12-30 15:00,NO: 3°C,0.845,0.82,0.87,25.61,0.86,1.002,2,1,1000
 2026-12-30T13:05:00Z,LM,low,lowest-temperature-in-mexico-city-on-december-30-2026,Mexico City,MMMX,2026-12-30,C,2026-12-30 07:05,7°C,0.67,0.34,1.0,,0.8,0.67,,,1000
+2026-12-30T13:20:00Z,H1,high,highest-temperature-in-ankara-on-december-30-2026,Ankara,LTAC,2026-12-30,C,2026-12-30 16:20,5°C,0.725,0.47,0.98,67.86,0.95,1.001,,,1000
