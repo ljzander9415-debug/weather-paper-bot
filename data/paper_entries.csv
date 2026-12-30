@@ -1111,3 +1111,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-30T21:30:00Z,H1,high,highest-temperature-in-mexico-city-on-december-30-2026,Mexico City,MMMX,2026-12-30,C,2026-12-30 15:30,22°C,0.66,0.48,0.84,5.0,0.72,0.94,,,1000
 2026-12-30T21:55:00Z,HN,high,highest-temperature-in-buenos-aires-on-december-30-2026,Buenos Aires,SAEZ,2026-12-30,C,2026-12-30 18:55,NO: 24°C,0.898,0.797,0.999,190.0,0.985,1.097,23,22,1000
 2026-12-30T21:55:00Z,LM,low,lowest-temperature-in-moscow-on-december-31-2026,Moscow,UUWW,2026-12-31,C,2026-12-31 00:55,1°C,0.69,0.63,0.75,5.0,0.4,0.99,,,1000
+2026-12-30T22:00:00Z,H1,high,highest-temperature-in-mexico-city-on-december-30-2026,Mexico City,MMMX,2026-12-30,C,2026-12-30 16:00,21°C,0.665,0.56,0.77,52.03,0.77,1.035,,,1000
