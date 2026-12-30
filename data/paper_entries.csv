@@ -1095,3 +1095,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-30T15:50:00Z,LM,low,lowest-temperature-in-tokyo-on-december-31-2026,Tokyo,RJTT,2026-12-31,C,2026-12-31 00:50,5°C,0.54,0.42,0.66,5.0,0.25,1.0,,,1000
 2026-12-30T15:51:50Z,H1,high,highest-temperature-in-warsaw-on-december-30-2026,Warsaw,EPWA,2026-12-30,C,2026-12-30 16:51,7°C,0.7805,0.664,0.897,14.24,0.892,0.95,,,1000
 2026-12-30T16:00:00Z,H1,high,highest-temperature-in-warsaw-on-december-30-2026,Warsaw,EPWA,2026-12-30,C,2026-12-30 17:00,7°C,0.7225,0.585,0.86,1.45,0.892,0.959,,,1000
+2026-12-30T16:10:00Z,L1,low,lowest-temperature-in-los-angeles-on-december-30-2026,Los Angeles,KLAX,2026-12-30,F,2026-12-30 08:10,54°F to 55°F,0.64,0.28,1.0,,0.7,1.106,,,1000
