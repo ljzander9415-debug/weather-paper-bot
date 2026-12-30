@@ -1108,3 +1108,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-30T19:30:00Z,LM,low,lowest-temperature-in-ankara-on-december-30-2026,Ankara,LTAC,2026-12-30,C,2026-12-30 22:30,-1°C,0.5,0.15,0.85,5.0,0.7,0.833,,,1000
 2026-12-30T20:45:00Z,H1,high,highest-temperature-in-miami-on-december-30-2026,Miami,KMIA,2026-12-30,F,2026-12-30 15:45,62°F to 63°F,0.605,0.56,0.65,15.94,0.65,1.004,,,1000
 2026-12-30T21:00:00Z,H1,high,highest-temperature-in-miami-on-december-30-2026,Miami,KMIA,2026-12-30,F,2026-12-30 16:00,62°F to 63°F,0.675,0.61,0.74,15.25,0.7,1.028,,,1000
+2026-12-30T21:30:00Z,H1,high,highest-temperature-in-mexico-city-on-december-30-2026,Mexico City,MMMX,2026-12-30,C,2026-12-30 15:30,22°C,0.66,0.48,0.84,5.0,0.72,0.94,,,1000

@@ -1839,3 +1839,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-30T20:45:00Z,Polymarket.com,H1,highest-temperature-in-miami-on-december-30-2026|62°F to 63°F,Miami,2026-12-30,yes,0.665,0.69,11.0,0,0,0,0.56,
 2026-12-30T20:50:00Z,Polymarket.com,L1,lowest-temperature-in-wellington-on-december-31-2026|18°C,Wellington,2026-12-31,yes,0.545,,0,0,0,0,0.16,
 2026-12-30T20:55:00Z,Polymarket.com,L1,lowest-temperature-in-wellington-on-december-31-2026|18°C,Wellington,2026-12-31,yes,0.545,,0,0,0,0,0.12,
+2026-12-30T21:30:00Z,Polymarket.com,H1,highest-temperature-in-mexico-city-on-december-30-2026|22°C,Mexico City,2026-12-30,yes,0.72,0.81,4.26,0,0,0,0.48,
