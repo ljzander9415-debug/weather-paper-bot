@@ -1820,3 +1820,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-30T19:15:00Z,Polymarket.com,L2,lowest-temperature-in-los-angeles-on-december-30-2026|54°F to 55°F,Los Angeles,2026-12-30,yes,0.815,,0,0,0,0,0.52,
 2026-12-30T19:20:00Z,Polymarket.com,L1,lowest-temperature-in-wellington-on-december-31-2026|18°C,Wellington,2026-12-31,yes,0.545,,0,0,0,0,0.21,
 2026-12-30T19:25:00Z,Polymarket.com,L1,lowest-temperature-in-wellington-on-december-31-2026|18°C,Wellington,2026-12-31,yes,0.545,,0,0,0,0,0.13,
+2026-12-30T19:30:00Z,Polymarket.com,L1,lowest-temperature-in-wellington-on-december-31-2026|18°C,Wellington,2026-12-31,yes,0.545,,0,0,0,0,0.12,
