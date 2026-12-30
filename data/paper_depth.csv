@@ -1785,3 +1785,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-30T08:00:00Z,Polymarket.com,L2,lowest-temperature-in-munich-on-december-30-2026|2°C,Munich,2026-12-30,yes,0.59,0.72,3.6,0,0,0,0.42,
 2026-12-30T10:05:00Z,Polymarket.com,H1,highest-temperature-in-karachi-on-december-30-2026|21°C,Karachi,2026-12-30,yes,0.81,0.86,8.6,0,0,0,0.61,
 2026-12-30T13:20:00Z,Polymarket.com,H1,highest-temperature-in-ankara-on-december-30-2026|5°C,Ankara,2026-12-30,yes,0.785,0.98,66.5,0,0,0,0.47,
+2026-12-30T13:50:00Z,Polymarket.com,L1,lowest-temperature-in-miami-on-december-30-2026|58°F to 59°F,Miami,2026-12-30,yes,0.815,0.97,58.68,0,0,0,0.71,
