@@ -1790,3 +1790,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-30T14:05:00Z,Polymarket.com,L1,lowest-temperature-in-helsinki-on-december-30-2026|0°C,Helsinki,2026-12-30,yes,0.545,0.49,2.45,5.05,10.2,2,0.32,
 2026-12-30T14:45:00Z,Polymarket.com,H1,highest-temperature-in-madrid-on-december-30-2026|10°C,Madrid,2026-12-30,yes,0.665,0.67,3.35,0,0,0,0.57,
 2026-12-30T14:50:00Z,Polymarket.com,H1,highest-temperature-in-helsinki-on-december-30-2026|2°C,Helsinki,2026-12-30,yes,0.815,0.89,8.09,0,0,0,0.61,
+2026-12-30T15:30:00Z,Polymarket.com,L2,lowest-temperature-in-nyc-on-december-30-2026|34°F to 35°F,NYC,2026-12-30,yes,0.79,0.98,4.9,0,0,0,0.56,
