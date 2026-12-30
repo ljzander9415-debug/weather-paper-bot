@@ -1754,3 +1754,5 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-30T05:05:00Z,Polymarket.com,L1,lowest-temperature-in-shenzhen-on-december-30-2026|16°C,Shenzhen,2026-12-30,yes,0.785,,0,0,0,0,0.36,
 2026-12-30T05:05:00Z,Polymarket.com,L2,lowest-temperature-in-shenzhen-on-december-30-2026|16°C,Shenzhen,2026-12-30,yes,0.785,,0,0,0,0,0.36,
 2026-12-30T05:05:00Z,Polymarket.com,L1,lowest-temperature-in-jeddah-on-december-30-2026|23°C,Jeddah,2026-12-30,yes,0.77,0.76,3.8,3.8,5.0,1,0.71,
+2026-12-30T05:10:00Z,Polymarket.com,L1,lowest-temperature-in-shenzhen-on-december-30-2026|16°C,Shenzhen,2026-12-30,yes,0.785,,0,0,0,0,0.43,
+2026-12-30T05:10:00Z,Polymarket.com,L2,lowest-temperature-in-shenzhen-on-december-30-2026|16°C,Shenzhen,2026-12-30,yes,0.785,,0,0,0,0,0.43,
