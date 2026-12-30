@@ -1794,3 +1794,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-30T15:35:00Z,Polymarket.com,H1,highest-temperature-in-madrid-on-december-30-2026|11°C,Madrid,2026-12-30,yes,0.72,0.95,0.95,0,0,0,0.44,
 2026-12-30T15:51:50Z,Polymarket.com,H1,highest-temperature-in-warsaw-on-december-30-2026|7°C,Warsaw,2026-12-30,yes,0.82,0.89,12.67,0,0,0,0.664,
 2026-12-30T16:10:00Z,Polymarket.com,L1,lowest-temperature-in-los-angeles-on-december-30-2026|54°F to 55°F,Los Angeles,2026-12-30,yes,0.66,,0,0,0,0,0.28,
+2026-12-30T16:15:00Z,Polymarket.com,L1,lowest-temperature-in-los-angeles-on-december-30-2026|54°F to 55°F,Los Angeles,2026-12-30,yes,0.66,,0,0,0,0,0.52,
