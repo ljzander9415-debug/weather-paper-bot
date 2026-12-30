@@ -1748,3 +1748,6 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-30T04:35:00Z,Polymarket.com,L2,lowest-temperature-in-karachi-on-december-30-2026|15°C,Karachi,2026-12-30,yes,0.62,0.91,4.55,0,0,0,0.29,
 2026-12-30T04:40:00Z,Polymarket.com,L1,lowest-temperature-in-shenzhen-on-december-30-2026|16°C,Shenzhen,2026-12-30,yes,0.785,,0,0,0,0,0.57,
 2026-12-30T04:40:00Z,Polymarket.com,L2,lowest-temperature-in-shenzhen-on-december-30-2026|16°C,Shenzhen,2026-12-30,yes,0.785,,0,0,0,0,0.57,
+2026-12-30T05:00:00Z,Polymarket.com,L1,lowest-temperature-in-shenzhen-on-december-30-2026|16°C,Shenzhen,2026-12-30,yes,0.785,,0,0,0,0,0.35,
+2026-12-30T05:00:00Z,Polymarket.com,L2,lowest-temperature-in-shenzhen-on-december-30-2026|16°C,Shenzhen,2026-12-30,yes,0.785,,0,0,0,0,0.35,
+2026-12-30T05:00:00Z,Polymarket.com,L1,lowest-temperature-in-moscow-on-december-30-2026|0°C,Moscow,2026-12-30,yes,0.655,0.97,10.67,0,0,0,0.3,
