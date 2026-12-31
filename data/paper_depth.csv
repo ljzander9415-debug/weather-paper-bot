@@ -1890,3 +1890,5 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-31T11:40:00Z,Polymarket.com,L2,lowest-temperature-in-paris-on-december-31-2026|5°C,Paris,2026-12-31,yes,0.76,0.96,4.8,0,0,0,0.62,
 2026-12-31T11:45:00Z,Polymarket.com,L1,lowest-temperature-in-chengdu-on-december-31-2026|5°C,Chengdu,2026-12-31,yes,0.77,,0,0,0,0,0.52,
 2026-12-31T11:45:00Z,Polymarket.com,L2,lowest-temperature-in-chengdu-on-december-31-2026|5°C,Chengdu,2026-12-31,yes,0.77,,0,0,0,0,0.52,
+2026-12-31T11:50:00Z,Polymarket.com,L1,lowest-temperature-in-chengdu-on-december-31-2026|5°C,Chengdu,2026-12-31,yes,0.77,,0,0,0,0,0.52,
+2026-12-31T11:50:00Z,Polymarket.com,L2,lowest-temperature-in-chengdu-on-december-31-2026|5°C,Chengdu,2026-12-31,yes,0.77,,0,0,0,0,0.52,
