@@ -1188,3 +1188,5 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-31T14:10:00Z,FN,low,lowest-temperature-in-seoul-on-december-31-2026,Seoul (Incheon),RKSI,2026-12-31,C,2026-12-31 23:10,NO: -9°C or below,0.8765,0.754,0.999,5.0,,1.143,,,1000
 2026-12-31T14:55:00Z,H1,high,highest-temperature-in-milan-on-december-31-2026,Milan,LIMC,2026-12-31,C,2026-12-31 15:55,7°C,0.685,0.39,0.98,10.5,0.99,0.706,,,1000
 2026-12-31T14:55:00Z,H1,high,highest-temperature-in-cape-town-on-december-31-2026,Cape Town,FACT,2026-12-31,C,2026-12-31 16:55,24°C,0.605,0.24,0.97,60.5,0.91,0.606,,,1000
+2026-12-31T15:00:00Z,H1,high,highest-temperature-in-madrid-on-december-31-2026,Madrid,LEMD,2026-12-31,C,2026-12-31 16:00,11°C,0.7925,0.657,0.928,12.0,0.97,1.009,,,1000
+2026-12-31T15:00:00Z,H1,high,highest-temperature-in-helsinki-on-december-31-2026,Helsinki,EFHK,2026-12-31,C,2026-12-31 17:00,4°C,0.79,0.65,0.93,10.0,0.93,0.982,,,1000
