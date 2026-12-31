@@ -1865,3 +1865,7 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-31T06:05:00Z,Polymarket.com,H1,highest-temperature-in-busan-on-december-31-2026|7°C,Busan,2026-12-31,yes,0.667,0.645,12.9,19.47,30.0,3,0.457,
 2026-12-31T06:30:00Z,Polymarket.com,L2,lowest-temperature-in-ankara-on-december-31-2026|-2°C,Ankara,2026-12-31,yes,0.62,0.7,3.5,0,0,0,0.5,
 2026-12-31T06:35:00Z,Polymarket.com,H1,highest-temperature-in-tokyo-on-december-31-2026|8°C,Tokyo,2026-12-31,yes,0.72,0.92,9.2,0,0,0,0.39,
+2026-12-31T07:00:00Z,Polymarket.com,H1,highest-temperature-in-hong-kong-on-december-31-2026|22°C,Hong Kong,2026-12-31,yes,0.8,0.79,18.75,30.72,38.7,2,0.69,
+2026-12-31T07:00:00Z,Polymarket.com,H1,highest-temperature-in-guangzhou-on-december-31-2026|23°C,Guangzhou,2026-12-31,yes,0.795,0.85,5.66,0,0,0,0.59,
+2026-12-31T07:00:00Z,Polymarket.com,H1,highest-temperature-in-manila-on-december-31-2026|32°C,Manila,2026-12-31,yes,0.82,0.9,3.9,0,0,0,0.62,
+2026-12-31T07:00:00Z,Polymarket.com,L1,lowest-temperature-in-munich-on-december-31-2026|2°C,Munich,2026-12-31,yes,0.675,0.79,15.8,0,0,0,0.53,
