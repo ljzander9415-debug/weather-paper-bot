@@ -1172,3 +1172,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-31T10:40:00Z,L1,low,lowest-temperature-in-chengdu-on-december-31-2026,Chengdu,ZUUU,2026-12-31,C,2026-12-31 18:40,5°C,0.75,0.52,0.98,5.0,0.97,0.965,,,1000
 2026-12-31T10:40:00Z,L2,low,lowest-temperature-in-chengdu-on-december-31-2026,Chengdu,ZUUU,2026-12-31,C,2026-12-31 18:40,5°C,0.75,0.52,0.98,5.0,0.97,0.965,5,8,1000
 2026-12-31T10:40:00Z,LN,low,lowest-temperature-in-chengdu-on-december-31-2026,Chengdu,ZUUU,2026-12-31,C,2026-12-31 18:40,NO: 4°C,0.785,0.58,0.99,20.0,,0.965,5,8,1000
+2026-12-31T10:45:00Z,LM,low,lowest-temperature-in-seoul-on-december-31-2026,Seoul (Incheon),RKSI,2026-12-31,C,2026-12-31 19:45,-6°C,0.505,0.34,0.67,5.0,0.4,1.103,,,1000
