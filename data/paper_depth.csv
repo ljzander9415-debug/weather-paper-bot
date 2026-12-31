@@ -1855,3 +1855,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-31T00:55:00Z,Polymarket.com,L2,lowest-temperature-in-tokyo-on-december-31-2026|5°C,Tokyo,2026-12-31,yes,0.805,,0,0,0,0,0.51,
 2026-12-31T01:00:00Z,Polymarket.com,L1,lowest-temperature-in-tokyo-on-december-31-2026|5°C,Tokyo,2026-12-31,yes,0.54,,0,0,0,0,0.12,
 2026-12-31T01:00:00Z,Polymarket.com,L2,lowest-temperature-in-tokyo-on-december-31-2026|5°C,Tokyo,2026-12-31,yes,0.805,,0,0,0,0,0.12,
+2026-12-31T01:05:00Z,Polymarket.com,L1,lowest-temperature-in-shenzhen-on-december-31-2026|18°C,Shenzhen,2026-12-31,yes,0.555,0.96,4.8,0,0,0,0.11,
