@@ -1196,3 +1196,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-31T16:50:00Z,L1,low,lowest-temperature-in-milan-on-december-31-2026,Milan,LIMC,2026-12-31,C,2026-12-31 17:50,0°C,0.6,0.31,0.89,16.0,,0.93,,,1000
 2026-12-31T16:50:00Z,LM,low,lowest-temperature-in-milan-on-december-31-2026,Milan,LIMC,2026-12-31,C,2026-12-31 17:50,0°C,0.6,0.31,0.89,16.0,,0.93,,,1000
 2026-12-31T17:40:00Z,LM,low,lowest-temperature-in-wellington-on-january-1-2027,Wellington,NZWN,2027-01-01,C,2027-01-01 06:40,16°C,0.765,0.64,0.89,15.0,0.89,1.035,,,1000
+2026-12-31T17:55:00Z,LM,low,lowest-temperature-in-shenzhen-on-january-1-2027,Shenzhen,ZGSZ,2027-01-01,C,2027-01-01 01:55,15°C,0.52,0.25,0.79,5.0,0.55,1.235,,,1000
