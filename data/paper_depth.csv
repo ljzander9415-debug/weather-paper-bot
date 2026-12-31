@@ -1931,3 +1931,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-31T18:55:00Z,Polymarket.com,L2,lowest-temperature-in-amsterdam-on-december-31-2026|3°C,Amsterdam,2026-12-31,yes,0.77,,0,0,0,0,0.5,
 2026-12-31T19:00:00Z,Polymarket.com,L2,lowest-temperature-in-amsterdam-on-december-31-2026|3°C,Amsterdam,2026-12-31,yes,0.77,,0,0,0,0,0.52,
 2026-12-31T19:00:00Z,Polymarket.com,L2,lowest-temperature-in-los-angeles-on-december-31-2026|60°F to 61°F,Los Angeles,2026-12-31,yes,0.695,0.91,4.55,0,0,0,0.5,
+2026-12-31T19:30:00Z,Polymarket.com,L1,lowest-temperature-in-wellington-on-january-1-2027|15°C,Wellington,2027-01-01,yes,0.57,0.99,9.87,0,0,0,0.1,
