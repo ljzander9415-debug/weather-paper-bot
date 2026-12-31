@@ -1007,3 +1007,6 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-31T06:05:00Z,H1,highest-temperature-in-busan-on-december-31-2026,7°C,2026-12-31,0.664,5.0,3.32,1
 2026-12-31T07:00:00Z,H1,highest-temperature-in-hong-kong-on-december-31-2026,22°C,2026-12-31,0.79,23.73,18.75,1
 2026-12-31T07:00:00Z,H1,highest-temperature-in-hong-kong-on-december-31-2026,22°C,2026-12-31,0.8,14.97,11.98,1
+2026-12-31T07:20:00Z,H1,highest-temperature-in-guangzhou-on-december-31-2026,23°C,2026-12-31,0.76,14.97,11.38,0
+2026-12-31T07:20:00Z,H1,highest-temperature-in-guangzhou-on-december-31-2026,23°C,2026-12-31,0.77,54.93,42.3,0
+2026-12-31T07:20:00Z,H1,highest-temperature-in-guangzhou-on-december-31-2026,23°C,2026-12-31,0.79,20.0,15.8,0
