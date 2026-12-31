@@ -1135,3 +1135,5 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-31T03:50:00Z,L1,low,lowest-temperature-in-seoul-on-december-31-2026,Seoul (Incheon),RKSI,2026-12-31,C,2026-12-31 12:50,-6°C,0.505,0.34,0.67,5.0,0.4,1.058,,,1000
 2026-12-31T04:10:00Z,FN,low,lowest-temperature-in-tokyo-on-december-31-2026,Tokyo,RJTT,2026-12-31,C,2026-12-31 13:10,NO: 2°C,0.87,0.741,0.999,60.0,,0.9,,,1000
 2026-12-31T05:05:00Z,L1,low,lowest-temperature-in-ankara-on-december-31-2026,Ankara,LTAC,2026-12-31,C,2026-12-31 08:05,-2°C,0.505,0.37,0.64,5.0,0.4,1.1,,,1000
+2026-12-31T05:15:00Z,FN,low,lowest-temperature-in-beijing-on-december-31-2026,Beijing,ZBAA,2026-12-31,C,2026-12-31 13:15,NO: -13°C,0.79,0.59,0.99,20.0,,1.125,,,1000
+2026-12-31T05:15:00Z,L1,low,lowest-temperature-in-moscow-on-december-31-2026,Moscow,UUWW,2026-12-31,C,2026-12-31 08:15,1°C,0.75,0.6,0.9,5.0,0.76,0.961,,,1000
