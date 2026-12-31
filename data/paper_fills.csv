@@ -1010,3 +1010,6 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2026-12-31T07:20:00Z,H1,highest-temperature-in-guangzhou-on-december-31-2026,23°C,2026-12-31,0.76,14.97,11.38,0
 2026-12-31T07:20:00Z,H1,highest-temperature-in-guangzhou-on-december-31-2026,23°C,2026-12-31,0.77,54.93,42.3,0
 2026-12-31T07:20:00Z,H1,highest-temperature-in-guangzhou-on-december-31-2026,23°C,2026-12-31,0.79,20.0,15.8,0
+2026-12-31T13:00:00Z,H1,highest-temperature-in-helsinki-on-december-31-2026,4°C,2026-12-31,0.75,29.97,22.48,1
+2026-12-31T13:00:00Z,H1,highest-temperature-in-helsinki-on-december-31-2026,4°C,2026-12-31,0.76,20.0,15.2,1
+2026-12-31T13:00:00Z,H1,highest-temperature-in-helsinki-on-december-31-2026,4°C,2026-12-31,0.77,18.48,14.23,1
