@@ -1862,3 +1862,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-31T05:05:00Z,Polymarket.com,L1,lowest-temperature-in-ankara-on-december-31-2026|-2°C,Ankara,2026-12-31,yes,0.525,0.61,3.05,0,0,0,0.37,
 2026-12-31T05:15:00Z,Polymarket.com,L1,lowest-temperature-in-moscow-on-december-31-2026|1°C,Moscow,2026-12-31,yes,0.77,0.9,4.5,0,0,0,0.6,
 2026-12-31T06:00:00Z,Polymarket.com,L1,lowest-temperature-in-beijing-on-december-31-2026|-12°C,Beijing,2026-12-31,yes,0.545,0.98,4.9,0,0,0,0.08,
+2026-12-31T06:05:00Z,Polymarket.com,H1,highest-temperature-in-busan-on-december-31-2026|7°C,Busan,2026-12-31,yes,0.667,0.645,12.9,19.47,30.0,3,0.457,
