@@ -56,3 +56,4 @@ logged_utc,exchange,rule,market,event,station,date,kind,lo,hi,side,price,mid,siz
 2026-12-30T18:02:42Z,Polymarket US,PH,tc-temp-sfohigh-2026-12-30-gte60lt61f,tc-temp-sfohigh-2026-12-30,KSFO,2026-12-30,H,60,61,yes,0.97,0.945,610.0,0.11,60,56,100.0
 2026-12-31T00:05:25Z,Polymarket US,PH,tc-temp-aushigh-2026-12-30-gte66lt67f,tc-temp-aushigh-2026-12-30,KAUS,2026-12-30,H,66,67,yes,0.97,0.69,160.0,0.11,67,57,100.0
 2026-12-31T03:50:48Z,Polymarket US,PH,tc-temp-phlhigh-2026-12-30-gte44lt45f,tc-temp-phlhigh-2026-12-30,KPHL,2026-12-30,H,44,45,yes,0.97,0.925,9.0,0.11,45,36,8.73
+2026-12-31T18:01:37Z,Polymarket US,PH,tc-temp-sfohigh-2026-12-31-gte57lt58f,tc-temp-sfohigh-2026-12-31,KSFO,2026-12-31,H,57,58,yes,0.82,0.63,390.0,0.11,57,53,100.0
