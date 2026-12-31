@@ -1927,3 +1927,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-31T16:00:00Z,Polymarket.com,L1,lowest-temperature-in-los-angeles-on-december-31-2026|60°F to 61°F,Los Angeles,2026-12-31,yes,0.765,0.97,9.7,0,0,0,0.56,
 2026-12-31T16:50:00Z,Polymarket.com,L1,lowest-temperature-in-milan-on-december-31-2026|0°C,Milan,2026-12-31,yes,0.62,0.94,15.04,0,0,0,0.31,
 2026-12-31T18:00:00Z,Polymarket.com,H1,highest-temperature-in-buenos-aires-on-december-31-2026|29°C,Buenos Aires,2026-12-31,yes,0.74,0.7,0.55,0.55,0.79,1,0.66,
+2026-12-31T18:10:00Z,Polymarket.com,L2,lowest-temperature-in-nyc-on-december-31-2026|36°F to 37°F,NYC,2026-12-31,yes,0.755,0.98,19.6,0,0,0,0.49,
