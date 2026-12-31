@@ -1158,3 +1158,6 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-31T07:35:00Z,H2,high,highest-temperature-in-shenzhen-on-december-31-2026,Shenzhen,ZGSZ,2026-12-31,C,2026-12-31 15:35,23°C,0.8835,0.836,0.931,20.0,0.863,0.992,23,22,1000
 2026-12-31T07:35:00Z,HN,high,highest-temperature-in-shenzhen-on-december-31-2026,Shenzhen,ZGSZ,2026-12-31,C,2026-12-31 15:35,NO: 24°C,0.897,0.845,0.949,9.3,0.905,0.992,23,22,1000
 2026-12-31T07:55:00Z,FN,low,lowest-temperature-in-beijing-on-december-31-2026,Beijing,ZBAA,2026-12-31,C,2026-12-31 15:55,NO: -9°C,0.89,0.82,0.96,,,1.075,,,1000
+2026-12-31T08:00:00Z,L2,low,lowest-temperature-in-munich-on-december-31-2026,Munich,EDDM,2026-12-31,C,2026-12-31 09:00,2°C,0.555,0.32,0.79,5.0,0.75,1.106,2,6,1000
+2026-12-31T08:00:00Z,LN,low,lowest-temperature-in-munich-on-december-31-2026,Munich,EDDM,2026-12-31,C,2026-12-31 09:00,NO: 1°C,0.655,0.47,0.84,25.0,0.74,1.106,2,6,1000
+2026-12-31T08:00:00Z,L1,low,lowest-temperature-in-amsterdam-on-december-31-2026,Amsterdam,EHAM,2026-12-31,C,2026-12-31 09:00,4°C,0.505,0.1,0.91,5.0,,1.016,,,1000
