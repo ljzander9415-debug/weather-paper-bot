@@ -1129,3 +1129,5 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-31T01:10:00Z,L1,low,lowest-temperature-in-hong-kong-on-december-31-2026,Hong Kong,VHKO,2026-12-31,C,2026-12-31 09:10,19°C,0.56,0.3,0.82,5.0,0.44,0.913,,,1000
 2026-12-31T01:10:00Z,L2,low,lowest-temperature-in-shenzhen-on-december-31-2026,Shenzhen,ZGSZ,2026-12-31,C,2026-12-31 09:10,18°C,0.755,0.55,0.96,5.0,0.96,0.99,18,20,1000
 2026-12-31T01:10:00Z,LN,low,lowest-temperature-in-shenzhen-on-december-31-2026,Shenzhen,ZGSZ,2026-12-31,C,2026-12-31 09:10,NO: 17°C,0.765,0.54,0.99,5.0,0.66,0.99,18,20,1000
+2026-12-31T01:35:00Z,LM,low,lowest-temperature-in-ankara-on-december-31-2026,Ankara,LTAC,2026-12-31,C,2026-12-31 04:35,-4°C,0.5,0.31,0.69,5.0,,1.08,,,1000
+2026-12-31T01:35:00Z,LM,low,lowest-temperature-in-warsaw-on-december-31-2026,Warsaw,EPWA,2026-12-31,C,2026-12-31 02:35,4°C,0.64,0.41,0.87,5.0,0.7,0.975,,,1000
