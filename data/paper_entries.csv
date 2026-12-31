@@ -1181,3 +1181,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-31T12:00:00Z,HN,high,highest-temperature-in-jeddah-on-december-31-2026,Jeddah,OEJN,2026-12-31,C,2026-12-31 15:00,NO: 28°C,0.7985,0.659,0.938,105.72,0.721,1.012,27,26,1000
 2026-12-31T12:30:00Z,LM,low,lowest-temperature-in-mexico-city-on-december-31-2026,Mexico City,MMMX,2026-12-31,C,2026-12-31 06:30,5°C,0.555,0.24,0.87,3.68,,0.845,,,1000
 2026-12-31T13:00:00Z,H1,high,highest-temperature-in-helsinki-on-december-31-2026,Helsinki,EFHK,2026-12-31,C,2026-12-31 15:00,4°C,0.715,0.67,0.76,9.97,0.7,0.977,,,1000
+2026-12-31T14:00:00Z,H1,high,highest-temperature-in-madrid-on-december-31-2026,Madrid,LEMD,2026-12-31,C,2026-12-31 15:00,11°C,0.745,0.68,0.81,7.69,0.8,0.957,,,1000
