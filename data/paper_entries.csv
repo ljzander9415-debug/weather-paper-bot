@@ -1294,3 +1294,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2027-01-01T15:00:00Z,FN,low,lowest-temperature-in-warsaw-on-january-1-2027,Warsaw,EPWA,2027-01-01,C,2027-01-01 16:00,NO: 2°C,0.85,0.83,0.87,,0.7,1.05,,,1000
 2027-01-01T15:10:00Z,FN,low,lowest-temperature-in-austin-on-january-1-2027,Austin,KAUS,2027-01-01,F,2027-01-01 09:10,NO: 53°F or below,0.8945,0.791,0.998,41.53,0.999,1.056,,,1000
 2027-01-01T15:20:00Z,LN,low,lowest-temperature-in-munich-on-january-1-2027,Munich,EDDM,2027-01-01,C,2027-01-01 16:20,NO: 1°C,0.898,0.797,0.999,60.0,0.91,1.0,2,5,1000
+2027-01-01T15:55:00Z,L2,low,lowest-temperature-in-austin-on-january-1-2027,Austin,KAUS,2027-01-01,F,2027-01-01 09:55,64°F to 65°F,0.54,0.08,1.0,,0.85,1.137,64,67,1000
