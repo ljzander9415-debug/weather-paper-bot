@@ -2021,3 +2021,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2027-01-01T22:05:00Z,Polymarket.com,H1,highest-temperature-in-panama-city-on-january-1-2027|33°C,Panama City,2027-01-01,yes,0.809,0.997,16.56,0,0,0,0.501,
 2027-01-01T23:00:00Z,Polymarket.com,H1,highest-temperature-in-san-francisco-on-january-1-2027|52°F to 53°F,San Francisco,2027-01-01,yes,0.675,0.56,2.82,39.83,65.14,8,0.34,
 2027-01-01T23:25:00Z,Polymarket.com,L1,lowest-temperature-in-seoul-on-january-2-2027|-8°C,Seoul (Incheon),2027-01-02,yes,0.79,0.9,9.5,0,0,0,0.63,
+2027-01-01T23:40:00Z,Polymarket.com,H1,highest-temperature-in-san-francisco-on-january-1-2027|54°F to 55°F,San Francisco,2027-01-01,yes,0.75,0.74,5.2,5.2,7.03,1,0.6,
