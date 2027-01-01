@@ -2004,3 +2004,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2027-01-01T15:10:00Z,Polymarket.com,L2,lowest-temperature-in-munich-on-january-1-2027|2°C,Munich,2027-01-01,yes,0.7,0.98,24.5,0,0,0,0.61,
 2027-01-01T15:15:00Z,Polymarket.com,L2,lowest-temperature-in-beijing-on-january-1-2027|-14°C,Beijing,2027-01-01,yes,0.7695,,0,0,0,0,0.529,
 2027-01-01T15:20:00Z,Polymarket.com,L2,lowest-temperature-in-beijing-on-january-1-2027|-14°C,Beijing,2027-01-01,yes,0.7695,,0,0,0,0,0.543,
+2027-01-01T15:25:00Z,Polymarket.com,L2,lowest-temperature-in-beijing-on-january-1-2027|-14°C,Beijing,2027-01-01,yes,0.7695,,0,0,0,0,0.565,
