@@ -1979,3 +1979,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2027-01-01T07:40:00Z,Polymarket.com,L1,lowest-temperature-in-munich-on-january-1-2027|2°C,Munich,2027-01-01,yes,0.79,0.98,4.9,0,0,0,0.56,
 2027-01-01T07:55:00Z,Polymarket.com,L1,lowest-temperature-in-warsaw-on-january-1-2027|1°C,Warsaw,2027-01-01,yes,0.52,0.76,3.8,0,0,0,0.3,
 2027-01-01T08:00:00Z,Polymarket.com,L2,lowest-temperature-in-paris-on-january-1-2027|4°C,Paris,2027-01-01,yes,0.56,0.94,9.37,0,0,0,0.14,
+2027-01-01T08:05:00Z,Polymarket.com,L1,lowest-temperature-in-munich-on-january-1-2027|2°C,Munich,2027-01-01,yes,0.79,0.98,24.5,0,0,0,0.37,
