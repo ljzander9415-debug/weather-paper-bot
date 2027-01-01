@@ -1262,3 +1262,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2027-01-01T07:40:00Z,L1,low,lowest-temperature-in-munich-on-january-1-2027,Munich,EDDM,2027-01-01,C,2027-01-01 08:40,2°C,0.77,0.56,0.98,5.0,0.95,0.964,,,1000
 2027-01-01T07:45:00Z,LM,low,lowest-temperature-in-miami-on-january-1-2027,Miami,KMIA,2027-01-01,F,2027-01-01 02:45,58°F to 59°F,0.595,0.53,0.66,5.0,0.57,0.962,,,1000
 2027-01-01T07:50:00Z,LM,low,lowest-temperature-in-austin-on-january-1-2027,Austin,KAUS,2027-01-01,F,2027-01-01 01:50,64°F to 65°F,0.6,0.38,0.82,5.0,0.62,1.401,,,1000
+2027-01-01T07:55:00Z,L1,low,lowest-temperature-in-warsaw-on-january-1-2027,Warsaw,EPWA,2027-01-01,C,2027-01-01 08:55,1°C,0.5,0.3,0.7,25.0,0.48,1.042,,,1000
