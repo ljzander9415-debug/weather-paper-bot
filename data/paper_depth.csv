@@ -1976,3 +1976,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2027-01-01T07:00:00Z,Polymarket.com,H1,highest-temperature-in-qingdao-on-january-1-2027|-1°C,Qingdao,2027-01-01,yes,0.82,0.9,2.55,0,0,0,0.64,
 2027-01-01T07:00:00Z,Polymarket.com,L1,lowest-temperature-in-milan-on-january-1-2027|-3°C,Milan,2027-01-01,yes,0.77,0.94,4.7,0,0,0,0.56,
 2027-01-01T07:30:00Z,Polymarket.com,H1,highest-temperature-in-kuala-lumpur-on-january-1-2027|34°C,Kuala Lumpur,2027-01-01,yes,0.82,0.97,12.23,0,0,0,0.56,
+2027-01-01T07:40:00Z,Polymarket.com,L1,lowest-temperature-in-munich-on-january-1-2027|2°C,Munich,2027-01-01,yes,0.79,0.98,4.9,0,0,0,0.56,
