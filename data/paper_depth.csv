@@ -1946,3 +1946,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2026-12-31T23:45:00Z,Polymarket.com,L1,lowest-temperature-in-tokyo-on-january-1-2027|4°C,Tokyo,2027-01-01,yes,0.525,0.67,3.35,0,0,0,0.32,
 2027-01-01T00:00:00Z,Polymarket.com,L1,lowest-temperature-in-shenzhen-on-january-1-2027|15°C,Shenzhen,2027-01-01,yes,0.535,0.98,15.68,0,0,0,0.05,
 2027-01-01T00:05:00Z,Polymarket.com,L1,lowest-temperature-in-hong-kong-on-january-1-2027|16°C,Hong Kong,2027-01-01,yes,0.545,0.7,4.2,0,0,0,0.35,
+2027-01-01T00:10:00Z,Polymarket.com,L1,lowest-temperature-in-seoul-on-january-1-2027|-10°C,Seoul (Incheon),2027-01-01,yes,0.52,,0,0,0,0,0.16,
