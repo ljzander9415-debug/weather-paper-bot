@@ -2019,3 +2019,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2027-01-01T21:05:00Z,Polymarket.com,H1,highest-temperature-in-austin-on-january-1-2027|78°F to 79°F,Austin,2027-01-01,yes,0.82,0.81,19.38,25.71,31.65,2,0.75,
 2027-01-01T21:35:00Z,Polymarket.com,H1,highest-temperature-in-mexico-city-on-january-1-2027|24°C,Mexico City,2027-01-01,yes,0.795,0.89,17.8,0,0,0,0.57,
 2027-01-01T22:05:00Z,Polymarket.com,H1,highest-temperature-in-panama-city-on-january-1-2027|33°C,Panama City,2027-01-01,yes,0.809,0.997,16.56,0,0,0,0.501,
+2027-01-01T23:00:00Z,Polymarket.com,H1,highest-temperature-in-san-francisco-on-january-1-2027|52°F to 53°F,San Francisco,2027-01-01,yes,0.675,0.56,2.82,39.83,65.14,8,0.34,
