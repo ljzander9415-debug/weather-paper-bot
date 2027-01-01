@@ -1290,3 +1290,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2027-01-01T14:05:00Z,H2,high,highest-temperature-in-madrid-on-january-1-2027,Madrid,LEMD,2027-01-01,C,2027-01-01 15:05,10°C,0.84,0.76,0.92,95.37,0.84,1.009,10,9,1000
 2027-01-01T14:05:00Z,HN,high,highest-temperature-in-madrid-on-january-1-2027,Madrid,LEMD,2027-01-01,C,2027-01-01 15:05,NO: 11°C,0.86,0.8,0.92,5.15,0.91,1.009,10,9,1000
 2027-01-01T14:10:00Z,L1,low,lowest-temperature-in-austin-on-january-1-2027,Austin,KAUS,2027-01-01,F,2027-01-01 08:10,64°F to 65°F,0.695,0.42,0.97,10.0,0.85,1.107,,,1000
+2027-01-01T14:20:00Z,L2,low,lowest-temperature-in-munich-on-january-1-2027,Munich,EDDM,2027-01-01,C,2027-01-01 15:20,2°C,0.68,0.38,0.98,,0.95,0.985,2,5,1000
