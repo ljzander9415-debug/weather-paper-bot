@@ -1258,3 +1258,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2027-01-01T07:00:00Z,H1,high,highest-temperature-in-beijing-on-january-1-2027,Beijing,ZBAA,2027-01-01,C,2027-01-01 15:00,1°C,0.7,0.54,0.86,1031.65,0.86,0.993,,,1000
 2027-01-01T07:00:00Z,H1,high,highest-temperature-in-qingdao-on-january-1-2027,Qingdao,ZSQD,2027-01-01,C,2027-01-01 15:00,-1°C,0.77,0.64,0.9,8.0,0.84,0.967,,,1000
 2027-01-01T07:00:00Z,L1,low,lowest-temperature-in-milan-on-january-1-2027,Milan,LIMC,2027-01-01,C,2027-01-01 08:00,-3°C,0.75,0.56,0.94,5.0,0.59,0.965,,,1000
+2027-01-01T07:30:00Z,H1,high,highest-temperature-in-kuala-lumpur-on-january-1-2027,Kuala Lumpur,WMKK,2027-01-01,C,2027-01-01 15:30,34°C,0.765,0.56,0.97,12.61,0.96,0.787,,,1000
