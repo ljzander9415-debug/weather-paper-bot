@@ -1254,3 +1254,7 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2027-01-01T05:00:00Z,L1,low,lowest-temperature-in-ankara-on-january-1-2027,Ankara,LTAC,2027-01-01,C,2027-01-01 08:00,-6°C,0.795,0.64,0.95,5.0,0.89,0.91,,,1000
 2027-01-01T06:15:00Z,L1,low,lowest-temperature-in-helsinki-on-january-1-2027,Helsinki,EFHK,2027-01-01,C,2027-01-01 08:15,2°C,0.505,0.31,0.7,25.0,,0.956,,,1000
 2027-01-01T06:35:00Z,H1,high,highest-temperature-in-seoul-on-january-1-2027,Seoul (Incheon),RKSI,2027-01-01,C,2027-01-01 15:35,-6°C,0.635,0.59,0.68,25.0,0.57,1.015,,,1000
+2027-01-01T07:00:00Z,H1,high,highest-temperature-in-seoul-on-january-1-2027,Seoul (Incheon),RKSI,2027-01-01,C,2027-01-01 16:00,-6°C,0.725,0.6,0.85,29.99,0.81,0.875,,,1000
+2027-01-01T07:00:00Z,H1,high,highest-temperature-in-beijing-on-january-1-2027,Beijing,ZBAA,2027-01-01,C,2027-01-01 15:00,1°C,0.7,0.54,0.86,1031.65,0.86,0.993,,,1000
+2027-01-01T07:00:00Z,H1,high,highest-temperature-in-qingdao-on-january-1-2027,Qingdao,ZSQD,2027-01-01,C,2027-01-01 15:00,-1°C,0.77,0.64,0.9,8.0,0.84,0.967,,,1000
+2027-01-01T07:00:00Z,L1,low,lowest-temperature-in-milan-on-january-1-2027,Milan,LIMC,2027-01-01,C,2027-01-01 08:00,-3°C,0.75,0.56,0.94,5.0,0.59,0.965,,,1000
