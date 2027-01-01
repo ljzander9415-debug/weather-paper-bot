@@ -1965,3 +1965,5 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2027-01-01T05:00:00Z,Polymarket.com,L1,lowest-temperature-in-ankara-on-january-1-2027|-6°C,Ankara,2027-01-01,yes,0.815,0.93,4.65,0,0,0,0.64,
 2027-01-01T06:15:00Z,Polymarket.com,L1,lowest-temperature-in-helsinki-on-january-1-2027|2°C,Helsinki,2027-01-01,yes,0.525,0.93,23.25,0,0,0,0.31,
 2027-01-01T06:30:00Z,Polymarket.com,L1,lowest-temperature-in-ankara-on-january-1-2027|-6°C,Ankara,2027-01-01,yes,0.815,,0,0,0,0,0.51,
+2027-01-01T06:35:00Z,Polymarket.com,L1,lowest-temperature-in-ankara-on-january-1-2027|-6°C,Ankara,2027-01-01,yes,0.815,,0,0,0,0,0.51,
+2027-01-01T06:35:00Z,Polymarket.com,H1,highest-temperature-in-seoul-on-january-1-2027|-6°C,Seoul (Incheon),2027-01-01,yes,0.695,0.69,13.8,13.8,20.0,1,0.59,
