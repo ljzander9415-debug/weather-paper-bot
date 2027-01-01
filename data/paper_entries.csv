@@ -1282,3 +1282,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2027-01-01T12:00:00Z,H1,high,highest-temperature-in-jeddah-on-january-1-2027,Jeddah,OEJN,2027-01-01,C,2027-01-01 15:00,31°C,0.645,0.5,0.79,12.73,0.75,0.994,,,1000
 2027-01-01T12:15:00Z,LN,low,lowest-temperature-in-sao-paulo-on-january-1-2027,Sao Paulo,SBGR,2027-01-01,C,2027-01-01 09:15,NO: 23°C,0.6,0.27,0.93,25.0,0.17,0.991,24,28,1000
 2027-01-01T12:30:00Z,H1,high,highest-temperature-in-ankara-on-january-1-2027,Ankara,LTAC,2027-01-01,C,2027-01-01 15:30,7°C,0.72,0.56,0.88,5.0,0.88,0.998,,,1000
+2027-01-01T12:40:00Z,L2,low,lowest-temperature-in-sao-paulo-on-january-1-2027,Sao Paulo,SBGR,2027-01-01,C,2027-01-01 09:40,24°C,0.535,0.18,0.89,5.0,0.36,1.06,24,28,1000
