@@ -1986,3 +1986,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2027-01-01T08:50:00Z,Polymarket.com,L1,lowest-temperature-in-milan-on-january-1-2027|-3°C,Milan,2027-01-01,yes,0.77,,0,0,0,0,0.1,
 2027-01-01T08:55:00Z,Polymarket.com,L1,lowest-temperature-in-milan-on-january-1-2027|-3°C,Milan,2027-01-01,yes,0.77,,0,0,0,0,0.09,
 2027-01-01T09:45:00Z,Polymarket.com,L2,lowest-temperature-in-helsinki-on-january-1-2027|3°C,Helsinki,2027-01-01,yes,0.605,0.96,24.0,0,0,0,0.25,
+2027-01-01T09:55:00Z,Polymarket.com,L1,lowest-temperature-in-amsterdam-on-january-1-2027|2°C,Amsterdam,2027-01-01,yes,0.52,0.96,4.8,0,0,0,0.05,

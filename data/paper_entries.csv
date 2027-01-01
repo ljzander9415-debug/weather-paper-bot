@@ -1268,3 +1268,7 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2027-01-01T08:15:00Z,LM,low,lowest-temperature-in-nyc-on-january-1-2027,NYC,KLGA,2027-01-01,F,2027-01-01 03:15,34°F to 35°F,0.535,0.52,0.55,45.0,0.53,0.977,,,1000
 2027-01-01T09:45:00Z,L2,low,lowest-temperature-in-helsinki-on-january-1-2027,Helsinki,EFHK,2027-01-01,C,2027-01-01 11:45,3°C,0.585,0.25,0.92,25.0,0.61,0.905,3,5,1000
 2027-01-01T09:45:00Z,LN,low,lowest-temperature-in-helsinki-on-january-1-2027,Helsinki,EFHK,2027-01-01,C,2027-01-01 11:45,NO: 2°C,0.69,0.47,0.91,25.0,,0.905,3,5,1000
+2027-01-01T09:55:00Z,H2,high,highest-temperature-in-seoul-on-january-1-2027,Seoul (Incheon),RKSI,2027-01-01,C,2027-01-01 18:55,-6°C,0.8845,0.776,0.993,9.97,0.991,0.901,-6,-7,1000
+2027-01-01T09:55:00Z,FN,low,lowest-temperature-in-shanghai-on-january-1-2027,Shanghai,ZSPD,2027-01-01,C,2027-01-01 17:55,NO: -4°C,0.8255,0.652,0.999,60.0,,1.072,,,1000
+2027-01-01T09:55:00Z,FN,low,lowest-temperature-in-shanghai-on-january-1-2027,Shanghai,ZSPD,2027-01-01,C,2027-01-01 17:55,NO: -3°C,0.8325,0.666,0.999,60.0,,1.072,,,1000
+2027-01-01T09:55:00Z,L1,low,lowest-temperature-in-amsterdam-on-january-1-2027,Amsterdam,EHAM,2027-01-01,C,2027-01-01 10:55,2°C,0.5,0.05,0.95,5.0,0.54,1.131,,,1000
