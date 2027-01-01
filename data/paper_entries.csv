@@ -1284,3 +1284,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2027-01-01T12:30:00Z,H1,high,highest-temperature-in-ankara-on-january-1-2027,Ankara,LTAC,2027-01-01,C,2027-01-01 15:30,7°C,0.72,0.56,0.88,5.0,0.88,0.998,,,1000
 2027-01-01T12:40:00Z,L2,low,lowest-temperature-in-sao-paulo-on-january-1-2027,Sao Paulo,SBGR,2027-01-01,C,2027-01-01 09:40,24°C,0.535,0.18,0.89,5.0,0.36,1.06,24,28,1000
 2027-01-01T13:00:00Z,HN,high,highest-temperature-in-seoul-on-january-1-2027,Seoul (Incheon),RKSI,2027-01-01,C,2027-01-01 22:00,NO: -5°C,0.8835,0.772,0.995,20.0,0.964,1.038,-6,-7,1000
+2027-01-01T13:15:00Z,LM,low,lowest-temperature-in-wellington-on-january-2-2027,Wellington,NZWN,2027-01-02,C,2027-01-02 02:15,14°C,0.535,0.53,0.54,14.91,,1.369,,,1000
