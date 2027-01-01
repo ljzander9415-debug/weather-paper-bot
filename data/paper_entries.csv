@@ -1287,3 +1287,5 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2027-01-01T13:15:00Z,LM,low,lowest-temperature-in-wellington-on-january-2-2027,Wellington,NZWN,2027-01-02,C,2027-01-02 02:15,14°C,0.535,0.53,0.54,14.91,,1.369,,,1000
 2027-01-01T13:35:00Z,L2,low,lowest-temperature-in-beijing-on-january-1-2027,Beijing,ZBAA,2027-01-01,C,2027-01-01 21:35,-14°C,0.7495,0.501,0.998,5.0,0.999,0.946,-14,-1,1000
 2027-01-01T13:35:00Z,LN,low,lowest-temperature-in-beijing-on-january-1-2027,Beijing,ZBAA,2027-01-01,C,2027-01-01 21:35,NO: -15°C,0.804,0.609,0.999,10.0,,0.946,-14,-1,1000
+2027-01-01T14:05:00Z,H2,high,highest-temperature-in-madrid-on-january-1-2027,Madrid,LEMD,2027-01-01,C,2027-01-01 15:05,10°C,0.84,0.76,0.92,95.37,0.84,1.009,10,9,1000
+2027-01-01T14:05:00Z,HN,high,highest-temperature-in-madrid-on-january-1-2027,Madrid,LEMD,2027-01-01,C,2027-01-01 15:05,NO: 11°C,0.86,0.8,0.92,5.15,0.91,1.009,10,9,1000
