@@ -1993,3 +1993,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2027-01-01T12:00:00Z,Polymarket.com,H1,highest-temperature-in-jeddah-on-january-1-2027|31°C,Jeddah,2027-01-01,yes,0.705,0.99,344.08,0,0,0,0.5,
 2027-01-01T12:30:00Z,Polymarket.com,H1,highest-temperature-in-ankara-on-january-1-2027|7°C,Ankara,2027-01-01,yes,0.78,0.88,4.4,0,0,0,0.56,
 2027-01-01T12:40:00Z,Polymarket.com,L2,lowest-temperature-in-sao-paulo-on-january-1-2027|24°C,Sao Paulo,2027-01-01,yes,0.555,0.68,3.4,0,0,0,0.18,
+2027-01-01T13:35:00Z,Polymarket.com,L2,lowest-temperature-in-beijing-on-january-1-2027|-14°C,Beijing,2027-01-01,yes,0.7695,0.998,4.99,0,0,0,0.501,
