@@ -1232,3 +1232,6 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2026-12-31T23:45:00Z,L1,low,lowest-temperature-in-tokyo-on-january-1-2027,Tokyo,RJTT,2027-01-01,C,2027-01-01 08:45,4°C,0.505,0.32,0.69,5.0,0.34,0.955,,,1000
 2026-12-31T23:45:00Z,LM,low,lowest-temperature-in-tokyo-on-january-1-2027,Tokyo,RJTT,2027-01-01,C,2027-01-01 08:45,4°C,0.505,0.32,0.69,5.0,0.34,0.955,,,1000
 2027-01-01T00:00:00Z,L1,low,lowest-temperature-in-shenzhen-on-january-1-2027,Shenzhen,ZGSZ,2027-01-01,C,2027-01-01 08:00,15°C,0.515,0.05,0.98,16.0,0.55,0.965,,,1000
+2027-01-01T00:05:00Z,LM,low,lowest-temperature-in-munich-on-january-1-2027,Munich,EDDM,2027-01-01,C,2027-01-01 01:05,2°C,0.525,0.4,0.65,5.0,0.61,1.11,,,1000
+2027-01-01T00:05:00Z,L1,low,lowest-temperature-in-hong-kong-on-january-1-2027,Hong Kong,VHKO,2027-01-01,C,2027-01-01 08:05,16°C,0.525,0.35,0.7,6.0,0.59,1.145,,,1000
+2027-01-01T00:05:00Z,LM,low,lowest-temperature-in-helsinki-on-january-1-2027,Helsinki,EFHK,2027-01-01,C,2027-01-01 02:05,3°C,0.525,0.29,0.76,5.0,0.51,0.935,,,1000
