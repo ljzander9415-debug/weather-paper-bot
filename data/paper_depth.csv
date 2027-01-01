@@ -1988,3 +1988,6 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2027-01-01T09:45:00Z,Polymarket.com,L2,lowest-temperature-in-helsinki-on-january-1-2027|3°C,Helsinki,2027-01-01,yes,0.605,0.96,24.0,0,0,0,0.25,
 2027-01-01T09:55:00Z,Polymarket.com,L1,lowest-temperature-in-amsterdam-on-january-1-2027|2°C,Amsterdam,2027-01-01,yes,0.52,0.96,4.8,0,0,0,0.05,
 2027-01-01T11:00:00Z,Polymarket.com,L1,lowest-temperature-in-sao-paulo-on-january-1-2027|23°C,Sao Paulo,2027-01-01,yes,0.54,0.83,19.92,0,0,0,0.08,
+2027-01-01T12:00:00Z,Polymarket.com,H1,highest-temperature-in-moscow-on-january-1-2027|2°C,Moscow,2027-01-01,yes,0.794,0.99,127.85,0,0,0,0.478,
+2027-01-01T12:00:00Z,Polymarket.com,H1,highest-temperature-in-istanbul-on-january-1-2027|14°C,Istanbul,2027-01-01,yes,0.805,0.84,8.37,0,0,0,0.66,
+2027-01-01T12:00:00Z,Polymarket.com,H1,highest-temperature-in-jeddah-on-january-1-2027|31°C,Jeddah,2027-01-01,yes,0.705,0.99,344.08,0,0,0,0.5,
