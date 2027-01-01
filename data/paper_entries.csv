@@ -1266,3 +1266,5 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2027-01-01T08:00:00Z,L2,low,lowest-temperature-in-paris-on-january-1-2027,Paris,LFPB,2027-01-01,C,2027-01-01 09:00,4°C,0.54,0.14,0.94,9.97,0.77,1.087,4,6,1000
 2027-01-01T08:00:00Z,LN,low,lowest-temperature-in-paris-on-january-1-2027,Paris,LFPB,2027-01-01,C,2027-01-01 09:00,NO: 3°C,0.62,0.31,0.93,5.0,0.22,1.087,4,6,1000
 2027-01-01T08:15:00Z,LM,low,lowest-temperature-in-nyc-on-january-1-2027,NYC,KLGA,2027-01-01,F,2027-01-01 03:15,34°F to 35°F,0.535,0.52,0.55,45.0,0.53,0.977,,,1000
+2027-01-01T09:45:00Z,L2,low,lowest-temperature-in-helsinki-on-january-1-2027,Helsinki,EFHK,2027-01-01,C,2027-01-01 11:45,3°C,0.585,0.25,0.92,25.0,0.61,0.905,3,5,1000
+2027-01-01T09:45:00Z,LN,low,lowest-temperature-in-helsinki-on-january-1-2027,Helsinki,EFHK,2027-01-01,C,2027-01-01 11:45,NO: 2°C,0.69,0.47,0.91,25.0,,0.905,3,5,1000
