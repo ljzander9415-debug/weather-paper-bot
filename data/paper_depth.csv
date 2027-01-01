@@ -2008,3 +2008,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2027-01-01T15:30:00Z,Polymarket.com,L2,lowest-temperature-in-beijing-on-january-1-2027|-14°C,Beijing,2027-01-01,yes,0.7695,,0,0,0,0,0.566,
 2027-01-01T15:55:00Z,Polymarket.com,L2,lowest-temperature-in-austin-on-january-1-2027|64°F to 65°F,Austin,2027-01-01,yes,0.56,,0,0,0,0,0.08,
 2027-01-01T16:15:00Z,Polymarket.com,L2,lowest-temperature-in-austin-on-january-1-2027|64°F to 65°F,Austin,2027-01-01,yes,0.56,0.97,9.67,0,0,0,0.6,
+2027-01-01T16:20:00Z,Polymarket.com,L1,lowest-temperature-in-los-angeles-on-january-1-2027|54°F to 55°F,Los Angeles,2027-01-01,yes,0.535,0.59,2.95,0,0,0,0.22,
