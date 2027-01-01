@@ -1303,3 +1303,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2027-01-01T18:00:00Z,H1,high,highest-temperature-in-buenos-aires-on-january-1-2027,Buenos Aires,SAEZ,2027-01-01,C,2027-01-01 15:00,32°C,0.63,0.45,0.81,5.0,0.7,1.119,,,1000
 2027-01-01T18:10:00Z,L2,low,lowest-temperature-in-warsaw-on-january-1-2027,Warsaw,EPWA,2027-01-01,C,2027-01-01 19:10,2°C,0.55,0.28,0.82,5.0,0.3,0.955,2,4,1000
 2027-01-01T20:00:00Z,H1,high,highest-temperature-in-nyc-on-january-1-2027,NYC,KLGA,2027-01-01,F,2027-01-01 15:00,42°F to 43°F,0.74,0.68,0.8,14.42,0.8,0.97,,,1000
+2027-01-01T20:35:00Z,LM,low,lowest-temperature-in-chengdu-on-january-2-2027,Chengdu,ZUUU,2027-01-02,C,2027-01-02 04:35,3°C,0.51,0.33,0.69,5.0,0.41,0.88,,,1000
