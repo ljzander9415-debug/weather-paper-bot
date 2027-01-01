@@ -1300,3 +1300,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2027-01-01T17:15:00Z,LM,low,lowest-temperature-in-shanghai-on-january-2-2027,Shanghai,ZSPD,2027-01-02,C,2027-01-02 01:15,-1°C,0.56,0.43,0.69,5.0,0.46,1.117,,,1000
 2027-01-01T17:25:00Z,LM,low,lowest-temperature-in-shenzhen-on-january-2-2027,Shenzhen,ZGSZ,2027-01-02,C,2027-01-02 01:25,13°C,0.565,0.39,0.74,19.97,0.44,1.13,,,1000
 2027-01-01T17:45:00Z,LM,low,lowest-temperature-in-seoul-on-january-2-2027,Seoul (Incheon),RKSI,2027-01-02,C,2027-01-02 02:45,-8°C,0.54,0.4,0.68,6.15,0.6,0.966,,,1000
+2027-01-01T18:00:00Z,H1,high,highest-temperature-in-buenos-aires-on-january-1-2027,Buenos Aires,SAEZ,2027-01-01,C,2027-01-01 15:00,32°C,0.63,0.45,0.81,5.0,0.7,1.119,,,1000
