@@ -2012,3 +2012,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2027-01-01T18:00:00Z,Polymarket.com,H1,highest-temperature-in-buenos-aires-on-january-1-2027|32°C,Buenos Aires,2027-01-01,yes,0.69,0.92,4.6,0,0,0,0.45,
 2027-01-01T18:10:00Z,Polymarket.com,L2,lowest-temperature-in-warsaw-on-january-1-2027|2°C,Warsaw,2027-01-01,yes,0.57,0.74,3.7,0,0,0,0.28,
 2027-01-01T20:00:00Z,Polymarket.com,H1,highest-temperature-in-nyc-on-january-1-2027|42°F to 43°F,NYC,2027-01-01,yes,0.8,0.79,19.75,19.75,25.0,1,0.68,
+2027-01-01T20:40:00Z,Polymarket.com,L2,lowest-temperature-in-amsterdam-on-january-1-2027|2°C,Amsterdam,2027-01-01,yes,0.785,,0,0,0,0,0.53,
