@@ -1346,3 +1346,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2027-01-02T05:30:00Z,L1,low,lowest-temperature-in-wellington-on-january-2-2027,Wellington,NZWN,2027-01-02,C,2027-01-02 18:30,14°C,0.565,0.2,0.93,6.0,0.5,1.047,,,1000
 2027-01-02T05:55:00Z,LM,low,lowest-temperature-in-miami-on-january-2-2027,Miami,KMIA,2027-01-02,F,2027-01-02 00:55,58°F to 59°F,0.67,0.44,0.9,5.0,0.48,1.547,,,1000
 2027-01-02T06:00:00Z,L1,low,lowest-temperature-in-helsinki-on-january-2-2027,Helsinki,EFHK,2027-01-02,C,2027-01-02 08:00,1°C,0.565,0.55,0.58,7.44,0.6,1.061,,,1000
+2027-01-02T06:40:00Z,H1,high,highest-temperature-in-busan-on-january-2-2027,Busan,RKPK,2027-01-02,C,2027-01-02 15:40,4°C,0.796,0.772,0.82,33.13,0.813,0.987,,,1000

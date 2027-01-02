@@ -1047,3 +1047,7 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2027-01-01T23:00:00Z,H1,highest-temperature-in-san-francisco-on-january-1-2027,52°F to 53°F,2027-01-01,0.66,7.42,4.9,1
 2027-01-01T23:40:00Z,H1,highest-temperature-in-san-francisco-on-january-1-2027,54°F to 55°F,2027-01-01,0.74,7.03,5.2,1
 2027-01-02T06:00:00Z,L1,lowest-temperature-in-helsinki-on-january-2-2027,1°C,2027-01-02,0.58,7.44,4.32,1
+2027-01-02T06:40:00Z,H1,highest-temperature-in-busan-on-january-2-2027,4°C,2027-01-02,0.78,20.0,15.6,1
+2027-01-02T06:40:00Z,H1,highest-temperature-in-busan-on-january-2-2027,4°C,2027-01-02,0.795,32.77,26.05,1
+2027-01-02T06:40:00Z,H1,highest-temperature-in-busan-on-january-2-2027,4°C,2027-01-02,0.799,5.2,4.15,1
+2027-01-02T06:40:00Z,H1,highest-temperature-in-busan-on-january-2-2027,4°C,2027-01-02,0.815,7.03,5.73,1
