@@ -2034,3 +2034,6 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2027-01-02T06:00:00Z,Polymarket.com,L1,lowest-temperature-in-helsinki-on-january-2-2027|1°C,Helsinki,2027-01-02,yes,0.585,0.58,4.32,4.32,7.44,1,0.55,
 2027-01-02T06:35:00Z,Polymarket.com,L2,lowest-temperature-in-shenzhen-on-january-2-2027|14°C,Shenzhen,2027-01-02,yes,0.785,,0,0,0,0,0.17,
 2027-01-02T06:40:00Z,Polymarket.com,H1,highest-temperature-in-busan-on-january-2-2027|4°C,Busan,2027-01-02,yes,0.82,0.78,15.6,51.54,65.0,4,0.772,
+2027-01-02T07:00:00Z,Polymarket.com,H1,highest-temperature-in-beijing-on-january-2-2027|4°C,Beijing,2027-01-02,yes,0.82,0.93,15.81,0,0,0,0.63,
+2027-01-02T07:00:00Z,Polymarket.com,H1,highest-temperature-in-shenzhen-on-january-2-2027|16°C,Shenzhen,2027-01-02,yes,0.765,0.89,6.67,0,0,0,0.52,
+2027-01-02T07:00:00Z,Polymarket.com,H1,highest-temperature-in-guangzhou-on-january-2-2027|14°C,Guangzhou,2027-01-02,yes,0.8025,0.947,9.47,0,0,0,0.552,
