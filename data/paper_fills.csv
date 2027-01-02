@@ -1051,3 +1051,5 @@ logged_utc,rule,event_slug,bucket,date,price,shares,dollars,first
 2027-01-02T06:40:00Z,H1,highest-temperature-in-busan-on-january-2-2027,4°C,2027-01-02,0.795,32.77,26.05,1
 2027-01-02T06:40:00Z,H1,highest-temperature-in-busan-on-january-2-2027,4°C,2027-01-02,0.799,5.2,4.15,1
 2027-01-02T06:40:00Z,H1,highest-temperature-in-busan-on-january-2-2027,4°C,2027-01-02,0.815,7.03,5.73,1
+2027-01-02T10:30:00Z,L2,lowest-temperature-in-london-on-january-2-2027,1°C,2027-01-02,0.7,32.24,22.57,0
+2027-01-02T10:30:00Z,L2,lowest-temperature-in-london-on-january-2-2027,1°C,2027-01-02,0.71,8.84,6.28,0
