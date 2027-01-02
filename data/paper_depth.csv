@@ -2037,3 +2037,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2027-01-02T07:00:00Z,Polymarket.com,H1,highest-temperature-in-beijing-on-january-2-2027|4°C,Beijing,2027-01-02,yes,0.82,0.93,15.81,0,0,0,0.63,
 2027-01-02T07:00:00Z,Polymarket.com,H1,highest-temperature-in-shenzhen-on-january-2-2027|16°C,Shenzhen,2027-01-02,yes,0.765,0.89,6.67,0,0,0,0.52,
 2027-01-02T07:00:00Z,Polymarket.com,H1,highest-temperature-in-guangzhou-on-january-2-2027|14°C,Guangzhou,2027-01-02,yes,0.8025,0.947,9.47,0,0,0,0.552,
+2027-01-02T07:05:00Z,Polymarket.com,L1,lowest-temperature-in-amsterdam-on-january-2-2027|2°C,Amsterdam,2027-01-02,yes,0.575,0.89,4.45,0,0,0,0.22,
