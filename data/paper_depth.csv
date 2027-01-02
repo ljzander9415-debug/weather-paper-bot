@@ -2031,3 +2031,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2027-01-02T01:10:00Z,Polymarket.com,L2,lowest-temperature-in-shanghai-on-january-2-2027|0°C,Shanghai,2027-01-02,yes,0.814,0.99,4.95,0,0,0,0.601,
 2027-01-02T04:45:00Z,Polymarket.com,L2,lowest-temperature-in-shenzhen-on-january-2-2027|14°C,Shenzhen,2027-01-02,yes,0.785,0.91,7.0,0,0,0,0.62,
 2027-01-02T05:30:00Z,Polymarket.com,L1,lowest-temperature-in-wellington-on-january-2-2027|14°C,Wellington,2027-01-02,yes,0.585,0.93,5.58,0,0,0,0.2,
+2027-01-02T06:00:00Z,Polymarket.com,L1,lowest-temperature-in-helsinki-on-january-2-2027|1°C,Helsinki,2027-01-02,yes,0.585,0.58,4.32,4.32,7.44,1,0.55,
