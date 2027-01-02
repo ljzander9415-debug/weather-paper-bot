@@ -2029,3 +2029,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2027-01-02T01:00:00Z,Polymarket.com,L2,lowest-temperature-in-beijing-on-january-2-2027|-6°C,Beijing,2027-01-02,yes,0.6,0.99,81.08,0,0,0,0.17,
 2027-01-02T01:05:00Z,Polymarket.com,L1,lowest-temperature-in-hong-kong-on-january-2-2027|15°C,Hong Kong,2027-01-02,yes,0.74,0.9,54.45,0,0,0,0.54,
 2027-01-02T01:10:00Z,Polymarket.com,L2,lowest-temperature-in-shanghai-on-january-2-2027|0°C,Shanghai,2027-01-02,yes,0.814,0.99,4.95,0,0,0,0.601,
+2027-01-02T04:45:00Z,Polymarket.com,L2,lowest-temperature-in-shenzhen-on-january-2-2027|14°C,Shenzhen,2027-01-02,yes,0.785,0.91,7.0,0,0,0,0.62,

@@ -1340,3 +1340,5 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2027-01-02T03:20:00Z,FN,low,lowest-temperature-in-beijing-on-january-2-2027,Beijing,ZBAA,2027-01-02,C,2027-01-02 11:20,NO: -3°C,0.891,0.783,0.999,843.0,0.999,1.013,,,1000
 2027-01-02T04:10:00Z,LM,low,lowest-temperature-in-sao-paulo-on-january-2-2027,Sao Paulo,SBGR,2027-01-02,C,2027-01-02 01:10,21°C,0.555,0.26,0.85,5.0,,1.592,,,1000
 2027-01-02T04:25:00Z,LM,low,lowest-temperature-in-munich-on-january-2-2027,Munich,EDDM,2027-01-02,C,2027-01-02 05:25,-1°C,0.5,0.3,0.7,6.0,0.36,1.629,,,1000
+2027-01-02T04:45:00Z,L2,low,lowest-temperature-in-shenzhen-on-january-2-2027,Shenzhen,ZGSZ,2027-01-02,C,2027-01-02 12:45,14°C,0.765,0.62,0.91,7.69,0.89,1.045,14,16,1000
+2027-01-02T04:45:00Z,LN,low,lowest-temperature-in-shenzhen-on-january-2-2027,Shenzhen,ZGSZ,2027-01-02,C,2027-01-02 12:45,NO: 13°C,0.72,0.53,0.91,20.0,0.09,1.045,14,16,1000
