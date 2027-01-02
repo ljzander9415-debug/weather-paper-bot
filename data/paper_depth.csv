@@ -2047,3 +2047,5 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2027-01-02T08:45:00Z,Polymarket.com,L1,lowest-temperature-in-milan-on-january-2-2027|-1°C,Milan,2027-01-02,yes,0.71,,0,0,0,0,0.54,
 2027-01-02T08:50:00Z,Polymarket.com,L1,lowest-temperature-in-milan-on-january-2-2027|-1°C,Milan,2027-01-02,yes,0.71,,0,0,0,0,0.13,
 2027-01-02T08:55:00Z,Polymarket.com,L1,lowest-temperature-in-milan-on-january-2-2027|-1°C,Milan,2027-01-02,yes,0.71,,0,0,0,0,0.11,
+2027-01-02T09:00:00Z,Polymarket.com,L1,lowest-temperature-in-milan-on-january-2-2027|-1°C,Milan,2027-01-02,yes,0.71,,0,0,0,0,0.54,
+2027-01-02T09:00:00Z,Polymarket.com,L2,lowest-temperature-in-london-on-january-2-2027|1°C,London,2027-01-02,yes,0.715,0.78,15.6,0,0,0,0.62,
