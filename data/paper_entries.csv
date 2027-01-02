@@ -1353,3 +1353,4 @@ logged_utc,rule,kind,event_slug,city,station,date,unit,local_time,bucket,mid,bid
 2027-01-02T07:05:00Z,L1,low,lowest-temperature-in-amsterdam-on-january-2-2027,Amsterdam,EHAM,2027-01-02,C,2027-01-02 08:05,2°C,0.555,0.22,0.89,5.0,0.91,0.904,,,1000
 2027-01-02T07:10:00Z,L1,low,lowest-temperature-in-milan-on-january-2-2027,Milan,LIMC,2027-01-02,C,2027-01-02 08:10,-1°C,0.69,0.46,0.92,5.0,,0.96,,,1000
 2027-01-02T07:30:00Z,H1,high,highest-temperature-in-chengdu-on-january-2-2027,Chengdu,ZUUU,2027-01-02,C,2027-01-02 15:30,13°C,0.729,0.586,0.872,18.18,0.875,1.031,,,1000
+2027-01-02T08:00:00Z,LM,low,lowest-temperature-in-austin-on-january-2-2027,Austin,KAUS,2027-01-02,F,2027-01-02 02:00,66°F to 67°F,0.56,0.43,0.69,5.0,0.53,1.301,,,1000
