@@ -2075,3 +2075,4 @@ logged_utc,exchange,rule,market,station,date,side,cap,best_ask,ask_at_best_usd,a
 2027-01-02T11:05:00Z,Polymarket.com,L1,lowest-temperature-in-moscow-on-january-2-2027|-3°C,Moscow,2027-01-02,yes,0.555,0.67,3.35,0,0,0,0.07,
 2027-01-02T11:10:00Z,Polymarket.com,L2,lowest-temperature-in-milan-on-january-2-2027|-1°C,Milan,2027-01-02,yes,0.77,,0,0,0,0,0.54,
 2027-01-02T11:15:00Z,Polymarket.com,L2,lowest-temperature-in-milan-on-january-2-2027|-1°C,Milan,2027-01-02,yes,0.77,,0,0,0,0,0.54,
+2027-01-02T11:20:00Z,Polymarket.com,L2,lowest-temperature-in-milan-on-january-2-2027|-1°C,Milan,2027-01-02,yes,0.77,,0,0,0,0,0.51,
